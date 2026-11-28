@@ -470,7 +470,6 @@ export function openLibrary(trigger?: HTMLElement | null): void {
   function disegnaTutto(): void {
     correggiCategoriaTesori();
     const tesori = stato.scheda === 'tesori';
-    filtri.classList.toggle('is-tesori', tesori);
     corpo.classList.toggle('is-tesori', tesori);
     disegnaFiltri();
     disegnaSottocategorie();

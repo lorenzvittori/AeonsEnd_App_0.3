@@ -68,7 +68,7 @@
 
 /* Il box della ricerca: lente e "Cerca..." (o la ricerca attiva), dorato quando la ricerca è attiva */
 .biblioteca-search-btn {
-  flex: 1 1 0; min-width: 0; height: 32px; box-sizing: border-box; display: flex; align-items: center; gap: 6px;
+  flex: 1 1 0; min-width: 0; height: 34px; box-sizing: border-box; display: flex; align-items: center; gap: 6px;
   padding: 0 8px; cursor: pointer; text-align: left;
   background: var(--ae-surface-raised); color: var(--ae-text-quiet); border: 1px solid var(--ae-border); border-radius: 8px;
   font: 400 14px/18px var(--ae-font-ui);
@@ -103,10 +103,11 @@
 .biblioteca-search-clear svg { width: 18px; height: 18px; }
 .biblioteca-search-clear:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: 1px; }
 
-/* Box di un filtro (Set, Meccaniche, Costo): 52 × 32 px, angoli 8 px, icona 20 px, freccia 10 px; oro quando attivo */
+/* Box di un filtro (Set, Meccaniche, Costo): 50 × 34 px, angoli 8 px, icona 20 px, freccia 10 px; oro quando attivo.
+   Uguali in tutte le sezioni: la barra è una sola, le sezioni scelgono solo quali filtri mostrare */
 .biblioteca-fmenu { flex: none; display: flex; }
 .biblioteca-fbox {
-  position: relative; width: 52px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  position: relative; width: 50px; height: 34px; flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
   gap: 2px; padding: 0; cursor: pointer;
   background: var(--ae-surface-raised); color: var(--ae-text-quiet); border: 1px solid var(--ae-border); border-radius: 8px;
 }
@@ -156,10 +157,6 @@
 .biblioteca-filter-star.is-active { color: var(--ae-gold); }
 .biblioteca-filter-star.is-active svg { fill: var(--ae-gold); }
 .biblioteca-filter-star:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: 1px; }
-
-/* Tesori: la barra dei filtri è alta 42 px (campo, box e stella da 34 px), con le stesse regole del Mercato */
-.biblioteca-filters.is-tesori { padding: 4px 16px 3px; }
-.biblioteca-filters.is-tesori .biblioteca-search-btn, .biblioteca-filters.is-tesori .biblioteca-fbox { height: 34px; }
 
 /* Chip dei filtri attivi: una riga sotto la barra (solo se c'è un filtro); scorre in orizzontale, "Azzera tutti" fisso */
 .biblioteca-active { flex: none; display: flex; align-items: center; gap: 6px; padding: 6px 16px 0; }
