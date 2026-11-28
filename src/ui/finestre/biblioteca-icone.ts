@@ -1,5 +1,5 @@
-// ui/finestre/biblioteca-icone.ts: le icone SVG della barra inferiore della Biblioteca (Gemme, Reliquie, Incantesimi) e
-// la lente della ricerca. Geometrie fisse dalla specifica (viewBox -4 -4 56 56, stroke 3, currentColor): non vengono da
+// ui/finestre/biblioteca-icone.ts: le icone SVG della barra inferiore della Biblioteca (Gemme, Reliquie, Incantesimi),
+// quelle delle sezioni (Nemesi, Mercato, Tesori, Preferiti) e la lente della ricerca. Geometrie fisse dalla specifica (viewBox -4 -4 56 56, stroke 3, currentColor): non vengono da
 // librerie esterne. Il colore lo dà il CSS (biblioteca.css) con color.
 // Livello 6 (finestre). Dipende da: tipi/dati.ts (TipoSupply). Usato da: ui/finestre/biblioteca.ts.
 
@@ -55,6 +55,50 @@ const SVG_SEZIONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
 // Freccia verso il basso dei box (10 px)
 const SVG_FRECCIA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 L6 8 L9.5 4.5"/></svg>`;
 
+// Icone delle sezioni della tendina e dell'intestazione (geometria dalla specifica, stroke 2.6-2.7). Mercato e Tesori
+// riempiono alcune forme con --icon-surface (lo sfondo su cui stanno: intestazione o tendina), così la sovrapposizione
+// delle carte e il coperchio dello scrigno non fanno contrasto
+const SVG_NEMESI = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 56 56" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 32
+           Q9 13 19 3
+           Q13 20 14 29
+           L7 43 Z
+           M19 32
+           Q23 13 33 3
+           Q27 20 28 29
+           L21 43 Z
+           M33 32
+           Q37 13 47 3
+           Q41 20 42 29
+           L35 43 Z"/>
+</svg>`;
+
+const SVG_MERCATO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 56 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="4" y="9" width="25" height="34" rx="3" transform="rotate(-13 16 26)"/>
+  <rect x="19" y="9" width="25" height="34" rx="3" transform="rotate(13 32 26)" style="fill: var(--icon-surface, #111217)"/>
+  <rect x="11.5" y="4" width="25" height="36" rx="3" style="fill: var(--icon-surface, #111217)"/>
+  <path d="M24 11 L30 21 L24 31 L18 21 Z
+           M24 15 V27"/>
+</svg>`;
+
+const SVG_TESORI = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 56 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 20 V14
+           Q4 5 13 5
+           H35 Q44 5 44 14
+           V20 Z
+           M4 20 V39
+           Q4 42 7 42
+           H41 Q44 42 44 39
+           V20
+           M13 5 V20
+           M35 5 V20
+           M13 27 V42
+           M35 27 V42"/>
+  <rect x="19" y="16" width="10" height="13" rx="2" style="fill: var(--icon-surface, #111217)"/>
+  <circle cx="24" cy="21" r="1.5"/>
+  <path d="M24 23 V25"/>
+</svg>`;
+
 // Icona di una categoria del Mercato
 const SVG_CATEGORIA: Record<TipoSupply, string> = { Gem: SVG_GEMME, Relic: SVG_RELIQUIE, Spell: SVG_INCANTESIMI };
 
@@ -87,6 +131,16 @@ export function iconaMeccaniche(): SVGSVGElement {
 
 export function iconaStella(): SVGSVGElement {
   return svgElemento(SVG_STELLA);
+}
+
+// L'icona di una sezione della Biblioteca: Nemesi (artigli), Mercato (carte), Tesori (scrigno), Preferiti (la stella)
+export function iconaScheda(scheda: 'nemesi' | 'mercato' | 'tesori' | 'preferiti'): SVGSVGElement {
+  switch (scheda) {
+    case 'nemesi': return svgElemento(SVG_NEMESI);
+    case 'mercato': return svgElemento(SVG_MERCATO);
+    case 'tesori': return svgElemento(SVG_TESORI);
+    case 'preferiti': return iconaStella();
+  }
 }
 
 export function iconaSezione(): SVGSVGElement {

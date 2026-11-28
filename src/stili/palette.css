@@ -219,6 +219,8 @@
   --colore-menu-chiudi: #E1E2E5;        /* X di chiusura del menu partita */
   --colore-oro-menu: #E1AE58;           /* Oro del menu partita: tacche pescate, Tier in corso, trofeo */
   --colore-oro-bordo-menu: #8C7449;     /* Bordo desaturato del pulsante Nemesi sconfitta */
+  --colore-biblioteca-intestazione: #111217; /* Sfondo dell'intestazione della Biblioteca: fondo delle icone Mercato e Tesori */
+  --colore-biblioteca-tendina-inattiva: #BFC4CE; /* Sezioni inattive nel menu a tendina della Biblioteca */
   --colore-oro-testo-menu: #B9A17C;     /* Didascalia del pulsante Nemesi sconfitta */
   --colore-rosso-menu: #B65C60;         /* Bordo del pulsante Esci dalla partita */
   --colore-rosso-testo-menu: #E78B8B;   /* Testo del pulsante Esci dalla partita */

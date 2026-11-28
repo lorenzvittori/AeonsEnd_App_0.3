@@ -21,7 +21,7 @@ import { CATEGORIE_MERCATO, chiaveCarta, etichettaCosto, fasciaCosto, filtra, me
 import { LIVELLI_TESORO, categorieTesoro, filtraTesori } from '../../regole/tesori.ts';
 import type { LivelloTesoro } from '../../regole/tesori.ts';
 import { coloreMeccanica } from '../colori-meccaniche.ts';
-import { iconaCategoria, iconaLente, iconaMeccaniche, iconaSet, iconaSezione, iconaStella } from './biblioteca-icone.ts';
+import { iconaCategoria, iconaLente, iconaMeccaniche, iconaScheda, iconaSet, iconaSezione, iconaStella } from './biblioteca-icone.ts';
 import { adattaEtichetteIn, disconnettiEtichette, messaggio, voceCarta } from './biblioteca-carte.ts';
 import type { CartaBiblioteca } from './biblioteca-carte.ts';
 import { apriZoomCarta } from './biblioteca-zoom.ts';
@@ -77,18 +77,25 @@ export function openLibrary(trigger?: HTMLElement | null): void {
   sezioneBtn.type = 'button';
   sezioneBtn.setAttribute('aria-haspopup', 'true');
   sezioneBtn.setAttribute('aria-expanded', 'false');
+  // Icona della sezione corrente, prima del nome (disegnaFiltri la aggiorna)
+  const sezioneIcona = el('span', 'biblioteca-section-icon');
+  sezioneIcona.setAttribute('aria-hidden', 'true');
   const sezioneNome = el('span', 'biblioteca-section-name');
   const freccia = el('span', 'biblioteca-chevron');
   freccia.setAttribute('aria-hidden', 'true');
-  sezioneBtn.append(sezioneNome, freccia);
+  sezioneBtn.append(sezioneIcona, sezioneNome, freccia);
   const menuSezione = el('div', 'biblioteca-section-menu');
   menuSezione.setAttribute('role', 'group');
   menuSezione.setAttribute('aria-label', T.libraryTabs);
   menuSezione.hidden = true;
   const bottoniScheda = new Map<Scheda, HTMLButtonElement>();
   SCHEDE.forEach(s => {
-    const b = el('button', 'biblioteca-section-option', testoScheda[s]);
+    const b = el('button', 'biblioteca-section-option');
     b.type = 'button';
+    const iconaVoce = el('span', 'biblioteca-section-option-icon');
+    iconaVoce.setAttribute('aria-hidden', 'true');
+    iconaVoce.appendChild(iconaScheda(s));
+    b.append(iconaVoce, el('span', 'biblioteca-section-option-name', testoScheda[s]));
     b.addEventListener('click', () => {
       stato.scheda = s;
       // I Tesori non hanno meccaniche né costo: quei due filtri si azzerano entrando nella sezione
@@ -283,6 +290,7 @@ export function openLibrary(trigger?: HTMLElement | null): void {
   // La riga dei filtri: il testo e lo stato dei box, la stella e la sezione secondo la scheda
   function disegnaFiltri(): void {
     sezioneNome.textContent = testoScheda[stato.scheda];
+    sezioneIcona.replaceChildren(iconaScheda(stato.scheda));
     bottoniScheda.forEach((b, s) => {
       const attiva = s === stato.scheda;
       b.classList.toggle('is-active', attiva);

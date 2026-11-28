@@ -5,6 +5,10 @@
    specifiche (.collection-screen.biblioteca) e vincono sul layout comune. Si importa da src/stili/indice.ts. */
 
 /* Layer: testata, filtri, chip, area scorrevole e barra inferiore in colonna; niente padding in basso (lo dà la barra) */
+/* Sfondo di tutte le pagine della Biblioteca (la Biblioteca e lo zoom): la scena in legno blu, coperta, con il colore di fondo sotto */
+.collection-screen.biblioteca, .collection-screen.biblioteca-zoom {
+  background: url('/Assets/ui/decor/biblioteca-sfondo.webp') center / cover no-repeat, var(--ae-bg);
+}
 .collection-screen.biblioteca { padding: calc(var(--ae-safe-top) + 8px) 0 0; }
 .biblioteca-head, .biblioteca-filters, .biblioteca-active, .biblioteca-body, .biblioteca-categories,
 .biblioteca-subcats, .biblioteca-levels {
@@ -23,7 +27,7 @@
 .biblioteca-title .collection-title { white-space: nowrap; }
 .biblioteca-title-dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--ae-text-quiet); }
 .biblioteca-section-btn {
-  flex: none; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; margin: 0;
+  flex: none; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 4px; margin: 0; white-space: nowrap;
   background: none; border: 0; cursor: pointer; color: var(--ae-text-muted); font: 600 14px/20px var(--ae-font-ui);
 }
 .biblioteca-section-btn:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: -2px; }
@@ -36,11 +40,22 @@
   position: absolute; top: calc(100% + 4px); left: 0; z-index: 4; min-width: 170px; display: flex; flex-direction: column;
   gap: 2px; padding: 4px; background: var(--ae-surface); border: 1px solid var(--ae-border); border-radius: var(--ae-radius-md);
 }
-.biblioteca-section-option {
-  min-height: 40px; padding: 0 12px; text-align: left; background: none; border: 0; border-radius: var(--ae-radius-sm);
-  cursor: pointer; color: var(--ae-text); font: 500 15px/20px var(--ae-font-ui);
+/* Icona della sezione nell'intestazione: 22 px, dorata, senza contenitore; Mercato e Tesori riempiono le forme con lo
+   sfondo dell'intestazione (--icon-surface) */
+.biblioteca-section-icon {
+  --icon-surface: var(--colore-biblioteca-intestazione);
+  display: flex; flex: none; color: var(--colore-menu-oro);
 }
-.biblioteca-section-option.is-active { color: var(--ae-gold); }
+.biblioteca-section-icon svg { width: 22px; height: 22px; }
+/* Voci della tendina: icona 24 px e testo a 10 px di distanza; attiva dorata, inattive grigio chiaro */
+.biblioteca-section-option {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 40px; padding: 0 12px; text-align: left; background: none; border: 0; border-radius: var(--ae-radius-sm);
+  cursor: pointer; color: var(--colore-biblioteca-tendina-inattiva); font: 500 15px/20px var(--ae-font-ui);
+}
+.biblioteca-section-option-icon { --icon-surface: var(--colore-menu-fondo); display: flex; flex: none; }
+.biblioteca-section-option-icon svg { width: 24px; height: 24px; }
+.biblioteca-section-option.is-active { color: var(--colore-menu-oro); }
 .biblioteca-section-option:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: 1px; }
 
 /* Barra dei filtri: una sola riga (ricerca, box Set, Meccaniche, Costo, stella). Il campo di ricerca sovrapposto
