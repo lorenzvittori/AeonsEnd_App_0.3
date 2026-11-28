@@ -24,18 +24,20 @@ export function etichettaCosto(fascia: number): string {
 
 // Filtri combinabili (AND tra tipi diversi, OR dentro lo stesso tipo): testo (nome, id o effetto), set (codici di
 // products.json, vuoto = tutti), meccaniche (nomi nell'app, vuoto = tutte; una carta passa se ha almeno una di quelle),
-// costi (fasce, vuoto = tutti), preferite (chiavi di chiaveCarta, null = filtro spento)
+// costi (fasce, vuoto = tutti), preferite (chiavi di chiaveCarta, null = filtro spento), sezione (per le chiavi delle
+// preferite: 'mercato' se non si dice altro)
 export interface Filtri {
   ricerca: string;
   set: ReadonlySet<string>;
   meccaniche: ReadonlySet<string>;
   costi: ReadonlySet<number>;
   preferite: ReadonlySet<string> | null;
+  sezione?: string;
 }
 
 // Chiave che identifica una carta preferita: sezione, tipo, set e id (l'id da solo non basta: "[AE055, AE061]" più copie).
-// Le preferite sono salvate così nel browser; le carte del Mercato hanno sezione 'mercato'
-export function chiaveCarta(sezione: string, carta: Pick<CartaSupply, 'type' | 'boxCode' | 'id'>): string {
+// Le preferite sono salvate così nel browser; le carte del Mercato hanno sezione 'mercato', quelle dei Tesori 'tesori'
+export function chiaveCarta(sezione: string, carta: { type: string; boxCode: string; id: string }): string {
   return [sezione, carta.type, carta.boxCode, carta.id].join('|');
 }
 
@@ -53,7 +55,7 @@ export function leggiPreferiti(testo: string | null): string[] {
 }
 
 // Testo confrontabile: senza maiuscole e senza accenti (e senza spazi ai bordi)
-function normalizza(testo: string): string {
+export function normalizza(testo: string): string {
   return testo.normalize('NFD').replace(/\p{M}/gu, '').trim().toLocaleLowerCase('en');
 }
 
@@ -69,7 +71,7 @@ export function filtra(carte: readonly CartaSupply[], categoria: TipoSupply | nu
     && (filtri.set.size === 0 || filtri.set.has(c.boxCode))
     && (filtri.meccaniche.size === 0 || c.mechanics.some(m => filtri.meccaniche.has(m)))
     && (filtri.costi.size === 0 || filtri.costi.has(fasciaCosto(c.cost)))
-    && (filtri.preferite === null || filtri.preferite.has(chiaveCarta('mercato', c)))
+    && (filtri.preferite === null || filtri.preferite.has(chiaveCarta(filtri.sezione ?? 'mercato', c)))
     && (q === '' || cercaNella(c, q)));
 }
 
@@ -122,7 +124,7 @@ function confrontoCodici(a: string, b: string): number {
 }
 
 // I set presenti nelle carte supply, con il nome di products.json (se manca, il codice)
-export function setPresenti(carte: readonly CartaSupply[], prodotti: Readonly<Prodotti>): SetMercato[] {
+export function setPresenti(carte: readonly Pick<CartaSupply, 'boxCode'>[], prodotti: Readonly<Prodotti>): SetMercato[] {
   const codici = new Set(carte.map(c => c.boxCode));
   return [...codici].sort(confrontoCodici).map(codice => ({ codice, nome: prodotti[codice] ?? codice }));
 }

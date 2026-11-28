@@ -1,11 +1,13 @@
 // ui/finestre/biblioteca.ts: la Biblioteca, a tutto schermo dal menu iniziale. Testata con il titolo e la sezione in una
 // tendina (Nemesi, Mercato, Tesori, Preferiti). Mercato: una riga di filtri (ricerca, set, meccaniche, costo, preferite),
 // i chip dei filtri attivi, le carte (caroselli per costo, o una griglia con un costo solo) e la barra con le categorie.
-// Preferiti: le carte contrassegnate con la stella, in griglia. Toccando una carta, lo zoom a tutto schermo.
+// Tesori: filtri (ricerca, set, preferite), categorie del livello (dove ci sono), carte in griglia in ordine alfabetico.
+// Preferiti: le carte con la stella (Mercato e Tesori), in griglia. Toccando una carta, lo zoom.
 // Stato separato dalla partita: aprire la Biblioteca non tocca il mazzo, i turni o il salvataggio.
-// I dati (carte, meccaniche, categoria) sono in biblioteca-dati.ts; le preferite in biblioteca-preferiti.ts.
-// Livello 6 (finestre). Dipende da: regole/biblioteca.ts (logica), dati/ (lettura e controllo), stato/catalogo.ts,
-// ui/ base (testi, dom, pagina, colori-meccaniche), ui/componenti/dialoghi.ts (updateInert), ui/finestre/biblioteca-*.ts.
+// I dati (carte, tesori, meccaniche, categoria) sono in biblioteca-dati.ts; le preferite in biblioteca-preferiti.ts.
+// Oltre 500 righe: un solo openLibrary con lo stato condiviso da tutti i disegni; dividerlo vorrebbe dire passare lo stato.
+// Livello 6 (finestre). Dipende da: regole/biblioteca.ts, regole/tesori.ts, dati/, stato/catalogo.ts, ui/ base (testi,
+// dom, pagina, colori-meccaniche), ui/componenti/dialoghi.ts (updateInert), ui/finestre/biblioteca-*.ts.
 // Usato da: ui/schermate/menu.ts (pulsante Biblioteca). Stile: biblioteca.css.
 
 import { T } from '../testi.ts';
@@ -13,26 +15,31 @@ import { el, icon } from '../dom.ts';
 import { updateInert } from '../componenti/dialoghi.ts';
 import { startLayer } from '../pagina.ts';
 import { catalogo } from '../../stato/catalogo.ts';
-import type { CartaSupply, TipoSupply } from '../../tipi/dati.ts';
+import type { CartaSupply, CartaTesoro, TipoSupply } from '../../tipi/dati.ts';
 import { CATEGORIE_MERCATO, chiaveCarta, etichettaCosto, fasciaCosto, filtra, meccanicheDi, meccanicheDiCategoria,
   raggruppaPerCosto, setPresenti } from '../../regole/biblioteca.ts';
+import { LIVELLI_TESORO, categorieTesoro, filtraTesori } from '../../regole/tesori.ts';
+import type { LivelloTesoro } from '../../regole/tesori.ts';
 import { coloreMeccanica } from '../colori-meccaniche.ts';
 import { iconaCategoria, iconaLente, iconaMeccaniche, iconaSet, iconaSezione, iconaStella } from './biblioteca-icone.ts';
 import { adattaEtichetteIn, disconnettiEtichette, messaggio, voceCarta } from './biblioteca-carte.ts';
+import type { CartaBiblioteca } from './biblioteca-carte.ts';
 import { apriZoomCarta } from './biblioteca-zoom.ts';
 import { aggiornaStelle } from './biblioteca-stella.ts';
 import { ascoltaPreferite, preferite } from './biblioteca-preferiti.ts';
 import { creaChip, creaMenuFiltro } from './biblioteca-filtri.ts';
 import type { MenuFiltro, VoceFiltro } from './biblioteca-filtri.ts';
-import { caricaCarte, caricaMeccaniche, carteLette, leggiPreferenze, meccanicheLette, salvaPreferenze } from './biblioteca-dati.ts';
+import { caricaCarte, caricaMeccaniche, caricaTesori, carteLette, leggiPreferenze, meccanicheLette, salvaPreferenze,
+  tesoriLetti } from './biblioteca-dati.ts';
 
-// Le sezioni della tendina. Nemesi e Tesori sono in arrivo (nessuna carta ancora)
+// Le sezioni della tendina. Nemesi è in arrivo (nessuna carta ancora)
 type Scheda = 'nemesi' | 'mercato' | 'tesori' | 'preferiti';
 const SCHEDE: readonly Scheda[] = ['nemesi', 'mercato', 'tesori', 'preferiti'];
 // Le sezioni in cui sta una carta preferita (il filtro della sezione Preferiti)
 const SEZIONI_CARTE: readonly Scheda[] = ['nemesi', 'mercato', 'tesori'];
-// Chiave delle preferite: le carte del Mercato (le altre sezioni non hanno ancora carte)
+// Chiave delle preferite: le carte del Mercato e quelle dei Tesori hanno sezioni diverse (non si confondono)
 const SEZIONE_MERCATO = 'mercato';
+const SEZIONE_TESORI = 'tesori';
 
 export function openLibrary(trigger?: HTMLElement | null): void {
   const stato = {
@@ -44,7 +51,10 @@ export function openLibrary(trigger?: HTMLElement | null): void {
     costi: new Set<number>(),
     soloPreferite: false,
     // Vuoto = tutte le sezioni (come per gli altri filtri: vuoto non filtra)
-    sezioni: new Set<string>()
+    sezioni: new Set<string>(),
+    // Tesori: il livello scelto e la sua categoria (nei livelli senza categorie non conta)
+    livello: 1 as LivelloTesoro,
+    categoriaTesori: 'Gem' as TipoSupply
   };
 
   const layer = el('div', 'collection-screen biblioteca');
@@ -79,7 +89,13 @@ export function openLibrary(trigger?: HTMLElement | null): void {
   SCHEDE.forEach(s => {
     const b = el('button', 'biblioteca-section-option', testoScheda[s]);
     b.type = 'button';
-    b.addEventListener('click', () => { stato.scheda = s; apriMenuSezione(false); disegnaTutto(); });
+    b.addEventListener('click', () => {
+      stato.scheda = s;
+      // I Tesori non hanno meccaniche né costo: quei due filtri si azzerano entrando nella sezione
+      if (s === 'tesori') { stato.meccaniche.clear(); stato.costi.clear(); }
+      apriMenuSezione(false);
+      disegnaTutto();
+    });
     bottoniScheda.set(s, b);
     menuSezione.append(b);
   });
@@ -96,7 +112,7 @@ export function openLibrary(trigger?: HTMLElement | null): void {
   sezioneBtn.addEventListener('click', () => apriMenuSezione(!menuSezioneAperto));
 
   // --- Barra dei filtri: una riga. [Cerca...] [Sezione] [Set] [Meccaniche] [Costo] [Stella]
-  // (Sezione solo nei Preferiti, Stella solo nel Mercato)
+  // (Sezione solo nei Preferiti, Meccaniche e Costo non nei Tesori, Stella nel Mercato e nei Tesori)
   const filtri = el('div', 'biblioteca-filters');
   const riga = el('div', 'biblioteca-row');
 
@@ -142,6 +158,9 @@ export function openLibrary(trigger?: HTMLElement | null): void {
     if (stato.scheda === 'preferiti') return base.filter(c => preferite().has(chiaveCarta(SEZIONE_MERCATO, c)));
     return base.filter(c => c.type === stato.preferenze.categoria);
   };
+  // Le carte dei Tesori preferiti (la sezione Preferiti le mostra accanto a quelle del Mercato)
+  const tesoriPreferiti = (): CartaTesoro[] =>
+    (tesoriLetti() ?? []).filter(c => preferite().has(chiaveCarta(SEZIONE_TESORI, c)));
 
   // Il box del filtro Sezione (solo nei Preferiti)
   const menuSezioni = creaMenuFiltro({
@@ -154,8 +173,11 @@ export function openLibrary(trigger?: HTMLElement | null): void {
   const menuSet = creaMenuFiltro({
     titolo: T.librarySets,
     icona: iconaSet(),
-    voci: () => setPresenti(stato.scheda === 'preferiti' ? carteAttive() : (carteLette() ?? []), catalogo.products)
-      .map(s => ({ valore: s.codice, testo: `${s.codice} · ${s.nome}` })),
+    voci: () => {
+      const carte: (CartaSupply | CartaTesoro)[] = stato.scheda === 'preferiti' ? [...carteAttive(), ...tesoriPreferiti()]
+        : stato.scheda === 'tesori' ? (tesoriLetti() ?? []) : (carteLette() ?? []);
+      return setPresenti(carte, catalogo.products).map(s => ({ valore: s.codice, testo: `${s.codice} · ${s.nome}` }));
+    },
     scelti: () => stato.set,
     applica: scelti => { stato.set = scelti; disegnaTutto(); }
   });
@@ -211,6 +233,10 @@ export function openLibrary(trigger?: HTMLElement | null): void {
     disegnaTutto();
   });
 
+  // Barra superiore dei Tesori: le categorie del livello (Gemme, Reliquie, Incantesimi), solo dove il livello le ha
+  const sottocategorie = el('nav', 'biblioteca-subcats');
+  sottocategorie.setAttribute('aria-label', T.libraryTreasureCategories);
+
   // Area centrale scorrevole: i gruppi di costo, la griglia, o le preferite
   const corpo = el('div', 'biblioteca-body');
 
@@ -232,7 +258,25 @@ export function openLibrary(trigger?: HTMLElement | null): void {
     categorie.append(b);
   });
 
-  layer.append(head, filtri, attivi, corpo, categorie);
+  // Barra inferiore dei Tesori: i quattro livelli (il numero grande, l'etichetta sotto, l'indicatore dorato sopra)
+  const livelli = el('nav', 'biblioteca-levels');
+  livelli.setAttribute('aria-label', T.libraryTreasureLevels);
+  const bottoniLivello = new Map<LivelloTesoro, HTMLButtonElement>();
+  LIVELLI_TESORO.forEach(l => {
+    const b = el('button', 'biblioteca-level');
+    b.type = 'button';
+    b.append(el('span', 'biblioteca-level-num', String(l)), el('span', 'biblioteca-level-label', T.libraryLevel(l)));
+    b.addEventListener('click', () => {
+      stato.livello = l;
+      // Cambiando livello si sceglie la prima categoria del nuovo livello
+      stato.categoriaTesori = categorieTesoro(l)[0] ?? 'Gem';
+      disegnaTutto();
+    });
+    bottoniLivello.set(l, b);
+    livelli.append(b);
+  });
+
+  layer.append(head, filtri, attivi, sottocategorie, corpo, categorie, livelli);
 
   // --- Disegno ---
 
@@ -245,12 +289,15 @@ export function openLibrary(trigger?: HTMLElement | null): void {
       b.setAttribute('aria-pressed', String(attiva));
     });
     const mercato = stato.scheda === 'mercato';
+    const tesori = stato.scheda === 'tesori';
     const preferiteView = stato.scheda === 'preferiti';
-    const niente = stato.scheda === 'nemesi' || stato.scheda === 'tesori';
-    filtri.hidden = niente;
+    filtri.hidden = stato.scheda === 'nemesi';
     categorie.hidden = !mercato;
+    livelli.hidden = !tesori;
     menuSezioni.wrap.hidden = !preferiteView;
-    stellaFiltro.hidden = !mercato;
+    menuMeccaniche.wrap.hidden = tesori;
+    menuCosto.wrap.hidden = tesori;
+    stellaFiltro.hidden = !(mercato || tesori);
     stellaFiltro.classList.toggle('is-active', stato.soloPreferite);
     stellaFiltro.setAttribute('aria-pressed', String(stato.soloPreferite));
     const attivoBox = (m: MenuFiltro, on: boolean) => m.box.classList.toggle('is-active', on);
@@ -267,6 +314,28 @@ export function openLibrary(trigger?: HTMLElement | null): void {
       b.classList.toggle('is-active', attiva);
       b.setAttribute('aria-pressed', String(attiva));
     });
+    bottoniLivello.forEach((b, l) => {
+      const attivo = l === stato.livello;
+      b.classList.toggle('is-active', attivo);
+      b.setAttribute('aria-pressed', String(attivo));
+    });
+  }
+
+  // Le categorie del livello dei Tesori: una riga di icone e nomi, la scelta attiva sottolineata in oro
+  function disegnaSottocategorie(): void {
+    const cats = stato.scheda === 'tesori' ? categorieTesoro(stato.livello) : [];
+    sottocategorie.hidden = cats.length === 0;
+    sottocategorie.style.gridTemplateColumns = `repeat(${cats.length}, minmax(0, 1fr))`;
+    sottocategorie.replaceChildren(...cats.map(c => {
+      const b = el('button', 'biblioteca-subcat');
+      b.type = 'button';
+      const attiva = c === stato.categoriaTesori;
+      b.classList.toggle('is-active', attiva);
+      b.setAttribute('aria-pressed', String(attiva));
+      b.append(iconaCategoria(c), el('span', 'biblioteca-subcat-label', testoCategoria[c]));
+      b.addEventListener('click', () => { stato.categoriaTesori = c; disegnaTutto(); });
+      return b;
+    }));
   }
 
   // I chip dei filtri attivi: ciascuno si toglie con la sua X; nessun chip = la riga non si vede
@@ -282,29 +351,30 @@ export function openLibrary(trigger?: HTMLElement | null): void {
     stato.costi.forEach(f => via(T.libraryCostChip(etichettaCosto(f)), () => stato.costi.delete(f)));
     if (stato.soloPreferite) via(T.libraryFavoritesOnly, () => { stato.soloPreferite = false; });
     attiviLista.replaceChildren(...chip);
-    attivi.hidden = chip.length === 0 || stato.scheda === 'nemesi' || stato.scheda === 'tesori';
+    attivi.hidden = chip.length === 0 || stato.scheda === 'nemesi';
   }
 
   // Lo zoom si apre dalla carta: la stella della carta e quella dello zoom sono la stessa preferita
-  const apriZoom = (carta: CartaSupply, chiave: string, origine: HTMLElement): void =>
+  const apriZoom = (carta: CartaBiblioteca, chiave: string, origine: HTMLElement): void =>
     apriZoomCarta(carta, chiave, origine, layer);
 
-  // Una griglia o un carosello di carte (con la stella e il pannello di ciascuna)
-  function contenitoreCarte(carte: CartaSupply[], griglia: boolean): HTMLElement {
+  // Una griglia o un carosello di carte (con la stella e il pannello di ciascuna); ogni carta ha la sua chiave di preferita
+  function contenitoreCarte(voci: { carta: CartaBiblioteca; chiave: string }[], griglia: boolean): HTMLElement {
     const contenitore = el('div', griglia ? 'biblioteca-grid' : 'biblioteca-track');
-    contenitore.append(...carte.map(c => voceCarta(c, chiaveCarta(SEZIONE_MERCATO, c), apriZoom)));
+    contenitore.append(...voci.map(v => voceCarta(v.carta, v.chiave, apriZoom)));
     return contenitore;
   }
 
   function disegnaCorpo(): void {
     disconnettiEtichette();
-    if (stato.scheda === 'nemesi' || stato.scheda === 'tesori') { corpo.replaceChildren(messaggio(T.libraryComingSoon)); return; }
+    if (stato.scheda === 'nemesi') { corpo.replaceChildren(messaggio(T.libraryComingSoon)); return; }
+    if (stato.scheda === 'tesori') { disegnaTesori(); return; }
     if (carteLette() === null) {
       corpo.replaceChildren(messaggio(caricamentoFallito ? T.libraryLoadError : T.libraryLoading));
       return;
     }
     const base = carteLette() ?? [];
-    if (stato.scheda === 'preferiti') { disegnaPreferite(base); return; }
+    if (stato.scheda === 'preferiti') { disegnaPreferite(); return; }
     const visibili = filtra(base, stato.preferenze.categoria, {
       ricerca: stato.ricerca, set: stato.set, meccaniche: stato.meccaniche, costi: stato.costi,
       preferite: stato.soloPreferite ? preferite() : null
@@ -322,15 +392,34 @@ export function openLibrary(trigger?: HTMLElement | null): void {
       titolo.append(simbolo);
       testata.append(el('span', 'biblioteca-group-rule'), titolo, el('span', 'biblioteca-group-rule'),
         el('span', 'biblioteca-group-count', T.libraryCount(g.carte.length)));
-      sezione.append(testata, contenitoreCarte(g.carte, griglia));
+      const voci = g.carte.map(c => ({ carta: c, chiave: chiaveCarta(SEZIONE_MERCATO, c) }));
+      sezione.append(testata, contenitoreCarte(voci, griglia));
       return sezione;
     });
     corpo.replaceChildren(...gruppi);
     adattaEtichetteIn(corpo);
   }
 
-  // I Preferiti: una griglia a due colonne con le carte preferite che passano i filtri (nessun carosello)
-  function disegnaPreferite(base: CartaSupply[]): void {
+  // I Tesori: le carte del livello e della categoria scelti (tutto il livello, dove non ci sono categorie), in griglia
+  function disegnaTesori(): void {
+    const carte = tesoriLetti();
+    if (carte === null) {
+      corpo.replaceChildren(messaggio(caricamentoTesoriFallito ? T.libraryLoadError : T.libraryLoading));
+      return;
+    }
+    const categorie = categorieTesoro(stato.livello);
+    const visibili = filtraTesori(carte, stato.livello, categorie.length > 0 ? stato.categoriaTesori : null, {
+      ricerca: stato.ricerca, set: stato.set, preferite: stato.soloPreferite ? preferite() : null
+    });
+    if (visibili.length === 0) { corpo.replaceChildren(messaggio(T.libraryTreasuresEmpty)); return; }
+    const voci = visibili.map(c => ({ carta: c, chiave: chiaveCarta(SEZIONE_TESORI, c) }));
+    corpo.replaceChildren(contenitoreCarte(voci, true));
+    adattaEtichetteIn(corpo);
+  }
+
+  // I Preferiti: una griglia a due colonne con le carte preferite del Mercato e dei Tesori che passano i filtri (nessun
+  // carosello). I Tesori non hanno meccaniche né costo: con un filtro di meccanica o di costo attivo non compaiono
+  function disegnaPreferite(): void {
     if (preferite().size === 0) {
       // Nessuna preferita: una stella vuota e il messaggio, niente griglia
       const stellaVuota = el('span', 'biblioteca-empty-star');
@@ -341,22 +430,42 @@ export function openLibrary(trigger?: HTMLElement | null): void {
       corpo.replaceChildren(vuoto);
       return;
     }
-    const sezioneScelta = stato.sezioni.size === 0 || stato.sezioni.has(SEZIONE_MERCATO);
-    const visibili = sezioneScelta
-      ? raggruppaPerCosto(filtra(base, null, {
+    const sezioneScelta = (sezione: string) => stato.sezioni.size === 0 || stato.sezioni.has(sezione);
+    const senzaMeccanicheECosti = stato.meccaniche.size === 0 && stato.costi.size === 0;
+    const mercato = sezioneScelta(SEZIONE_MERCATO)
+      ? raggruppaPerCosto(filtra(carteLette() ?? [], null, {
         ricerca: stato.ricerca, set: stato.set, meccaniche: stato.meccaniche, costi: stato.costi, preferite: preferite()
       })).flatMap(g => g.carte)
       : [];
-    if (visibili.length === 0) { corpo.replaceChildren(messaggio(T.libraryFavoritesNoMatch)); return; }
-    const conteggio = el('p', 'biblioteca-count-line', T.libraryCount(visibili.length));
-    corpo.replaceChildren(conteggio, contenitoreCarte(visibili, true));
+    const tesori = sezioneScelta(SEZIONE_TESORI) && senzaMeccanicheECosti
+      ? filtraTesori(tesoriLetti() ?? [], null, null, { ricerca: stato.ricerca, set: stato.set, preferite: preferite() })
+      : [];
+    const voci = [
+      ...mercato.map(c => ({ carta: c, chiave: chiaveCarta(SEZIONE_MERCATO, c) })),
+      ...tesori.map(c => ({ carta: c, chiave: chiaveCarta(SEZIONE_TESORI, c) }))
+    ];
+    if (voci.length === 0) { corpo.replaceChildren(messaggio(T.libraryFavoritesNoMatch)); return; }
+    const conteggio = el('p', 'biblioteca-count-line', T.libraryCount(voci.length));
+    corpo.replaceChildren(conteggio, contenitoreCarte(voci, true));
     adattaEtichetteIn(corpo);
   }
 
   let caricamentoFallito = false;
+  let caricamentoTesoriFallito = false;
+
+  // Nei livelli con categorie resta scelta una categoria del livello (la prima, se quella di prima non c'è più)
+  function correggiCategoriaTesori(): void {
+    const categorie = categorieTesoro(stato.livello);
+    if (categorie.length > 0 && !categorie.includes(stato.categoriaTesori)) stato.categoriaTesori = categorie[0] ?? 'Gem';
+  }
 
   function disegnaTutto(): void {
+    correggiCategoriaTesori();
+    const tesori = stato.scheda === 'tesori';
+    filtri.classList.toggle('is-tesori', tesori);
+    corpo.classList.toggle('is-tesori', tesori);
     disegnaFiltri();
+    disegnaSottocategorie();
     disegnaAttivi();
     disegnaCorpo();
   }
@@ -394,7 +503,7 @@ export function openLibrary(trigger?: HTMLElement | null): void {
   document.body.appendChild(layer);
   startLayer.inert = true;
 
-  // Le carte e le meccaniche si leggono alla prima apertura: nel frattempo "Caricamento…"
+  // Le carte, i tesori e le meccaniche si leggono alla prima apertura: nel frattempo "Caricamento…"
   disegnaTutto();
   Promise.all([caricaCarte(), caricaMeccaniche()]).then(() => {
     caricamentoFallito = false;
@@ -402,6 +511,14 @@ export function openLibrary(trigger?: HTMLElement | null): void {
   }, (err: unknown) => {
     console.error(err);
     caricamentoFallito = true;
+    disegnaTutto();
+  });
+  caricaTesori().then(() => {
+    caricamentoTesoriFallito = false;
+    disegnaTutto();
+  }, (err: unknown) => {
+    console.error(err);
+    caricamentoTesoriFallito = true;
     disegnaTutto();
   });
   // Il fuoco sulla X (non sulla ricerca: sul telefono aprirebbe la tastiera)

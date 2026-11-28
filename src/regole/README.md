@@ -11,6 +11,9 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
 - `biblioteca.ts`: logica della Biblioteca (mercato): filtri combinabili (ricerca su nome, id ed effetto; set; meccaniche; costo),
   fasce di costo (8 e oltre in "8+"), raggruppamento a ordine fisso (costo crescente, nome) delle carte supply, set e meccaniche
   presenti, preferenze salvate (lettura da testo; il vecchio campo dell'ordinamento si ignora). Provata in `tests/biblioteca.test.ts`.
+- `tesori.ts`: logica dei Tesori della Biblioteca: i quattro livelli, le categorie per livello (Gemme e Incantesimi al Livello 1,
+  Gemme, Reliquie e Incantesimi al 4, nessuna al 2 e al 3), il filtro (livello, categoria, espansioni, ricerca, preferite) e
+  l'ordine alfabetico. Provata in `tests/tesori.test.ts` sui dati veri di `cards_treasure.json`.
 - `json.ts`: copie JSON tipizzate (`jsonCopy`), `parseJson` (restituisce `unknown`), `isRecord`.
 - `mazzo-nemesi.ts`: Nemesis Deck Setup (`buildDeck`), collezione, Modalità battaglia, Unisci e il suo blocco, mazzo corto,
   nemesi giocabili.

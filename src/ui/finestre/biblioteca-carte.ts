@@ -10,15 +10,18 @@ import { etichettaBox, meccanicheCarta } from '../../regole/biblioteca.ts';
 import { coloreMeccanica } from '../colori-meccaniche.ts';
 import { bottoneStella } from './biblioteca-stella.ts';
 
+// Ciò che serve a mostrare una carta della Biblioteca (carta del Mercato o tesoro): immagini, nome, box e meccaniche
+export type CartaBiblioteca = Pick<CartaSupply, 'name' | 'image' | 'thumb' | 'box' | 'miniExpansion' | 'mechanics'>;
+
 export function messaggio(testo: string): HTMLElement {
   return el('p', 'biblioteca-message', testo);
 }
 
 // Chi apre lo zoom di una carta: la carta, la sua chiave di preferita e il pulsante che riceve il fuoco alla chiusura
-export type ApriZoom = (carta: CartaSupply, chiave: string, origine: HTMLElement) => void;
+export type ApriZoom = (carta: CartaBiblioteca, chiave: string, origine: HTMLElement) => void;
 
 // Un pulsante di carta: solo l'immagine (miniatura), niente nome né badge. La stella sta accanto, non dentro
-function bottoneCarta(carta: CartaSupply, chiave: string, apriZoom: ApriZoom): HTMLButtonElement {
+function bottoneCarta(carta: CartaBiblioteca, chiave: string, apriZoom: ApriZoom): HTMLButtonElement {
   const bottone = el('button', 'biblioteca-card');
   bottone.type = 'button';
   bottone.setAttribute('aria-label', carta.name);
@@ -66,7 +69,7 @@ export function adattaEtichetteIn(contenitore: HTMLElement): void {
 
 // Il pannello sotto la carta: il box ("x", o "x - y" con la mini espansione y) e le meccaniche come tag, ciascuna nel suo
 // colore. Null se non c'è nulla da mostrare
-function pannelloCarta(carta: CartaSupply): HTMLElement | null {
+function pannelloCarta(carta: CartaBiblioteca): HTMLElement | null {
   const box = etichettaBox(carta);
   const tag = meccanicheCarta(carta);
   if (box === '' && tag.length === 0) return null;
@@ -91,7 +94,7 @@ function pannelloCarta(carta: CartaSupply): HTMLElement | null {
 
 // Una voce del carosello o della griglia: la carta (con la stella sopra l'angolo) e, sotto, il suo pannello (stessa
 // larghezza, scorrono insieme). `chiave` è la chiave della carta tra le preferite (chiaveCarta)
-export function voceCarta(carta: CartaSupply, chiave: string, apriZoom: ApriZoom): HTMLElement {
+export function voceCarta(carta: CartaBiblioteca, chiave: string, apriZoom: ApriZoom): HTMLElement {
   const voce = el('div', 'biblioteca-item');
   const miniatura = el('div', 'biblioteca-card-wrap');
   miniatura.append(bottoneCarta(carta, chiave, apriZoom), bottoneStella(chiave, false));

@@ -16,8 +16,11 @@ Ogni finestra con stile ha il suo `.css` accanto.
   a selezione multipla, Azzera/Applica, in sovrapposizione; stella = solo preferite), chip dei filtri attivi con la X; caroselli per
   costo (carta al 47%) o griglia (un costo solo); sotto ogni carta il box e le meccaniche come tag (`ui/colori-meccaniche.ts`), la
   stella nell'angolo in alto a sinistra; zoom a tutto schermo; barra inferiore con le icone SVG della specifica. Preferiti: griglia
-  delle carte con la stella, filtrabile per sezione, set, meccaniche, costo e ricerca. Tesori e Nemesi in arrivo. Legge
-  `cards_supply.json` e `mechanics.json` alla prima apertura; l'ordine è fisso. Preferenza (categoria) in `localStorage`.
+  delle carte con la stella (Mercato e Tesori), filtrabile per sezione, set, meccaniche, costo e ricerca. Tesori: filtri di
+  ricerca, espansione e preferite; barra superiore delle categorie del livello (Gemme e Incantesimi al Livello 1, Gemme,
+  Reliquie e Incantesimi al 4, nessuna al 2 e al 3; logica in `regole/tesori.ts`); carte in griglia a due colonne in ordine
+  alfabetico; barra inferiore con i quattro livelli. Nemesi in arrivo. Legge `cards_supply.json`, `cards_treasure.json` e
+  `mechanics.json` alla prima apertura; l'ordine è fisso. Preferenza (categoria del Mercato) in `localStorage`.
 - `scheda-carta.ts`: la scheda della carta in gioco toccata. `vita.ts`: la finestra della vita di Gravehold o della nemesi.
 - `statistiche.ts` + `.css`: Vittoria, Sconfitta (`showEndScreen`, `showDefeat`) e Statistiche. `test.ts` + `.css`: Modalità test e scenari.
 - `test-regolazioni.ts` + `.css`: pannello "Regolazioni" della Modalità test; `test-regolazioni-lettura.ts`: la sua parte pura (la legge anche la pagina `scheletri/`: `MISURE` e i disegni delle zone, `DISEGNI`).
