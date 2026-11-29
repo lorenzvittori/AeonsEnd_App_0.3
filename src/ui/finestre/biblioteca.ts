@@ -16,8 +16,8 @@ import { updateInert } from '../componenti/dialoghi.ts';
 import { app, startLayer } from '../pagina.ts';
 import { catalogo } from '../../stato/catalogo.ts';
 import type { CartaSupply, CartaTesoro, TipoSupply } from '../../tipi/dati.ts';
-import { CATEGORIE_MERCATO, chiaveCarta, etichettaCosto, fasciaCosto, filtra, meccanicheDi, meccanicheDiCategoria,
-  raggruppaPerCosto, setPresenti } from '../../regole/biblioteca.ts';
+import { CATEGORIE_MERCATO, chiaveCarta, etichettaCosto, fasciaCosto, filtra, meccanicheConTipi, meccanicheDi,
+  meccanicheDiCategoria, raggruppaPerCosto, setPresenti } from '../../regole/biblioteca.ts';
 import { LIVELLI_TESORO, categorieTesoro, filtraTesori } from '../../regole/tesori.ts';
 import type { LivelloTesoro } from '../../regole/tesori.ts';
 import { coloreMeccanica } from '../colori-meccaniche.ts';
@@ -199,10 +199,18 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     titolo: T.libraryMechanics,
     icona: iconaMeccaniche(),
     voci: () => {
-      const lista = stato.scheda === 'preferiti'
-        ? meccanicheDi(carteAttive(), meccanicheLette())
-        : meccanicheDiCategoria(carteLette() ?? [], meccanicheLette(), stato.preferenze.categoria);
-      return lista.map((m): VoceFiltro => ({ valore: m.name, testo: m.name, conteggio: m.carte, colore: coloreMeccanica(m.name) }));
+      // Nei Preferiti: solo le meccaniche delle preferite. Nel Mercato: tutte le meccaniche, con il tipo accanto; quelle
+      // che non hanno carte nella categoria scelta restano visibili ma non si possono scegliere
+      if (stato.scheda === 'preferiti') {
+        return meccanicheDi(carteAttive(), meccanicheLette())
+          .map((m): VoceFiltro => ({ valore: m.name, testo: m.name, conteggio: m.carte, colore: coloreMeccanica(m.name) }));
+      }
+      const carte = carteLette() ?? [];
+      const nellaCategoria = new Set(meccanicheDiCategoria(carte, meccanicheLette(), stato.preferenze.categoria).map(m => m.name));
+      return meccanicheConTipi(carte, meccanicheLette()).map((m): VoceFiltro => ({
+        valore: m.name, testo: m.name, conteggio: m.carte, colore: coloreMeccanica(m.name),
+        tipi: m.tipi, disabilitata: !nellaCategoria.has(m.name),
+      }));
     },
     scelti: () => stato.meccaniche,
     applica: scelti => { stato.meccaniche = scelti; disegnaTutto(); }

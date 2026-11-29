@@ -137,6 +137,12 @@
 .biblioteca-fpanel-name { flex: 1 1 auto; min-width: 0; }
 .biblioteca-fpanel-row .biblioteca-tag { flex: 0 1 auto; min-width: 0; }
 .biblioteca-fpanel-count { flex: none; color: var(--ae-text-quiet); font: 500 12px/16px var(--ae-font-ui); white-space: nowrap; }
+/* Il tipo di carta accanto alla meccanica: icona piccola, del colore del testo secondario (il riempimento sta sul pannello) */
+.biblioteca-fpanel-types { flex: none; display: flex; gap: 3px; align-items: center; --icon-surface: var(--ae-surface); color: var(--ae-text-quiet); }
+.biblioteca-fpanel-types svg { width: 16px; height: 16px; }
+/* Meccanica che non ha carte nella categoria scelta: sbiadita e non selezionabile */
+.biblioteca-fpanel-row.is-disabled { opacity: .4; cursor: default; }
+.biblioteca-fpanel-row input:disabled { cursor: default; }
 .biblioteca-fpanel-actions {
   flex: none; display: flex; justify-content: flex-end; gap: 6px; padding-top: 6px; border-top: 1px solid var(--ae-border);
 }

@@ -7,14 +7,18 @@
 
 import { T } from '../testi.ts';
 import { el, icon } from '../dom.ts';
-import { iconaFreccia } from './biblioteca-icone.ts';
+import type { TipoSupply } from '../../tipi/dati.ts';
+import { iconaCategoria, iconaFreccia } from './biblioteca-icone.ts';
 
-// Una voce del menu: il valore (la chiave della scelta), il testo, il numero di carte e il colore del tag (se è una meccanica)
+// Una voce del menu: il valore (la chiave della scelta), il testo, il numero di carte, il colore del tag (se è una
+// meccanica), i tipi di carta in cui compare (icone dopo il nome) e se è disabilitata (non scegliibile in questa categoria)
 export interface VoceFiltro {
   valore: string;
   testo: string;
   conteggio?: number;
   colore?: string | null;
+  tipi?: readonly TipoSupply[];
+  disabilitata?: boolean;
 }
 
 export interface MenuFiltro {
@@ -90,6 +94,8 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
       casella.type = 'checkbox';
       casella.value = v.valore;
       casella.checked = bozza.has(v.valore);
+      casella.disabled = v.disabilitata === true;
+      riga.classList.toggle('is-disabled', v.disabilitata === true);
       casella.addEventListener('change', () => {
         if (casella.checked) bozza.add(v.valore);
         else bozza.delete(v.valore);
@@ -101,6 +107,13 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
         : el('span', 'biblioteca-tag', v.testo);
       if (v.colore) nome.style.setProperty('--tag', v.colore);
       riga.append(casella, nome);
+      // Il tipo di carta accanto al nome (icona di Gemma, Reliquia o Incantesimo)
+      if (v.tipi && v.tipi.length > 0) {
+        const tipi = el('span', 'biblioteca-fpanel-types');
+        tipi.setAttribute('aria-hidden', 'true');
+        tipi.append(...v.tipi.map(t => iconaCategoria(t)));
+        riga.append(tipi);
+      }
       if (v.conteggio !== undefined) riga.append(el('span', 'biblioteca-fpanel-count', String(v.conteggio)));
       return riga;
     }));

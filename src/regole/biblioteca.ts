@@ -147,6 +147,35 @@ export function meccanicheDi(carte: readonly CartaSupply[], meccaniche: readonly
     .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 }
 
+// Una meccanica con il numero di carte (di tutti i tipi) e i tipi di carta in cui compare, nell'ordine Gemme, Reliquie, Incantesimi
+export interface VoceMeccanicaTipi extends VoceMeccanica {
+  tipi: TipoSupply[];
+}
+
+// Tutte le meccaniche delle carte date (anche quelle di un solo tipo), in ordine alfabetico: serve a mostrarle tutte nel
+// filtro, con il tipo accanto, e a segnare quelle che non stanno nella categoria scelta
+export function meccanicheConTipi(carte: readonly CartaSupply[], meccaniche: readonly Meccanica[]): VoceMeccanicaTipi[] {
+  const conta = new Map<string, number>();
+  const tipi = new Map<string, Set<TipoSupply>>();
+  for (const c of carte) {
+    for (const m of c.mechanics) {
+      conta.set(m, (conta.get(m) ?? 0) + 1);
+      const insieme = tipi.get(m) ?? new Set<TipoSupply>();
+      insieme.add(c.type);
+      tipi.set(m, insieme);
+    }
+  }
+  const ordine: readonly TipoSupply[] = CATEGORIE_MERCATO;
+  return meccaniche
+    .filter(m => (conta.get(m.name) ?? 0) > 0)
+    .map(m => ({
+      name: m.name,
+      carte: conta.get(m.name) ?? 0,
+      tipi: ordine.filter(t => tipi.get(m.name)?.has(t)),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+}
+
 // Le meccaniche del filtro di una categoria: così nelle Gemme non compaiono le meccaniche degli Incantesimi
 export function meccanicheDiCategoria(carte: readonly CartaSupply[], meccaniche: readonly Meccanica[],
   categoria: TipoSupply): VoceMeccanica[] {
