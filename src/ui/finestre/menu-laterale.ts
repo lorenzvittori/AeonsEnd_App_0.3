@@ -1,5 +1,6 @@
 // ui/finestre/menu-laterale.ts: il menu laterale della partita (tempo di gioco, mazzo Nemesi, Partita: Annulla, Scarti,
-// Statistiche, Ricomincia; Personalizzazione: sfondi e dorso; Fine partita: Nemesi sconfitta; Esci), con l'uscita animata,
+// Statistiche; Personalizzazione: sfondi e dorso; Fine partita: Nemesi sconfitta; Esci). In preparazione ("Crea mazzo")
+// è ridotto: niente tempo, Partita e Fine partita, con "Torna alla selezione della nemesi". Con l'uscita animata,
 // lo swipe per chiuderlo e la X sopra il pulsante Menu; il pulsante da tenere premuto (holdToConfirm).
 // Le voci che portano altrove usano gli agganci (menu iniziale, fine partita, ricomincia il mazzo o lo scenario).
 // Livello 4 (ui/finestre/). Dipende da: stato/partita.ts (lettura), ui/ base (testi, pagina, dom, ridisegno),
@@ -10,7 +11,7 @@ import { T } from '../testi.ts';
 import { partita } from '../../stato/partita.ts';
 import { menuBtn, reducedMotion, ui } from '../pagina.ts';
 import { el } from '../dom.ts';
-import { apriStatistiche, mostraFinePartita, ricominciaMazzo, ricominciaScenario, vaiAlMenuIniziale } from '../ridisegno.ts';
+import { apriStatistiche, mostraFinePartita, ricominciaScenario, tornaAllaSelezione, vaiAlMenuIniziale } from '../ridisegno.ts';
 import { animDone, buzz } from '../componenti/animazioni.ts';
 import { button, dialogShell, openModal } from '../componenti/dialoghi.ts';
 import { openExitConfirm, openUndoFloat } from '../componenti/pesca-undo.ts';
@@ -19,7 +20,7 @@ import { openDiscard } from '../componenti/scarti.ts';
 import { backgroundChoiceButton, cardBackChoiceButton, GRAVEHOLD_BG_CHOICE } from '../componenti/sfondi.ts';
 import { type IconaMenu, iconaMenu } from './menu-laterale-icone.ts';
 import { indicatoreMazzo } from './menu-laterale-mazzo.ts';
-import { avviaTempoPartita, formatoOrologio, tempoPartita } from './menu-laterale-tempo.ts';
+import { avviaTempoPartita, formatoOrologio, sospendiTempo, tempoPartita } from './menu-laterale-tempo.ts';
 
 // Durata dell'uscita animata del menu laterale
 export const SIDE_MENU_OUT_MS = 220;
@@ -60,21 +61,27 @@ export function openSideMenu(leave?: () => void): void {
   // Resta solo la X animata sopra il pulsante Menu (menuCloseToggle): quella dell'intestazione si toglie
   headX?.remove();
 
-  // Tempo di gioco (si aggiorna ogni secondo finché il menu è aperto; il conteggio sta in menu-laterale-tempo.ts)
-  const orologio = el('div', 'ae-side-clock');
-  const valoreOrologio = el('span', 'ae-side-clock-value', formatoOrologio(tempoPartita()));
-  orologio.append(iconaMenu('orologio', 14), valoreOrologio);
-  const tempo = el('div', 'ae-side-time');
-  tempo.append(orologio);
-  const timer = setInterval(() => { valoreOrologio.textContent = formatoOrologio(tempoPartita()); }, 1000);
+  // Nella preparazione (Crea mazzo) il menu è ridotto: niente tempo di gioco, niente sezioni Partita e Fine partita.
+  // Il menu in partita ha il tempo di gioco, che si ferma mentre il menu è aperto (menu-laterale-tempo.ts)
+  const preparazione = ui.deckBuilding;
+  let timer: ReturnType<typeof setInterval> | null = null;
+  let tempo: HTMLElement | null = null;
+  if (!preparazione) {
+    const orologio = el('div', 'ae-side-clock');
+    const valoreOrologio = el('span', 'ae-side-clock-value', formatoOrologio(tempoPartita()));
+    orologio.append(iconaMenu('orologio', 14), valoreOrologio);
+    tempo = el('div', 'ae-side-time');
+    tempo.append(orologio);
+    timer = setInterval(() => { valoreOrologio.textContent = formatoOrologio(tempoPartita()); }, 1000);
+    sospendiTempo(true);
+  }
 
   // Mazzo Nemesi: un'unica barra con una tacca per carta (menu-laterale-mazzo.ts)
   const mazzo = indicatoreMazzo(T.menuNemesisDeck, T.menuTier);
   mazzo.radice.classList.add('ae-side-deck');
 
-  // PARTITA: Ricomincia (solo in Crea mazzo o nella Modalità test), Annulla, Carte scartate, Statistiche
+  // PARTITA: Annulla, Carte scartate, Statistiche (solo in partita); Modalità test: Ricomincia lo scenario
   const partitaVoci: HTMLElement[] = [];
-  if (ui.deckBuilding) partitaVoci.push(riga(T.restartGame, () => { go(); ricominciaMazzo(); }));
   if (partita.testRun) partitaVoci.push(riga(T.testRestart, () => { go(); ricominciaScenario(); }));
   // Undo: annulla l'ultima azione (prima le modifiche non salvate)
   const undoItem = riga(T.undoAction, () => { go(); undo(); openUndoFloat(); }, 'annulla');
@@ -109,11 +116,24 @@ export function openSideMenu(leave?: () => void): void {
   const exit = button(partita.testRun ? T.testExit : T.exitGame, 'danger', () => openExitConfirm(() => { go(); vaiAlMenuIniziale(); }));
   exit.classList.add('ae-button--full', 'ae-side-exit', 'ae-hold-exit');
 
-  panel.append(tempo, el('hr', 'ae-side-sep'), mazzo.radice,
-    sezione(T.menuGameSection), ...partitaVoci,
-    sezione(T.menuCustomSection), bgRow, graveRow, backRow,
-    sezione(T.menuEndSection), killed, exit);
-  close = openModal(panel, { onCancel: cancel, onClosed: () => clearInterval(timer) });
+  // Torna alla scelta della nemesi (solo in preparazione): chiude la preparazione e riapre la pagina Nuova partita
+  const torna = riga(T.backToNemesisSelection, () => { go(); tornaAllaSelezione(); });
+
+  const corpo: HTMLElement[] = [];
+  if (tempo) corpo.push(tempo, el('hr', 'ae-side-sep'));
+  if (!preparazione) corpo.push(mazzo.radice, sezione(T.menuGameSection), ...partitaVoci);
+  corpo.push(sezione(T.menuCustomSection), bgRow, graveRow, backRow);
+  if (preparazione) corpo.push(torna);
+  else corpo.push(sezione(T.menuEndSection), killed);
+  corpo.push(exit);
+  panel.append(...corpo);
+  close = openModal(panel, {
+    onCancel: cancel,
+    onClosed: () => {
+      if (timer !== null) clearInterval(timer);
+      if (!preparazione) sospendiTempo(false);
+    }
+  });
   // Anche l'uscita è animata: il pannello torna a destra e lo sfondo scuro svanisce, poi il menu si chiude. Parte da
   // dove si trova (se lo si è già trascinato fuori, niente salto)
   const closeNow = close;

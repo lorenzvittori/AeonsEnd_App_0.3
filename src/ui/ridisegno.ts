@@ -27,6 +27,7 @@ export interface Agganci {
   chiudiCreaMazzo: () => void;
   menuLaterale: (leave?: () => void) => void;
   ricominciaMazzo: () => void;
+  tornaAllaSelezione: () => void;
   ricominciaScenario: () => void;
   partitaDaScenario: () => void;
   turnoGiocatoriDaNemesi: (morphUid: number | null, fromNode?: HTMLElement | null) => void;
@@ -50,6 +51,7 @@ const gestori: Agganci = {
   chiudiCreaMazzo: mancante('chiudiCreaMazzo'),
   menuLaterale: mancante('menuLaterale'),
   ricominciaMazzo: mancante('ricominciaMazzo'),
+  tornaAllaSelezione: mancante('tornaAllaSelezione'),
   ricominciaScenario: mancante('ricominciaScenario'),
   partitaDaScenario: mancante('partitaDaScenario'),
   turnoGiocatoriDaNemesi: mancante('turnoGiocatoriDaNemesi'),
@@ -101,6 +103,11 @@ export function ricominciaMazzo(): void {
 }
 
 // "Ricomincia lo scenario" del menu laterale nella Modalità test (le due finestre sono allo stesso livello)
+// Preparazione ("Crea mazzo"): torna alla scelta della nemesi (la pagina Nuova partita)
+export function tornaAllaSelezione(): void {
+  gestori.tornaAllaSelezione();
+}
+
 export function ricominciaScenario(): void {
   gestori.ricominciaScenario();
 }

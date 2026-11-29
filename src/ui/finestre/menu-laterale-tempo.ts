@@ -4,6 +4,7 @@
 // Livello 4 (ui/finestre/). Dipende da: stato/partita.ts (lettura). Usato da: menu-laterale.ts.
 
 import { partita } from '../../stato/partita.ts';
+import { ui } from '../pagina.ts';
 
 const CHIAVE = 'ae-tempo-partita';
 
@@ -11,6 +12,18 @@ let inizio: number | null = null; // ora di inizio della partita a cui si riferi
 let base = 0;                     // millisecondi già contati (salvati)
 let da: number | null = null;     // istante da cui si sta contando adesso (null: in pausa)
 let avviato = false;
+let sospeso = false;              // menu laterale aperto: il conteggio si ferma
+
+// Il menu laterale si apre (pausa) o si chiude (si riprende)
+export function sospendiTempo(on: boolean): void {
+  sospeso = on;
+  aggiorna();
+}
+
+// Partita iniziata (fine di "Crea mazzo"): da qui il conteggio parte davvero
+export function aggiornaTempoPartita(): void {
+  aggiorna();
+}
 
 function leggiSalvato(): { inizio: number; ms: number } | null {
   try {
@@ -47,8 +60,9 @@ function allinea(): void {
 // Conta solo con partita in corso (non finita) e pagina visibile; passa da attivo a pausa salvando il totale
 function aggiorna(): void {
   allinea();
+  // Non conta durante "Crea mazzo" (la partita non è ancora iniziata) né con il menu laterale aperto
   const deveContare = typeof document === 'undefined' || document.visibilityState !== 'hidden'
-    ? inizio !== null && !partita.stats.endedAt
+    ? inizio !== null && !partita.stats.endedAt && !sospeso && !ui.deckBuilding
     : false;
   if (deveContare && da === null) da = Date.now();
   if (!deveContare && da !== null) {

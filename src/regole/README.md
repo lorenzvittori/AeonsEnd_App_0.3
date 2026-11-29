@@ -1,7 +1,7 @@
-# src/regole/
+﻿# src/regole/
 
 Le regole del gioco come funzioni pure. Livello 0: importano solo da `regole/` e, come `import type`, da `tipi/`.
-Non toccano DOM, `localStorage`, stato, `Math.random` né l'orologio: ricevono tutto come argomenti (il caso come `random`,
+Non toccano DOM, `localStorage`, stato, `Math.random` nÃ© l'orologio: ricevono tutto come argomenti (il caso come `random`,
 l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppure modificano solo l'oggetto che ricevono
 (lo dice l'intestazione della funzione). `npm run check` lo controlla. Le chiama `stato/partita.ts`, che passa la partita,
 `Math.random` e `Date.now`; l'interfaccia le chiama solo per leggere (`isDrawStep`, `canDraw`...).
@@ -14,8 +14,9 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
 - `tesori.ts`: logica dei Tesori della Biblioteca: i quattro livelli, le categorie per livello (Gemme e Incantesimi al Livello 1,
   Gemme, Reliquie e Incantesimi al 4, nessuna al 2 e al 3), il filtro (livello, categoria, espansioni, ricerca, preferite) e
   l'ordine alfabetico. Provata in `tests/tesori.test.ts` sui dati veri di `cards_treasure.json`.
+- `preparazione.ts`: la barra dei Tesori della preparazione della partita: livelli sbloccati per battaglia (X sblocca i livelli minori di X), quantità per giocatori (Lv2 sempre 1), icona dei giocatori. Provata in `tests/preparazione.test.ts`.
 - `json.ts`: copie JSON tipizzate (`jsonCopy`), `parseJson` (restituisce `unknown`), `isRecord`.
-- `mazzo-nemesi.ts`: Nemesis Deck Setup (`buildDeck`), collezione, Modalità battaglia, Unisci e il suo blocco, mazzo corto,
+- `mazzo-nemesi.ts`: Nemesis Deck Setup (`buildDeck`), collezione, ModalitÃ  battaglia, Unisci e il suo blocco, mazzo corto,
   nemesi giocabili.
 - `mazzo-turni.ts`: mazzo dei turni: carte per numero di giocatori, giri, pesca, wild, coppie 1/2 e 3/4, scarti dei turni,
   storia del giro, bozza della schermata, lettura dei salvataggi vecchi.
@@ -24,37 +25,37 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
   tetto, minimo (`lifeFloor`: 0 per la nemesi, nessuno per Gravehold), Vittoria a 0 della nemesi e Sconfitta a 0 o meno di Gravehold.
 - `salvataggio.ts`: fotografia (salvataggio e undo), ripristino anche dai formati vecchi, controllo di `SAVE_VERSION`.
 - `versione.ts`: la versione dell'app (`componiVersione`: tag `vN.N` + numero di commit, es. `v0.3.12`; senza git `v0.3.?`).
-  Non è una regola del gioco: è qui perché è una funzione pura e la usa `vite.config.ts` (test in `tests/versione.test.ts`).
+  Non Ã¨ una regola del gioco: Ã¨ qui perchÃ© Ã¨ una funzione pura e la usa `vite.config.ts` (test in `tests/versione.test.ts`).
 
 ## Regole di gioco
 - **Mazzo** (`buildDeck`): per ogni Tier 1-3 carte con `inNemesisDeck` e quel `tier`, scelte a caso tra Basic e Upgraded
   dei prodotti della collezione (con "Unisci" spento solo della wave della nemesi: `deckPool`), nel numero della riga di
-  `deck-setup.json` (`deckSetupRow`: battaglia della nemesi, o battaglia 1 con "Modalità battaglia" spenta; se le carte
-  non bastano il Tier esce più corto, `deckShortfall`), più le Specific della nemesi. Ogni Tier è mescolato a parte, il Tier 1
-  in cima. `mergeLockedWave`: con Modalità battaglia attiva, se la battaglia chiede Upgraded e la wave non ne ha, "Unisci" resta
-  acceso e bloccato. Una nemesi è giocabile (`isPlayable`) con `boxCode`, battaglia, prodotto in collezione e carte Specific.
-- **Risoluzione** (`resolveCurrent`): potere con più di 1 token: −1 token e avanti; minion: resta e avanti; attacco o
+  `deck-setup.json` (`deckSetupRow`: battaglia della nemesi, o battaglia 1 con "ModalitÃ  battaglia" spenta; se le carte
+  non bastano il Tier esce piÃ¹ corto, `deckShortfall`), piÃ¹ le Specific della nemesi. Ogni Tier Ã¨ mescolato a parte, il Tier 1
+  in cima. `mergeLockedWave`: con ModalitÃ  battaglia attiva, se la battaglia chiede Upgraded e la wave non ne ha, "Unisci" resta
+  acceso e bloccato. Una nemesi Ã¨ giocabile (`isPlayable`) con `boxCode`, battaglia, prodotto in collezione e carte Specific.
+- **Risoluzione** (`resolveCurrent`): potere con piÃ¹ di 1 token: âˆ’1 token e avanti; minion: resta e avanti; attacco o
   potere all'ultimo token: negli scarti. **Pesca** (`drawNewCard`): solo con "Pesca"; il mazzo non si rimescola (vuoto = niente
   pesca); un attacco pescato va negli scarti, le altre carte si mettono in gioco. **Inizio turno nemesi** (`nemesisTurn`):
   `turn` sale di uno e parte la risoluzione (`startResolution`). **Fine del turno di un giocatore** (`endPlayerTurnCards`):
-  `turnHp` = vita attuale e le carte grigie (`isGone`) vanno negli scarti; **statistiche dei maghi** (`mageStats`, `emptyMage`): danni ai minion, uccisioni, poteri scartati e Æ pagati (`aetherCost` = `removalCost`) in `applyDrafts`, punti vita tolti alla nemesi e dati a Gravehold in `countLifeChange`; le bozze non salvate non arrivano qui (con bozze il
-  pulsante è "Salva modifiche"; `ui.drafts` è dell'interfaccia). **Fine del turno nemesi**: da `resolveCurrent`, `drawNewCard` e
-  `removeWhileResolving` (`endResolution`); poi `stato/partita.ts` chiude il turno (`afterNemesisTurn`: il turno dopo è da pescare). **Vittoria** (`isVictory`):
-  `turn > 0`, mazzo vuoto, nessun potere né minion in coda.
-- **Minion a vita variabile** (`hpVariable`): entra senza vita (`hp` 0, `hpSet` false), mostra "?" finché i giocatori non la
+  `turnHp` = vita attuale e le carte grigie (`isGone`) vanno negli scarti; **statistiche dei maghi** (`mageStats`, `emptyMage`): danni ai minion, uccisioni, poteri scartati e Ã† pagati (`aetherCost` = `removalCost`) in `applyDrafts`, punti vita tolti alla nemesi e dati a Gravehold in `countLifeChange`; le bozze non salvate non arrivano qui (con bozze il
+  pulsante Ã¨ "Salva modifiche"; `ui.drafts` Ã¨ dell'interfaccia). **Fine del turno nemesi**: da `resolveCurrent`, `drawNewCard` e
+  `removeWhileResolving` (`endResolution`); poi `stato/partita.ts` chiude il turno (`afterNemesisTurn`: il turno dopo Ã¨ da pescare). **Vittoria** (`isVictory`):
+  `turn > 0`, mazzo vuoto, nessun potere nÃ© minion in coda.
+- **Minion a vita variabile** (`hpVariable`): entra senza vita (`hp` 0, `hpSet` false), mostra "?" finchÃ© i giocatori non la
   impostano; quella vita diventa `hpMax` (tetto del +1, con la vita di inizio turno nel turno giocatori); la prima impostazione
   non conta come danno nelle statistiche dei maghi.
-- **Mazzo dei turni** (`MazzoTurni`): 2 giocatori G1 G1 G2 G2; 3: G1 G2 G3 e Wild; 4: G1-G4; sempre 2 carte nemesi. `left[0]` è
+- **Mazzo dei turni** (`MazzoTurni`): 2 giocatori G1 G1 G2 G2; 3: G1 G2 G3 e Wild; 4: G1-G4; sempre 2 carte nemesi. `left[0]` Ã¨
   la cima; mescolato a ogni giro (`shuffleTurnOrder`, `round` sale, `known` si azzera), si pesca dalla cima (`drawTurnCard`).
-  `history` = un turno per carta pescata nel giro (l'ultimo è il turno in corso; `pos` = posto negli scarti, null se la carta è
-  tornata nel mazzo); `known` è parallelo a `left`. **Wild** (3 giocatori): `wild` 1-3 passa al giocatore dopo a ogni giro; i suoi
+  `history` = un turno per carta pescata nel giro (l'ultimo Ã¨ il turno in corso; `pos` = posto negli scarti, null se la carta Ã¨
+  tornata nel mazzo); `known` Ã¨ parallelo a `left`. **Wild** (3 giocatori): `wild` 1-3 passa al giocatore dopo a ogni giro; i suoi
   turni valgono per quel giocatore (`turnCardPlayer`). **Carte 1/2 e 3/4** (4 giocatori, preferenza): `pairNext` dice a chi tocca
   la prossima della coppia (null = si sceglie, poi la memoria diventa l'altro; giocatore = carta obbligata); non si azzera
-  a fine giro né mescolando; `picks[pos] = { player, forced }`; `predictedPairPlayers` deduce i giocatori delle carte note.
-  Rimettere nel mazzo una carta già giocata non cambia la memoria (`takeFromTurnPile`). `waiting`: il turno è finito e il turno dopo è da pescare (`closeTurn` in `stato/partita.ts`; `currentTurn` è null, `awaitingTurnCard` vero).
+  a fine giro nÃ© mescolando; `picks[pos] = { player, forced }`; `predictedPairPlayers` deduce i giocatori delle carte note.
+  Rimettere nel mazzo una carta giÃ  giocata non cambia la memoria (`takeFromTurnPile`). `waiting`: il turno Ã¨ finito e il turno dopo Ã¨ da pescare (`closeTurn` in `stato/partita.ts`; `currentTurn` Ã¨ null, `awaitingTurnCard` vero).
 
 ## Da sapere prima di modificare
 - Una regola nuova prende tutto come argomento; se serve il caso o l'ora, si aggiunge un parametro e lo passa `stato/partita.ts`.
-- Le regole che modificano la partita ricevuta sono elencate in `MUTATING_RULES` (`tools/check-moduli.mjs`): se ne aggiungi una, aggiungila lì.
+- Le regole che modificano la partita ricevuta sono elencate in `MUTATING_RULES` (`tools/check-moduli.mjs`): se ne aggiungi una, aggiungila lÃ¬.
 - Prova con i dati veri: `tests/mazzo-nemesi.test.ts`, `mazzo-turni.test.ts`, `turno-nemesi.test.ts`, `vite.test.ts`, `salvataggio.test.ts`.
 - `restoreGame` (`salvataggio.ts`) riporta al passo Pesca una fotografia con `currentIndex` = lunghezza della coda e mazzo non vuoto; a mazzo vuoto (salvataggi vecchi) `currentIndex` torna sull'ultima carta. Provato da `tests/salvataggio.test.ts` e `tests/partita.test.ts` (Undo e ripresa).

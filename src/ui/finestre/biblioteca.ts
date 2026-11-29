@@ -13,7 +13,7 @@
 import { T } from '../testi.ts';
 import { el, icon } from '../dom.ts';
 import { updateInert } from '../componenti/dialoghi.ts';
-import { startLayer } from '../pagina.ts';
+import { app, startLayer } from '../pagina.ts';
 import { catalogo } from '../../stato/catalogo.ts';
 import type { CartaSupply, CartaTesoro, TipoSupply } from '../../tipi/dati.ts';
 import { CATEGORIE_MERCATO, chiaveCarta, etichettaCosto, fasciaCosto, filtra, meccanicheDi, meccanicheDiCategoria,
@@ -41,12 +41,19 @@ const SEZIONI_CARTE: readonly Scheda[] = ['nemesi', 'mercato', 'tesori'];
 const SEZIONE_MERCATO = 'mercato';
 const SEZIONE_TESORI = 'tesori';
 
-export function openLibrary(trigger?: HTMLElement | null): void {
+// Apertura dalla preparazione della partita: sezione (Mercato o Tesori) e set preselezionati. Sono temporanei: si
+// applicano a questa apertura soltanto e non toccano le preferenze salvate (categoria del Mercato)
+export interface PreselezioneBiblioteca {
+  scheda: 'mercato' | 'tesori';
+  set: readonly string[];
+}
+
+export function openLibrary(trigger?: HTMLElement | null, preselezione?: PreselezioneBiblioteca): void {
   const stato = {
-    scheda: 'mercato' as Scheda,
+    scheda: (preselezione?.scheda ?? 'mercato') as Scheda,
     preferenze: leggiPreferenze(),
     ricerca: '',
-    set: new Set<string>(),
+    set: new Set<string>(preselezione?.set ?? []),
     meccaniche: new Set<string>(),
     costi: new Set<number>(),
     soloPreferite: false,
@@ -508,7 +515,9 @@ export function openLibrary(trigger?: HTMLElement | null): void {
   });
 
   document.body.appendChild(layer);
+  // Sopra la pagina iniziale (menu) o sopra la partita (preparazione): chi sta sotto non riceve il fuoco
   startLayer.inert = true;
+  app.inert = true;
 
   // Le carte, i tesori e le meccaniche si leggono alla prima apertura: nel frattempo "Caricamento…"
   disegnaTutto();

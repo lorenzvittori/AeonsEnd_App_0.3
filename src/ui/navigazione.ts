@@ -321,6 +321,21 @@ function backGuardArmed(): boolean {
   return typeof state === 'object' && state !== null && 'aeBackGuard' in state && !!state.aeBackGuard;
 }
 
+// Torna alla selezione della nemesi (dal menu della preparazione): la preparazione si chiude, la partita non è iniziata,
+// e la pagina Nuova partita riappare con le scelte di prima (nemesi, modalità, battaglia, giocatori)
+function tornaAllaSelezione(): void {
+  clearTransition();
+  closeAllModals();
+  closeDeckBuild();
+  ui.deckBuilding = false;
+  ui.deckShown = null;
+  ui.deckDark = false;
+  app.classList.remove('is-deck-dark');
+  renderStartChoices();
+  mostraInizio(true);
+  setStartMode('setup', true);
+}
+
 // Codice eseguito all'avvio, nell'ordine di sempre
 export function avvio(): void {
   registraAgganci({
@@ -332,6 +347,7 @@ export function avvio(): void {
     chiudiCreaMazzo: closeDeckBuild,
     menuLaterale: openSideMenu,
     ricominciaMazzo: rebuildDeck,
+    tornaAllaSelezione,
     ricominciaScenario: restartScenario,
     partitaDaScenario: closeStart,
     turnoGiocatoriDaNemesi: toPlayersTurn,

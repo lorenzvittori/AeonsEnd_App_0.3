@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 93 48"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="3.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+  <defs>
+    <g id="person-p4">
+      <circle cx="24" cy="12.5" r="10.5"/>
+      <path d="M2 45 A22 22 0 0 1 46 45"/>
+    </g>
+
+    <g id="silhouette-p4" fill="black" stroke="none">
+      <circle cx="24" cy="12.5" r="12.25"/>
+      <path d="M2 45 A22 22 0 0 1 46 45 V52 H2 Z"
+            stroke="black"
+            stroke-width="3.5"/>
+    </g>
+
+    <mask id="mask-p4-back3"
+          maskUnits="userSpaceOnUse"
+          x="0" y="0" width="93" height="48">
+      <rect width="93" height="48"
+            fill="white" stroke="none"/>
+      <use href="#silhouette-p4"/>
+      <use href="#silhouette-p4"
+           transform="translate(15 0)"/>
+      <use href="#silhouette-p4"
+           transform="translate(30 0)"/>
+    </mask>
+
+    <mask id="mask-p4-back2"
+          maskUnits="userSpaceOnUse"
+          x="0" y="0" width="93" height="48">
+      <rect width="93" height="48"
+            fill="white" stroke="none"/>
+      <use href="#silhouette-p4"/>
+      <use href="#silhouette-p4"
+           transform="translate(15 0)"/>
+    </mask>
+
+    <mask id="mask-p4-back1"
+          maskUnits="userSpaceOnUse"
+          x="0" y="0" width="93" height="48">
+      <rect width="93" height="48"
+            fill="white" stroke="none"/>
+      <use href="#silhouette-p4"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#mask-p4-back3)">
+    <use href="#person-p4"
+         transform="translate(45 0)"/>
+  </g>
+
+  <g mask="url(#mask-p4-back2)">
+    <use href="#person-p4"
+         transform="translate(30 0)"/>
+  </g>
+
+  <g mask="url(#mask-p4-back1)">
+    <use href="#person-p4"
+         transform="translate(15 0)"/>
+  </g>
+
+  <use href="#person-p4"/>
+</svg>

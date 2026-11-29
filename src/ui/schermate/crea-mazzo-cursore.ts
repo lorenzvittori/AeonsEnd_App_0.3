@@ -9,6 +9,7 @@ import { partita } from '../../stato/partita.ts';
 import { buzz, lockFor, tween } from '../componenti/animazioni.ts';
 import { showBanner } from '../componenti/banner.ts';
 import { dockDeck, renderDockPiles } from '../componenti/testata.ts';
+import { aggiornaTempoPartita } from '../finestre/menu-laterale-tempo.ts';
 import { el, query, queryAll } from '../dom.ts';
 import { app, CARD_BACK, pulsantePrincipale, reducedMotion, ui } from '../pagina.ts';
 import { richiediRidisegno } from '../ridisegno.ts';
@@ -147,6 +148,8 @@ export function finishDeckBuild(): void {
   if (deckFlight) deckFlight.order.forEach(c => { if (c.ghost) c.ghost.remove(); });
   deckFlight = null;
   ui.deckBuilding = false;
+  // Partita iniziata: il tempo di gioco comincia adesso
+  aggiornaTempoPartita();
   ui.deckShown = null;
   if (deckSlider) { deckSlider.lock(false); deckSlider.setProgress(0, true); }
   if (layer && layer.animate && !reducedMotion.matches) {

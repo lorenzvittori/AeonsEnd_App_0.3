@@ -1,8 +1,10 @@
-// ui/schermate/crea-mazzo.ts: la schermata "Crea mazzo" (prima del primo turno giocatori): i 9 mazzi da cui nasce il
-// mazzo nemesi, le carte Specifiche in grande, la finestra con nemesi e giocatori (dal nome in testata), Ricomincia.
+// ui/schermate/crea-mazzo.ts: la schermata "Crea mazzo" (prima del primo turno giocatori): il titolo PREPARAZIONE, il mazzo
+// nemesi compatto (i 9 mazzi da cui nasce, colonne Base / Potenziate / Specifiche, righe Tier 1-3), le barre Tesori e
+// Mercato (apertura della Biblioteca), la finestra con nemesi e giocatori (dal nome in testata), Ricomincia.
 // Il cursore che porta le carte nel mazzo e la fine con "Partita iniziata" sono in crea-mazzo-cursore.ts.
 // Livello 5 (ui/schermate/). Dipende da: dati/ (dati, rete), stato/ (partita, catalogo, preferenze), ui/ base (testi,
-// pagina, dom, ridisegno), ui/componenti (animazioni, componenti, dialoghi, testata), crea-mazzo-cursore.ts (supporto).
+// pagina, dom, ridisegno), ui/componenti (animazioni, componenti, dialoghi, testata), crea-mazzo-barre.ts (barre),
+// crea-mazzo-cursore.ts (supporto).
 // Usato da: navigazione.
 
 import { T } from '../testi.ts';
@@ -19,6 +21,7 @@ import { clearTransition } from '../componenti/animazioni.ts';
 import { el, query } from '../dom.ts';
 import { richiediRidisegno } from '../ridisegno.ts';
 import { azzeraCursore, azzeraVolo, deckSlider, KINDS } from './crea-mazzo-cursore.ts';
+import { buildMarketBar, buildTreasureBar } from './crea-mazzo-barre.ts';
 
 // --- Creazione del mazzo nemesi (dopo "Inizia partita") ---
 // Si vedono i 9 mazzi da cui nasce il mazzo nemesi: righe Tier 1-3, colonne Base / Potenziate / Specifiche. Base e
@@ -34,64 +37,87 @@ export function specificCardsOf(tier: number): Carta[] {
   return catalogo.allCards.filter(c => c.category === 'Specific' && c.nemesis === preferenze.settings.nemesis && c.inNemesisDeck === true && c.tier === tier);
 }
 
+// Un mazzo (Tier e colonna) del mazzo nemesi: coperto con il numero di carte da prendere, o a ventaglio per le Specifiche
+function buildPile(tier: number, kind: typeof KINDS[number]): HTMLElement {
+  const plan = deckPlan.find(p => p.tier === tier && p.kind === kind) || { count: 0 };
+  const pile = el('div', 'deck-build-pile' + (plan.count ? '' : ' is-empty'));
+  pile.dataset.tier = String(tier);
+  pile.dataset.kind = kind;
+  pile.dataset.left = String(plan.count);
+  pile.dataset.count = String(plan.count);
+  pile.setAttribute('aria-label', T.deckBuildPile(plan.count, T.deckBuildKinds[kind].toLowerCase(), tier));
+  if (kind === 'specific') {
+    // A faccia in su, a ventaglio (come le carte in mano); si toccano per vederle grandi
+    pile.classList.add('is-fan');
+    pile.setAttribute('role', 'button');
+    pile.tabIndex = 0;
+    const cards = specificCardsOf(tier);
+    const mid = (cards.length - 1) / 2;
+    cards.forEach((data, i) => {
+      const card = el('span', 'deck-build-fan-card');
+      card.style.setProperty('--fan', String(i - mid));
+      // Due facce: fronte (la carta) e dorso; con "Crea mazzo" la carta si gira
+      const inner = el('span', 'deck-build-fan-inner');
+      const img = document.createElement('img');
+      img.alt = '';
+      img.className = 'deck-build-fan-front';
+      img.src = String(data.thumb);
+      img.addEventListener('error', () => { img.src = encodeURI(data.image); }, { once: true });
+      const back = document.createElement('img');
+      back.alt = '';
+      back.className = 'deck-build-fan-back';
+      back.src = CARD_BACK;
+      inner.append(img, back);
+      card.appendChild(inner);
+      pile.appendChild(card);
+    });
+    pile.addEventListener('click', () => { if (!ui.isTransitioning) openSpecificViewer(tier); });
+    pile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pile.click(); } });
+  } else {
+    pile.setAttribute('role', 'img');
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = CARD_BACK;
+    pile.appendChild(img);
+  }
+  const count = el('span', 'ae-pile-count', String(plan.count));
+  count.setAttribute('aria-hidden', 'true');
+  pile.appendChild(count);
+  return pile;
+}
+
+// Il mazzo nemesi compatto: intestazione (titolo a sinistra, totale a destra), intestazioni delle colonne e le tre righe
+// dei Tier. Il totale è quello della composizione effettiva del mazzo
+function buildNemesisDeck(): HTMLElement {
+  const deck = el('section', 'prep-deck');
+  const totale = deckPlan.reduce((n, p) => n + p.count, 0);
+  const head = el('div', 'prep-deck-head');
+  head.append(el('h3', 'prep-deck-title', T.deckBuildTitle), el('span', 'prep-deck-count', String(totale)));
+  const cols = el('div', 'prep-row prep-cols');
+  cols.appendChild(el('span', 'prep-corner'));
+  KINDS.forEach(kind => cols.appendChild(el('span', 'prep-col-head', T.deckBuildKinds[kind])));
+  deck.append(head, cols);
+  [1, 2, 3].forEach(tier => {
+    const row = el('div', 'prep-row prep-tier');
+    row.appendChild(el('span', 'prep-tier-label', T.tierN(tier)));
+    KINDS.forEach(kind => {
+      const cell = el('div', 'prep-cell');
+      cell.appendChild(buildPile(tier, kind));
+      row.appendChild(cell);
+    });
+    deck.appendChild(row);
+  });
+  return deck;
+}
+
 export function showDeckBuild(): void {
   closeDeckBuild();
   const layer = el('div', 'deck-build');
   layer.id = 'deck-build';
-  const grid = el('div', 'deck-build-grid');
-  grid.appendChild(el('span', 'deck-build-corner'));
-  KINDS.forEach(kind => grid.appendChild(el('span', 'deck-build-head', T.deckBuildKinds[kind])));
-  [1, 2, 3].forEach(tier => {
-    grid.appendChild(el('span', 'deck-build-tier', T.tierN(tier)));
-    KINDS.forEach(kind => {
-      const plan = deckPlan.find(p => p.tier === tier && p.kind === kind) || { count: 0 };
-      const pile = el('div', 'deck-build-pile' + (plan.count ? '' : ' is-empty'));
-      pile.dataset.tier = String(tier);
-      pile.dataset.kind = kind;
-      pile.dataset.left = String(plan.count);
-      pile.dataset.count = String(plan.count);
-      pile.setAttribute('aria-label', T.deckBuildPile(plan.count, T.deckBuildKinds[kind].toLowerCase(), tier));
-      if (kind === 'specific') {
-        // A faccia in su, a ventaglio (come le carte in mano); si toccano per vederle grandi
-        pile.classList.add('is-fan');
-        pile.setAttribute('role', 'button');
-        pile.tabIndex = 0;
-        const cards = specificCardsOf(tier);
-        const mid = (cards.length - 1) / 2;
-        cards.forEach((data, i) => {
-          const card = el('span', 'deck-build-fan-card');
-          card.style.setProperty('--fan', String(i - mid));
-          // Due facce: fronte (la carta) e dorso; con "Crea mazzo" la carta si gira
-          const inner = el('span', 'deck-build-fan-inner');
-          const img = document.createElement('img');
-          img.alt = '';
-          img.className = 'deck-build-fan-front';
-          img.src = String(data.thumb);
-          img.addEventListener('error', () => { img.src = encodeURI(data.image); }, { once: true });
-          const back = document.createElement('img');
-          back.alt = '';
-          back.className = 'deck-build-fan-back';
-          back.src = CARD_BACK;
-          inner.append(img, back);
-          card.appendChild(inner);
-          pile.appendChild(card);
-        });
-        pile.addEventListener('click', () => { if (!ui.isTransitioning) openSpecificViewer(tier); });
-        pile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pile.click(); } });
-      } else {
-        pile.setAttribute('role', 'img');
-        const img = document.createElement('img');
-        img.alt = '';
-        img.src = CARD_BACK;
-        pile.appendChild(img);
-      }
-      const count = el('span', 'ae-pile-count', String(plan.count));
-      count.setAttribute('aria-hidden', 'true');
-      pile.appendChild(count);
-      grid.appendChild(pile);
-    });
-  });
-  layer.append(el('h2', 'deck-build-title', T.deckBuildTitle), grid);
+  const ornamento = el('span', 'prep-ornament');
+  ornamento.setAttribute('aria-hidden', 'true');
+  ornamento.append(el('span', 'prep-ornament-line'), el('span', 'prep-ornament-gem'), el('span', 'prep-ornament-line'));
+  layer.append(el('h2', 'deck-build-title', T.deckSetupTitle), ornamento, buildNemesisDeck(), buildTreasureBar(), buildMarketBar());
   mainEl.appendChild(layer);
 }
 
