@@ -332,7 +332,7 @@
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0;
   padding: 0; background: none; border: 0; cursor: pointer; color: var(--colore-menu-grigio-scuro);
 }
-.biblioteca-level-label { font: 600 14px/18px var(--ae-font-ui); white-space: nowrap; }
+.biblioteca-level-label { font: 600 15px/18px var(--ae-font-display); letter-spacing: .04em; white-space: nowrap; }
 .biblioteca-level.is-active { color: var(--colore-menu-oro); }
 .biblioteca-level.is-active::before {
   content: ''; position: absolute; top: 0; left: 50%; width: 38px; height: 2px; margin-left: -19px; border-radius: 2px;
