@@ -1,7 +1,7 @@
 // ui/schermate/crea-mazzo-barre.ts: le due barre della preparazione sotto il mazzo nemesi: Tesori (i quattro livelli, con
 // quante carte se ne prendono, quelli bloccati oscurati; senza modalità battaglia, un messaggio) e Mercato (le carte del
 // Supply). Ogni barra ha il suo titolo sopra il riquadro. Toccando il riquadro di una barra che ha contenuto si apre la
-// Biblioteca nella sezione giusta, con l'espansione della nemesi preselezionata. File di supporto di crea-mazzo.ts.
+// Biblioteca nella sezione giusta, con le scatole della collezione preselezionate. File di supporto di crea-mazzo.ts.
 // Livello 5 (ui/schermate/). Dipende da: regole/preparazione.ts, dati/dati.ts (battleOf), stato/ (catalogo, preferenze),
 // ui/ base (testi, dom), ui/finestre/ (biblioteca, biblioteca-icone). Usato da: crea-mazzo.ts.
 
@@ -15,17 +15,14 @@ import { openLibrary } from '../finestre/biblioteca.ts';
 import type { PreselezioneBiblioteca } from '../finestre/biblioteca.ts';
 import { iconaScheda } from '../finestre/biblioteca-icone.ts';
 
-// Il prodotto (espansione) della nemesi scelta, dai dati reali della nemesi (null se non ne ha)
-export function espansioneNemesi(): string | null {
-  const nome = preferenze.settings.nemesis;
-  const info = catalogo.nemeses.find(n => n.name === nome);
-  return info?.boxCode ?? null;
+// Le scatole (prodotti) della collezione: il filtro automatico della Biblioteca dalla preparazione
+export function scatoleInCollezione(): string[] {
+  return [...(preferenze.collection ?? [])];
 }
 
-// Apre la Biblioteca dalla preparazione: la sezione data, con l'espansione della nemesi preselezionata (modificabile)
+// Apre la Biblioteca dalla preparazione: la sezione data, con le scatole della collezione preselezionate (modificabili)
 function apriBiblioteca(trigger: HTMLElement, scheda: PreselezioneBiblioteca['scheda']): void {
-  const box = espansioneNemesi();
-  openLibrary(trigger, { scheda, set: box ? [box] : [] });
+  openLibrary(trigger, { scheda, set: scatoleInCollezione() });
 }
 
 // Freccia a destra del riquadro (stessa per Tesori e Mercato)
