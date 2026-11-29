@@ -6,12 +6,9 @@
 
 /* Layer: testata, filtri, chip, area scorrevole e barra inferiore in colonna; niente padding in basso (lo dà la barra) */
 /* Sfondo di tutte le pagine della Biblioteca (la Biblioteca e lo zoom): la scena in legno, alta il 100% della pagina
-   (la larghezza segue il rapporto dell'immagine e si ripete in orizzontale), con un velo scuro sopra e il colore di fondo sotto */
+   (la larghezza segue il rapporto dell'immagine e si ripete in orizzontale), con il colore di fondo sotto */
 .collection-screen.biblioteca, .collection-screen.biblioteca-zoom {
-  background:
-    linear-gradient(color-mix(in srgb, var(--colore-nero) 55%, transparent), color-mix(in srgb, var(--colore-nero) 55%, transparent)),
-    url('/Assets/ui/decor/biblioteca-sfondo.webp') center top / auto 100% repeat-x,
-    var(--ae-bg);
+  background: url('/Assets/ui/decor/biblioteca-sfondo.webp') center top / auto 100% repeat-x, var(--ae-bg);
 }
 .collection-screen.biblioteca { padding: calc(var(--ae-safe-top) + 8px) 0 0; }
 .biblioteca-head, .biblioteca-filters, .biblioteca-active, .biblioteca-body, .biblioteca-categories,
