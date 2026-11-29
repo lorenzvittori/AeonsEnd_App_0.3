@@ -199,7 +199,7 @@ export const I18N_IT = {
   librarySpells: 'Incantesimi',
   libraryTreasureLevels: 'Livelli dei tesori',
   libraryTreasureCategories: 'Categorie dei tesori',
-  libraryLevel: (n: number) => `Livello ${n}`,
+  libraryLevel: (n: number) => `Lv. ${n}`,
   libraryTreasuresEmpty: 'Nessun tesoro trovato',
   mainMenu: 'Menu iniziale',
   exit: 'Esci',

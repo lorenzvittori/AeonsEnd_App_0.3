@@ -265,14 +265,14 @@ export function openLibrary(trigger?: HTMLElement | null): void {
     categorie.append(b);
   });
 
-  // Barra inferiore dei Tesori: i quattro livelli (il numero grande, l'etichetta sotto, l'indicatore dorato sopra)
+  // Barra inferiore dei Tesori: i quattro livelli, una sola scritta ("Lv. 1"...), l'indicatore dorato sopra
   const livelli = el('nav', 'biblioteca-levels');
   livelli.setAttribute('aria-label', T.libraryTreasureLevels);
   const bottoniLivello = new Map<LivelloTesoro, HTMLButtonElement>();
   LIVELLI_TESORO.forEach(l => {
     const b = el('button', 'biblioteca-level');
     b.type = 'button';
-    b.append(el('span', 'biblioteca-level-num', String(l)), el('span', 'biblioteca-level-label', T.libraryLevel(l)));
+    b.append(el('span', 'biblioteca-level-label', T.libraryLevel(l)));
     b.addEventListener('click', () => {
       stato.livello = l;
       // Cambiando livello si sceglie la prima categoria del nuovo livello

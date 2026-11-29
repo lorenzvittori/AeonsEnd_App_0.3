@@ -203,7 +203,7 @@ export const I18N_EN: Testi = {
   librarySpells: 'Spells',
   libraryTreasureLevels: 'Treasure levels',
   libraryTreasureCategories: 'Treasure categories',
-  libraryLevel: (n: number) => `Level ${n}`,
+  libraryLevel: (n: number) => `Lv. ${n}`,
   libraryTreasuresEmpty: 'No treasures found',
   mainMenu: 'Main menu',
   exit: 'Exit',

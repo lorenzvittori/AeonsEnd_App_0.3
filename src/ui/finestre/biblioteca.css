@@ -322,8 +322,7 @@
 .biblioteca-subcat:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: -2px; }
 
 /* Tesori, barra inferiore dei quattro livelli: 46 px più la safe area, fondo #1A1C24, bordo superiore #353943. Ogni voce
-   occupa un quarto della larghezza: numero del livello (21 px) sopra, etichetta (10 px) sotto; l'indicatore dorato (2 px,
-   38 px di larghezza) sta sopra il numero della voce attiva */
+   occupa un quarto della larghezza e mostra solo "Lv. n"; l'indicatore dorato (2 px, 38 px di larghezza) sta in alto */
 .biblioteca-levels {
   flex: none; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   height: calc(46px + var(--ae-safe-bottom)); padding-bottom: var(--ae-safe-bottom);
@@ -333,8 +332,7 @@
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0;
   padding: 0; background: none; border: 0; cursor: pointer; color: var(--colore-menu-grigio-scuro);
 }
-.biblioteca-level-num { font: 600 21px/22px var(--ae-font-display); }
-.biblioteca-level-label { font: 500 10px/12px var(--ae-font-ui); white-space: nowrap; }
+.biblioteca-level-label { font: 600 14px/18px var(--ae-font-ui); white-space: nowrap; }
 .biblioteca-level.is-active { color: var(--colore-menu-oro); }
 .biblioteca-level.is-active::before {
   content: ''; position: absolute; top: 0; left: 50%; width: 38px; height: 2px; margin-left: -19px; border-radius: 2px;
