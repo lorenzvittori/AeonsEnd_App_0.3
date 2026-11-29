@@ -27,6 +27,7 @@ Da fare:
     * togliere la collezione così nella biblioteca posso vedere tutto e poi la seleziono nel menu wave dentro nuova partita. in quesot modo posso fare boss anche che non ho. 
     * se invece tengo la collezione posso mettere un simbolo (lucchetto chiuso o aperto) per le nemesi che posso giocatore anche se non ho la scatola. 
 - [] mettere in ordine per battaglia le nemesi nel menu nemesi di nuova partita
+- [] utilzizare gli svg per i player-1...-4
 
 
 # Biblioteca:
