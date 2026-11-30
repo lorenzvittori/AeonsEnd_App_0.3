@@ -31,7 +31,7 @@
 .biblioteca-title .collection-title { white-space: nowrap; }
 .biblioteca-title-dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--ae-text-quiet); }
 .biblioteca-section-btn {
-  flex: none; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 4px; margin: 0; white-space: nowrap;
+  flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 4px; margin: 0; white-space: nowrap;
   background: none; border: 0; cursor: pointer; color: var(--ae-text-muted); font: 600 14px/20px var(--ae-font-ui);
 }
 .biblioteca-section-btn:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: -2px; }
@@ -51,6 +51,8 @@
   display: flex; flex: none; color: var(--colore-menu-oro);
 }
 .biblioteca-section-icon svg { width: 22px; height: 22px; }
+/* Il nome della sezione si accorcia con i puntini se la testata è stretta (il titolo e il Box restano interi) */
+.biblioteca-section-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Voci della tendina: icona 24 px e testo a 10 px di distanza; attiva dorata, inattive grigio chiaro */
 .biblioteca-section-option {
   display: flex; align-items: center; gap: 10px;
@@ -61,6 +63,27 @@
 .biblioteca-section-option-icon svg { width: 24px; height: 24px; }
 .biblioteca-section-option.is-active { color: var(--colore-menu-oro); }
 .biblioteca-section-option:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: 1px; }
+/* A destra della testata: lo spazio che spinge il filtro Box verso la X, e il separatore sottile (1 × 22 px) che dice che il
+   Box è globale (vale per tutte le sezioni) */
+.biblioteca-head-spazio { flex: 1 1 auto; min-width: 0; }
+.biblioteca-head-sep { flex: none; width: 1px; height: 22px; background: var(--colore-menu-linea); }
+/* Il Box Espansioni in testata: senza riquadro né sfondo, icona 24 px grigia (dorata con delle scelte), freccia 10 px a
+   5 px dall'icona. Il numero delle scelte sta sull'angolo in alto a destra dell'icona, assoluto: non sposta nulla */
+.biblioteca-fmenu--testata { align-self: stretch; }
+.biblioteca-fmenu--testata .biblioteca-fbox {
+  width: auto; height: 44px; gap: 5px; padding: 0; background: none; border: 0; border-radius: 0;
+  color: var(--colore-menu-grigio-scuro);
+}
+.biblioteca-fmenu--testata .biblioteca-fbox.is-active { color: var(--colore-menu-oro); background: none; border: 0; }
+.biblioteca-fmenu--testata .biblioteca-fbox:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: -2px; }
+.biblioteca-box-icona { position: relative; display: flex; flex: none; width: 24px; height: 24px; }
+.biblioteca-box-icona svg { width: 24px; height: 24px; flex: none; }
+.biblioteca-box-count {
+  position: absolute; top: -5px; right: -7px; box-sizing: border-box; min-width: 14px; height: 14px; padding: 0 3px;
+  display: flex; align-items: center; justify-content: center; border-radius: 999px; pointer-events: none;
+  background: var(--colore-menu-oro); color: var(--colore-biblioteca-intestazione); border: 1.5px solid var(--colore-biblioteca-intestazione);
+  font: 700 10px/1 var(--ae-font-ui); font-variant-numeric: tabular-nums;
+}
 
 /* Barra dei filtri: una sola riga (ricerca, box Set, Meccaniche, Costo, stella). Il campo di ricerca sovrapposto
    (position absolute) parte da qui sotto e non sposta le carte */

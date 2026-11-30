@@ -33,9 +33,11 @@ import { aggiornaStelle } from './biblioteca-stella.ts';
 import { ascoltaPreferite, preferite } from './biblioteca-preferiti.ts';
 import { creaChip, creaMenuFiltro } from './biblioteca-filtri.ts';
 import type { MenuFiltro, VoceFiltro } from './biblioteca-filtri.ts';
-import { caricaCarte, caricaMeccaniche, caricaTesori, carteLette, leggiPreferenze, meccanicheLette, salvaPreferenze,
-  tesoriLetti } from './biblioteca-dati.ts';
+import { caricaCarte, caricaMeccaniche, caricaTesori, carteLette, leggiBoxGlobali, leggiPreferenze, meccanicheLette,
+  salvaBoxGlobali, salvaPreferenze, tesoriLetti } from './biblioteca-dati.ts';
 
+// Il filtro Box (espansioni) è globale: sta in testata, è uno stato solo per tutte le sezioni, salvato dal menu principale
+// (dal setup vale solo per quell'apertura).
 // Le sezioni della tendina. Nemesi è in arrivo (nessuna carta ancora)
 type Scheda = 'nemesi' | 'mercato' | 'tesori' | 'preferiti';
 const SCHEDE: readonly Scheda[] = ['nemesi', 'mercato', 'tesori', 'preferiti'];
@@ -57,12 +59,23 @@ export interface PreselezioneBiblioteca {
   set: readonly string[];
 }
 
+// Tutte le espansioni dei dati (supply, Tesori e carte nemesi): il filtro Box mostra sempre questo elenco, uguale in ogni sezione
+function espansioniBiblioteca(): { codice: string; nome: string }[] {
+  return setPresenti([...catalogo.allCards, ...(carteLette() ?? []), ...(tesoriLetti() ?? [])], catalogo.products);
+}
+
 export function openLibrary(trigger?: HTMLElement | null, preselezione?: PreselezioneBiblioteca): void {
+  // Il filtro Box è globale: dal menu principale è la selezione salvata; dal setup è la scatola della collezione, solo
+  // per questa apertura (non si salva, e la selezione salvata resta com'era)
+  const dalSetup = preselezione !== undefined;
+  const boxIniziali = preselezione
+    ? preselezione.set
+    : leggiBoxGlobali(new Set(espansioniBiblioteca().map(s => s.codice)));
   const stato = {
     scheda: (preselezione?.scheda ?? 'mercato') as Scheda,
     preferenze: leggiPreferenze(),
     ricerca: '',
-    set: new Set<string>(preselezione?.set ?? []),
+    set: new Set<string>(boxIniziali),
     meccaniche: new Set<string>(),
     costi: new Set<number>(),
     soloPreferite: false,
@@ -132,7 +145,11 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
   const punto = el('span', 'biblioteca-title-dot');
   punto.setAttribute('aria-hidden', 'true');
   titoloGruppo.append(el('h2', 'collection-title', T.library), punto, sezioneBtn, menuSezione);
-  head.append(titoloGruppo, chiudi);
+  // A destra: uno spazio, un separatore sottile e il filtro Box (globale), poi la X. Il Box si inserisce più sotto
+  const spazioTesta = el('span', 'biblioteca-head-spazio');
+  const separatoreTesta = el('span', 'biblioteca-head-sep');
+  separatoreTesta.setAttribute('aria-hidden', 'true');
+  head.append(titoloGruppo, spazioTesta, separatoreTesta, chiudi);
   let menuSezioneAperto = false;
   function apriMenuSezione(aperto: boolean): void {
     menuSezioneAperto = aperto;
@@ -141,8 +158,8 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
   }
   sezioneBtn.addEventListener('click', () => apriMenuSezione(!menuSezioneAperto));
 
-  // --- Barra dei filtri: una riga. [Cerca...] [Sezione] [Set] [Meccaniche] [Costo] [Stella]
-  // (Sezione solo nei Preferiti, Meccaniche e Costo non nei Tesori, Stella nel Mercato e nei Tesori)
+  // --- Barra dei filtri: una riga. [Cerca...] [Sezione] [Meccaniche] [Costo] [Tipologia] [Tier] [Stella]
+  // (Sezione solo nei Preferiti, Meccaniche e Costo non nei Tesori e nelle Nemesi; il filtro Box sta in testata)
   const filtri = el('div', 'biblioteca-filters');
   const riga = el('div', 'biblioteca-row');
 
@@ -188,12 +205,6 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     if (stato.scheda === 'preferiti') return base.filter(c => preferite().has(chiaveCarta(SEZIONE_MERCATO, c)));
     return base.filter(c => c.type === stato.preferenze.categoria);
   };
-  // Le carte dei Tesori preferiti (la sezione Preferiti le mostra accanto a quelle del Mercato)
-  const tesoriPreferiti = (): CartaTesoro[] =>
-    (tesoriLetti() ?? []).filter(c => preferite().has(chiaveCarta(SEZIONE_TESORI, c)));
-  // Le carte generiche preferite (Basic e Upgraded insieme), come le altre preferite
-  const nemesiPreferite = (): Carta[] =>
-    carteGeneriche(catalogo.allCards, null).filter(c => preferite().has(chiaveCarta(SEZIONE_NEMESI, c)));
   // Una carta generica come voce della Biblioteca: la miniatura e il box (nessuna meccanica nelle nemesi)
   const cartaVoce = (c: Carta): CartaBiblioteca => ({
     name: c.name, image: c.image, thumb: c.thumb ?? c.image, box: c.box ?? '', miniExpansion: c.miniExpansion, mechanics: c.mechanics
@@ -206,20 +217,6 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     voci: () => SEZIONI_CARTE.map(s => ({ valore: s, testo: testoScheda[s] })),
     scelti: () => stato.sezioni,
     applica: scelti => { stato.sezioni = scelti; disegnaTutto(); }
-  });
-  const menuSet = creaMenuFiltro({
-    titolo: T.librarySets,
-    icona: iconaSet(),
-    voci: () => {
-      const carte: Pick<CartaSupply, 'boxCode'>[] = stato.scheda === 'preferiti'
-        ? [...carteAttive(), ...tesoriPreferiti(), ...nemesiPreferite()]
-        : stato.scheda === 'tesori' ? (tesoriLetti() ?? [])
-        : stato.scheda === 'nemesi' ? carteGeneriche(catalogo.allCards, stato.categoriaNemesi)
-        : (carteLette() ?? []);
-      return setPresenti(carte, catalogo.products).map(s => ({ valore: s.codice, testo: `${s.codice} · ${s.nome}` }));
-    },
-    scelti: () => stato.set,
-    applica: scelti => { stato.set = scelti; disegnaTutto(); }
   });
   const menuMeccaniche = creaMenuFiltro({
     titolo: T.libraryMechanics,
@@ -273,7 +270,30 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
       disegnaTutto();
     }
   });
-  const menuFiltri: MenuFiltro[] = [menuSezioni, menuSet, menuMeccaniche, menuCosto, menuTipi, menuTier];
+  // Il box Espansioni dell'intestazione (il filtro globale): solo icona e freccia; il numero delle espansioni scelte sopra
+  const contatoreBox = el('span', 'biblioteca-box-count');
+  contatoreBox.setAttribute('aria-hidden', 'true');
+  const iconaBox = el('span', 'biblioteca-box-icona');
+  iconaBox.append(iconaSet(), contatoreBox);
+  const menuBox = creaMenuFiltro({
+    titolo: T.librarySets,
+    icona: iconaBox,
+    testata: true,
+    // Sempre tutte le espansioni dei dati, in ogni sezione
+    voci: () => espansioniBiblioteca().map(s => ({ valore: s.codice, testo: `${s.codice} · ${s.nome}` })),
+    scelti: () => stato.set,
+    applica: scelti => {
+      stato.set = scelti;
+      // Dal setup la scelta è solo per questa apertura: il filtro salvato non cambia
+      if (!dalSetup) salvaBoxGlobali([...scelti]);
+      disegnaTutto();
+    }
+  });
+  head.insertBefore(menuBox.wrap, chiudi);
+
+  const menuFiltri: MenuFiltro[] = [menuSezioni, menuMeccaniche, menuCosto, menuTipi, menuTier];
+  // Tutti i menu che si chiudono con un tocco fuori o con Esc (il Box compreso)
+  const tuttiMenu: MenuFiltro[] = [menuBox, ...menuFiltri];
 
   // La stella a destra: filtro a interruttore, mostra solo le preferite della sezione e categoria correnti
   const stellaFiltro = el('button', 'biblioteca-filter-star');
@@ -299,6 +319,7 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     stato.soloPreferite = false;
     stato.sezioni.clear();
     stato.tipi.clear();
+    // Il filtro Box non è di questa barra: resta com'è (si cambia dal Box in testata)
     stato.tier = null;
     cerca.value = '';
     disegnaTutto();
@@ -423,7 +444,10 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     stellaFiltro.setAttribute('aria-pressed', String(stato.soloPreferite));
     const attivoBox = (m: MenuFiltro, on: boolean) => m.box.classList.toggle('is-active', on);
     attivoBox(menuSezioni, stato.sezioni.size > 0);
-    attivoBox(menuSet, stato.set.size > 0);
+    // Il Box in testata: il numero delle espansioni scelte (nascosto a zero) e l'icona dorata quando ce n'è almeno una
+    attivoBox(menuBox, stato.set.size > 0);
+    contatoreBox.textContent = String(stato.set.size);
+    contatoreBox.hidden = stato.set.size === 0;
     attivoBox(menuMeccaniche, stato.meccaniche.size > 0);
     attivoBox(menuCosto, stato.costi.size > 0);
     attivoBox(menuTipi, stato.tipi.size > 0);
@@ -479,7 +503,6 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     };
     if (stato.ricerca !== '') via(`"${stato.ricerca}"`, () => { stato.ricerca = ''; cerca.value = ''; });
     stato.sezioni.forEach(s => via(testoScheda[s as Scheda], () => stato.sezioni.delete(s)));
-    stato.set.forEach(s => via(s, () => stato.set.delete(s)));
     stato.meccaniche.forEach(m => via(m, () => stato.meccaniche.delete(m), coloreMeccanica(m)));
     stato.costi.forEach(f => via(T.libraryCostChip(etichettaCosto(f)), () => stato.costi.delete(f)));
     // Tipologia e Tier si vedono solo nella scheda Nemesi (fuori restano scelti, ma senza chip)
@@ -661,13 +684,13 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     e.stopPropagation();
     if (ricercaAperta) apriRicerca(false);
     else if (menuSezioneAperto) apriMenuSezione(false);
-    else if (menuFiltri.some(m => m.aperto())) menuFiltri.forEach(m => m.chiudi());
+    else if (tuttiMenu.some(m => m.aperto())) tuttiMenu.forEach(m => m.chiudi());
     else chiudiBiblioteca();
   });
   // Un tocco fuori dal livello aperto lo chiude (il tocco sulla lente o sulla sezione lo gestiscono i loro pulsanti)
   layer.addEventListener('click', e => {
     const bersaglio = e.target instanceof Node ? e.target : null;
-    for (const m of menuFiltri) if (m.aperto() && !m.contiene(bersaglio)) m.chiudi();
+    for (const m of tuttiMenu) if (m.aperto() && !m.contiene(bersaglio)) m.chiudi();
     if (ricercaAperta && !ricercaPop.contains(bersaglio) && !cercaBtn.contains(bersaglio)) apriRicerca(false);
     if (menuSezioneAperto && !titoloGruppo.contains(bersaglio)) apriMenuSezione(false);
   });

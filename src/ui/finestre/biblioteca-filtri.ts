@@ -44,11 +44,13 @@ interface OpzioniMenu {
   applica: (scelti: Set<string>) => void;
   // Una sola scelta alla volta (il Tier): scegliere una voce toglie le altre
   unica?: boolean;
+  // Il box nell'intestazione (il filtro globale): senza riquadro, solo icona e freccia
+  testata?: boolean;
 }
 
 // Il box di un filtro: sfondo scuro, bordo sottile, angoli 8 px; in evidenza (oro) quando il filtro è attivo
 export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
-  const wrap = el('div', 'biblioteca-fmenu');
+  const wrap = el('div', opzioni.testata ? 'biblioteca-fmenu biblioteca-fmenu--testata' : 'biblioteca-fmenu');
   const box = el('button', 'biblioteca-fbox');
   box.type = 'button';
   box.setAttribute('aria-label', opzioni.titolo);

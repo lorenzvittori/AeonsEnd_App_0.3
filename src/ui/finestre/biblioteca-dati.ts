@@ -9,11 +9,13 @@ import { DATA_ROOT } from '../pagina.ts';
 import { loadJson } from '../../dati/dati.ts';
 import { checkMechanics, checkSupplyCards, checkTreasureCards, reportProblems } from '../../dati/controllo.ts';
 import type { CartaSupply, CartaTesoro, Meccanica } from '../../tipi/dati.ts';
-import { leggiPreferenzeBiblioteca } from '../../regole/biblioteca.ts';
+import { boxGlobaliSalvati, leggiPreferenzeBiblioteca } from '../../regole/biblioteca.ts';
 import type { PreferenzeBiblioteca } from '../../regole/biblioteca.ts';
 
 // Preferenze della Biblioteca nel browser (la categoria; il vecchio campo dell'ordinamento si ignora)
 const CHIAVE_PREFERENZE = 'aeonsend-app-0.2-library';
+// Il filtro Box globale (le espansioni scelte): una chiave sola per tutte le sezioni
+const CHIAVE_BOX = 'aeonsend-app-0.2-library-box';
 
 // Le carte supply, lette la prima volta che si apre la Biblioteca (poi restano in memoria)
 let cartePronte: CartaSupply[] | null = null;
@@ -103,6 +105,25 @@ export function leggiPreferenze(): PreferenzeBiblioteca {
 export function salvaPreferenze(preferenze: PreferenzeBiblioteca): void {
   try {
     localStorage.setItem(CHIAVE_PREFERENZE, JSON.stringify(preferenze));
+  } catch {
+    // Senza storage la scelta vale per questa apertura soltanto
+  }
+}
+
+// Il filtro Box salvato, solo con gli identificativi ancora validi
+export function leggiBoxGlobali(validi: ReadonlySet<string>): string[] {
+  let testo: string | null = null;
+  try {
+    testo = localStorage.getItem(CHIAVE_BOX);
+  } catch {
+    // Il browser può negare lo storage: nessuna espansione scelta
+  }
+  return boxGlobaliSalvati(testo, validi);
+}
+
+export function salvaBoxGlobali(codici: readonly string[]): void {
+  try {
+    localStorage.setItem(CHIAVE_BOX, JSON.stringify(codici));
   } catch {
     // Senza storage la scelta vale per questa apertura soltanto
   }
