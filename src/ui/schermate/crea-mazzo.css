@@ -208,14 +208,6 @@
 .prep-level { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .prep-level.is-locked { opacity: .18; }
 .prep-level-label { font: 700 14px/16px var(--ae-font-display); color: var(--colore-menu-oro); }
-.prep-level-icon {
-  display: block; height: 14px; background: var(--colore-menu-icona);
-  -webkit-mask: var(--prep-icon) center / contain no-repeat; mask: var(--prep-icon) center / contain no-repeat;
-}
-.prep-level-icon[data-players='1'] { --prep-icon: url('/Assets/ui/icons/players-1.svg'); aspect-ratio: 48 / 48; }
-.prep-level-icon[data-players='2'] { --prep-icon: url('/Assets/ui/icons/players-2.svg'); aspect-ratio: 63 / 48; }
-.prep-level-icon[data-players='3'] { --prep-icon: url('/Assets/ui/icons/players-3.svg'); aspect-ratio: 78 / 48; }
-.prep-level-icon[data-players='4'] { --prep-icon: url('/Assets/ui/icons/players-4.svg'); aspect-ratio: 93 / 48; }
 .prep-level-qty { font: 500 12px/14px var(--ae-font-ui); color: var(--colore-menu-argento); font-variant-numeric: tabular-nums; }
 
 /* Mercato: icona di 38 px a sinistra, sottotitolo a fianco */

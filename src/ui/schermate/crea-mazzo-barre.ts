@@ -42,7 +42,7 @@ function sezione(titolo: string, riquadro: HTMLElement, classe: string): HTMLEle
 }
 
 // Tesori: senza modalità battaglia (o con una nemesi senza battaglia) non ci sono tesori: il riquadro dice così e non
-// apre la Biblioteca. Altrimenti i quattro livelli fissi (Lv1-Lv4): etichetta, icona dei giocatori, quantità. I livelli
+// apre la Biblioteca. Altrimenti i quattro livelli fissi (Lv1-Lv4): etichetta e quantità. I livelli
 // bloccati restano, oscurati e senza quantità. Tutto il riquadro apre la Biblioteca dei Tesori
 export function buildTreasureBar(): HTMLElement {
   const battaglia = battleOf(preferenze.settings.nemesis);
@@ -60,12 +60,9 @@ export function buildTreasureBar(): HTMLElement {
   livelliPreparazione(battaglia, preferenze.settings.players).forEach(l => {
     const colonna = el('span', 'prep-level' + (l.sbloccato ? '' : ' is-locked'));
     const etichetta = el('span', 'prep-level-label', 'Lv' + l.livello);
-    const icona = el('span', 'prep-level-icon');
-    icona.setAttribute('aria-hidden', 'true');
-    icona.dataset.players = String(l.icona);
     const quantita = el('span', 'prep-level-qty', '×' + l.quantita);
     quantita.hidden = !l.sbloccato;
-    colonna.append(etichetta, icona, quantita);
+    colonna.append(etichetta, quantita);
     livelli.appendChild(colonna);
   });
   bar.append(livelli, freccia());
