@@ -21,11 +21,11 @@ import { CATEGORIE_MERCATO, chiaveCarta, etichettaCosto, fasciaCosto, filtra, me
   meccanicheDiCategoria, raggruppaPerCosto, setPresenti } from '../../regole/biblioteca.ts';
 import { LIVELLI_TESORO, categorieTesoro, filtraTesori } from '../../regole/tesori.ts';
 import type { LivelloTesoro } from '../../regole/tesori.ts';
-import { CATEGORIE_GENERICHE, COLORE_TIPO_NEMESI, SEZIONE_NEMESI, TIER_NEMESI, TIPI_NEMESI, carteGeneriche, filtraNemesi,
+import { COLORE_TIPO_NEMESI, SEZIONE_NEMESI, TIER_NEMESI, TIPI_NEMESI, carteGeneriche, filtraNemesi,
   raggruppaPerTier } from '../../regole/biblioteca-nemesi.ts';
 import type { CategoriaGenerica } from '../../regole/biblioteca-nemesi.ts';
 import { coloreMeccanica } from '../colori-meccaniche.ts';
-import { iconaCarteGeneriche, iconaCategoria, iconaLente, iconaMeccaniche, iconaScheda, iconaSet, iconaSezione, iconaStella,
+import { iconaCarteBase, iconaCartePotenziate, iconaCategoria, iconaLente, iconaMeccaniche, iconaScheda, iconaSet, iconaSezione, iconaStella,
   iconaTier, iconaTipologia } from './biblioteca-icone.ts';
 import { adattaEtichetteIn, disconnettiEtichette, messaggio, voceCarta } from './biblioteca-carte.ts';
 import type { CartaBiblioteca } from './biblioteca-carte.ts';
@@ -48,8 +48,12 @@ const SEZIONI_CARTE: readonly Scheda[] = ['nemesi', 'mercato', 'tesori'];
 const SEZIONE_MERCATO = 'mercato';
 const SEZIONE_TESORI = 'tesori';
 // Le due schede della sezione Nemesi (barra inferiore): le carte generiche, e la Nemesi, ancora vuota
-type SchedaNemesi = 'generiche' | 'nemesi';
-const SCHEDE_NEMESI: readonly SchedaNemesi[] = ['generiche', 'nemesi'];
+// Le tre schede della sezione Nemesi (barra inferiore): Carte Base e Carte Base Potenziate (stesso componente, categoria
+// diversa) e Nemesis (vuota). Lo stato iniziale è Carte Base
+type SchedaNemesi = 'basic' | 'upgraded' | 'nemesis';
+const SCHEDE_NEMESI: readonly SchedaNemesi[] = ['basic', 'upgraded', 'nemesis'];
+// La categoria dei dati per le due schede di carte (Basic o Upgraded Basic del database)
+const CATEGORIA_SCHEDA: Partial<Record<SchedaNemesi, CategoriaGenerica>> = { basic: 'Basic', upgraded: 'Upgraded' };
 // Valore del menu Tier che non filtra (Tutti)
 const TIER_TUTTI = 'tutti';
 
@@ -87,8 +91,7 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     categoriaTesori: 'Gem' as TipoSupply,
     // Nemesi: la scheda (carte generiche o Nemesi), la categoria Basic / Upgraded Basic, le tipologie (OR) e il Tier
     // (null = Tutti)
-    schedaNemesi: 'generiche' as SchedaNemesi,
-    categoriaNemesi: 'Basic' as CategoriaGenerica,
+    schedaNemesi: 'basic' as SchedaNemesi,
     tipi: new Set<string>(),
     tier: null as number | null
   };
@@ -369,49 +372,34 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     livelli.append(b);
   });
 
-  // Nemesi: il selettore Basic / Upgraded Basic sotto la barra dei filtri (due tab di pari larghezza, 34 px)
-  const selettoreNemesi = el('nav', 'biblioteca-generiche-cats');
-  selettoreNemesi.setAttribute('aria-label', T.libraryNemesisCategories);
-  const bottoniCategoriaNemesi = new Map<CategoriaGenerica, HTMLButtonElement>();
-  CATEGORIE_GENERICHE.forEach(c => {
-    const b = el('button', 'biblioteca-generiche-cat', c === 'Basic' ? 'Basic' : 'Upgraded Basic');
-    b.type = 'button';
-    b.addEventListener('click', () => {
-      if (stato.categoriaNemesi === c) return;
-      stato.categoriaNemesi = c;
-      disegnaTutto();
-      // Un'altra categoria ricomincia dall'alto delle carte
-      corpo.scrollTop = 0;
-    });
-    bottoniCategoriaNemesi.set(c, b);
-    selettoreNemesi.append(b);
-  });
-
-  // Nemesi: la barra inferiore con le due schede (metà larghezza ciascuna, come le categorie del Mercato)
+  // Nemesi: la barra inferiore con le tre schede (un terzo ciascuna): Carte Base, Carte Base Potenziate, Nemesis
   const schedeNemesi = el('nav', 'biblioteca-categories biblioteca-generiche-tabs');
   schedeNemesi.setAttribute('aria-label', T.libraryNemesisTabs);
-  const testoSchedeNemesi: Record<SchedaNemesi, string> = { generiche: T.libraryGenericCards, nemesi: T.libraryNemesis };
+  const testoSchedeNemesi: Record<SchedaNemesi, string> = {
+    basic: T.libraryBasicCards, upgraded: T.libraryUpgradedCards, nemesis: T.libraryNemesis
+  };
   const bottoniSchedaNemesi = new Map<SchedaNemesi, HTMLButtonElement>();
   SCHEDE_NEMESI.forEach(s => {
     const b = el('button', 'biblioteca-category biblioteca-generiche-tab');
     b.type = 'button';
-    b.append(s === 'generiche' ? iconaCarteGeneriche() : iconaScheda('nemesi'),
-      el('span', 'biblioteca-category-label', testoSchedeNemesi[s]));
+    const icona = s === 'basic' ? iconaCarteBase() : s === 'upgraded' ? iconaCartePotenziate() : iconaScheda('nemesi');
+    b.append(icona, el('span', 'biblioteca-category-label', testoSchedeNemesi[s]));
     b.addEventListener('click', () => cambiaSchedaNemesi(s));
     bottoniSchedaNemesi.set(s, b);
     schedeNemesi.append(b);
   });
-  // Cambiando scheda, le Carte generiche tornano come le avevi lasciate: stessa posizione di scorrimento
-  let scorrimentoGeneriche = 0;
+  // Ogni scheda di carte ha la sua posizione di scorrimento: tornandoci si ritrova dov'eri. Scegliere un'altra scheda
+  // non azzera i filtri
+  const scorrimentoNemesi = new Map<SchedaNemesi, number>();
   function cambiaSchedaNemesi(s: SchedaNemesi): void {
     if (stato.schedaNemesi === s) return;
-    if (stato.schedaNemesi === 'generiche') scorrimentoGeneriche = corpo.scrollTop;
+    if (CATEGORIA_SCHEDA[stato.schedaNemesi]) scorrimentoNemesi.set(stato.schedaNemesi, corpo.scrollTop);
     stato.schedaNemesi = s;
     disegnaTutto();
-    if (s === 'generiche') corpo.scrollTop = scorrimentoGeneriche;
+    corpo.scrollTop = scorrimentoNemesi.get(s) ?? 0;
   }
 
-  layer.append(head, filtri, selettoreNemesi, attivi, sottocategorie, corpo, categorie, livelli, schedeNemesi);
+  layer.append(head, filtri, attivi, sottocategorie, corpo, categorie, livelli, schedeNemesi);
 
   // --- Disegno ---
 
@@ -428,10 +416,9 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     const tesori = stato.scheda === 'tesori';
     const nemesi = stato.scheda === 'nemesi';
     const preferiteView = stato.scheda === 'preferiti';
-    // Nella scheda Nemesi "Nemesi" (vuota) non ci sono filtri né selettore: solo la sezione e la barra inferiore
-    const schedaVuota = nemesi && stato.schedaNemesi === 'nemesi';
+    // Nella scheda Nemesis (vuota) non ci sono filtri: solo la sezione, il Box e la barra inferiore
+    const schedaVuota = nemesi && stato.schedaNemesi === 'nemesis';
     filtri.hidden = schedaVuota;
-    selettoreNemesi.hidden = !nemesi || schedaVuota;
     schedeNemesi.hidden = !nemesi;
     categorie.hidden = !mercato;
     livelli.hidden = !tesori;
@@ -472,11 +459,6 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
       b.classList.toggle('is-active', attiva);
       b.setAttribute('aria-pressed', String(attiva));
     });
-    bottoniCategoriaNemesi.forEach((b, c) => {
-      const attiva = c === stato.categoriaNemesi;
-      b.classList.toggle('is-active', attiva);
-      b.setAttribute('aria-pressed', String(attiva));
-    });
   }
 
   // Le categorie del livello dei Tesori: una riga di icone e nomi, la scelta attiva sottolineata in oro
@@ -513,7 +495,7 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     }
     if (stato.soloPreferite) via(T.libraryFavoritesOnly, () => { stato.soloPreferite = false; });
     attiviLista.replaceChildren(...chip);
-    attivi.hidden = chip.length === 0 || (stato.scheda === 'nemesi' && stato.schedaNemesi === 'nemesi');
+    attivi.hidden = chip.length === 0 || (stato.scheda === 'nemesi' && stato.schedaNemesi === 'nemesis');
   }
 
   // Lo zoom si apre dalla carta: la stella della carta e quella dello zoom sono la stessa preferita
@@ -531,7 +513,7 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     disconnettiEtichette();
     if (stato.scheda === 'nemesi') {
       // La scheda Nemesi resta vuota (sarà progettata a parte): l'area centrale non mostra nulla
-      if (stato.schedaNemesi === 'nemesi') corpo.replaceChildren();
+      if (stato.schedaNemesi === 'nemesis') corpo.replaceChildren();
       else disegnaNemesi();
       return;
     }
@@ -627,7 +609,8 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
   // Le carte generiche della categoria scelta che passano i filtri: caroselli per Tier (ordine crescente), o una griglia a
   // due colonne con un Tier solo (con la sua intestazione)
   function disegnaNemesi(): void {
-    const visibili = filtraNemesi(catalogo.allCards, stato.categoriaNemesi, {
+    const categoria = CATEGORIA_SCHEDA[stato.schedaNemesi] ?? 'Basic';
+    const visibili = filtraNemesi(catalogo.allCards, categoria, {
       ricerca: stato.ricerca, set: stato.set, tipi: stato.tipi, tier: stato.tier,
       preferite: stato.soloPreferite ? preferite() : null
     });

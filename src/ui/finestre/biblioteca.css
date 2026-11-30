@@ -15,12 +15,12 @@
 }
 .collection-screen.biblioteca { padding: calc(var(--ae-safe-top) + 8px) 0 0; }
 .biblioteca-head, .biblioteca-filters, .biblioteca-active, .biblioteca-body, .biblioteca-categories,
-.biblioteca-subcats, .biblioteca-levels, .biblioteca-generiche-cats {
+.biblioteca-subcats, .biblioteca-levels {
   width: 100%; margin-inline: auto;
 }
 @media (min-width: 900px) {
   .biblioteca-head, .biblioteca-filters, .biblioteca-active, .biblioteca-body, .biblioteca-categories,
-  .biblioteca-subcats, .biblioteca-levels, .biblioteca-generiche-cats { width: min(100%, 900px); }
+  .biblioteca-subcats, .biblioteca-levels { width: min(100%, 900px); }
 }
 /* Gli elementi nascosti con l'attributo hidden non devono vincere sul display delle regole qui sotto */
 .collection-screen.biblioteca [hidden] { display: none !important; }
@@ -348,26 +348,17 @@
 }
 .biblioteca-category:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: -2px; }
 
-/* Nemesi, selettore Basic / Upgraded Basic sotto la barra dei filtri: 34 px, due tab di pari larghezza, testo 13 px,
-   senza riquadri né angoli; il tab attivo è oro con una linea di 2 px sotto, il separatore è #353943 */
-.biblioteca-generiche-cats {
-  flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: 34px; box-sizing: border-box;
-  border-bottom: 1px solid var(--colore-menu-linea);
+/* Nemesi, barra inferiore con le tre schede (Carte Base, Carte Base Potenziate, Nemesis): tre colonne uguali, fondo
+   #1A1C24, bordo superiore #353943. Icona 24 px, testo 11 px su una riga, colori oro (attiva) e grigio (inattiva).
+   Indicatore dorato di 38 × 2 px centrato sopra la scheda attiva */
+.biblioteca-generiche-tabs {
+  border-top-color: var(--colore-menu-linea); background: var(--colore-menu-fondo);
+  color: var(--colore-menu-grigio-scuro);
 }
-.biblioteca-generiche-cat {
-  position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; height: 100%; padding: 0;
-  background: none; border: 0; cursor: pointer; color: var(--colore-menu-grigio-scuro); font: 600 13px/16px var(--ae-font-ui);
-}
-.biblioteca-generiche-cat.is-active { color: var(--colore-menu-oro); }
-.biblioteca-generiche-cat.is-active::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--colore-menu-oro);
-}
-.biblioteca-generiche-cat:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: -2px; }
-
-/* Nemesi, barra inferiore con le due schede: metà larghezza ciascuna, fondo #1A1C24, indicatore dorato di 48 × 2 px
-   centrato sulla scheda attiva */
-.biblioteca-generiche-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--colore-menu-fondo); }
-.biblioteca-generiche-tab.is-active::before { left: 50%; right: auto; width: 48px; margin-left: -24px; }
+.biblioteca-generiche-tabs .biblioteca-category.is-active { color: var(--colore-menu-oro); }
+.biblioteca-generiche-tabs svg { width: 24px; height: 24px; }
+.biblioteca-generiche-tabs .biblioteca-category-label { white-space: nowrap; font-size: 11px; }
+.biblioteca-generiche-tab.is-active::before { top: 0; left: 50%; right: auto; width: 38px; height: 2px; margin-left: -19px; }
 
 /* Nemesi, intestazione di un Tier: testo oro 12 px, 600, linee #353943 */
 .biblioteca-group-head--tier .biblioteca-group-rule { background: var(--colore-menu-linea); opacity: 1; }

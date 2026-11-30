@@ -52,10 +52,16 @@ const SVG_MECCANICHE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 
 const SVG_STELLA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5 L15 8.5 L22 9.5 L17 14.5 L18.2 21.5 L12 18.2 L5.8 21.5 L7 14.5 L2 9.5 L9 8.5 Z"/></svg>`;
 // Filtro per sezione (le tre righe): nella sezione Preferiti, al posto della stella
 const SVG_SEZIONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6 H20 M7 12 H17 M10 18 H14"/></svg>`;
-// Carte generiche (scheda Nemesi, navigazione inferiore): una pila di carte, dalla specifica (provvisoria)
+// Carte Base (Nemesi, navigazione inferiore): una pila di due carte, dalla specifica
 const SVG_PILA_CARTE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <rect x="10" y="3" width="17" height="23" rx="2.5"/>
   <path d="M5 8 V27 Q5 29 7 29 H22"/>
+</svg>`;
+// Carte Base Potenziate: la stessa geometria, con due chevron verso l'alto sulla carta in primo piano
+const SVG_PILA_CARTE_POTENZIATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="3" width="17" height="23" rx="2.5"/>
+  <path d="M5 8 V27 Q5 29 7 29 H22"/>
+  <path d="M14 13 L18.5 8.5 L23 13 M14 19 L18.5 14.5 L23 19"/>
 </svg>`;
 // Filtro Tipologia (provvisorio): tre forme diverse, per Attack, Minion e Power
 // Tipologia: "types" di Gridicons (Automattic, GPL; svgrepo 335198), riempita con il colore del testo
@@ -168,8 +174,13 @@ export function iconaFreccia(): SVGSVGElement {
   return svgElemento(SVG_FRECCIA);
 }
 
-export function iconaCarteGeneriche(): SVGSVGElement {
+// Carte Base: la pila di carte. Carte Base Potenziate: la stessa pila con due chevron sulla carta in primo piano
+export function iconaCarteBase(): SVGSVGElement {
   return svgElemento(SVG_PILA_CARTE);
+}
+
+export function iconaCartePotenziate(): SVGSVGElement {
+  return svgElemento(SVG_PILA_CARTE_POTENZIATE);
 }
 
 export function iconaTipologia(): SVGSVGElement {
