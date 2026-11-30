@@ -58,9 +58,17 @@ const SVG_PILA_CARTE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 
   <path d="M5 8 V27 Q5 29 7 29 H22"/>
 </svg>`;
 // Filtro Tipologia (provvisorio): tre forme diverse, per Attack, Minion e Power
-const SVG_TIPOLOGIA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="7" cy="7" r="3.5"/><path d="M17 3.5 L20.5 10 H13.5 Z"/><rect x="4" y="14" width="7" height="7" rx="1"/></svg>`;
+// Tipologia: "types" di Gridicons (Automattic, GPL; svgrepo 335198), riempita con il colore del testo
+const SVG_TIPOLOGIA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M22 17c0 2.76-2.24 5-5 5s-5-2.24-5-5 2.24-5 5-5 5 2.24 5 5zM6.5 6.5h3.8L7 1 1 11h5.5V6.5zm9.5 4.085V8H8v8h2.585c.433-2.783 2.632-4.982 5.415-5.415z"/>
+</svg>`;
 // Filtro Tier (provvisorio): il numero romano del Tier
-const SVG_TIER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" fill="currentColor" font-family="inherit" font-size="11" font-weight="700">III</text></svg>`;
+// Tier: tre chevron impilati, "Tiers" di Sanity (MIT; svgrepo 459128), col colore del testo
+const SVG_TIER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="1.2">
+  <path d="M16.5 14.5L20.5 16.5L12.5 20.5L4.5 16.5L8.5 14.5"/>
+  <path d="M16.5 10.5L20.5 12.5L12.5 16.5L4.5 12.5L8.5 10.5"/>
+  <path d="M20.5 8.5L12.5 12.5L4.5 8.5L12.5 4.5L20.5 8.5Z"/>
+</svg>`;
 // Freccia verso il basso dei box (10 px)
 const SVG_FRECCIA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 L6 8 L9.5 4.5"/></svg>`;
 

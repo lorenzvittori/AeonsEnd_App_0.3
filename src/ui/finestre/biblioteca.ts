@@ -121,9 +121,8 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     b.addEventListener('click', () => {
       stato.scheda = s;
       // I Tesori e le Nemesi non hanno meccaniche né costo: quei due filtri si azzerano entrando nella sezione.
-      // Tipologia e Tier valgono solo nella sezione Nemesi
+      // Tipologia e Tier non si azzerano qui: restano fino alla chiusura della Biblioteca
       if (s === 'tesori' || s === 'nemesi') { stato.meccaniche.clear(); stato.costi.clear(); }
-      if (s !== 'nemesi') { stato.tipi.clear(); stato.tier = null; }
       apriMenuSezione(false);
       disegnaTutto();
     });
@@ -483,8 +482,11 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     stato.set.forEach(s => via(s, () => stato.set.delete(s)));
     stato.meccaniche.forEach(m => via(m, () => stato.meccaniche.delete(m), coloreMeccanica(m)));
     stato.costi.forEach(f => via(T.libraryCostChip(etichettaCosto(f)), () => stato.costi.delete(f)));
-    stato.tipi.forEach(t => via(t, () => stato.tipi.delete(t)));
-    if (stato.tier !== null) via(T.libraryTier(stato.tier), () => { stato.tier = null; });
+    // Tipologia e Tier si vedono solo nella scheda Nemesi (fuori restano scelti, ma senza chip)
+    if (stato.scheda === 'nemesi') {
+      stato.tipi.forEach(t => via(t, () => stato.tipi.delete(t)));
+      if (stato.tier !== null) via(T.libraryTier(stato.tier), () => { stato.tier = null; });
+    }
     if (stato.soloPreferite) via(T.libraryFavoritesOnly, () => { stato.soloPreferite = false; });
     attiviLista.replaceChildren(...chip);
     attivi.hidden = chip.length === 0 || (stato.scheda === 'nemesi' && stato.schedaNemesi === 'nemesi');
@@ -612,8 +614,11 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
       // Intestazione: segmento, "TIER N" centrato in oro, segmento, numero di carte (le stesse linee dei costi)
       const testata = el('div', 'biblioteca-group-head biblioteca-group-head--tier');
       const titolo = el('h3', 'biblioteca-group-title biblioteca-group-title--tier', T.libraryTierGroup(g.tier));
-      testata.append(el('span', 'biblioteca-group-rule'), titolo, el('span', 'biblioteca-group-rule'),
-        el('span', 'biblioteca-group-count', T.libraryCount(g.carte.length)));
+      // Il Tier sta nella colonna centrale; linea e numero di carte stanno nella colonna di destra, così il numero
+      // non sposta il titolo
+      const fine = el('span', 'biblioteca-group-end');
+      fine.append(el('span', 'biblioteca-group-rule'), el('span', 'biblioteca-group-count', T.libraryCount(g.carte.length)));
+      testata.append(el('span', 'biblioteca-group-rule'), titolo, fine);
       const voci = g.carte.map(c => ({ carta: cartaVoce(c), chiave: chiaveCarta(SEZIONE_NEMESI, c) }));
       sezione.append(testata, contenitoreCarte(voci, griglia));
       return sezione;

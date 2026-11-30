@@ -234,6 +234,10 @@
   padding: 10px 10px 12px;
 }
 .biblioteca-body.is-tesori .biblioteca-grid, .biblioteca-body.is-nemesi .biblioteca-grid { gap: 8px; }
+/* Nemesi: niente barra di scorrimento (lo scorrimento resta con tocco, rotella e trackpad). Senza la barra il centro dei
+   Tier è quello dello schermo */
+.collection-screen.biblioteca .biblioteca-body.is-nemesi { scrollbar-width: none; }
+.collection-screen.biblioteca .biblioteca-body.is-nemesi::-webkit-scrollbar { display: none; }
 .biblioteca-count-line { margin: 0; color: var(--ae-text-quiet); font: 500 12px/16px var(--ae-font-ui); }
 
 /* La carta è solo l'immagine originale, 63:88, senza cornici né sovrapposizioni */
@@ -336,7 +340,12 @@
 
 /* Nemesi, intestazione di un Tier: testo oro 12 px, 600, linee #353943 */
 .biblioteca-group-head--tier .biblioteca-group-rule { background: var(--colore-menu-linea); opacity: 1; }
-.biblioteca-group-title--tier { color: var(--colore-menu-oro); font: 600 12px/16px var(--ae-font-ui); letter-spacing: .08em; }
+/* Il titolo del Tier è al centro esatto: la testata è una griglia 1fr auto 1fr, e la linea con il numero di carte sta
+   nella colonna di destra (quindi il numero non sposta il titolo) */
+.biblioteca-group-head--tier { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; }
+.biblioteca-group-end { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.biblioteca-group-end .biblioteca-group-rule { flex: 1 1 0; }
+.biblioteca-group-title--tier { color: var(--colore-menu-oro); font: 600 12px/16px var(--ae-font-display); letter-spacing: .08em; }
 
 /* Tesori, barra superiore delle categorie del livello (solo dove il livello le ha): alta 36 px, icona 20 px, testo 12 px,
    nessun box né sfondo; la categoria attiva ha il testo dorato e un indicatore di 2 px sotto. Le colonne (metà o terzi)
