@@ -31,7 +31,7 @@
 .biblioteca-title .collection-title { white-space: nowrap; font-size: 19px; }
 .biblioteca-title-dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--ae-text-quiet); }
 .biblioteca-section-btn {
-  flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 4px; margin: 0; white-space: nowrap;
+  flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0; margin: 0; white-space: nowrap;
   background: none; border: 0; cursor: pointer; color: var(--ae-text-muted); font: 600 14px/20px var(--ae-font-ui);
 }
 .biblioteca-section-btn:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: -2px; }
