@@ -42,6 +42,8 @@ interface OpzioniMenu {
   scelti: () => ReadonlySet<string>;
   // Riceve le scelte da Applica (il menu si chiude dopo)
   applica: (scelti: Set<string>) => void;
+  // Una sola scelta alla volta (il Tier): scegliere una voce toglie le altre
+  unica?: boolean;
 }
 
 // Il box di un filtro: sfondo scuro, bordo sottile, angoli 8 px; in evidenza (oro) quando il filtro è attivo
@@ -97,7 +99,12 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
       casella.disabled = v.disabilitata === true;
       riga.classList.toggle('is-disabled', v.disabilitata === true);
       casella.addEventListener('change', () => {
-        if (casella.checked) bozza.add(v.valore);
+        if (opzioni.unica) {
+          // Scelta unica: la voce toccata resta sola (se la si toglie, niente è scelto)
+          bozza.clear();
+          if (casella.checked) bozza.add(v.valore);
+          caselle.forEach(c => { c.checked = bozza.has(c.value); });
+        } else if (casella.checked) bozza.add(v.valore);
         else bozza.delete(v.valore);
       });
       caselle.push(casella);

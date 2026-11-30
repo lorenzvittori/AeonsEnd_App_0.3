@@ -15,12 +15,12 @@
 }
 .collection-screen.biblioteca { padding: calc(var(--ae-safe-top) + 8px) 0 0; }
 .biblioteca-head, .biblioteca-filters, .biblioteca-active, .biblioteca-body, .biblioteca-categories,
-.biblioteca-subcats, .biblioteca-levels {
+.biblioteca-subcats, .biblioteca-levels, .biblioteca-generiche-cats {
   width: 100%; margin-inline: auto;
 }
 @media (min-width: 900px) {
   .biblioteca-head, .biblioteca-filters, .biblioteca-active, .biblioteca-body, .biblioteca-categories,
-  .biblioteca-subcats, .biblioteca-levels { width: min(100%, 900px); }
+  .biblioteca-subcats, .biblioteca-levels, .biblioteca-generiche-cats { width: min(100%, 900px); }
 }
 /* Gli elementi nascosti con l'attributo hidden non devono vincere sul display delle regole qui sotto */
 .collection-screen.biblioteca [hidden] { display: none !important; }
@@ -230,8 +230,10 @@
 /* Griglia a due colonne (un costo scelto, e i Preferiti): le carte occupano tutta la colonna */
 .biblioteca-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 /* Tesori: margini laterali di 10 px e 8 px tra le carte (in una colonna di 360 px ogni carta è larga 166 px) */
-.collection-screen.biblioteca .biblioteca-body.is-tesori { padding: 10px 10px 12px; }
-.biblioteca-body.is-tesori .biblioteca-grid { gap: 8px; }
+.collection-screen.biblioteca .biblioteca-body.is-tesori, .collection-screen.biblioteca .biblioteca-body.is-nemesi {
+  padding: 10px 10px 12px;
+}
+.biblioteca-body.is-tesori .biblioteca-grid, .biblioteca-body.is-nemesi .biblioteca-grid { gap: 8px; }
 .biblioteca-count-line { margin: 0; color: var(--ae-text-quiet); font: 500 12px/16px var(--ae-font-ui); }
 
 /* La carta è solo l'immagine originale, 63:88, senza cornici né sovrapposizioni */
@@ -310,6 +312,31 @@
   content: ''; position: absolute; top: 0; left: 30%; right: 30%; height: 2px; border-radius: 2px; background: var(--ae-gold);
 }
 .biblioteca-category:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: -2px; }
+
+/* Nemesi, selettore Basic / Upgraded Basic sotto la barra dei filtri: 34 px, due tab di pari larghezza, testo 13 px,
+   senza riquadri né angoli; il tab attivo è oro con una linea di 2 px sotto, il separatore è #353943 */
+.biblioteca-generiche-cats {
+  flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: 34px; box-sizing: border-box;
+  border-bottom: 1px solid var(--colore-menu-linea);
+}
+.biblioteca-generiche-cat {
+  position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; height: 100%; padding: 0;
+  background: none; border: 0; cursor: pointer; color: var(--colore-menu-grigio-scuro); font: 600 13px/16px var(--ae-font-ui);
+}
+.biblioteca-generiche-cat.is-active { color: var(--colore-menu-oro); }
+.biblioteca-generiche-cat.is-active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--colore-menu-oro);
+}
+.biblioteca-generiche-cat:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: -2px; }
+
+/* Nemesi, barra inferiore con le due schede: metà larghezza ciascuna, fondo #1A1C24, indicatore dorato di 48 × 2 px
+   centrato sulla scheda attiva */
+.biblioteca-generiche-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--colore-menu-fondo); }
+.biblioteca-generiche-tab.is-active::before { left: 50%; right: auto; width: 48px; margin-left: -24px; }
+
+/* Nemesi, intestazione di un Tier: testo oro 12 px, 600, linee #353943 */
+.biblioteca-group-head--tier .biblioteca-group-rule { background: var(--colore-menu-linea); opacity: 1; }
+.biblioteca-group-title--tier { color: var(--colore-menu-oro); font: 600 12px/16px var(--ae-font-ui); letter-spacing: .08em; }
 
 /* Tesori, barra superiore delle categorie del livello (solo dove il livello le ha): alta 36 px, icona 20 px, testo 12 px,
    nessun box né sfondo; la categoria attiva ha il testo dorato e un indicatore di 2 px sotto. Le colonne (metà o terzi)

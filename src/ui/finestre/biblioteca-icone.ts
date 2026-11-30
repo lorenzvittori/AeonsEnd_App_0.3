@@ -52,6 +52,15 @@ const SVG_MECCANICHE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 
 const SVG_STELLA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5 L15 8.5 L22 9.5 L17 14.5 L18.2 21.5 L12 18.2 L5.8 21.5 L7 14.5 L2 9.5 L9 8.5 Z"/></svg>`;
 // Filtro per sezione (le tre righe): nella sezione Preferiti, al posto della stella
 const SVG_SEZIONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6 H20 M7 12 H17 M10 18 H14"/></svg>`;
+// Carte generiche (scheda Nemesi, navigazione inferiore): una pila di carte, dalla specifica (provvisoria)
+const SVG_PILA_CARTE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="3" width="17" height="23" rx="2.5"/>
+  <path d="M5 8 V27 Q5 29 7 29 H22"/>
+</svg>`;
+// Filtro Tipologia (provvisorio): tre forme diverse, per Attack, Minion e Power
+const SVG_TIPOLOGIA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="7" cy="7" r="3.5"/><path d="M17 3.5 L20.5 10 H13.5 Z"/><rect x="4" y="14" width="7" height="7" rx="1"/></svg>`;
+// Filtro Tier (provvisorio): il numero romano del Tier
+const SVG_TIER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" fill="currentColor" font-family="inherit" font-size="11" font-weight="700">III</text></svg>`;
 // Freccia verso il basso dei box (10 px)
 const SVG_FRECCIA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 L6 8 L9.5 4.5"/></svg>`;
 
@@ -149,4 +158,16 @@ export function iconaSezione(): SVGSVGElement {
 
 export function iconaFreccia(): SVGSVGElement {
   return svgElemento(SVG_FRECCIA);
+}
+
+export function iconaCarteGeneriche(): SVGSVGElement {
+  return svgElemento(SVG_PILA_CARTE);
+}
+
+export function iconaTipologia(): SVGSVGElement {
+  return svgElemento(SVG_TIPOLOGIA);
+}
+
+export function iconaTier(): SVGSVGElement {
+  return svgElemento(SVG_TIER);
 }

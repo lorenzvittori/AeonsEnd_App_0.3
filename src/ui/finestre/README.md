@@ -19,7 +19,10 @@ Ogni finestra con stile ha il suo `.css` accanto.
   delle carte con la stella (Mercato e Tesori), filtrabile per sezione, set, meccaniche, costo e ricerca. Tesori: filtri di
   ricerca, espansione e preferite; barra superiore delle categorie del livello (Gemme e Incantesimi al Livello 1, Gemme,
   Reliquie e Incantesimi al 4, nessuna al 2 e al 3; logica in `regole/tesori.ts`); carte in griglia a due colonne in ordine
-  alfabetico; barra inferiore con i quattro livelli. Nemesi in arrivo. Legge `cards_supply.json`, `cards_treasure.json` e
+  alfabetico; barra inferiore con i quattro livelli. Nemesi: due schede in basso. Carte generiche (Basic e Upgraded Basic del mazzo nemesi,
+  Tier 1-3, Attack/Minion/Power; le carte vengono da `catalogo.allCards`, logica in `regole/biblioteca-nemesi.ts`): filtri ricerca,
+  espansioni (più scelte), tipologia (OR), Tier (una scelta, Tutti di base), preferite; caroselli per Tier, o una griglia con un Tier
+  solo; il selettore Basic / Upgraded Basic sta sotto la barra dei filtri. La scheda Nemesi resta vuota (da progettare). Legge `cards_supply.json`, `cards_treasure.json` e
   `mechanics.json` alla prima apertura; l'ordine è fisso. Preferenza (categoria del Mercato) in `localStorage`.
 - `scheda-carta.ts`: la scheda della carta in gioco toccata. `vita.ts`: la finestra della vita di Gravehold o della nemesi.
 - `statistiche.ts` + `.css`: Vittoria, Sconfitta (`showEndScreen`, `showDefeat`) e Statistiche. `test.ts` + `.css`: Modalità test e scenari.
