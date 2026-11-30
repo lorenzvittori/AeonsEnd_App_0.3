@@ -16,6 +16,13 @@ export const CATEGORIE_GENERICHE: readonly CategoriaGenerica[] = ['Basic', 'Upgr
 export type TipoNemesi = 'Attack' | 'Minion' | 'Power';
 export const TIPI_NEMESI: readonly TipoNemesi[] = ['Attack', 'Minion', 'Power'];
 
+// Il colore di ciascuna tipologia (il tag nel menu Tipologia; lo sfondo e il bordo sono percentuali dello stesso colore)
+export const COLORE_TIPO_NEMESI: Readonly<Record<TipoNemesi, string>> = {
+  Attack: '#BA9FBF',
+  Minion: '#96DBE2',
+  Power: '#F0D78D',
+};
+
 // I Tier delle carte generiche (0, 4 e le carte senza Tier non entrano)
 export const TIER_NEMESI: readonly number[] = [1, 2, 3];
 

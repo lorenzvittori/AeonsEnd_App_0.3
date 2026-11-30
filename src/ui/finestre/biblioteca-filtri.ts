@@ -19,6 +19,8 @@ export interface VoceFiltro {
   colore?: string | null;
   tipi?: readonly TipoSupply[];
   disabilitata?: boolean;
+  // Il valore è una tipologia Nemesi (Attack, Minion, Power): il tag ha la sua variante
+  tagTipo?: boolean;
 }
 
 export interface MenuFiltro {
@@ -116,6 +118,11 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
         : el('span', 'biblioteca-tag', v.testo);
       if (v.colore) nome.style.setProperty('--tag', v.colore);
       riga.append(casella, nome);
+      // Tipologia: tag colorato (sfondo e bordo più tenui del tag delle meccaniche), con più spazio dalla casella
+      if (v.tagTipo) {
+        riga.classList.add('biblioteca-fpanel-row--tipo');
+        nome.classList.add('biblioteca-tag--tipo');
+      }
       // Il tipo di carta accanto al nome (icona di Gemma, Reliquia o Incantesimo)
       if (v.tipi && v.tipi.length > 0) {
         const tipi = el('span', 'biblioteca-fpanel-types');

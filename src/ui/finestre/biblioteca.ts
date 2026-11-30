@@ -21,7 +21,8 @@ import { CATEGORIE_MERCATO, chiaveCarta, etichettaCosto, fasciaCosto, filtra, me
   meccanicheDiCategoria, raggruppaPerCosto, setPresenti } from '../../regole/biblioteca.ts';
 import { LIVELLI_TESORO, categorieTesoro, filtraTesori } from '../../regole/tesori.ts';
 import type { LivelloTesoro } from '../../regole/tesori.ts';
-import { CATEGORIE_GENERICHE, SEZIONE_NEMESI, TIER_NEMESI, TIPI_NEMESI, carteGeneriche, filtraNemesi, raggruppaPerTier } from '../../regole/biblioteca-nemesi.ts';
+import { CATEGORIE_GENERICHE, COLORE_TIPO_NEMESI, SEZIONE_NEMESI, TIER_NEMESI, TIPI_NEMESI, carteGeneriche, filtraNemesi,
+  raggruppaPerTier } from '../../regole/biblioteca-nemesi.ts';
 import type { CategoriaGenerica } from '../../regole/biblioteca-nemesi.ts';
 import { coloreMeccanica } from '../colori-meccaniche.ts';
 import { iconaCarteGeneriche, iconaCategoria, iconaLente, iconaMeccaniche, iconaScheda, iconaSet, iconaSezione, iconaStella,
@@ -253,7 +254,7 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
   const menuTipi = creaMenuFiltro({
     titolo: T.libraryTypes,
     icona: iconaTipologia(),
-    voci: () => TIPI_NEMESI.map((t): VoceFiltro => ({ valore: t, testo: t })),
+    voci: () => TIPI_NEMESI.map((t): VoceFiltro => ({ valore: t, testo: t, colore: COLORE_TIPO_NEMESI[t], tagTipo: true })),
     scelti: () => stato.tipi,
     applica: scelti => { stato.tipi = scelti; disegnaTutto(); }
   });
