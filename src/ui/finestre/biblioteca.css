@@ -26,9 +26,9 @@
 .collection-screen.biblioteca [hidden] { display: none !important; }
 
 /* Testata alta 44 px: "BIBLIOTECA · Mercato ⌄". La sezione è una tendina senza box, accanto al titolo; la X resta a destra */
-.biblioteca-head { flex: none; height: 44px; min-height: 44px; padding: 0 8px 0 16px; }
-.biblioteca-title { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; }
-.biblioteca-title .collection-title { white-space: nowrap; }
+.biblioteca-head { flex: none; height: 44px; min-height: 44px; gap: 6px; padding: 0 8px 0 12px; }
+.biblioteca-title { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.biblioteca-title .collection-title { white-space: nowrap; font-size: 19px; }
 .biblioteca-title-dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--ae-text-quiet); }
 .biblioteca-section-btn {
   flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 4px; margin: 0; white-space: nowrap;

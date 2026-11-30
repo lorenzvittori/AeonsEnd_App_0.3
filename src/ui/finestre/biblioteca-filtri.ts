@@ -56,10 +56,14 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
   box.setAttribute('aria-label', opzioni.titolo);
   box.setAttribute('aria-haspopup', 'dialog');
   box.setAttribute('aria-expanded', 'false');
-  const freccia = el('span', 'biblioteca-fbox-arrow');
-  freccia.setAttribute('aria-hidden', 'true');
-  freccia.appendChild(iconaFreccia());
-  box.append(opzioni.icona, freccia);
+  box.append(opzioni.icona);
+  // La freccia sta sui box della barra; il Box in testata ne fa a meno
+  if (!opzioni.testata) {
+    const freccia = el('span', 'biblioteca-fbox-arrow');
+    freccia.setAttribute('aria-hidden', 'true');
+    freccia.appendChild(iconaFreccia());
+    box.append(freccia);
+  }
 
   // Il pannello: titolo del filtro, le caselle, Azzera e Applica
   const pannello = el('div', 'biblioteca-fpanel');
