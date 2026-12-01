@@ -284,6 +284,13 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     icona: iconaBox,
     testata: true,
     albero: true,
+    // Il numero sull'icona segue la bozza mentre si sceglie; a menu chiuso senza Applica torna a quello del filtro
+    sulleScelte: scelti => {
+      const n = (scelti ?? stato.set).size;
+      menuBox.box.classList.toggle('is-active', n > 0);
+      contatoreBox.textContent = String(n);
+      contatoreBox.hidden = n === 0;
+    },
     // Sempre tutte le espansioni dei dati, in ogni sezione (il menu le raggruppa per wave)
     voci: () => espansioniBiblioteca().map(s => ({ valore: s.codice, testo: s.nome })),
     scelti: () => stato.set,

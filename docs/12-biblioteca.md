@@ -54,7 +54,8 @@ Passo per passo:
    indentate e unite da rami come in un file manager, le sue espansioni; in fondo "Select all / Deselect all", che agisce solo su quella wave.
    Le caselle sono **indipendenti** (scegliere la scatola non sceglie le espansioni, né il contrario); una wave con almeno una scelta è dorata.
    Come per gli altri filtri le scelte sono una bozza: valgono con "Applica" ("Azzera" le toglie tutte) e il numero sull'icona resta quello delle
-   singole scatole scelte, non quello delle wave.
+   singole scatole scelte, non quello delle wave; mentre il menu è aperto segue la bozza (si aggiorna a ogni casella) e, se si chiude senza
+   Applica, torna al numero del filtro applicato (il filtro delle carte cambia comunque solo con Applica).
 
 ## Le sezioni, una per una
 

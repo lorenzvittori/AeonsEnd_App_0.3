@@ -53,6 +53,8 @@ interface OpzioniMenu {
   testata?: boolean;
   // L'elenco è un albero per wave (il Box): le voci sono set con codice di products.json, vedi biblioteca-box.ts
   albero?: boolean;
+  // Chiamata a ogni cambio della bozza (con le scelte) e alla chiusura del menu (con null: si torna al filtro applicato)
+  sulleScelte?: (scelti: ReadonlySet<string> | null) => void;
 }
 
 // Il box di un filtro: sfondo scuro, bordo sottile, angoli 8 px; in evidenza (oro) quando il filtro è attivo
@@ -100,13 +102,15 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
     aperto = false;
     pannello.hidden = true;
     box.setAttribute('aria-expanded', 'false');
+    opzioni.sulleScelte?.(null);
   }
 
   function apri(voci: VoceFiltro[], scelti: ReadonlySet<string>): void {
     bozza = new Set(scelti);
     caselle.length = 0;
     if (opzioni.albero) {
-      albero = creaAlberoBox(voci.map(v => ({ valore: v.valore, testo: v.testo })), bozza, waveChiuse, contatoreBozza);
+      albero = creaAlberoBox(voci.map(v => ({ valore: v.valore, testo: v.testo })), bozza, waveChiuse, contatoreBozza,
+        () => opzioni.sulleScelte?.(bozza));
       elenco.replaceChildren(albero.nodo);
     } else elenco.replaceChildren(...voci.map(v => {
       const riga = el('label', 'biblioteca-fpanel-row');

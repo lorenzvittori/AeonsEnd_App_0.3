@@ -44,7 +44,8 @@ function creaRiga(codice: string, testo: string, classe: string, bozza: Set<stri
 
 // L'albero. `chiuse` conserva le wave chiuse dall'utente finché la Biblioteca resta aperta (all'inizio sono tutte aperte);
 // `contatore` è il "n selected" della testata del menu
-export function creaAlberoBox(voci: readonly VoceBox[], bozza: Set<string>, chiuse: Set<string>, contatore: HTMLElement): AlberoBox {
+export function creaAlberoBox(voci: readonly VoceBox[], bozza: Set<string>, chiuse: Set<string>, contatore: HTMLElement,
+  alCambio: () => void): AlberoBox {
   const gruppi = raggruppaPerWave(voci.map(v => ({ codice: v.valore, nome: v.testo })));
   const nodo = el('div', 'biblioteca-wave-tree');
   const aggiornatori: (() => void)[] = [];
@@ -52,6 +53,7 @@ export function creaAlberoBox(voci: readonly VoceBox[], bozza: Set<string>, chiu
   function aggiorna(): void {
     aggiornatori.forEach(f => f());
     contatore.textContent = T.libraryBoxSelected(bozza.size);
+    alCambio();
   }
 
   for (const g of gruppi) nodo.appendChild(creaGruppo(g));
