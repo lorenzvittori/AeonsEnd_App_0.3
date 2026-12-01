@@ -22,17 +22,31 @@ export const SAVE_VERSION = 2;
 export const opzioniSalvataggio = { noSave: false };
 
 // La partita in corso è già stata scritta nel browser (gameSaved): da lì si salva sempre, anche al turno 0. Lo rimette a
-// false "Nuova partita", a true la ripresa di una partita salvata
+// false "Nuova partita", a true la ripresa di una partita salvata e la fine di "Crea mazzo" (scriviInizioPartita)
 export const statoSalvataggio = { gameSaved: false };
 
-// La partita si salva solo dal primo turno nemesi (prima, anche durante "Crea mazzo", non si scrive niente e resta
-// l'eventuale partita salvata prima). Una partita già salvata (ripresa, o tornata al turno 0 con l'undo) si salva sempre.
+// Scrive la partita nel browser. Durante "Crea mazzo" (partita non ancora salvata, turno 0) non scrive niente e resta
+// l'eventuale partita salvata prima; la prima scrittura è quella di "Partita iniziata" (scriviInizioPartita). Una
+// partita già salvata (ripresa, o tornata al turno 0 con l'undo) si salva sempre.
 export function scriviPartita(partita: Readonly<StatoPartita>): void {
   // Modalità test: niente salvataggio, la partita salvata vera resta com'è
   if (partita.testRun) return;
   if (opzioniSalvataggio.noSave) return;
   if (partita.turn < 1 && !statoSalvataggio.gameSaved) return;
   statoSalvataggio.gameSaved = true;
+  scriviNelBrowser(partita);
+}
+
+// Fine di "Crea mazzo" ("Partita iniziata"): la partita nuova si segna come salvata e si scrive, al posto di quella
+// salvata prima. Non fa niente nella Modalità test e nella pagina scheletri/
+export function scriviInizioPartita(partita: Readonly<StatoPartita>): void {
+  if (partita.testRun) return;
+  if (opzioniSalvataggio.noSave) return;
+  statoSalvataggio.gameSaved = true;
+  scriviNelBrowser(partita);
+}
+
+function scriviNelBrowser(partita: Readonly<StatoPartita>): void {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(Salv.buildSave(SAVE_VERSION, preferenze.settings, Salv.snapshotGame(partita), partita.undoStack)));
   } catch (err) {

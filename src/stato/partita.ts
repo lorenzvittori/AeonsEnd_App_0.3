@@ -8,8 +8,8 @@
 // Il giro di ogni azione (act, la stessa di sempre):
 //   1. fotografia per l'undo (snapshot → undoStack, al massimo UNDO_LIMIT passi);
 //   2. modifica della partita (le regole);
-//   3. salvataggio nel browser (stato/salvataggio.ts, save: niente nella Modalità test, prima del primo turno nemesi o
-//      nella pagina scheletri/);
+//   3. salvataggio nel browser (stato/salvataggio.ts, save: niente nella Modalità test, durante "Crea mazzo" o nella
+//      pagina scheletri/; la prima scrittura è quella di "Partita iniziata", salvaInizioPartita);
 //   4. ridisegno: lo fa la schermata che ha chiamato l'azione, subito dopo, perché prima prepara le sue animazioni
 //      (carta che vola negli scarti, carta che si gira, blocco del pulsante) e poi ridisegna (render).
 // Un'azione = un passo di undo. Fanno eccezione, e lo dicono: la finestra del mazzo dei turni (applicaBozzaTurni scrive
@@ -30,7 +30,7 @@ import { GRAVEHOLD_LIFE } from '../regole/vite.ts';
 import { jsonCopy } from '../regole/json.ts';
 import { catalogo } from './catalogo.ts';
 import { preferenze, turnPairsSaved } from './preferenze.ts';
-import { scriviPartita } from './salvataggio.ts';
+import { scriviInizioPartita, scriviPartita } from './salvataggio.ts';
 import type { Carta, DatiRegole, RigaDeckSetup } from '../tipi/dati.ts';
 import type { BozzaCarta, BozzaTurni, CartaTurno, Giocatore, GruppoStatistiche, MazzoTurni, Partita, PianoMazzo,
   ProvaInCorso, SceltePerMazzo, Statistiche, StatisticheMago, TipoVita, TurnoStoria, VoceInGioco } from '../tipi/partita.ts';
@@ -113,10 +113,16 @@ export function togliPassoUndo(): FotografiaLetta | undefined {
   return stato.undoStack.pop();
 }
 
-// Salvataggio della partita nel browser (stato/salvataggio.ts: niente nella Modalità test, prima del primo turno nemesi
-// o nella pagina scheletri/)
+// Salvataggio della partita nel browser (stato/salvataggio.ts: niente nella Modalità test, durante "Crea mazzo" o nella
+// pagina scheletri/)
 export function save(): void {
   scriviPartita(stato);
+}
+
+// "Partita iniziata" (fine di "Crea mazzo"): la partita nuova si salva per la prima volta, al turno 0, e prende il posto
+// di quella salvata prima. Da qui ogni azione la salva (save)
+export function salvaInizioPartita(): void {
+  scriviInizioPartita(stato);
 }
 
 // Ogni azione che cambia la partita: prima si salva lo stato per l'undo, poi si fa l'azione, poi si salva la partita

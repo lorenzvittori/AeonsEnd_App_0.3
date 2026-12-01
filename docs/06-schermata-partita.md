@@ -233,9 +233,9 @@ Passo per passo (i nomi in `camelCase` del diagramma corrispondono ai valori `'m
 4. **`mazzoTurni`** è un foglio che scende sopra la partita; mentre è aperto, `schermataAttuale()` risponde `mazzo-turni`. Lo segna la
    schermata stessa con `impostaMazzoTurniAperto()`.
 5. **Esci dalla partita** (dal menu laterale, anche nella Preparazione) porta al menu iniziale; con la Modalità test in corso fa anche tornare le scelte di prima.
-   Dalla Preparazione (verificato giocando) il menu ha solo "Nuova partita", "Opzioni" e "Test": la partita appena iniziata non è salvata
-   (si salva dal primo turno nemesi), quindi non c'è "Riprendi partita" e la scelta del mazzo si perde; dietro il menu `ui.deckBuilding`
-   resta vero finché non parte una nuova partita.
+   Dalla Preparazione la partita nuova non è ancora salvata (si salva da "Partita iniziata"): resta l'eventuale partita salvata prima,
+   con il suo "Riprendi partita", e la scelta del mazzo si perde; se non c'era una partita salvata il menu ha solo "Nuova partita",
+   "Opzioni" e "Test". Dietro il menu `ui.deckBuilding` resta vero finché non parte una nuova partita.
 
 ## Il menu laterale
 

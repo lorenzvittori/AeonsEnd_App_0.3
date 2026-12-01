@@ -5,7 +5,7 @@
 // ui/componenti (animazioni, banner, componenti, testata). Usato da: crea-mazzo.ts, navigazione (creazione del cursore,
 // disegnaCursore).
 import { shuffle } from '../../dati/dati.ts';
-import { partita } from '../../stato/partita.ts';
+import { partita, salvaInizioPartita } from '../../stato/partita.ts';
 import { buzz, lockFor, tween } from '../componenti/animazioni.ts';
 import { showBanner } from '../componenti/banner.ts';
 import { dockDeck, renderDockPiles } from '../componenti/testata.ts';
@@ -148,7 +148,8 @@ export function finishDeckBuild(): void {
   if (deckFlight) deckFlight.order.forEach(c => { if (c.ghost) c.ghost.remove(); });
   deckFlight = null;
   ui.deckBuilding = false;
-  // Partita iniziata: il tempo di gioco comincia adesso
+  // Partita iniziata: si salva (al posto della partita salvata prima) e il tempo di gioco comincia adesso
+  salvaInizioPartita();
   aggiornaTempoPartita();
   ui.deckShown = null;
   if (deckSlider) { deckSlider.lock(false); deckSlider.setProgress(0, true); }

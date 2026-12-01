@@ -94,7 +94,7 @@ Passo per passo:
    `pescaCartaTurno()` (un altro passo di undo) fa `drawTurnCard()` (in `regole/mazzo-turni.ts`: toglie la carta in cima) e il dorso si
    gira. **Se esce la nemesi** si chiama `nemesisTurn()`: `turn` sale di uno e `resolving` diventa vero.
 7. **Il salvataggio.** `act()` chiama `save()`, cioè `scriviPartita()`: scrive nel `localStorage` la partita e la cronologia
-   dell'Undo (ma non prima del primo turno nemesi, vedi il [file 05](05-stato-e-salvataggio.md)).
+   dell'Undo (da "Partita iniziata" in poi, vedi il [file 05](05-stato-e-salvataggio.md)).
 8. **Il ridisegno.** Dopo "Fine turno" `onPulsanteTurnoGiocatori()` chiede `richiediRidisegno()` (`variantePartita()` e `data-fondo` portano
    lo sfondo al centro; se era l'ultimo turno del giro parte `playTurnShuffle()`) e apre la finestra. Se dal dorso esce un giocatore la
    finestra chiede `richiediRidisegno()` e lo sfondo va a sinistra; se esce la nemesi sistema subito sfondo e barra dei turni, e alla chiusura
@@ -158,7 +158,7 @@ Passo per passo:
    va negli scarti e finisce nelle statistiche (effetto `discard`). Se non resta niente da risolvere né da pescare, il turno nemesi finisce.
 5. **Fine del turno nemesi?** Se `resolving` è tornato falso, la stessa azione chiama `afterNemesisTurn()` (`closeTurn()`: il turno dopo è
    in attesa; la carta si pesca poi dalla finestra "Pesca nuovo turno", che `mostraDopoAzione()` apre a fine animazione, come nel caso a). Il tutto sta dentro lo stesso `act()`: **un tocco, un solo passo di Undo**.
-6. **Il salvataggio.** `save()` scrive nel browser, qui sempre (siamo già dopo il primo turno nemesi).
+6. **Il salvataggio.** `save()` scrive nel browser, qui sempre (la partita è già iniziata).
 7. **Le animazioni e il ridisegno.** Tornati in `onResolveClick()`: se la carta è stata scartata vola verso la pila degli scarti in alto
    (`flyToDiscard`), `showActive()` aggiorna la carta mostrata (`ui.viewedUid`) e `lockFor(ms)` blocca i tocchi (`ui.isTransitioning`)
    per la durata dell'animazione; a fine tempo `lockFor` sblocca e ridisegna di nuovo. Intanto `richiediRidisegno()` fa subito

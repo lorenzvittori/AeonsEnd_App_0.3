@@ -12,7 +12,7 @@ Livello 1: importa da `tipi/` e `regole/`, mai da `ui/`.
 - `partita.ts`: `partita` (sola lettura): `queue`, `deck`, `discard`, `turn`, `resolving`, `currentIndex`, `newIndex`,
   `maxTierDrawn`, `graveLife`, `nemesisLife`, `stats`, `turnOrder`, `nextUid`, `undoStack`, `testRun`. **Solo le sue funzioni
   la cambiano.** Contiene le azioni, l'undo e il collegamento con le regole.
-- `salvataggio.ts`: la partita nel browser (`scriviPartita`, lettura); `statoSalvataggio.gameSaved` dice se è già scritta.
+- `salvataggio.ts`: la partita nel browser (`scriviPartita`, `scriviInizioPartita`, lettura); `statoSalvataggio.gameSaved` dice se è già scritta.
 
 ## Il giro di un'azione
 `act`: fotografia per l'undo → modifica (le regole) → salvataggio → ridisegno (lo fa la schermata che ha chiamato l'azione,
@@ -36,8 +36,8 @@ alla nemesi (`nemesisDamage`) e dati a Gravehold (`graveHeal`). Il passo Pesca s
 ## Salvataggio e browser
 - Chiavi `localStorage` (diverse da quelle della v1, il dominio github.io è condiviso): `aeonsend-app-0.2-save`, `-collection`,
   `-background`, `-card-back`, `-deck-options`, `-gravehold-bg` (`city` | `tower`), `-turn-pairs`, `-language`, `-regolazioni`.
-- La partita si salva da sola, con la cronologia dell'undo, **solo dal primo turno nemesi** (`save()` non scrive con `turn < 1`,
-  salvo che sia già stata salvata); in "Crea mazzo" non si salva niente. Il formato ha `version` (`SAVE_VERSION`): un salvataggio
+- La partita si salva da sola, con la cronologia dell'undo, **da "Partita iniziata"** (fine di "Crea mazzo": `salvaInizioPartita()`
+  la scrive al turno 0 e segna `gameSaved`); in "Crea mazzo" `save()` non scrive niente e resta la partita salvata prima. Il formato ha `version` (`SAVE_VERSION`): un salvataggio
   di un'altra versione si cancella senza errori. Con un test in corso (`testRun`) `save()` non scrive niente.
 - Un campo nuovo della partita: va in snapshot, ripristino, salvataggio e undo (vedi `tipi/salvataggio.ts`).
 

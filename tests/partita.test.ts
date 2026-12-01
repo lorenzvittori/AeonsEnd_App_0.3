@@ -5,7 +5,7 @@ import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vite
 import { caricaCatalogo } from '../src/stato/catalogo.ts';
 import { preferenze } from '../src/stato/preferenze.ts';
 import * as P from '../src/stato/partita.ts';
-import { SAVE_KEY, readSave } from '../src/stato/salvataggio.ts';
+import { SAVE_KEY, opzioniSalvataggio, readSave, statoSalvataggio } from '../src/stato/salvataggio.ts';
 import { isDrawStep } from '../src/regole/turno-nemesi.ts';
 import { cards, deckSetup, nemeses, products, seeded, must } from './aiuto.ts';
 import type { Impostazioni } from '../src/tipi/partita.ts';
@@ -191,6 +191,62 @@ describe('stato/partita.ts: la partita in corso', () => {
     expect(ripristino.view.viewed).toBe('draw');
     expect(isDrawStep(partita)).toBe(true);
     expect(JSON.stringify(P.snapshot())).toBe(snap);
+  });
+
+  it('Preparazione: nessun salvataggio finché non compare "Partita iniziata"; resta la partita di prima', () => {
+    fissa(5);
+    preferenze.settings = scelte('Maggoth', 2);
+    statoSalvataggio.gameSaved = false;
+    localStorage.setItem(SAVE_KEY, 'vecchia');
+    P.nuovaPartita();
+    P.save();
+    P.scartaCimaDelMazzo();
+    expect(localStorage.getItem(SAVE_KEY)).toBe('vecchia');
+    expect(statoSalvataggio.gameSaved).toBe(false);
+  });
+
+  it('"Partita iniziata": si salva al turno 0, prende il posto della vecchia e si riprende com\'era', () => {
+    fissa(5);
+    preferenze.settings = scelte('Maggoth', 2);
+    statoSalvataggio.gameSaved = false;
+    localStorage.setItem(SAVE_KEY, 'vecchia');
+    P.nuovaPartita();
+    P.salvaInizioPartita();
+    expect(statoSalvataggio.gameSaved).toBe(true);
+    expect(partita.turn).toBe(0);
+    const snap = JSON.stringify(P.snapshot());
+    const saved = must(readSave(), 'salvataggio');
+    expect(saved.undo).toEqual([]);
+    // Un'altra partita, poi si riprende quella salvata
+    gioca('Rageborne', 4, 7, 20);
+    localStorage.setItem(SAVE_KEY, JSON.stringify(saved));
+    const letto = must(readSave(), 'salvataggio');
+    preferenze.settings = letto.settings;
+    P.applicaRipristino(P.preparaRipristino(letto.state).game);
+    P.impostaUndo(letto.undo || []);
+    expect(JSON.stringify(P.snapshot())).toBe(snap);
+    expect(partita.turn).toBe(0);
+    expect(P.awaitingTurnCard()).toBe(true);
+    expect(partita.undoStack).toEqual([]);
+    // La prima carta turno dopo la ripresa è un passo di undo che torna a questo stato
+    P.pescaCartaTurno();
+    expect(partita.undoStack.length).toBe(1);
+  });
+
+  it('"Partita iniziata" nella Modalità test o con noSave: non scrive niente', () => {
+    fissa(5);
+    preferenze.settings = scelte('Maggoth', 2);
+    statoSalvataggio.gameSaved = false;
+    localStorage.removeItem(SAVE_KEY);
+    P.nuovaPartita();
+    opzioniSalvataggio.noSave = true;
+    try { P.salvaInizioPartita(); } finally { opzioniSalvataggio.noSave = false; }
+    expect(localStorage.getItem(SAVE_KEY)).toBe(null);
+    expect(statoSalvataggio.gameSaved).toBe(false);
+    P.iniziaProva({ id: 'x', name: 'prova', pairs: null, turnCards: null });
+    P.salvaInizioPartita();
+    expect(localStorage.getItem(SAVE_KEY)).toBe(null);
+    P.esciDalTest();
   });
 
   it('Modalità test: all\'uscita tornano le scelte di prima e la partita riparte da zero', () => {

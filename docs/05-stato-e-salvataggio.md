@@ -254,7 +254,7 @@ mostra l'intero giro: scrittura a sinistra, ripresa a destra.
 flowchart TD
     A["act() chiama save()<br/>stato/partita.ts"] --> B["scriviPartita()<br/>stato/salvataggio.ts"]
     B --> C{"Si può salvare?"}
-    C -->|"Modalità test, noSave,<br/>o turno 0 mai salvata: no"| D["non scrive niente"]
+    C -->|"Modalità test, noSave,<br/>o Preparazione (turno 0 non ancora salvato): no"| D["non scrive niente"]
     C -->|"sì"| E["buildSave: version, settings,<br/>snapshot, undo"]
     E --> F["localStorage<br/>aeonsend-app-0.2-save"]
     G["Menu: Riprendi partita<br/>resumeGame in ui/navigazione.ts"] --> H["readSave()<br/>checkSave controlla la versione"]
@@ -268,9 +268,10 @@ flowchart TD
 Passo per passo:
 
 1. **Quando salva.** `scriviPartita()` non scrive nei tre casi in cui sarebbe sbagliato: durante la **Modalità test** (`testRun`), con
-   `noSave` vero (la pagina di misura `scheletri/`), e **prima del primo turno nemesi** a meno che la partita sia già stata salvata
-   (`gameSaved`). In particolare nella Preparazione e nel primo turno dei giocatori non si scrive niente: resta l'eventuale partita di prima.
-   Se il browser rifiuta (memoria piena, navigazione privata) l'app avvisa solo in console e continua.
+   `noSave` vero (la pagina di misura `scheletri/`), e **durante la Preparazione** ("Crea mazzo"), finché la partita non è stata salvata
+   (`gameSaved`): resta l'eventuale partita di prima. La prima scrittura è a "Partita iniziata": `finishDeckBuild()` chiama
+   `salvaInizioPartita()` (`stato/partita.ts`), che segna `gameSaved` e scrive la partita nuova, al turno 0, al posto di quella di prima
+   (non nella Modalità test né con `noSave`). Da lì ogni azione salva. Se il browser rifiuta (memoria piena, navigazione privata) l'app avvisa solo in console e continua.
 2. **Cosa scrive.** `buildSave()` mette insieme `{ version, settings, state, undo }`: `state` è `snapshot()`, `undo` è tutto `undoStack`.
 3. **Riprendi.** Dal menu `resumeGame()` legge il salvataggio con `readSave()`. `checkSave()` guarda la versione: se è diversa da
    `SAVE_VERSION` (oggi 2) il salvataggio viene **cancellato** senza errori. Se la nemesi della partita non è più nella collezione, una
