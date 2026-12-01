@@ -222,6 +222,9 @@ Per tornare a un tag si ripubblica quello stato con un nuovo commit, senza riscr
 - Unione di `ts` in `main`: `main-v273` (branch e tag: la v273 senza build, com'era `main`), `ts-prima-unione` (`ts` un attimo prima).
 - Branch `ts`: `ts-prima-fase-B`, `ts-prima-fase-C`, `ts-prima-fase-D`, `ts-prima-porting-273`, `ts-prima-fase-E`, `ts-prima-fase-E2`,
   `ts-prima-fase-G`, `ts-prima-fase-H`, `ts-prima-confronto`, `ts-prima-inglese`, `ts-prima-fase-F`.
+- Cartelle delle scatole `[CodeBox]_[BoxName]` (Nemesis, Supply, Treasure): `ts-prima-nomi-cartelle` (prima del cambio, `sviluppo` com'era) e
+  `ts-prima-nomi-cartelle-prove` (lo stesso stato più il solo commit degli scenari di prova con Morbid Gyre della scatola 4: serve come punto di
+  partenza di `npm run confronta`, perché senza quel commit quattro scenari non partono; non è un punto dove tornare).
 - Prima del passaggio a Vite: `v268-prima-ts`, `v268-prima-mazzo-turni-fix`, `v266-prima-riga-equispaziata`, `v253-prima-vite`,
   `v228-old-turn`, `v226-prima-refactoring-1`, `v221-prima-storia-turni`, `v219-prima-memoria-coppie`, `v214-prima-modalita-test`,
   `v212-prima-opzioni-mazzo`, `v211-prima-ritocchi-turni`, `v210-prima-finestra-turni`, `v209-prima-del-ponte-db`.
