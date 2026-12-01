@@ -20,7 +20,7 @@ Caricamento dei dati e uso della rete. Livello 1: importa da `tipi/`, `regole/` 
 - `cards_nemesis.json`: `id` (testo del DataBase, es. `"NA-1b-02"`: solo identificatore, mai nei nomi dei file), `name`, `boxCode`
   (prodotto: `"1"`, `"4"`, `"4.2"`), `category`, `nemesis` (solo Specific), `tier` (0…8, `"9+"`, null), `inNemesisDeck` (solo
   queste entrano nel mazzo), `type` (Attack | Power | Minion), `subType`, `hp`, `hpVariable`, `shield`, `powerTokens`,
-  `quantity`, `removalCost` (Æ per scartare il potere), `removable`, `image` (`Data/Nemesis/<Box>_<Prodotto>/.../Tier_N/<Nome>.webp`).
+  `quantity`, `removalCost` (Æ per scartare il potere), `removable`, `image` (`Data/Nemesis/<CodeBox>_<BoxName>/.../Tier_N/<Nome>.webp`, es. `Data/Nemesis/1_Aeons_End_Core_Box/...`).
   `effect` (testo intero, usato dalla ricerca della biblioteca), `toDiscardSpend` (X di "TO DISCARD: Spend X Æ", null se assente).
 - `cards_supply.json` e `cards_treasure.json` (per la biblioteca: **non si leggono all'avvio**, li controlla `controllo.ts` nei
   test): `id` (copiato dal DataBase così com'è, es. `"[AE055, AE061]"`), `name`, `boxCode`, `box` (scatola grande, colonna Box,
@@ -28,8 +28,9 @@ Caricamento dei dati e uso della rete. Livello 1: importa da `tipi/`, `regole/` 
   (supply: Gem | Relic | Spell; tesori: Treasured Gem | Treasured Spell | Treasured Relic | Treasure Level 1-3), `level` (solo tesori:
   1 per i Treasured, N per "Treasure Level N"), `cost` (numero in Æ; nei tesori può essere null), `mechanics` (elenco di testi: la
   colonna Mechanics divisa su `;`, es. `["Pulse Token", "Recall"]`; `[]` se nessuna), `effect` (testo, a capo con `\n`), `image`
-  (`Data/Supply/<codice>/<Gem | Relic | Spell>/<Nome>.webp`, tesori: `Data/Treasure/<codice>/Level_N/<Nome>.webp`), `thumb` (stesso
-  percorso sotto `thumbs/`). Entrano solo le carte con l'immagine.
+  (`Data/Supply/<CodeBox>_<BoxName>/<Gem | Relic | Spell>/<Nome>.webp`, tesori: `Data/Treasure/<CodeBox>_<BoxName>/Level_N/<Nome>.webp`,
+  es. `Data/Supply/1.1_The_Depths/Gem/...`), `thumb` (stesso percorso sotto `thumbs/`). Entrano solo le carte con l'immagine.
+  `controllo.ts` verifica che la cartella della scatola cominci con `boxCode_`.
 - Tutti e tre i file delle carte hanno `box`, `miniExpansion`, `boxCode` coerenti con `products.json` (la mini espansione, o la
   scatola grande, dà il nome del prodotto di `boxCode`); le incoerenze del DataBase vanno nelle segnalazioni dello script.
   Le nemesi non hanno la colonna Mechanics: `mechanics` è sempre `[]` in `cards_nemesis.json`.

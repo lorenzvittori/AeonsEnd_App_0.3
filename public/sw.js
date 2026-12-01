@@ -5,7 +5,7 @@
 // - Immagini e font: prima la copia salvata (non cambiano), altrimenti la rete, e si salvano.
 // Le immagini delle carte del mazzo si scaricano all'inizio della partita (src/dati/rete.ts, prefetchDeckImages).
 const CODE_CACHE = 'ae-code-v3'; // v3: cards.json è diventato cards_nemesis.json (il telefono prende il file nuovo); la v2 si cancella
-const MEDIA_CACHE = 'ae-media-v2'; // v256: carte turno rimesse com'erano prima di "nre cards" (stesso nome di file)
+const MEDIA_CACHE = 'ae-media-v3'; // v3: le cartelle di Supply e Treasure sono diventate "<codice>_<Scatola>" (le copie coi percorsi vecchi non servono piu': la v2 si cancella). v2 (v256): carte turno rimesse com'erano prima di "nre cards"
 const SHELL = ['./', 'index.html', 'manifest.webmanifest'];
 
 // File di app/ citati da un index.html (codice e CSS con l'hash)

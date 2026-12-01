@@ -5,14 +5,19 @@ Legge (SOLO LETTURA; gli Excel vengono prima copiati in una cartella temporanea 
     <DataBase>/Data/NEMESIS_CARDS.xlsx      una riga per carta nemesi
     <DataBase>/Data/SUPPLY_CARDS.xlsx       una riga per carta supply (Gem, Relic, Spell)
     <DataBase>/Data/TREASURE_CARDS.xlsx     una riga per carta tesoro (Treasured..., Treasure Level N)
-    <DataBase>/Data/DataBase_*.xlsx         foglio MAIN: Path_FRONT dell'immagine (PNG), ritrovato per UID (supply e tesori)
-    <DataBase>/pipeline.py                  BOXES_NAMES: codice scatola -> nome del prodotto
+    <DataBase>/Data/DB_<CodeBox>_<BoxName>.xlsx   foglio MAIN: Path_FRONT dell'immagine (PNG), ritrovato per UID; i
+                                            percorsi sono relativi a <DataBase>/Data e si usano cosi' come sono
+                                            (cartelle "<CodeBox> - <BoxName>"), senza cercare altre cartelle
+    <DataBase>/pipeline.py                  BOXES_NAMES: codice scatola -> [nome wiki, URL] (due colonne)
+    <DataBase>/aeon_db/naming.py            la regola dei nomi delle scatole (codice_scatola, nome_scatola): si legge da
+                                            li', non e' copiata nello script
 
-Scrive nel repository dell'app:
+Scrive nel repository dell'app (cartella di ogni scatola: "<CodeBox>_<BoxName>", es. 1_Aeons_End_Core_Box, 1.1_The_Depths):
     cards_nemesis.json, cards_supply.json, cards_treasure.json, products.json, mechanics.json (solo supply)
-    Data/Nemesis/<BoxCode>_<Prodotto>/<_Basics | _Upgraded | Nemesi>/Tier_<N>/<Nome>.webp   (WebP 90, max 1640 px)
+    Data/Nemesis/<CodeBox>_<BoxName>/<_Basics | _Upgraded | Nemesi>/Tier_<N>/<Nome>.webp   (WebP 90, max 1640 px)
     thumbs/Nemesis/...  (stesso albero, miniature ~264 x 369)
-    Data/Supply/<codice>/<Gem | Relic | Spell>/<Nome>.webp e Data/Treasure/<codice>/<Level_N>/<Nome>.webp, con le
+    Data/Supply/<CodeBox>_<BoxName>/<Gem | Relic | Spell>/<Nome>.webp e
+        Data/Treasure/<CodeBox>_<BoxName>/<Level_N>/<Nome>.webp, con le
         miniature in thumbs/Supply e thumbs/Treasure (stessi formati e qualita' delle nemesi)
     Assets/nemesis/<slug>.webp, -back.webp, -portrait.webp, nemesis-art.json   (illustrazioni delle nemesi, dalla
         plancia "mat" nel MAIN; si fanno solo per le nemesi che non hanno ancora la voce, --force-art le rifa tutte)
@@ -35,6 +40,7 @@ Uso (dalla cartella del repository, servono openpyxl e Pillow):
 import argparse
 import ast
 import glob
+import importlib.util
 import json
 import re
 import shutil
@@ -158,6 +164,29 @@ def read_sheet(path, sheet=None):
     wb.close()
     head = list(rows[0])
     return [dict(zip(head, r)) for r in rows[1:] if any(c is not None for c in r)]
+
+
+_naming = None
+
+
+def carica_naming(db: Path):
+    """Carica <DataBase>/aeon_db/naming.py (la regola dei nomi delle scatole: una sola fonte, non si copia). Si legge il
+    file da solo, senza importare il pacchetto aeon_db."""
+    global _naming
+    spec = importlib.util.spec_from_file_location('aeon_db_naming', db / 'aeon_db' / 'naming.py')
+    _naming = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(_naming)
+
+
+def codice_scatola(chiave):
+    """Chiave di BOXES_NAMES -> CodeBox ('wave1.1' -> '1.1'), con naming.codice_scatola."""
+    return _naming.codice_scatola(chiave)
+
+
+def cartella_app(codice, nome_wiki):
+    """Cartella della scatola in Data/ e thumbs/ (Nemesis, Supply, Treasure): '<CodeBox>_<BoxName>', es.
+    '1_Aeons_End_Core_Box'. BoxName e' naming.nome_scatola (nel DataBase la cartella e' '<CodeBox> - <BoxName>')."""
+    return f'{codice}_{_naming.nome_scatola(nome_wiki)}'
 
 
 def read_boxes_names(pipeline_py: Path) -> dict:
@@ -339,22 +368,13 @@ def write_thumb(src_webp: Path, dst: Path):
 # Una riga per carta: Box = scatola principale, MiniExpansion = espansione. La scatola dell'app e' la mini espansione
 # se c'e', altrimenti Box (come per le nemesi). L'immagine e' il Path_FRONT del MAIN, trovato per UID.
 def find_front(data: Path, path_front):
-    """File dell'immagine dal Path_FRONT del MAIN, o None. Le cartelle del DataBase hanno un prefisso di numero
-    ("1 - Aeons_End_(Core_Box)", "1.2 The_Nameless") che nel MAIN non c'e': si cerca la cartella senza prefisso."""
+    """File dell'immagine dal Path_FRONT del MAIN (percorso relativo a <DataBase>/Data, cartelle "[CodeBox] - [BoxName]"
+    gia' nel percorso), o None se il file non c'e'."""
     text = text_or_none(path_front)
     if text is None:
         return None
-    cur = data
-    for part in text.replace('\\', '/').split('/'):
-        if (cur / part).exists():
-            cur = cur / part
-            continue
-        found = [d for d in cur.iterdir() if d.is_dir() and re.sub(r'^\d+(\.\d+)?\s*-?\s*', '', d.name) == part] \
-            if cur.is_dir() else []
-        if len(found) != 1:
-            return None
-        cur = found[0]
-    return cur if cur.is_file() else None
+    f = data.joinpath(*text.replace('\\', '/').split('/'))
+    return f if f.is_file() else None
 
 
 def box_code_of(name, products):
@@ -477,11 +497,11 @@ def importa_extra(data: Path, main_rows, products, args, issues, kinds):
         # ordine stabile: scatola, tipo o livello, nome
         cards.sort(key=lambda c: (code_key(c['boxCode']), c['_rank'], natural_key(c['name']), natural_key(c['id'])))
 
-        # percorsi e immagini: Data/<Supply|Treasure>/<codice>/<gruppo>/<Nome>.webp, miniatura nello stesso albero
+        # percorsi e immagini: Data/<Supply|Treasure>/<CodeBox>_<BoxName>/<gruppo>/<Nome>.webp, miniatura nello stesso albero
         used = {}
         stats = defaultdict(int)
         for c in cards:
-            rel = Path(c['boxCode']) / slugify(c['_group']) / f'{slugify(c["name"])}.webp'
+            rel = Path(cartella_app(c['boxCode'], products[c['boxCode']])) / slugify(c['_group']) / f'{slugify(c["name"])}.webp'
             if rel in used:  # stesso nome nella stessa cartella: aggiungo l'ID
                 alt = rel.with_name(f'{slugify(c["name"])}_{slugify(c["id"])}.webp')
                 issues.append(f'{c["id"]} {c["name"]}: nome gia\' usato da {used[rel]} nella stessa cartella, file chiamato {alt.name}')
@@ -562,14 +582,15 @@ def main():
     # copia degli Excel in una cartella temporanea: si legge la copia
     with tempfile.TemporaryDirectory(prefix='import-db-') as tmp:
         tmp = Path(tmp)
-        for f in [data / 'NEMESIS_CARDS.xlsx', *map(Path, glob.glob(str(data / 'DataBase_*.xlsx')))]:
+        for f in [data / 'NEMESIS_CARDS.xlsx', *map(Path, glob.glob(str(data / 'DB_*.xlsx')))]:
             shutil.copy2(f, tmp / f.name)
         rows = read_sheet(tmp / 'NEMESIS_CARDS.xlsx')
         main_rows = []
-        for f in sorted(tmp.glob('DataBase_*.xlsx')):
+        for f in sorted(tmp.glob('DB_*.xlsx')):
             main_rows += read_sheet(f, 'MAIN')
+    carica_naming(db)
     boxes = read_boxes_names(db / 'pipeline.py')
-    products = {k.replace('wave', '', 1): v[0] for k, v in boxes.items()}
+    products = {codice_scatola(k): v[0] for k, v in boxes.items()}  # v = [nome wiki, URL]
 
     # ---- solo supply o solo tesori: il resto (nemesi, prodotti, illustrazioni) non si tocca
     if args.solo_supply or args.solo_tesori:
@@ -651,7 +672,7 @@ def main():
             issues.append(f'{c["id"]} {c["name"]}: BoxCode "{code}" non e\' in BOXES_NAMES')
             product = c['_box']
         group = {'Basic': '_Basics', 'Upgraded': '_Upgraded'}.get(c['category']) or slugify(c['nemesis'])
-        folder = Path(f'{code}_{slugify(product)}') / group / tier_folder(c['tier'])
+        folder = Path(cartella_app(code, product)) / group / tier_folder(c['tier'])
         stem = slugify(c['name'])
         rel = folder / f'{stem}.webp'
         if rel in used_paths:  # nome uguale nella stessa cartella: aggiungo l'ID

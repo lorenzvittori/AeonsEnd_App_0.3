@@ -26,8 +26,10 @@ come `npm run check` sono "scorciatoie" definite nel file `package.json`, alla v
 | `python tools/import-db.py` | rigenera `cards_nemesis.json`, `cards_supply.json`, `cards_treasure.json`, `products.json` e le immagini dal DataBase | solo quando cambia il DataBase |
 | `python tools/import-db.py --solo-supply` (o `--solo-tesori`) | rifà solo `cards_supply.json` (o `cards_treasure.json`) e le sue immagini | quando cambiano solo le supply (o i tesori) |
 
-Le cartelle del DataBase possono avere un prefisso di numero (come `1 - Aeons_End_(Core_Box)` o `1.2 The_Nameless`) che nel
-foglio MAIN non c'è: lo script lo ignora per tutte le immagini (nemesi, retro, illustrazioni, supply e tesori).
+Nel DataBase gli Excel delle scatole si chiamano `DB_<CodeBox>_<BoxName>.xlsx` (come `DB_1.1_The_Depths.xlsx`) e le cartelle delle
+immagini `<CodeBox> - <BoxName>` (come `1 - Aeons_End_Core_Box`): i percorsi del foglio MAIN le contengono già e lo script li usa
+così come sono. Nell'app ogni scatola ha la stessa cartella `<CodeBox>_<BoxName>` (come `1.1_The_Depths`) in Nemesis, Supply e
+Treasure, sia in `Data/` sia in `thumbs/`. Il `BoxName` lo calcola la regola del file naming.py del DataBase (cartella aeon_db), che lo script legge da lì.
 
 ## `npm run check`: cosa controlla
 

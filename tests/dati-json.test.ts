@@ -202,4 +202,15 @@ describe('carte della biblioteca (supply e tesori)', () => {
     expect(treasure.problems.join('\n')).toContain('carta X-3: image deve essere in Data/Treasure/');
     expect(() => checkSupplyCards({})).toThrow(/cards_supply\.json/);
   });
+
+  it('immagine e miniatura stanno nella cartella "<boxCode>_<BoxName>" della scatola', () => {
+    const [s] = checkSupplyCards(file('cards_supply.json')).value;
+    expect(s.image.startsWith(`Data/Supply/${s.boxCode}_`)).toBe(true);
+    // cartella del solo codice (formato vecchio) o di un'altra scatola: carta scartata
+    const vecchio = checkSupplyCards([{ ...s, image: `Data/Supply/${s.boxCode}/Gem/x.webp` }]);
+    expect(vecchio.value).toEqual([]);
+    expect(vecchio.problems.join('\n')).toContain(`image deve stare nella cartella "${s.boxCode}_<scatola>"`);
+    const altra = checkSupplyCards([{ ...s, boxCode: '99' }]);
+    expect(altra.problems.join('\n')).toContain('thumb deve stare nella cartella "99_<scatola>"');
+  });
 });

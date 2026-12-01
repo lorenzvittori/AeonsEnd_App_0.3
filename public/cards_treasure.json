@@ -10,8 +10,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nAny ally may draw a card and then discard a card in hand.",
-        "image":  "Data/Treasure/4/Level_1/Adelheims_Amethyst_Shard.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Adelheims_Amethyst_Shard.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Adelheims_Amethyst_Shard.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Adelheims_Amethyst_Shard.webp"
     },
     {
         "id":  "NA-1d-02",
@@ -24,8 +24,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Cast: Deal 1 damage. Gain 1 Æ.",
-        "image":  "Data/Treasure/4/Level_1/Bramas_Buried_Light.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Bramas_Buried_Light.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Bramas_Buried_Light.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Bramas_Buried_Light.webp"
     },
     {
         "id":  "NA-1d-03",
@@ -38,8 +38,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Cast: Deal 1 damage.\nOR\nCast: Focus any player's breach.",
-        "image":  "Data/Treasure/4/Level_1/Garus_Torch.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Garus_Torch.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Garus_Torch.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Garus_Torch.webp"
     },
     {
         "id":  "NA-END-058",
@@ -52,8 +52,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nYou may place the top card of any ally's discard pile into your hand.",
-        "image":  "Data/Treasure/4/Level_1/Gexs_Shattered_Geode.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Gexs_Shattered_Geode.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Gexs_Shattered_Geode.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Gexs_Shattered_Geode.webp"
     },
     {
         "id":  "NA-END-059",
@@ -66,8 +66,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nGain an additional 1 Æ that can only be used to gain a gem.",
-        "image":  "Data/Treasure/4/Level_1/Jians_Moonstone_Shard.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Jians_Moonstone_Shard.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Jians_Moonstone_Shard.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Jians_Moonstone_Shard.webp"
     },
     {
         "id":  "NA-1d-04",
@@ -80,8 +80,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nOR\nAny player gains 1 life.",
-        "image":  "Data/Treasure/4/Level_1/Kadirs_Emerald_Shard.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Kadirs_Emerald_Shard.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Kadirs_Emerald_Shard.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Kadirs_Emerald_Shard.webp"
     },
     {
         "id":  "NA-END-060",
@@ -94,8 +94,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nReveal the top card of the turn order deck. You may place that card on the bottom or the top of the turn order deck. If you revealed a player turn order card, gain an additional 1 Æ.",
-        "image":  "Data/Treasure/4/Level_1/Lashs_Quartz_Shard.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Lashs_Quartz_Shard.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Lashs_Quartz_Shard.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Lashs_Quartz_Shard.webp"
     },
     {
         "id":  "NA-1d-05",
@@ -108,8 +108,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nOR\nCast any player's prepped spell.",
-        "image":  "Data/Treasure/4/Level_1/Mists_Garnet_Shard.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Mists_Garnet_Shard.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Mists_Garnet_Shard.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Mists_Garnet_Shard.webp"
     },
     {
         "id":  "NA-END-061",
@@ -122,8 +122,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Cast: Reveal the top card of the turn order deck, and then place it back on top of the deck. If you revealed a player turn order card, deal 3 damage. Otherwise, deal 1 damage.",
-        "image":  "Data/Treasure/4/Level_1/Xaxoss_Flare.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Xaxoss_Flare.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Xaxoss_Flare.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Xaxoss_Flare.webp"
     },
     {
         "id":  "NA-1d-06",
@@ -136,8 +136,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Cast: Deal 1 damage.\nAny ally may discard a card in hand. If they do, deal 2 additional damage.",
-        "image":  "Data/Treasure/4/Level_1/Xaxoss_Pyre.webp",
-        "thumb":  "thumbs/Treasure/4/Level_1/Xaxoss_Pyre.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_1/Xaxoss_Pyre.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Xaxoss_Pyre.webp"
     },
     {
         "id":  "NA-2b-05",
@@ -150,8 +150,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When a player opens a breach, that player gains 1 charge.\nAt the start of any player's turn, if that player has no closed breaches, that player gains 1 charge.",
-        "image":  "Data/Treasure/4/Level_2/Bones_of_Deathmind.webp",
-        "thumb":  "thumbs/Treasure/4/Level_2/Bones_of_Deathmind.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_2/Bones_of_Deathmind.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Bones_of_Deathmind.webp"
     },
     {
         "id":  "NA-2b-02",
@@ -164,8 +164,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of the game, set this next to a relic or spell supply pile. When a player gains a card from that supply pile, that player focuses one of their breaches.",
-        "image":  "Data/Treasure/4/Level_2/Carapace_Fragment.webp",
-        "thumb":  "thumbs/Treasure/4/Level_2/Carapace_Fragment.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_2/Carapace_Fragment.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Carapace_Fragment.webp"
     },
     {
         "id":  "NA-END-063",
@@ -178,8 +178,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "After a player finishes resolving their ability, any player may destroy a card in hand.",
-        "image":  "Data/Treasure/4/Level_2/Cleansing_Amulet.webp",
-        "thumb":  "thumbs/Treasure/4/Level_2/Cleansing_Amulet.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_2/Cleansing_Amulet.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Cleansing_Amulet.webp"
     },
     {
         "id":  "NA-END-064",
@@ -192,8 +192,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of the game, set this next to a spell or relic supply pile. When a player gains a card from that supply pile, they deal 2 damage.",
-        "image":  "Data/Treasure/4/Level_2/Core_of_Rage.webp",
-        "thumb":  "thumbs/Treasure/4/Level_2/Core_of_Rage.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_2/Core_of_Rage.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Core_of_Rage.webp"
     },
     {
         "id":  "NA-END-065",
@@ -206,8 +206,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When the last card in a supply pile is gained or destroyed, any player deals 6 damage.",
-        "image":  "Data/Treasure/4/Level_2/Gluttons_Tooth.webp",
-        "thumb":  "thumbs/Treasure/4/Level_2/Gluttons_Tooth.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_2/Gluttons_Tooth.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Gluttons_Tooth.webp"
     },
     {
         "id":  "NA-2b-03",
@@ -220,8 +220,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of the game, set this next to a supply pile that costs 7 Æ or more. These cards cost players 1 less Æ to gain.",
-        "image":  "Data/Treasure/4/Level_2/Imbued_Shackles.webp",
-        "thumb":  "thumbs/Treasure/4/Level_2/Imbued_Shackles.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_2/Imbued_Shackles.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Imbued_Shackles.webp"
     },
     {
         "id":  "NA-2b-04",
@@ -234,8 +234,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "After a player finishes resolving their ability, that player deals 2 damage.",
-        "image":  "Data/Treasure/4/Level_2/Shimmering_Cloak_of_the_Magus.webp",
-        "thumb":  "thumbs/Treasure/4/Level_2/Shimmering_Cloak_of_the_Magus.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_2/Shimmering_Cloak_of_the_Magus.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Shimmering_Cloak_of_the_Magus.webp"
     },
     {
         "id":  "NA-END-062",
@@ -248,8 +248,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When a player opens a breach, that player deals 2 damage.",
-        "image":  "Data/Treasure/4/Level_2/Thorned_Whip.webp",
-        "thumb":  "thumbs/Treasure/4/Level_2/Thorned_Whip.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_2/Thorned_Whip.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Thorned_Whip.webp"
     },
     {
         "id":  "NA-3b-05",
@@ -262,8 +262,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of your first turn of the game, gain a card that costs 4 Æ or less.",
-        "image":  "Data/Treasure/4/Level_3/Accelerating_Gauntlets.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Accelerating_Gauntlets.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Accelerating_Gauntlets.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Accelerating_Gauntlets.webp"
     },
     {
         "id":  "NA-END-067",
@@ -276,8 +276,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you deal damage to the nemesis with a spell, that spell deals 1 additional damage.",
-        "image":  "Data/Treasure/4/Level_3/Bladed_Crystal.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Bladed_Crystal.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Bladed_Crystal.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Bladed_Crystal.webp"
     },
     {
         "id":  "NA-END-068",
@@ -290,8 +290,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn, when you cast a spell that costs 6 Æ of more, gain 2 charges.",
-        "image":  "Data/Treasure/4/Level_3/Brooch_of_Attunment.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Brooch_of_Attunment.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Brooch_of_Attunment.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Brooch_of_Attunment.webp"
     },
     {
         "id":  "NA-END-069",
@@ -304,8 +304,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you play a gem that costs 5 Æ or more, gain an additional 1 Æ.",
-        "image":  "Data/Treasure/4/Level_3/Essence_Extractor.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Essence_Extractor.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Essence_Extractor.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Essence_Extractor.webp"
     },
     {
         "id":  "NA-3b-03",
@@ -318,8 +318,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of your turn, gain 1 Æ that can only be used to gain relics.\nWhen you gain a relic, you may place it on top of your deck.",
-        "image":  "Data/Treasure/4/Level_3/Flowing_Mantle.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Flowing_Mantle.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Flowing_Mantle.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Flowing_Mantle.webp"
     },
     {
         "id":  "NA-3b-04",
@@ -332,8 +332,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of your first turn of the game, focus each of your closed breaches once.",
-        "image":  "Data/Treasure/4/Level_3/Forgotten_Trinket.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Forgotten_Trinket.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Forgotten_Trinket.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Forgotten_Trinket.webp"
     },
     {
         "id":  "NA-3b-07",
@@ -346,8 +346,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Spells you cast that cost 2 Æ or more deal 1 additional damage.",
-        "image":  "Data/Treasure/4/Level_3/Precision_Magnifier.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Precision_Magnifier.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Precision_Magnifier.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Precision_Magnifier.webp"
     },
     {
         "id":  "NA-END-066",
@@ -360,8 +360,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "If you have no closed breaches, spells you cast deal 2 additional damage.",
-        "image":  "Data/Treasure/4/Level_3/Prism_of_Destruction.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Prism_of_Destruction.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Prism_of_Destruction.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Prism_of_Destruction.webp"
     },
     {
         "id":  "NA-3b-06",
@@ -374,8 +374,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you cast two or more spells during your casting phase, gain 2 Æ.",
-        "image":  "Data/Treasure/4/Level_3/Shroud_of_Obfuscation.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Shroud_of_Obfuscation.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Shroud_of_Obfuscation.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Shroud_of_Obfuscation.webp"
     },
     {
         "id":  "NA-3b-02",
@@ -388,8 +388,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you gain a spell, gain 1 life.",
-        "image":  "Data/Treasure/4/Level_3/Verdant_Staff.webp",
-        "thumb":  "thumbs/Treasure/4/Level_3/Verdant_Staff.webp"
+        "image":  "Data/Treasure/4_The_New_Age/Level_3/Verdant_Staff.webp",
+        "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Verdant_Staff.webp"
     },
     {
         "id":  "SD-069",
@@ -402,8 +402,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nOR\nGain 2 Æ that can only be used to gain a card. Place the next card you gain this turn on top of any ally's discard pile.",
-        "image":  "Data/Treasure/4.1/Level_1/Mazahaedrons_Worldheart_Shard.webp",
-        "thumb":  "thumbs/Treasure/4.1/Level_1/Mazahaedrons_Worldheart_Shard.webp"
+        "image":  "Data/Treasure/4.1_Shattered_Dreams/Level_1/Mazahaedrons_Worldheart_Shard.webp",
+        "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_1/Mazahaedrons_Worldheart_Shard.webp"
     },
     {
         "id":  "SD-070",
@@ -416,8 +416,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nAny ally may suffer 1 damage. If they do, they destroy a card in hand.",
-        "image":  "Data/Treasure/4.1/Level_1/Phaedraxas_Tourmaline_Shard.webp",
-        "thumb":  "thumbs/Treasure/4.1/Level_1/Phaedraxas_Tourmaline_Shard.webp"
+        "image":  "Data/Treasure/4.1_Shattered_Dreams/Level_1/Phaedraxas_Tourmaline_Shard.webp",
+        "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_1/Phaedraxas_Tourmaline_Shard.webp"
     },
     {
         "id":  "SD-071",
@@ -430,8 +430,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of the game, set this next to a supply pile that costs 4 Æ or more. When a player gains a card from that supply, that player gains a charge.",
-        "image":  "Data/Treasure/4.1/Level_2/Fractured_Shell.webp",
-        "thumb":  "thumbs/Treasure/4.1/Level_2/Fractured_Shell.webp"
+        "image":  "Data/Treasure/4.1_Shattered_Dreams/Level_2/Fractured_Shell.webp",
+        "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_2/Fractured_Shell.webp"
     },
     {
         "id":  "SD-073",
@@ -444,8 +444,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn during your main phase, you may reveal the top three cards of the nemesis deck. Return them in any order.",
-        "image":  "Data/Treasure/4.1/Level_3/Extra-Dimensional_Lens.webp",
-        "thumb":  "thumbs/Treasure/4.1/Level_3/Extra-Dimensional_Lens.webp"
+        "image":  "Data/Treasure/4.1_Shattered_Dreams/Level_3/Extra-Dimensional_Lens.webp",
+        "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_3/Extra-Dimensional_Lens.webp"
     },
     {
         "id":  "SD-072",
@@ -458,8 +458,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn during your main phase when you gain a charge, any ally draws a card.",
-        "image":  "Data/Treasure/4.1/Level_3/Seers_Bracer.webp",
-        "thumb":  "thumbs/Treasure/4.1/Level_3/Seers_Bracer.webp"
+        "image":  "Data/Treasure/4.1_Shattered_Dreams/Level_3/Seers_Bracer.webp",
+        "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_3/Seers_Bracer.webp"
     },
     {
         "id":  "TA-061",
@@ -472,8 +472,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Cast: Deal 1 damage. If this damages a minion, deal 1 additional damage.",
-        "image":  "Data/Treasure/4.2/Level_1/Quiliuss_Erasure.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_1/Quiliuss_Erasure.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_1/Quiliuss_Erasure.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_1/Quiliuss_Erasure.webp"
     },
     {
         "id":  "TA-060",
@@ -486,8 +486,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nGain an additional 1 Æ that can only be used to focus or open a breach.",
-        "image":  "Data/Treasure/4.2/Level_1/Remnants_Void_Shard.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_1/Remnants_Void_Shard.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_1/Remnants_Void_Shard.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_1/Remnants_Void_Shard.webp"
     },
     {
         "id":  "TA-062",
@@ -500,8 +500,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Cast: Deal 1 damage.\nOR\nCast: Cast one of your prepped spells that costs 4 Æ or less without discarding it.",
-        "image":  "Data/Treasure/4.2/Level_1/Zhanas_Fleeting_Ember.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_1/Zhanas_Fleeting_Ember.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_1/Zhanas_Fleeting_Ember.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_1/Zhanas_Fleeting_Ember.webp"
     },
     {
         "id":  "TA-065",
@@ -514,8 +514,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When the last card in a supply pile is gained or destroyed, any player gains 3 life.",
-        "image":  "Data/Treasure/4.2/Level_2/Blighted_Root_Clump.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_2/Blighted_Root_Clump.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_2/Blighted_Root_Clump.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_2/Blighted_Root_Clump.webp"
     },
     {
         "id":  "TA-063",
@@ -528,8 +528,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When the last card in a supply pile is gained or destroyed, any player gains 3 charges.",
-        "image":  "Data/Treasure/4.2/Level_2/Petrified_Witch_Finger.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_2/Petrified_Witch_Finger.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_2/Petrified_Witch_Finger.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_2/Petrified_Witch_Finger.webp"
     },
     {
         "id":  "TA-064",
@@ -542,8 +542,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn during any player's main phase that player may spend 4 Æ to focus each player's IV breach.",
-        "image":  "Data/Treasure/4.2/Level_2/Wayward_Scraps.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_2/Wayward_Scraps.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_2/Wayward_Scraps.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_2/Wayward_Scraps.webp"
     },
     {
         "id":  "TA-068",
@@ -556,8 +556,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the end of your draw phase, you may discard one card in hand and draw a card.",
-        "image":  "Data/Treasure/4.2/Level_3/Entwined_Aether_Strands.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_3/Entwined_Aether_Strands.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_3/Entwined_Aether_Strands.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_3/Entwined_Aether_Strands.webp"
     },
     {
         "id":  "TA-066",
@@ -570,8 +570,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of your first turn of the game, gain 3 Æ.",
-        "image":  "Data/Treasure/4.2/Level_3/Gem_Encrusted_Anklet.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_3/Gem_Encrusted_Anklet.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_3/Gem_Encrusted_Anklet.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_3/Gem_Encrusted_Anklet.webp"
     },
     {
         "id":  "TA-067",
@@ -584,8 +584,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn when you focus or open a breach, gain 1 charge.",
-        "image":  "Data/Treasure/4.2/Level_3/Siphoning_Blade.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_3/Siphoning_Blade.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_3/Siphoning_Blade.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_3/Siphoning_Blade.webp"
     },
     {
         "id":  "TA-069",
@@ -598,8 +598,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of your main phase, if there are six or more cards in your discard pile, gain 2 Æ.",
-        "image":  "Data/Treasure/4.2/Level_3/True_Sight_Monocle.webp",
-        "thumb":  "thumbs/Treasure/4.2/Level_3/True_Sight_Monocle.webp"
+        "image":  "Data/Treasure/4.2_The_Ancients/Level_3/True_Sight_Monocle.webp",
+        "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_3/True_Sight_Monocle.webp"
     },
     {
         "id":  "ITW-19",
@@ -612,8 +612,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 2 Æ that cannot be used to gain a relic or spell.",
-        "image":  "Data/Treasure/4.3/Level_1/Dezmodias_Oblivion_Shard.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_1/Dezmodias_Oblivion_Shard.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_1/Dezmodias_Oblivion_Shard.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Dezmodias_Oblivion_Shard.webp"
     },
     {
         "id":  "ITW-20",
@@ -626,8 +626,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nYou may cast a spell in hand that costs 4 Æ or less.",
-        "image":  "Data/Treasure/4.3/Level_1/Indiras_Lone_Opal.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_1/Indiras_Lone_Opal.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_1/Indiras_Lone_Opal.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Indiras_Lone_Opal.webp"
     },
     {
         "id":  "ITW-21",
@@ -640,8 +640,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "While prepped, when you suffer damage, gain 1 charge.\nCast: Deal 1 damage.",
-        "image":  "Data/Treasure/4.3/Level_1/Malastars_Immolate.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_1/Malastars_Immolate.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_1/Malastars_Immolate.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Malastars_Immolate.webp"
     },
     {
         "id":  "ITW-22",
@@ -654,8 +654,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nAny ally may prep a spell in hand to their opened or closed breach(es).",
-        "image":  "Data/Treasure/4.3/Level_1/Mists_Amethyst_Paragon.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_1/Mists_Amethyst_Paragon.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_1/Mists_Amethyst_Paragon.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Mists_Amethyst_Paragon.webp"
     },
     {
         "id":  "ITW-73",
@@ -668,8 +668,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 2 Æ and suffer 1 damage.\nOR\nGain 1 life.",
-        "image":  "Data/Treasure/4.3/Level_1/Ulgimors_Coal_Fragment.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_1/Ulgimors_Coal_Fragment.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_1/Ulgimors_Coal_Fragment.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Ulgimors_Coal_Fragment.webp"
     },
     {
         "id":  "ITW-23",
@@ -682,8 +682,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "While prepped, when you focus or open one of your breaches during your turn, deal 1 damage.\nCast: Deal 1 damage.",
-        "image":  "Data/Treasure/4.3/Level_1/Yan_Magdas_Illuminate.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_1/Yan_Magdas_Illuminate.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_1/Yan_Magdas_Illuminate.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Yan_Magdas_Illuminate.webp"
     },
     {
         "id":  "ITW-27",
@@ -696,8 +696,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When a player opens a breach, that player may destroy a card in hand.",
-        "image":  "Data/Treasure/4.3/Level_2/Crones_Amulet.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_2/Crones_Amulet.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_2/Crones_Amulet.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Crones_Amulet.webp"
     },
     {
         "id":  "ITW-30",
@@ -710,8 +710,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When a player gains life, they gain an additional 1 life.",
-        "image":  "Data/Treasure/4.3/Level_2/Edible_Fungus_Chunks.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_2/Edible_Fungus_Chunks.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_2/Edible_Fungus_Chunks.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Edible_Fungus_Chunks.webp"
     },
     {
         "id":  "ITW-29",
@@ -724,8 +724,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of the game, set this next to a supply pile that costs 4 Æ or more. When a player gains a card from that supply pile, that player gains 1 life.",
-        "image":  "Data/Treasure/4.3/Level_2/Eye_of_the_Maelstrom.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_2/Eye_of_the_Maelstrom.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_2/Eye_of_the_Maelstrom.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Eye_of_the_Maelstrom.webp"
     },
     {
         "id":  "ITW-28",
@@ -738,8 +738,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "After a player finishes resolving their ability, any ally gains a charge.",
-        "image":  "Data/Treasure/4.3/Level_2/The_Broken_Mask.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_2/The_Broken_Mask.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_2/The_Broken_Mask.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/The_Broken_Mask.webp"
     },
     {
         "id":  "ITW-74",
@@ -752,8 +752,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of the game, set this next to a spell supply pile that costs 6 Æ or more. Those spells deal 2 additional damage when cast.",
-        "image":  "Data/Treasure/4.3/Level_2/Umbral_Horn_of_War.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_2/Umbral_Horn_of_War.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_2/Umbral_Horn_of_War.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Umbral_Horn_of_War.webp"
     },
     {
         "id":  "ITW-31",
@@ -766,8 +766,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When a player deals 6 or more damage to the nemesis with a single spell, add a power token to this card.\nAt the start of the nemesis turn, the nemesis suffers damage equal to the number of tokens on this card.",
-        "image":  "Data/Treasure/4.3/Level_2/Well_of_Despair.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_2/Well_of_Despair.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_2/Well_of_Despair.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Well_of_Despair.webp"
     },
     {
         "id":  "ITW-48",
@@ -780,8 +780,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn during your main phase, when you play the second gem or relic that costs 4 Æ or more, deal 3 damage.",
-        "image":  "Data/Treasure/4.3/Level_3/Alchemists_Alembic.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_3/Alchemists_Alembic.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_3/Alchemists_Alembic.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Alchemists_Alembic.webp"
     },
     {
         "id":  "ITW-75",
@@ -794,8 +794,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of your casting phase, you may lose 1 charge. If you do, return the next spell you cast during this casting phase to your hand instead of discarding it.",
-        "image":  "Data/Treasure/4.3/Level_3/Band_of_Retrieval.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_3/Band_of_Retrieval.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_3/Band_of_Retrieval.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Band_of_Retrieval.webp"
     },
     {
         "id":  "ITW-46",
@@ -808,8 +808,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn during your main phase, you may spend 9 Æ and suffer 1 damage to place a card in play from the nemesis deck on top of the nemesis deck.",
-        "image":  "Data/Treasure/4.3/Level_3/Purified_Bangle.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_3/Purified_Bangle.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_3/Purified_Bangle.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Purified_Bangle.webp"
     },
     {
         "id":  "ITW-45",
@@ -822,8 +822,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you cast a spell that costs 2 Æ or more, you may place it into any ally's hand instead of discarding it.",
-        "image":  "Data/Treasure/4.3/Level_3/Quicksilver.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_3/Quicksilver.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_3/Quicksilver.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Quicksilver.webp"
     },
     {
         "id":  "ITW-49",
@@ -836,8 +836,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Add an additional level 1 treasure to your starting deck using the level 1 treasure rules.\nYour group can use an additional level 2 treasure.",
-        "image":  "Data/Treasure/4.3/Level_3/Soothsayers_Pouch.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_3/Soothsayers_Pouch.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_3/Soothsayers_Pouch.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Soothsayers_Pouch.webp"
     },
     {
         "id":  "ITW-47",
@@ -850,8 +850,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn during your main phase, you may discard a card in hand. If you do, any ally draws a card and you may add a power token to a power in play.",
-        "image":  "Data/Treasure/4.3/Level_3/Suppressing_Pin.webp",
-        "thumb":  "thumbs/Treasure/4.3/Level_3/Suppressing_Pin.webp"
+        "image":  "Data/Treasure/4.3_Into_The_Wild/Level_3/Suppressing_Pin.webp",
+        "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Suppressing_Pin.webp"
     },
     {
         "id":  "O-1d-35",
@@ -864,8 +864,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "(When the game starts, add a Crystal to your discard pile.)\nCast: Deal 2 damage.",
-        "image":  "Data/Treasure/5/Level_1/Losts_Forged_Spark.webp",
-        "thumb":  "thumbs/Treasure/5/Level_1/Losts_Forged_Spark.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_1/Losts_Forged_Spark.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Losts_Forged_Spark.webp"
     },
     {
         "id":  "O-1d-36",
@@ -878,8 +878,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Cast: Deal 1 damage.\nFocus any player's III breach.",
-        "image":  "Data/Treasure/5/Level_1/Mazras_Thesis.webp",
-        "thumb":  "thumbs/Treasure/5/Level_1/Mazras_Thesis.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_1/Mazras_Thesis.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Mazras_Thesis.webp"
     },
     {
         "id":  "O-1d-34",
@@ -892,8 +892,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nOR\nGain 1 charge.",
-        "image":  "Data/Treasure/5/Level_1/Razras_Training_Whistle.webp",
-        "thumb":  "thumbs/Treasure/5/Level_1/Razras_Training_Whistle.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_1/Razras_Training_Whistle.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Razras_Training_Whistle.webp"
     },
     {
         "id":  "O-1d-32",
@@ -906,8 +906,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nGain an additional 1 Æ that can only be used to gain a relic.",
-        "image":  "Data/Treasure/5/Level_1/Rhias_Planar_Pocket.webp",
-        "thumb":  "thumbs/Treasure/5/Level_1/Rhias_Planar_Pocket.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_1/Rhias_Planar_Pocket.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Rhias_Planar_Pocket.webp"
     },
     {
         "id":  "O-1d-33",
@@ -920,8 +920,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nDiscard up to three spells in hand. Gain 1 Æ for each spell discarded this way.",
-        "image":  "Data/Treasure/5/Level_1/Talixs_Everburn.webp",
-        "thumb":  "thumbs/Treasure/5/Level_1/Talixs_Everburn.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_1/Talixs_Everburn.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Talixs_Everburn.webp"
     },
     {
         "id":  "O-2b-30",
@@ -934,8 +934,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When a player opens a breach, any ally draws a card.",
-        "image":  "Data/Treasure/5/Level_2/Broken_Tooth.webp",
-        "thumb":  "thumbs/Treasure/5/Level_2/Broken_Tooth.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_2/Broken_Tooth.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_2/Broken_Tooth.webp"
     },
     {
         "id":  "O-2b-32",
@@ -948,8 +948,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of the game, set this next to a spell supply pile that costs 5 Æ or less. Those spells deal 1 additional damage when cast.",
-        "image":  "Data/Treasure/5/Level_2/Poison_Heart.webp",
-        "thumb":  "thumbs/Treasure/5/Level_2/Poison_Heart.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_2/Poison_Heart.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_2/Poison_Heart.webp"
     },
     {
         "id":  "O-2b-31",
@@ -962,8 +962,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When Gravehold gains life, Gravehold gains an additional 1 life.",
-        "image":  "Data/Treasure/5/Level_2/Rejuvenating_Diamond.webp",
-        "thumb":  "thumbs/Treasure/5/Level_2/Rejuvenating_Diamond.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_2/Rejuvenating_Diamond.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_2/Rejuvenating_Diamond.webp"
     },
     {
         "id":  "O-3b-28",
@@ -976,8 +976,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you play a relic that costs 3 Æ or more, deal 1 damage.",
-        "image":  "Data/Treasure/5/Level_3/Armored_Pauldrons.webp",
-        "thumb":  "thumbs/Treasure/5/Level_3/Armored_Pauldrons.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_3/Armored_Pauldrons.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/Armored_Pauldrons.webp"
     },
     {
         "id":  "O-3b-32",
@@ -990,8 +990,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you play a gem that costs 5 Æ or more, deal 2 damage.",
-        "image":  "Data/Treasure/5/Level_3/Bloodshot_Geode.webp",
-        "thumb":  "thumbs/Treasure/5/Level_3/Bloodshot_Geode.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_3/Bloodshot_Geode.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/Bloodshot_Geode.webp"
     },
     {
         "id":  "O-3b-29",
@@ -1004,8 +1004,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn, when you cast a spell that costs 5 Æ or less, you may discard a spell in hand to return the cast spell to your hand.",
-        "image":  "Data/Treasure/5/Level_3/Rebound_Gauntlet.webp",
-        "thumb":  "thumbs/Treasure/5/Level_3/Rebound_Gauntlet.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_3/Rebound_Gauntlet.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/Rebound_Gauntlet.webp"
     },
     {
         "id":  "O-3b-31",
@@ -1018,8 +1018,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of your first turn of the game, gain a gem from any supply pile.",
-        "image":  "Data/Treasure/5/Level_3/Treasured_Stone.webp",
-        "thumb":  "thumbs/Treasure/5/Level_3/Treasured_Stone.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_3/Treasured_Stone.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/Treasured_Stone.webp"
     },
     {
         "id":  "O-3b-30",
@@ -1032,8 +1032,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of your first turn of the game, focus one of your breaches three times.",
-        "image":  "Data/Treasure/5/Level_3/World_Marble.webp",
-        "thumb":  "thumbs/Treasure/5/Level_3/World_Marble.webp"
+        "image":  "Data/Treasure/5_Outcasts/Level_3/World_Marble.webp",
+        "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/World_Marble.webp"
     },
     {
         "id":  "RTG-18",
@@ -1046,8 +1046,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nOR\nAny ally may lose 1 charge. If they do, gain two charges.",
-        "image":  "Data/Treasure/5.1/Level_1/Claudias_Aetherscope.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_1/Claudias_Aetherscope.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_1/Claudias_Aetherscope.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Claudias_Aetherscope.webp"
     },
     {
         "id":  "RTG-22",
@@ -1060,8 +1060,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Cast: Deal 1 damage.\nYou may lose 1 charge. If you do, deal 3 additional damage.",
-        "image":  "Data/Treasure/5.1/Level_1/Gygars_Tsunami.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_1/Gygars_Tsunami.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_1/Gygars_Tsunami.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Gygars_Tsunami.webp"
     },
     {
         "id":  "RTG-20",
@@ -1074,8 +1074,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nYou may cast any player's prepped spell. That spell deals 1 less damage, minimum 1.",
-        "image":  "Data/Treasure/5.1/Level_1/Qus_Void_Radite.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_1/Qus_Void_Radite.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_1/Qus_Void_Radite.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Qus_Void_Radite.webp"
     },
     {
         "id":  "RTG-19",
@@ -1088,8 +1088,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nYou may lose 1 charge. If you do, gain 2 additional Æ.",
-        "image":  "Data/Treasure/5.1/Level_1/Soskels_Lucky_Coin.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_1/Soskels_Lucky_Coin.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_1/Soskels_Lucky_Coin.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Soskels_Lucky_Coin.webp"
     },
     {
         "id":  "RTG-21",
@@ -1102,8 +1102,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Cast: Deal 1 damage.\nOR\nCast: Any ally draws a card.",
-        "image":  "Data/Treasure/5.1/Level_1/Taqrens_Gift_of_Spirit.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_1/Taqrens_Gift_of_Spirit.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_1/Taqrens_Gift_of_Spirit.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Taqrens_Gift_of_Spirit.webp"
     },
     {
         "id":  "RTG-23",
@@ -1116,8 +1116,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "After a player finishes resolving their ability, any ally draws a card.",
-        "image":  "Data/Treasure/5.1/Level_2/Energized_Husk.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_2/Energized_Husk.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_2/Energized_Husk.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_2/Energized_Husk.webp"
     },
     {
         "id":  "RTG-25",
@@ -1130,8 +1130,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn during any player's main phase that player may spend 3 Æ to have each player gain a charge.",
-        "image":  "Data/Treasure/5.1/Level_2/Sigil_Pendant.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_2/Sigil_Pendant.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_2/Sigil_Pendant.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_2/Sigil_Pendant.webp"
     },
     {
         "id":  "RTG-24",
@@ -1144,8 +1144,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of the game, set this next to a gem supply pile. When a player gains a card from that supply pile, that player gains 1 charge.",
-        "image":  "Data/Treasure/5.1/Level_2/Sparking_Shards.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_2/Sparking_Shards.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_2/Sparking_Shards.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_2/Sparking_Shards.webp"
     },
     {
         "id":  "RTG-28",
@@ -1158,8 +1158,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you focus or open a breach, you may cast any player's prepped spell. That spell deals 1 additional damage.",
-        "image":  "Data/Treasure/5.1/Level_3/Bursting_Bracelet.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_3/Bursting_Bracelet.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_3/Bursting_Bracelet.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_3/Bursting_Bracelet.webp"
     },
     {
         "id":  "RTG-26",
@@ -1172,8 +1172,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Draw two cards from the level 1 treasure deck and add them to the Barracks.\nAdd two additional level 1 treasures to your starting deck using the level 1 treasure rules.",
-        "image":  "Data/Treasure/5.1/Level_3/Horn_of_Plenty.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_3/Horn_of_Plenty.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_3/Horn_of_Plenty.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_3/Horn_of_Plenty.webp"
     },
     {
         "id":  "RTG-27",
@@ -1186,8 +1186,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you gain a gem, Gravehold gains 1 life.\nThis can cause Gravehold to have more than its maximum life.",
-        "image":  "Data/Treasure/5.1/Level_3/Imbued_Circlet.webp",
-        "thumb":  "thumbs/Treasure/5.1/Level_3/Imbued_Circlet.webp"
+        "image":  "Data/Treasure/5.1_Return_To_Gravehold/Level_3/Imbued_Circlet.webp",
+        "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_3/Imbued_Circlet.webp"
     },
     {
         "id":  "SV-57",
@@ -1200,8 +1200,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "Gain 1 Æ\nOR\nThe next time you gain a card that costs 3 Æ or less this turn, any ally gains a copy of that card from the supply.",
-        "image":  "Data/Treasure/5.2/Level_1/Incos_Spreading_Emerald.webp",
-        "thumb":  "thumbs/Treasure/5.2/Level_1/Incos_Spreading_Emerald.webp"
+        "image":  "Data/Treasure/5.2_Southern_Village/Level_1/Incos_Spreading_Emerald.webp",
+        "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_1/Incos_Spreading_Emerald.webp"
     },
     {
         "id":  "SV-58",
@@ -1214,8 +1214,8 @@
         "cost":  0,
         "mechanics":  [],
         "effect":  "(When the game starts, all a Crystal to your discard pile.)\nGain 2 Æ.",
-        "image":  "Data/Treasure/5.2/Level_1/Losts_Forged_Crystal.webp",
-        "thumb":  "thumbs/Treasure/5.2/Level_1/Losts_Forged_Crystal.webp"
+        "image":  "Data/Treasure/5.2_Southern_Village/Level_1/Losts_Forged_Crystal.webp",
+        "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_1/Losts_Forged_Crystal.webp"
     },
     {
         "id":  "SV-60",
@@ -1228,8 +1228,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "Once per turn after a player plays their second relic, any ally draws a card.",
-        "image":  "Data/Treasure/5.2/Level_2/Ashen_Rib.webp",
-        "thumb":  "thumbs/Treasure/5.2/Level_2/Ashen_Rib.webp"
+        "image":  "Data/Treasure/5.2_Southern_Village/Level_2/Ashen_Rib.webp",
+        "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_2/Ashen_Rib.webp"
     },
     {
         "id":  "SV-59",
@@ -1242,8 +1242,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of the game, set this next to a supply pile that costs 7 Æ or more. When a player gains a card from that supply pile, that player gains 2 life.",
-        "image":  "Data/Treasure/5.2/Level_2/Onyx_Elixir.webp",
-        "thumb":  "thumbs/Treasure/5.2/Level_2/Onyx_Elixir.webp"
+        "image":  "Data/Treasure/5.2_Southern_Village/Level_2/Onyx_Elixir.webp",
+        "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_2/Onyx_Elixir.webp"
     },
     {
         "id":  "SV-62",
@@ -1256,8 +1256,8 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "At the start of your main phase, if there are five or more cards in your discard pile, focus one of your closed breaches.",
-        "image":  "Data/Treasure/5.2/Level_3/Cloak_of_Wisdom.webp",
-        "thumb":  "thumbs/Treasure/5.2/Level_3/Cloak_of_Wisdom.webp"
+        "image":  "Data/Treasure/5.2_Southern_Village/Level_3/Cloak_of_Wisdom.webp",
+        "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_3/Cloak_of_Wisdom.webp"
     },
     {
         "id":  "SV-61",
@@ -1270,7 +1270,7 @@
         "cost":  null,
         "mechanics":  [],
         "effect":  "When you cast three or more spells during your casting phase, deal 3 damage.",
-        "image":  "Data/Treasure/5.2/Level_3/Massacre_Helm.webp",
-        "thumb":  "thumbs/Treasure/5.2/Level_3/Massacre_Helm.webp"
+        "image":  "Data/Treasure/5.2_Southern_Village/Level_3/Massacre_Helm.webp",
+        "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_3/Massacre_Helm.webp"
     }
 ]

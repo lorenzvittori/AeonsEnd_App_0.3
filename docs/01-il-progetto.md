@@ -17,8 +17,8 @@ Il diagramma mostra cosa succede ai dati e al codice, dalla sorgente fino al sit
 
 ```mermaid
 flowchart LR
-    A["DataBase<br/>Excel e scansioni delle carte<br/>cartella fuori dal repository"] --> B["tools/import-db.py<br/>il ponte DataBase → app"]
-    B --> C["public/<br/>cards_nemesis.json, nemesis.json, products.json<br/>cards_supply.json, cards_treasure.json, mechanics.json (per la biblioteca)<br/>Data/ e thumbs/ con le immagini"]
+    A["DataBase<br/>Excel DB_[CodeBox]_[BoxName] e scansioni delle carte<br/>cartella fuori dal repository"] --> B["tools/import-db.py<br/>il ponte DataBase → app"]
+    B --> C["public/<br/>cards_nemesis.json, nemesis.json, products.json<br/>cards_supply.json, cards_treasure.json, mechanics.json (per la biblioteca)<br/>Data/ e thumbs/ con le immagini<br/>(cartelle [CodeBox]_[BoxName] per Nemesis, Supply, Treasure)"]
     D["src/<br/>il codice TypeScript e i CSS"] --> E["npm run build<br/>Vite unisce e traduce"]
     F["index.html<br/>la pagina di partenza"] --> E
     C --> E
@@ -34,7 +34,8 @@ Passo per passo:
 2. **`tools/import-db.py`** è uno script **Python** (un altro linguaggio di programmazione, usato qui solo per questo lavoro). Legge il
    DataBase e fabbrica i file che l'app userà: `cards_nemesis.json` (una voce per carta del mazzo nemesi), `cards_supply.json` e
    `cards_treasure.json` (le carte supply e i tesori, per la futura biblioteca: non si leggono all'avvio), `products.json` (i nomi
-   dei prodotti, come "The New Age"), le immagini ridimensionate in `Data/` e le miniature in `thumbs/`. **Questi file non si modificano a mano**: se serve un
+   dei prodotti, come "The New Age"), le immagini ridimensionate in `Data/` e le miniature in `thumbs/` (una cartella per scatola, chiamata `[CodeBox]_[BoxName]`, come
+   `1.1_The_Depths`, uguale per nemesi, supply e tesori). **Questi file non si modificano a mano**: se serve un
    cambiamento si rilancia lo script.
 3. **`public/`** è la cartella dei file che l'app usa **così come sono**: i JSON, le immagini, il `sw.js` (il service worker, vedi sotto),
    il `manifest.webmanifest` (la "carta d'identità" dell'app installata: nome, icona, a tutto schermo).
@@ -119,7 +120,8 @@ Passo per passo:
    Non esistono account né server: tutto resta sul telefono. Come funziona il salvataggio è nel [file 05](05-stato-e-salvataggio.md).
 
 Un'avvertenza: se si sostituisce un'immagine già pubblicata **mantenendo lo stesso nome**, i telefoni tengono la vecchia. Si cambia
-allora `MEDIA_CACHE` in `public/sw.js` (oggi `ae-media-v2`), che obbliga a scaricare tutto di nuovo.
+allora `MEDIA_CACHE` in `public/sw.js` (oggi `ae-media-v3`), che obbliga a scaricare tutto di nuovo. Lo stesso vale se si rinominano le
+cartelle delle immagini: le copie coi percorsi vecchi resterebbero sul telefono senza servire più a nulla.
 
 ## Per approfondire
 

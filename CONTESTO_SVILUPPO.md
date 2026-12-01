@@ -93,7 +93,7 @@ Da lanciare dalla cartella del repo (PowerShell).
 | `npm run confronta -- <tag o commit> [--solo prova,...]` | confronta la versione attuale con un tag o un commit nel browser senza finestra |
 | `npm run screenshot [-- --scala 1] [-- --lingua en] [-- --solo a,b]` | screenshot dell'app a 360×720 in tutte le fasi (per Figma e Stitch) in `screenshot/360x720/` (non su GitHub), con `indice.html`; riusa `tools/confronto/dati/schermate.mjs` ([tools/screenshot/README.md](tools/screenshot/README.md)) |
 | `node tools/check-moduli.mjs --conta` | quanti `any`, eccezioni ai tipi, file `.js`, usi di `G` (attesi 0) |
-| `python tools/import-db.py` | rigenera `cards_nemesis.json`, `products.json` e le immagini dal DataBase (serve openpyxl e Pillow) |
+| `python tools/import-db.py` | rigenera `cards_nemesis.json`, `cards_supply.json`, `cards_treasure.json`, `products.json` e le immagini dal DataBase (serve openpyxl e Pillow). Legge `DB_<CodeBox>_<BoxName>.xlsx`; le immagini stanno in cartelle `<CodeBox>_<BoxName>` (es. `1.1_The_Depths`) in `Data/` e `thumbs/` per Nemesis, Supply e Treasure |
 
 `check`, `test` e `build` devono essere verdi prima di ogni commit. Dettagli: [tools/README.md](tools/README.md),
 [tools/confronto/README.md](tools/confronto/README.md), [tests/README.md](tests/README.md).

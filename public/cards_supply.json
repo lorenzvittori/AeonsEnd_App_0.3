@@ -9,8 +9,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Gain 3 Æ.\nYou may discard a card in hand. If you do, any ally draws a card.",
-        "image":  "Data/Supply/1/Gem/Burning_Opal.webp",
-        "thumb":  "thumbs/Supply/1/Gem/Burning_Opal.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Gem/Burning_Opal.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Burning_Opal.webp"
     },
     {
         "id":  "[AE062, AE068]",
@@ -22,8 +22,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Gain 3 Æ.\nIf this is the first time you have played Clouded Sapphire this turn, any ally gains 1 charge.",
-        "image":  "Data/Supply/1/Gem/Clouded_Sapphire.webp",
-        "thumb":  "thumbs/Supply/1/Gem/Clouded_Sapphire.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Gem/Clouded_Sapphire.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Clouded_Sapphire.webp"
     },
     {
         "id":  "[AE069, AE075]",
@@ -35,8 +35,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nIf this is the second time you have played Diamond Cluster this turn, gain an additional 2 Æ.",
-        "image":  "Data/Supply/1/Gem/Diamond_Cluster.webp",
-        "thumb":  "thumbs/Supply/1/Gem/Diamond_Cluster.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Gem/Diamond_Cluster.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Diamond_Cluster.webp"
     },
     {
         "id":  "[AE076, AE082]",
@@ -48,8 +48,8 @@
         "cost":  2,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.",
-        "image":  "Data/Supply/1/Gem/Jade.webp",
-        "thumb":  "thumbs/Supply/1/Gem/Jade.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Gem/Jade.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Jade.webp"
     },
     {
         "id":  "[AE083, AE089]",
@@ -61,8 +61,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nGain an additional 1 Æ that can only be used to gain a spell.",
-        "image":  "Data/Supply/1/Gem/Searing_Ruby.webp",
-        "thumb":  "thumbs/Supply/1/Gem/Searing_Ruby.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Gem/Searing_Ruby.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Searing_Ruby.webp"
     },
     {
         "id":  "[AE090, AE096]",
@@ -74,8 +74,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nEach player reveals the top card of their deck and either discards it or returns it to the top of their deck.",
-        "image":  "Data/Supply/1/Gem/Sifters_Pearl.webp",
-        "thumb":  "thumbs/Supply/1/Gem/Sifters_Pearl.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Gem/Sifters_Pearl.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Sifters_Pearl.webp"
     },
     {
         "id":  "[AE097, AE103]",
@@ -87,8 +87,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "When you gain this, you may place it on top of your deck.\nGain 2 Æ.",
-        "image":  "Data/Supply/1/Gem/Vriswood_Amber.webp",
-        "thumb":  "thumbs/Supply/1/Gem/Vriswood_Amber.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Gem/Vriswood_Amber.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Vriswood_Amber.webp"
     },
     {
         "id":  "[AE104, AE108]",
@@ -100,8 +100,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "You may cast a prepped spell that you prepped this turn. If you do, that spell deals 2 additional damage.",
-        "image":  "Data/Supply/1/Relic/Blasting_Staff.webp",
-        "thumb":  "thumbs/Supply/1/Relic/Blasting_Staff.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Relic/Blasting_Staff.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Blasting_Staff.webp"
     },
     {
         "id":  "[AE109, AE113]",
@@ -113,8 +113,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Destroy this.\nDestroy up to two cards in your hand or discard pile.\nDraw a card.",
-        "image":  "Data/Supply/1/Relic/Bottled_Vortex.webp",
-        "thumb":  "thumbs/Supply/1/Relic/Bottled_Vortex.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Relic/Bottled_Vortex.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Bottled_Vortex.webp"
     },
     {
         "id":  "[AE114, AE118]",
@@ -126,8 +126,8 @@
         "cost":  2,
         "mechanics":  [],
         "effect":  "The next time you focus or open a breach this turn, it costs 3 Æ less.\nOR\nDestroy this. Deal 1 damage.",
-        "image":  "Data/Supply/1/Relic/Flexing_Dagger.webp",
-        "thumb":  "thumbs/Supply/1/Relic/Flexing_Dagger.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Relic/Flexing_Dagger.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Flexing_Dagger.webp"
     },
     {
         "id":  "[AE119, AE123]",
@@ -139,8 +139,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Focus any player's breach.\nOR\nDestroy this. Gravehold gains 3 life.",
-        "image":  "Data/Supply/1/Relic/Focusing_Orb.webp",
-        "thumb":  "thumbs/Supply/1/Relic/Focusing_Orb.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Relic/Focusing_Orb.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Focusing_Orb.webp"
     },
     {
         "id":  "[AE124, AE128]",
@@ -152,8 +152,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Gain 1 charge.\nAny ally gains 1 charge.",
-        "image":  "Data/Supply/1/Relic/Mages_Talisman.webp",
-        "thumb":  "thumbs/Supply/1/Relic/Mages_Talisman.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Relic/Mages_Talisman.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Mages_Talisman.webp"
     },
     {
         "id":  "[AE129, AE133]",
@@ -165,8 +165,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Play a gem in hand twice and destroy it.\nOR\nGain 2 Æ.",
-        "image":  "Data/Supply/1/Relic/Unstable_Prism.webp",
-        "thumb":  "thumbs/Supply/1/Relic/Unstable_Prism.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Relic/Unstable_Prism.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Unstable_Prism.webp"
     },
     {
         "id":  "[AE134, AE138]",
@@ -178,8 +178,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Focus your closed breach with the lowest focus cost. Deal 2 damage. If all of your breaches are opened, deal 1 additional damage.",
-        "image":  "Data/Supply/1/Spell/Amplify_Vision.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Amplify_Vision.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Amplify_Vision.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Amplify_Vision.webp"
     },
     {
         "id":  "[AE139, AE143]",
@@ -191,8 +191,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "While prepped, once per turn during your main phase you may return a gem you played this turn to your hand.\nCast: Deal 4 damage.",
-        "image":  "Data/Supply/1/Spell/Arcane_Nexus.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Arcane_Nexus.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Arcane_Nexus.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Arcane_Nexus.webp"
     },
     {
         "id":  "[AE144, AE148]",
@@ -204,8 +204,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nDeal 2 additional damage for each prepped spell in an adjacent breach.",
-        "image":  "Data/Supply/1/Spell/Chaos_Arc.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Chaos_Arc.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Chaos_Arc.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Chaos_Arc.webp"
     },
     {
         "id":  "[AE149, AE153]",
@@ -217,8 +217,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Cast: Destroy up to two cards in hand.\nDeal 3 damage for each card destroyed in this way.",
-        "image":  "Data/Supply/1/Spell/Consuming_Void.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Consuming_Void.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Consuming_Void.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Consuming_Void.webp"
     },
     {
         "id":  "[AE154, AE158]",
@@ -230,8 +230,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Discard up to two cards in hand.\nDeal 3 damage for each card discarded this way.",
-        "image":  "Data/Supply/1/Spell/Dark_Fire.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Dark_Fire.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Dark_Fire.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Dark_Fire.webp"
     },
     {
         "id":  "[AE159, AE163]",
@@ -243,8 +243,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nYou may discard a card in hand. If you do, any player gains 1 life.",
-        "image":  "Data/Supply/1/Spell/Essence_Theft.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Essence_Theft.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Essence_Theft.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Essence_Theft.webp"
     },
     {
         "id":  "[AE164, AE168]",
@@ -256,8 +256,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "This spell may be prepped to a closed breach without focusing it.\nCast: Deal 3 damage.",
-        "image":  "Data/Supply/1/Spell/Feral_Lightning.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Feral_Lightning.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Feral_Lightning.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Feral_Lightning.webp"
     },
     {
         "id":  "[AE169, AE173]",
@@ -269,8 +269,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nAny ally gains 1 charge.",
-        "image":  "Data/Supply/1/Spell/Ignite.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Ignite.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Ignite.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Ignite.webp"
     },
     {
         "id":  "[AE174, AE178]",
@@ -282,8 +282,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "While prepped, at the end of your casting phase deal 1 damage.\nCast: Deal 3 damage.",
-        "image":  "Data/Supply/1/Spell/Lava_Tendril.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Lava_Tendril.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Lava_Tendril.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Lava_Tendril.webp"
     },
     {
         "id":  "[AE179, AE183]",
@@ -295,8 +295,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "While prepped, once per turn during your main phase you main gain 1 Æ.\nCast: Deal 2 damage. You may discard a gem. If you do, deal additional damage equal to its cost.",
-        "image":  "Data/Supply/1/Spell/Oblivion_Swell.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Oblivion_Swell.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Oblivion_Swell.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Oblivion_Swell.webp"
     },
     {
         "id":  "[AE184, AE188]",
@@ -308,8 +308,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nYou may lose 1 charge to deal 2 additional damage.",
-        "image":  "Data/Supply/1/Spell/Phoenix_Flame.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Phoenix_Flame.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Phoenix_Flame.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Phoenix_Flame.webp"
     },
     {
         "id":  "[AE189, AE193]",
@@ -321,8 +321,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nDeal 1 additional damage for each of your opened breaches.",
-        "image":  "Data/Supply/1/Spell/Planar_Insight.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Planar_Insight.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Planar_Insight.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Planar_Insight.webp"
     },
     {
         "id":  "[AE194, AE198]",
@@ -334,8 +334,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nYou may destroy a card in hand.",
-        "image":  "Data/Supply/1/Spell/Spectral_Echo.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Spectral_Echo.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Spectral_Echo.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Spectral_Echo.webp"
     },
     {
         "id":  "[AE199, AE203]",
@@ -347,8 +347,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "While prepped, during your main phase you may spend 2 Æ to cast any player's prepped spell.\nCast: Deal 4 damage.",
-        "image":  "Data/Supply/1/Spell/Wildfire_Whip.webp",
-        "thumb":  "thumbs/Supply/1/Spell/Wildfire_Whip.webp"
+        "image":  "Data/Supply/1_Aeons_End_Core_Box/Spell/Wildfire_Whip.webp",
+        "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Wildfire_Whip.webp"
     },
     {
         "id":  "[D04, D10]",
@@ -360,8 +360,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nYou may place a card in hand on top of your deck. If you do, gain an additional 2 Æ.",
-        "image":  "Data/Supply/1.1/Gem/Banishing_Topaz.webp",
-        "thumb":  "thumbs/Supply/1.1/Gem/Banishing_Topaz.webp"
+        "image":  "Data/Supply/1.1_The_Depths/Gem/Banishing_Topaz.webp",
+        "thumb":  "thumbs/Supply/1.1_The_Depths/Gem/Banishing_Topaz.webp"
     },
     {
         "id":  "[D11, D15]",
@@ -373,8 +373,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Destroy a card in hand.\nYou may gain a card from any supply pile that costs up to 3 Æ more than the destroyed card.",
-        "image":  "Data/Supply/1.1/Relic/Transmogrifier.webp",
-        "thumb":  "thumbs/Supply/1.1/Relic/Transmogrifier.webp"
+        "image":  "Data/Supply/1.1_The_Depths/Relic/Transmogrifier.webp",
+        "thumb":  "thumbs/Supply/1.1_The_Depths/Relic/Transmogrifier.webp"
     },
     {
         "id":  "[D16, D20]",
@@ -386,8 +386,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Suffer 1 damage. Any player draws two cards.\nOR\nDestroy this. Any player gains 2 life and 1 charge.",
-        "image":  "Data/Supply/1.1/Relic/Vim_Dynamo.webp",
-        "thumb":  "thumbs/Supply/1.1/Relic/Vim_Dynamo.webp"
+        "image":  "Data/Supply/1.1_The_Depths/Relic/Vim_Dynamo.webp",
+        "thumb":  "thumbs/Supply/1.1_The_Depths/Relic/Vim_Dynamo.webp"
     },
     {
         "id":  "[D21, D25]",
@@ -399,8 +399,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage to a minion. Deal 2 damage to a different minion or the nemesis.\n(Effects that modify damage affect both instances of damage this spell deals.)",
-        "image":  "Data/Supply/1.1/Spell/Combustion.webp",
-        "thumb":  "thumbs/Supply/1.1/Spell/Combustion.webp"
+        "image":  "Data/Supply/1.1_The_Depths/Spell/Combustion.webp",
+        "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Combustion.webp"
     },
     {
         "id":  "[D26, D30]",
@@ -412,8 +412,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "While prepped, once per turn during your main phase you may destroy a card in hand.\nCast: Deal 3 damage.",
-        "image":  "Data/Supply/1.1/Spell/Devouring_Shadow.webp",
-        "thumb":  "thumbs/Supply/1.1/Spell/Devouring_Shadow.webp"
+        "image":  "Data/Supply/1.1_The_Depths/Spell/Devouring_Shadow.webp",
+        "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Devouring_Shadow.webp"
     },
     {
         "id":  "[D31, D35]",
@@ -425,8 +425,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Cast: Deal 8 damage. Suffer 1 damage. Instead of discarding this, destroy it or place it on top of any player's discard pile.",
-        "image":  "Data/Supply/1.1/Spell/Disintegrating_Scythe.webp",
-        "thumb":  "thumbs/Supply/1.1/Spell/Disintegrating_Scythe.webp"
+        "image":  "Data/Supply/1.1_The_Depths/Spell/Disintegrating_Scythe.webp",
+        "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Disintegrating_Scythe.webp"
     },
     {
         "id":  "[D36, D40]",
@@ -440,8 +440,8 @@
             "Dual Breach"
         ],
         "effect":  "This spell must be prepped to two adjacent breaches so that this card touches both breaches. This fully occupies both breaches.\nCast: Deal 7 damage divided however you choose to the nemesis and any number of minions.",
-        "image":  "Data/Supply/1.1/Spell/Monstrous_Inferno.webp",
-        "thumb":  "thumbs/Supply/1.1/Spell/Monstrous_Inferno.webp"
+        "image":  "Data/Supply/1.1_The_Depths/Spell/Monstrous_Inferno.webp",
+        "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Monstrous_Inferno.webp"
     },
     {
         "id":  "[D41, D45]",
@@ -453,8 +453,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nYou may cast any player's prepped spell.",
-        "image":  "Data/Supply/1.1/Spell/Void_Bond.webp",
-        "thumb":  "thumbs/Supply/1.1/Spell/Void_Bond.webp"
+        "image":  "Data/Supply/1.1_The_Depths/Spell/Void_Bond.webp",
+        "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Void_Bond.webp"
     },
     {
         "id":  "[N02, N08]",
@@ -466,8 +466,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "When you gain this, gain 1 charge.\nGain 2 Æ.",
-        "image":  "Data/Supply/1.2/Gem/Leeching_Agate.webp",
-        "thumb":  "thumbs/Supply/1.2/Gem/Leeching_Agate.webp"
+        "image":  "Data/Supply/1.2_The_Nameless/Gem/Leeching_Agate.webp",
+        "thumb":  "thumbs/Supply/1.2_The_Nameless/Gem/Leeching_Agate.webp"
     },
     {
         "id":  "[N09, N13]",
@@ -479,8 +479,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Gain 1 charge.\nYou may destroy a card in hand or on top of any player's discard pile.",
-        "image":  "Data/Supply/1.2/Relic/Molten_Hammer.webp",
-        "thumb":  "thumbs/Supply/1.2/Relic/Molten_Hammer.webp"
+        "image":  "Data/Supply/1.2_The_Nameless/Relic/Molten_Hammer.webp",
+        "thumb":  "thumbs/Supply/1.2_The_Nameless/Relic/Molten_Hammer.webp"
     },
     {
         "id":  "[N14, N18]",
@@ -492,8 +492,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Cast any player's prepped spell without discarding it.",
-        "image":  "Data/Supply/1.2/Relic/Temporal_Helix.webp",
-        "thumb":  "thumbs/Supply/1.2/Relic/Temporal_Helix.webp"
+        "image":  "Data/Supply/1.2_The_Nameless/Relic/Temporal_Helix.webp",
+        "thumb":  "thumbs/Supply/1.2_The_Nameless/Relic/Temporal_Helix.webp"
     },
     {
         "id":  "[N19, N23]",
@@ -505,8 +505,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "When you gain this, you may place it on top of any player's discard pile.\nCast: Deal 2 damage. Deal 1 additional damage for each other time you have cast Blaze this turn and for each other Blaze you currently have prepped.",
-        "image":  "Data/Supply/1.2/Spell/Blaze.webp",
-        "thumb":  "thumbs/Supply/1.2/Spell/Blaze.webp"
+        "image":  "Data/Supply/1.2_The_Nameless/Spell/Blaze.webp",
+        "thumb":  "thumbs/Supply/1.2_The_Nameless/Spell/Blaze.webp"
     },
     {
         "id":  "[N24, N28]",
@@ -518,8 +518,8 @@
         "cost":  8,
         "mechanics":  [],
         "effect":  "Cast: Deal 5 damage. Each ally draws a card.",
-        "image":  "Data/Supply/1.2/Spell/Radiance.webp",
-        "thumb":  "thumbs/Supply/1.2/Spell/Radiance.webp"
+        "image":  "Data/Supply/1.2_The_Nameless/Spell/Radiance.webp",
+        "thumb":  "thumbs/Supply/1.2_The_Nameless/Spell/Radiance.webp"
     },
     {
         "id":  "[N29, N33]",
@@ -533,8 +533,8 @@
             "Dual Breach"
         ],
         "effect":  "This spell must be prepped to two adjacent breaches so that this card touches both breaches. This fully occupies both breaches.\nWhile prepped, draw an additional card during your draw phase.\nCast: Deal 6 damage.",
-        "image":  "Data/Supply/1.2/Spell/Sages_Brand.webp",
-        "thumb":  "thumbs/Supply/1.2/Spell/Sages_Brand.webp"
+        "image":  "Data/Supply/1.2_The_Nameless/Spell/Sages_Brand.webp",
+        "thumb":  "thumbs/Supply/1.2_The_Nameless/Spell/Sages_Brand.webp"
     },
     {
         "id":  "[N34, N38]",
@@ -546,8 +546,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 5 damage.\nYou may lose 1 charge. If you do, reveal the top two cards of the nemesis deck. Return them in any order.",
-        "image":  "Data/Supply/1.2/Spell/Scrying_Bolt.webp",
-        "thumb":  "thumbs/Supply/1.2/Spell/Scrying_Bolt.webp"
+        "image":  "Data/Supply/1.2_The_Nameless/Spell/Scrying_Bolt.webp",
+        "thumb":  "thumbs/Supply/1.2_The_Nameless/Spell/Scrying_Bolt.webp"
     },
     {
         "id":  "[W56, W62]",
@@ -559,8 +559,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "When you gain a Bloodstone Jewel for the first time on you turn, gain 3 Æ.\nGain 3 Æ.",
-        "image":  "Data/Supply/2/Gem/Bloodstone_Jewel.webp",
-        "thumb":  "thumbs/Supply/2/Gem/Bloodstone_Jewel.webp"
+        "image":  "Data/Supply/2_War_Eternal/Gem/Bloodstone_Jewel.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Bloodstone_Jewel.webp"
     },
     {
         "id":  "[W63, W69]",
@@ -572,8 +572,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nOR\nFocus your closed breach with the lowest focus cost.",
-        "image":  "Data/Supply/2/Gem/Breach_Ore.webp",
-        "thumb":  "thumbs/Supply/2/Gem/Breach_Ore.webp"
+        "image":  "Data/Supply/2_War_Eternal/Gem/Breach_Ore.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Breach_Ore.webp"
     },
     {
         "id":  "[W70, W76]",
@@ -585,8 +585,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nYou may discard a prepped spell. If you do, gain an additional 1 Æ.",
-        "image":  "Data/Supply/2/Gem/Dread_Diamond.webp",
-        "thumb":  "thumbs/Supply/2/Gem/Dread_Diamond.webp"
+        "image":  "Data/Supply/2_War_Eternal/Gem/Dread_Diamond.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Dread_Diamond.webp"
     },
     {
         "id":  "[W77, W83]",
@@ -598,8 +598,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nGain an additional 2 Æ if there is at least one nemesis turn order card in the turn order discard pile.",
-        "image":  "Data/Supply/2/Gem/Erratic_Ingot.webp",
-        "thumb":  "thumbs/Supply/2/Gem/Erratic_Ingot.webp"
+        "image":  "Data/Supply/2_War_Eternal/Gem/Erratic_Ingot.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Erratic_Ingot.webp"
     },
     {
         "id":  "[W84, W90]",
@@ -611,8 +611,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nYou may place the next card you gain this turn on top of your deck.",
-        "image":  "Data/Supply/2/Gem/Frozen_Magmite.webp",
-        "thumb":  "thumbs/Supply/2/Gem/Frozen_Magmite.webp"
+        "image":  "Data/Supply/2_War_Eternal/Gem/Frozen_Magmite.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Frozen_Magmite.webp"
     },
     {
         "id":  "[W91, W97]",
@@ -624,8 +624,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nIf the nemesis tier is 2 or higher, gain an additional 1 Æ.",
-        "image":  "Data/Supply/2/Gem/Scoria_Slag.webp",
-        "thumb":  "thumbs/Supply/2/Gem/Scoria_Slag.webp"
+        "image":  "Data/Supply/2_War_Eternal/Gem/Scoria_Slag.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Scoria_Slag.webp"
     },
     {
         "id":  "[W98, W104]",
@@ -637,8 +637,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "When you gain this on your turn, you may spend 2 Æ. If you do, any ally also gains a Volcanic Glass and places it on top of their deck.\nGain 2 Æ.",
-        "image":  "Data/Supply/2/Gem/Volcanic_Glass.webp",
-        "thumb":  "thumbs/Supply/2/Gem/Volcanic_Glass.webp"
+        "image":  "Data/Supply/2_War_Eternal/Gem/Volcanic_Glass.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Volcanic_Glass.webp"
     },
     {
         "id":  "[W105, W109]",
@@ -650,8 +650,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Any ally may prep a spell in their discard pile to their opened or closed breach(es).",
-        "image":  "Data/Supply/2/Relic/Cairn_Compass.webp",
-        "thumb":  "thumbs/Supply/2/Relic/Cairn_Compass.webp"
+        "image":  "Data/Supply/2_War_Eternal/Relic/Cairn_Compass.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Cairn_Compass.webp"
     },
     {
         "id":  "[W110, W114]",
@@ -663,8 +663,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 1 charge.\nIf this card's supply pile is empty, you may destroy the top card of any ally's discard pile.",
-        "image":  "Data/Supply/2/Relic/Conclave_Scroll.webp",
-        "thumb":  "thumbs/Supply/2/Relic/Conclave_Scroll.webp"
+        "image":  "Data/Supply/2_War_Eternal/Relic/Conclave_Scroll.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Conclave_Scroll.webp"
     },
     {
         "id":  "[W115, W119]",
@@ -676,8 +676,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "You may destroy a card in your hand or discard pile.\nReveal the top card of the turn order deck. If you revealed a nemesis turn order card, you may place that card on the bottom of the turn order deck.",
-        "image":  "Data/Supply/2/Relic/Fiend_Catcher.webp",
-        "thumb":  "thumbs/Supply/2/Relic/Fiend_Catcher.webp"
+        "image":  "Data/Supply/2_War_Eternal/Relic/Fiend_Catcher.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Fiend_Catcher.webp"
     },
     {
         "id":  "[W120, W124]",
@@ -689,8 +689,8 @@
         "cost":  2,
         "mechanics":  [],
         "effect":  "Destroy a gem or relic you played this turn.\nOR\nDestroy this. Gravehold gains 1 life.",
-        "image":  "Data/Supply/2/Relic/Mages_Totem.webp",
-        "thumb":  "thumbs/Supply/2/Relic/Mages_Totem.webp"
+        "image":  "Data/Supply/2_War_Eternal/Relic/Mages_Totem.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Mages_Totem.webp"
     },
     {
         "id":  "[W125, W129]",
@@ -702,8 +702,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Focus any player's breach.\nOR\nDestroy this. Gain 3 life.",
-        "image":  "Data/Supply/2/Relic/Primordial_Fetish.webp",
-        "thumb":  "thumbs/Supply/2/Relic/Primordial_Fetish.webp"
+        "image":  "Data/Supply/2_War_Eternal/Relic/Primordial_Fetish.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Primordial_Fetish.webp"
     },
     {
         "id":  "[W130, W134]",
@@ -715,8 +715,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast any player's prepped spell.\nReturn that spell to that player's hand.",
-        "image":  "Data/Supply/2/Relic/Vortex_Gauntlet.webp",
-        "thumb":  "thumbs/Supply/2/Relic/Vortex_Gauntlet.webp"
+        "image":  "Data/Supply/2_War_Eternal/Relic/Vortex_Gauntlet.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Vortex_Gauntlet.webp"
     },
     {
         "id":  "[W135, W139]",
@@ -728,8 +728,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "While prepped, once per turn during your main phase you may gain 1 charge.\nCast: Deal 3 damage.",
-        "image":  "Data/Supply/2/Spell/Aurora.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Aurora.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Aurora.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Aurora.webp"
     },
     {
         "id":  "[W140, W144]",
@@ -741,8 +741,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nReveal the top card of the turn order deck. You may place that card on the bottom of the turn order deck.",
-        "image":  "Data/Supply/2/Spell/Carbonize.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Carbonize.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Carbonize.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Carbonize.webp"
     },
     {
         "id":  "[W150, W154]",
@@ -754,8 +754,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nIf this card's supply pile is empty, any ally draws a card.",
-        "image":  "Data/Supply/2/Spell/Celestial_Spire.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Celestial_Spire.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Celestial_Spire.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Celestial_Spire.webp"
     },
     {
         "id":  "[W145, W149]",
@@ -767,8 +767,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 5 damage.\nYou may destroy this. If you do, Gravehold gains 4 life.",
-        "image":  "Data/Supply/2/Spell/Conjure_the_Lost.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Conjure_the_Lost.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Conjure_the_Lost.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Conjure_the_Lost.webp"
     },
     {
         "id":  "[W155, W159]",
@@ -780,8 +780,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 4 damage.\nOR\nCast: Deal 2 damage. Any ally may destroy a card in hand.",
-        "image":  "Data/Supply/2/Spell/Convection_Field.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Convection_Field.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Convection_Field.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Convection_Field.webp"
     },
     {
         "id":  "[W160, W164]",
@@ -795,8 +795,8 @@
             "Dual Breach"
         ],
         "effect":  "This spell must be prepped to adjacent breaches so that this card touches both breaches. This fully occupies both breaches.\nCast: Any ally reveals their hand. Deal 2 damage for each gem in that ally's hand.",
-        "image":  "Data/Supply/2/Spell/Crystallize.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Crystallize.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Crystallize.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Crystallize.webp"
     },
     {
         "id":  "[W165, W169]",
@@ -808,8 +808,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "While prepped, when you suffer damage reduce that damage by 1, to a minimum of 1.\nCast: Deal 4 damage.",
-        "image":  "Data/Supply/2/Spell/Equilibrium.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Equilibrium.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Equilibrium.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Equilibrium.webp"
     },
     {
         "id":  "[W170, W174]",
@@ -821,8 +821,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nDeal 2 additional damage for each other Fiery Torrent prepped by any player.",
-        "image":  "Data/Supply/2/Spell/Fiery_Torrent.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Fiery_Torrent.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Fiery_Torrent.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Fiery_Torrent.webp"
     },
     {
         "id":  "[W175, W179]",
@@ -834,8 +834,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nYou may discard a card in hand. If you do, any player focuses their closed breach with the lowest focus cost.",
-        "image":  "Data/Supply/2/Spell/Jagged_Lightning.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Jagged_Lightning.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Jagged_Lightning.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Jagged_Lightning.webp"
     },
     {
         "id":  "[W180, W184]",
@@ -847,8 +847,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "While prepped, during your main phase you may also prep one Spark to the breach this spell is prepped to. (You cannot use this effect while there is a Spark prepped to this breach.)\nCast: Deal 3 damage.",
-        "image":  "Data/Supply/2/Spell/Kindle.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Kindle.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Kindle.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Kindle.webp"
     },
     {
         "id":  "[W185, W189]",
@@ -860,8 +860,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "While prepped, once per turn during your main phase you may gain 2 Æ that can only be used to gain a spell.\nCast: Deal 4 damage.",
-        "image":  "Data/Supply/2/Spell/Nova_Forge.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Nova_Forge.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Nova_Forge.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Nova_Forge.webp"
     },
     {
         "id":  "[W190, W194]",
@@ -875,8 +875,8 @@
             "Dual Breach"
         ],
         "effect":  "This spell must be prepped to two adjacent breaches so that this card touches both breaches. This fully occupies both breaches.\nCast: Deal 4 damage.\nYou may destroy a card in your discard pile.",
-        "image":  "Data/Supply/2/Spell/Pyrotechnic_Surge.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Pyrotechnic_Surge.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Pyrotechnic_Surge.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Pyrotechnic_Surge.webp"
     },
     {
         "id":  "[W195, W199]",
@@ -888,8 +888,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "While prepped, at the start of your casting phase reveal the top card of your deck. You may destroy the revealed card.\nCast: Deal 4 damage.",
-        "image":  "Data/Supply/2/Spell/Reduce_to_Ash.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Reduce_to_Ash.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Reduce_to_Ash.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Reduce_to_Ash.webp"
     },
     {
         "id":  "[W200, W204]",
@@ -901,8 +901,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nDeal 1 additional damage for each of your other prepped spells.",
-        "image":  "Data/Supply/2/Spell/Thoughtform_Familiar.webp",
-        "thumb":  "thumbs/Supply/2/Spell/Thoughtform_Familiar.webp"
+        "image":  "Data/Supply/2_War_Eternal/Spell/Thoughtform_Familiar.webp",
+        "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Thoughtform_Familiar.webp"
     },
     {
         "id":  "[V03, V09]",
@@ -914,8 +914,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nOR\nDestroy a card in hand.",
-        "image":  "Data/Supply/2.1/Gem/Fossilized_Scarab.webp",
-        "thumb":  "thumbs/Supply/2.1/Gem/Fossilized_Scarab.webp"
+        "image":  "Data/Supply/2.1_The_Void/Gem/Fossilized_Scarab.webp",
+        "thumb":  "thumbs/Supply/2.1_The_Void/Gem/Fossilized_Scarab.webp"
     },
     {
         "id":  "[V10, V14]",
@@ -927,8 +927,8 @@
         "cost":  8,
         "mechanics":  [],
         "effect":  "Any ally draws two cards.\nOR\nDestroy this. Suffer 1 damage. Place a card in play from the nemesis deck on top of the nemesis deck.",
-        "image":  "Data/Supply/2.1/Relic/Dimensional_Key.webp",
-        "thumb":  "thumbs/Supply/2.1/Relic/Dimensional_Key.webp"
+        "image":  "Data/Supply/2.1_The_Void/Relic/Dimensional_Key.webp",
+        "thumb":  "thumbs/Supply/2.1_The_Void/Relic/Dimensional_Key.webp"
     },
     {
         "id":  "[V15, V19]",
@@ -940,8 +940,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Focus your closed breach with the lowest focus cost.\nReveal the top three cards of your deck. You may prep one of the revealed spells.",
-        "image":  "Data/Supply/2.1/Relic/Eternity_Charm.webp",
-        "thumb":  "thumbs/Supply/2.1/Relic/Eternity_Charm.webp"
+        "image":  "Data/Supply/2.1_The_Void/Relic/Eternity_Charm.webp",
+        "thumb":  "thumbs/Supply/2.1_The_Void/Relic/Eternity_Charm.webp"
     },
     {
         "id":  "[V25, V29]",
@@ -955,8 +955,8 @@
             "Link"
         ],
         "effect":  "LINK\n(Two spells with Link may be prepped to the same breach.)\nCast: Deal 2 damage. Gain 1 Æ.",
-        "image":  "Data/Supply/2.1/Spell/Conflagration.webp",
-        "thumb":  "thumbs/Supply/2.1/Spell/Conflagration.webp"
+        "image":  "Data/Supply/2.1_The_Void/Spell/Conflagration.webp",
+        "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Conflagration.webp"
     },
     {
         "id":  "[V30, V34]",
@@ -970,8 +970,8 @@
             "Link"
         ],
         "effect":  "While prepped, other spells you cast deal 1 additional damage.\nLINK\n(Two spells with Link may be prepped to the same breach.)\nCast: Deal 3 damage.",
-        "image":  "Data/Supply/2.1/Spell/Fulminate.webp",
-        "thumb":  "thumbs/Supply/2.1/Spell/Fulminate.webp"
+        "image":  "Data/Supply/2.1_The_Void/Spell/Fulminate.webp",
+        "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Fulminate.webp"
     },
     {
         "id":  "[V35, V39]",
@@ -985,8 +985,8 @@
             "Link"
         ],
         "effect":  "LINK\n(Two spells with Link may be prepped to the same breach.)\nCast: Deal 1 damage.\nIf the nemesis tier is 2 or higher, deal 1 additional damage.",
-        "image":  "Data/Supply/2.1/Spell/Inner_Fire.webp",
-        "thumb":  "thumbs/Supply/2.1/Spell/Inner_Fire.webp"
+        "image":  "Data/Supply/2.1_The_Void/Spell/Inner_Fire.webp",
+        "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Inner_Fire.webp"
     },
     {
         "id":  "[V20, V24]",
@@ -998,8 +998,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 4 damage.\nIf there are six or more other cards in your discard pile, deal 3 additional damage.",
-        "image":  "Data/Supply/2.1/Spell/Resonate.webp",
-        "thumb":  "thumbs/Supply/2.1/Spell/Resonate.webp"
+        "image":  "Data/Supply/2.1_The_Void/Spell/Resonate.webp",
+        "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Resonate.webp"
     },
     {
         "id":  "[V40, V44]",
@@ -1013,8 +1013,8 @@
             "Link"
         ],
         "effect":  "LINK\n(Two spells with Link may be prepped to the same breach.)\nCast: Deal 3 damage. If this is not the first Thermal Dart you have cast this turn, gain 1 charge.",
-        "image":  "Data/Supply/2.1/Spell/Thermal_Dart.webp",
-        "thumb":  "thumbs/Supply/2.1/Spell/Thermal_Dart.webp"
+        "image":  "Data/Supply/2.1_The_Void/Spell/Thermal_Dart.webp",
+        "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Thermal_Dart.webp"
     },
     {
         "id":  "[O04, O10]",
@@ -1026,8 +1026,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nFor each of your breaches with a spell prepped to it, gain an additional 1 Æ.",
-        "image":  "Data/Supply/2.2/Gem/Alien_Element.webp",
-        "thumb":  "thumbs/Supply/2.2/Gem/Alien_Element.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Gem/Alien_Element.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Gem/Alien_Element.webp"
     },
     {
         "id":  "[O11, O17]",
@@ -1039,8 +1039,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nOR\nDiscard a card in hand. If you do, gain 2 charges.",
-        "image":  "Data/Supply/2.2/Gem/Haunted_Berylite.webp",
-        "thumb":  "thumbs/Supply/2.2/Gem/Haunted_Berylite.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Gem/Haunted_Berylite.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Gem/Haunted_Berylite.webp"
     },
     {
         "id":  "[O18, O24]",
@@ -1052,8 +1052,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Gain 3 Æ.\nOR\nGain 2 Æ and deal 1 damage.",
-        "image":  "Data/Supply/2.2/Gem/Pain_Stone.webp",
-        "thumb":  "thumbs/Supply/2.2/Gem/Pain_Stone.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Gem/Pain_Stone.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Gem/Pain_Stone.webp"
     },
     {
         "id":  "[O25, O29]",
@@ -1065,8 +1065,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Return a gem you played this turn to your hand.\nReveal the top card of the turn order deck. If you revealed a player's turn order card, that player gains 1 life.",
-        "image":  "Data/Supply/2.2/Relic/Astral_Cube.webp",
-        "thumb":  "thumbs/Supply/2.2/Relic/Astral_Cube.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Relic/Astral_Cube.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Relic/Astral_Cube.webp"
     },
     {
         "id":  "[O30, O34]",
@@ -1078,8 +1078,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 1 charge.\nOR\nYou may lose 2 charges. If you do, gain 5 Æ.",
-        "image":  "Data/Supply/2.2/Relic/Riddlesphere.webp",
-        "thumb":  "thumbs/Supply/2.2/Relic/Riddlesphere.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Relic/Riddlesphere.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Relic/Riddlesphere.webp"
     },
     {
         "id":  "[O40, O44]",
@@ -1091,8 +1091,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nIf you have 2 life or less, deal 5 additional damage.",
-        "image":  "Data/Supply/2.2/Spell/Catalyst.webp",
-        "thumb":  "thumbs/Supply/2.2/Spell/Catalyst.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Spell/Catalyst.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Catalyst.webp"
     },
     {
         "id":  "[O35, O39]",
@@ -1104,8 +1104,8 @@
         "cost":  8,
         "mechanics":  [],
         "effect":  "Cast: Deal 6 damage.\nIf this damage causes a minion to be discarded, any player gains 2 life.",
-        "image":  "Data/Supply/2.2/Spell/Char.webp",
-        "thumb":  "thumbs/Supply/2.2/Spell/Char.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Spell/Char.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Char.webp"
     },
     {
         "id":  "[O45, O49]",
@@ -1117,8 +1117,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nIf you have 4 or more charges, deal 3 additional damage.",
-        "image":  "Data/Supply/2.2/Spell/Feedback_Aura.webp",
-        "thumb":  "thumbs/Supply/2.2/Spell/Feedback_Aura.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Spell/Feedback_Aura.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Feedback_Aura.webp"
     },
     {
         "id":  "[O50, O54]",
@@ -1130,8 +1130,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Cast: Reveal a card in hand that costs 2 Æ or more. If you do, deal damage equal to the number of cards missing in that card's supply pile. Then, any ally may gain a card from that supply pile.\n(Gem supply piles start with 7 cards. Relic and spell supply piles start with 5 cards.)",
-        "image":  "Data/Supply/2.2/Spell/Nether_Conduit.webp",
-        "thumb":  "thumbs/Supply/2.2/Spell/Nether_Conduit.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Spell/Nether_Conduit.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Nether_Conduit.webp"
     },
     {
         "id":  "[O55, O59]",
@@ -1143,8 +1143,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Cast: Deal 1 damage.\nAllies may collectively discard up to two cards in hand. For each card discarded this way, deal 3 additional damage.",
-        "image":  "Data/Supply/2.2/Spell/Pyromancy.webp",
-        "thumb":  "thumbs/Supply/2.2/Spell/Pyromancy.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Spell/Pyromancy.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Pyromancy.webp"
     },
     {
         "id":  "[O60, O64]",
@@ -1156,8 +1156,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 4 damage.\nIf this damage causes a minion from the nemesis deck to be discarded, any ally gains 2 charges.",
-        "image":  "Data/Supply/2.2/Spell/Scorch.webp",
-        "thumb":  "thumbs/Supply/2.2/Spell/Scorch.webp"
+        "image":  "Data/Supply/2.2_The_Outer_Dark/Spell/Scorch.webp",
+        "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Scorch.webp"
     },
     {
         "id":  "[NA-1a-16, NA-1a-22]",
@@ -1169,8 +1169,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Gain 3 Æ.\nAny ally may discard a card in hand. If they do, that player gains 1 charge.",
-        "image":  "Data/Supply/4/Gem/Energized_Rubidium.webp",
-        "thumb":  "thumbs/Supply/4/Gem/Energized_Rubidium.webp"
+        "image":  "Data/Supply/4_The_New_Age/Gem/Energized_Rubidium.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Energized_Rubidium.webp"
     },
     {
         "id":  "[NA-1a-02, NA-1a-08]",
@@ -1182,8 +1182,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nOR\nDestroy this. Gain 3 Æ.",
-        "image":  "Data/Supply/4/Gem/Exogranite.webp",
-        "thumb":  "thumbs/Supply/4/Gem/Exogranite.webp"
+        "image":  "Data/Supply/4_The_New_Age/Gem/Exogranite.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Exogranite.webp"
     },
     {
         "id":  "[NA-END-018, NA-END-024]",
@@ -1195,8 +1195,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nIf there is a Lurking Sionite in any ally's discard pile, gain an additional 1 Æ.",
-        "image":  "Data/Supply/4/Gem/Lurking_Sionite.webp",
-        "thumb":  "thumbs/Supply/4/Gem/Lurking_Sionite.webp"
+        "image":  "Data/Supply/4_The_New_Age/Gem/Lurking_Sionite.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Lurking_Sionite.webp"
     },
     {
         "id":  "[NA-1a-09, NA-1a-15]",
@@ -1208,8 +1208,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nIf the top card of your discard pile is a spell, you may place this gem on top of your deck.",
-        "image":  "Data/Supply/4/Gem/Recurring_Jasper.webp",
-        "thumb":  "thumbs/Supply/4/Gem/Recurring_Jasper.webp"
+        "image":  "Data/Supply/4_The_New_Age/Gem/Recurring_Jasper.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Recurring_Jasper.webp"
     },
     {
         "id":  "[NA-1d-10, NA-1d-16]",
@@ -1221,8 +1221,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nAny ally may discard a Resonant Pearl in hand and draw a card. If they do, gain an additional 1 Æ.",
-        "image":  "Data/Supply/4/Gem/Resonant_Pearl.webp",
-        "thumb":  "thumbs/Supply/4/Gem/Resonant_Pearl.webp"
+        "image":  "Data/Supply/4_The_New_Age/Gem/Resonant_Pearl.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Resonant_Pearl.webp"
     },
     {
         "id":  "[NA-3b-17, NA-3b-23]",
@@ -1234,8 +1234,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Gain 3 Æ.\nOR\nDestroy a card in this card's supply pile. If you do, deal 3 damage.",
-        "image":  "Data/Supply/4/Gem/Unrefined_Blaststone.webp",
-        "thumb":  "thumbs/Supply/4/Gem/Unrefined_Blaststone.webp"
+        "image":  "Data/Supply/4_The_New_Age/Gem/Unrefined_Blaststone.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Unrefined_Blaststone.webp"
     },
     {
         "id":  "[NA-1a-28, NA-1a-32]",
@@ -1249,8 +1249,8 @@
             "Attach"
         ],
         "effect":  "Attach this to any player's breach. When a spell is cast from this breach, the player who cast that spell gains 1 Æ.",
-        "image":  "Data/Supply/4/Relic/Aether_Conduit.webp",
-        "thumb":  "thumbs/Supply/4/Relic/Aether_Conduit.webp"
+        "image":  "Data/Supply/4_The_New_Age/Relic/Aether_Conduit.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Aether_Conduit.webp"
     },
     {
         "id":  "[NA-1d-17, NA-1d-21]",
@@ -1262,8 +1262,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Destroy the top card of any player's discard pile.\nOR\nDestroy this. Gain 2 life.",
-        "image":  "Data/Supply/4/Relic/Caged_Fire.webp",
-        "thumb":  "thumbs/Supply/4/Relic/Caged_Fire.webp"
+        "image":  "Data/Supply/4_The_New_Age/Relic/Caged_Fire.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Caged_Fire.webp"
     },
     {
         "id":  "[NA-1a-23, NA-1a-27]",
@@ -1275,8 +1275,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Focus any ally's breach.\nOR\nCast any player's prepped spell. You may destroy it.",
-        "image":  "Data/Supply/4/Relic/Galvanized_Bauble.webp",
-        "thumb":  "thumbs/Supply/4/Relic/Galvanized_Bauble.webp"
+        "image":  "Data/Supply/4_The_New_Age/Relic/Galvanized_Bauble.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Galvanized_Bauble.webp"
     },
     {
         "id":  "[NA-3b-24, NA-3b-28]",
@@ -1290,8 +1290,8 @@
             "Attach"
         ],
         "effect":  "Attach this to any player's breach. Two spells may be prepped to this breach.",
-        "image":  "Data/Supply/4/Relic/Link_Conduit.webp",
-        "thumb":  "thumbs/Supply/4/Relic/Link_Conduit.webp"
+        "image":  "Data/Supply/4_The_New_Age/Relic/Link_Conduit.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Link_Conduit.webp"
     },
     {
         "id":  "[NA-END-025, NA-END-029]",
@@ -1303,8 +1303,8 @@
         "cost":  2,
         "mechanics":  [],
         "effect":  "Any ally may discard a Marble Galaxy in hand and draw a card. Gain 1 charge or focus your closed breach with the lowest focus cost. If an ally discarded a Marble Galaxy, resolve both effects.",
-        "image":  "Data/Supply/4/Relic/Marble_Galaxy.webp",
-        "thumb":  "thumbs/Supply/4/Relic/Marble_Galaxy.webp"
+        "image":  "Data/Supply/4_The_New_Age/Relic/Marble_Galaxy.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Marble_Galaxy.webp"
     },
     {
         "id":  "[NA-2b-08, NA-2b-12]",
@@ -1318,8 +1318,8 @@
             "Attach"
         ],
         "effect":  "Attach this to any player's breach. When a spell is cast from this breach, it deals 2 additional damage, and discard this card.",
-        "image":  "Data/Supply/4/Relic/Pain_Conduit.webp",
-        "thumb":  "thumbs/Supply/4/Relic/Pain_Conduit.webp"
+        "image":  "Data/Supply/4_The_New_Age/Relic/Pain_Conduit.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Pain_Conduit.webp"
     },
     {
         "id":  "[NA-1d-22, NA-1d-26]",
@@ -1331,8 +1331,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Gravehold gains 2 life.\nOR\nAny player gains 2 life.",
-        "image":  "Data/Supply/4/Relic/Well_of_Energy.webp",
-        "thumb":  "thumbs/Supply/4/Relic/Well_of_Energy.webp"
+        "image":  "Data/Supply/4_The_New_Age/Relic/Well_of_Energy.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Well_of_Energy.webp"
     },
     {
         "id":  "[NA-2b-18, NA-2b-22]",
@@ -1346,8 +1346,8 @@
             "Echo"
         ],
         "effect":  "Echo\nCast: Deal 2 damage.",
-        "image":  "Data/Supply/4/Spell/Bouncing_Boom.webp",
-        "thumb":  "thumbs/Supply/4/Spell/Bouncing_Boom.webp"
+        "image":  "Data/Supply/4_The_New_Age/Spell/Bouncing_Boom.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Bouncing_Boom.webp"
     },
     {
         "id":  "[NA-END-030, NA-END-034]",
@@ -1359,8 +1359,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 4 damage.\nAny ally may discard up to two cards in hand. They draw a card for each card discarded this way.",
-        "image":  "Data/Supply/4/Spell/Deluge_of_Power.webp",
-        "thumb":  "thumbs/Supply/4/Spell/Deluge_of_Power.webp"
+        "image":  "Data/Supply/4_The_New_Age/Spell/Deluge_of_Power.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Deluge_of_Power.webp"
     },
     {
         "id":  "[NA-2b-13, NA-2b-17]",
@@ -1372,8 +1372,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 4 damage. Any ally may discard a Fatal Harmony in hand and draw a card. If they do, deal 3 damage. (Effects that modify damage affect both instances of damage.)",
-        "image":  "Data/Supply/4/Spell/Fatal_Harmony.webp",
-        "thumb":  "thumbs/Supply/4/Spell/Fatal_Harmony.webp"
+        "image":  "Data/Supply/4_The_New_Age/Spell/Fatal_Harmony.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Fatal_Harmony.webp"
     },
     {
         "id":  "[NA-1a-38, NA-1a-42]",
@@ -1385,8 +1385,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nIf this was cast from an opened III or IV breach, deal 1 additional damage.",
-        "image":  "Data/Supply/4/Spell/Force_Amplifier.webp",
-        "thumb":  "thumbs/Supply/4/Spell/Force_Amplifier.webp"
+        "image":  "Data/Supply/4_The_New_Age/Spell/Force_Amplifier.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Force_Amplifier.webp"
     },
     {
         "id":  "[NA-1a-43, NA-1a-47]",
@@ -1398,8 +1398,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 4 damage. You may discard a card in hand. If you do, deal 2 damage to the nemesis. (Effects that modify damage affect both instances of damage.)",
-        "image":  "Data/Supply/4/Spell/Imbued_Smash.webp",
-        "thumb":  "thumbs/Supply/4/Spell/Imbued_Smash.webp"
+        "image":  "Data/Supply/4_The_New_Age/Spell/Imbued_Smash.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Imbued_Smash.webp"
     },
     {
         "id":  "[NA-1a-48, NA-1a-52]",
@@ -1411,8 +1411,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Cast: Deal 4 damage.\nYou may return to your hand up to two cards in your discard pile that cost 0 Æ.",
-        "image":  "Data/Supply/4/Spell/Patterned_Strike.webp",
-        "thumb":  "thumbs/Supply/4/Spell/Patterned_Strike.webp"
+        "image":  "Data/Supply/4_The_New_Age/Spell/Patterned_Strike.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Patterned_Strike.webp"
     },
     {
         "id":  "[NA-3b-29, NA-3b-33]",
@@ -1426,8 +1426,8 @@
             "Echo"
         ],
         "effect":  "Echo\nCast: Deal 1 damage.\nGain 1 Æ that can only be used to gain cards.",
-        "image":  "Data/Supply/4/Spell/Reverberating_Shock.webp",
-        "thumb":  "thumbs/Supply/4/Spell/Reverberating_Shock.webp"
+        "image":  "Data/Supply/4_The_New_Age/Spell/Reverberating_Shock.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Reverberating_Shock.webp"
     },
     {
         "id":  "[NA-1d-27, NA-1d-31]",
@@ -1439,8 +1439,8 @@
         "cost":  8,
         "mechanics":  [],
         "effect":  "While prepped once during your turn when you gain a charge, any ally gains 2 charges.\nCast: Deal 5 damage.",
-        "image":  "Data/Supply/4/Spell/Spirit_Lift.webp",
-        "thumb":  "thumbs/Supply/4/Spell/Spirit_Lift.webp"
+        "image":  "Data/Supply/4_The_New_Age/Spell/Spirit_Lift.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Spirit_Lift.webp"
     },
     {
         "id":  "[NA-1a-33, NA-1a-37]",
@@ -1452,8 +1452,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nIf this was cast from an opened III or IV breach, you may place this into any ally's hand.",
-        "image":  "Data/Supply/4/Spell/Tethered_Darts.webp",
-        "thumb":  "thumbs/Supply/4/Spell/Tethered_Darts.webp"
+        "image":  "Data/Supply/4_The_New_Age/Spell/Tethered_Darts.webp",
+        "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Tethered_Darts.webp"
     },
     {
         "id":  "[SD-010, SD-016]",
@@ -1465,8 +1465,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nIf there is a Cache Glass in your discard pile, you may destroy a card in your discard pile.",
-        "image":  "Data/Supply/4.1/Gem/Cache_Glass.webp",
-        "thumb":  "thumbs/Supply/4.1/Gem/Cache_Glass.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Gem/Cache_Glass.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Gem/Cache_Glass.webp"
     },
     {
         "id":  "[SD-003, SD-009]",
@@ -1478,8 +1478,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nOR\nDeal 1 damage to a minion.",
-        "image":  "Data/Supply/4.1/Gem/Olivinite.webp",
-        "thumb":  "thumbs/Supply/4.1/Gem/Olivinite.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Gem/Olivinite.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Gem/Olivinite.webp"
     },
     {
         "id":  "[SD-017, SD-021]",
@@ -1493,8 +1493,8 @@
             "Attach"
         ],
         "effect":  "Attach this to any player's breach. When a spell is cast from this breach, the player who cast that spell may return it to their hand instead of discarding it. If they do, discard this.",
-        "image":  "Data/Supply/4.1/Relic/Reflective_Conduit.webp",
-        "thumb":  "thumbs/Supply/4.1/Relic/Reflective_Conduit.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Relic/Reflective_Conduit.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Relic/Reflective_Conduit.webp"
     },
     {
         "id":  "[SD-022, SD-026]",
@@ -1506,8 +1506,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Gain 2 charges.\nAfter the next time you activate your ability this turn, deal 3 damage.",
-        "image":  "Data/Supply/4.1/Relic/Will_Weaver.webp",
-        "thumb":  "thumbs/Supply/4.1/Relic/Will_Weaver.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Relic/Will_Weaver.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Relic/Will_Weaver.webp"
     },
     {
         "id":  "[SD-027, SD-031]",
@@ -1521,8 +1521,8 @@
             "Echo"
         ],
         "effect":  "Echo\nCast: Deal 1 damage. Focus any ally's breach.",
-        "image":  "Data/Supply/4.1/Spell/Breach_Seeker.webp",
-        "thumb":  "thumbs/Supply/4.1/Spell/Breach_Seeker.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Spell/Breach_Seeker.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Breach_Seeker.webp"
     },
     {
         "id":  "[SD-032, SD-036]",
@@ -1534,8 +1534,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nGain 1 Æ for each other spell you have prepped.",
-        "image":  "Data/Supply/4.1/Spell/Crescendo_Ray.webp",
-        "thumb":  "thumbs/Supply/4.1/Spell/Crescendo_Ray.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Spell/Crescendo_Ray.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Crescendo_Ray.webp"
     },
     {
         "id":  "[SD-047, SD-051]",
@@ -1547,8 +1547,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Cast: Deal 5 damage.\nYou may destroy a card in this card's supply pile. If you do, deal 3 additional damage.",
-        "image":  "Data/Supply/4.1/Spell/Embody_Flame.webp",
-        "thumb":  "thumbs/Supply/4.1/Spell/Embody_Flame.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Spell/Embody_Flame.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Embody_Flame.webp"
     },
     {
         "id":  "[SD-042, SD-046]",
@@ -1560,8 +1560,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Cast: Any player focuses their closed breach with the highest focus cost. Deal 1 damage. You may destroy this. If you do, deal 2 additional damage.",
-        "image":  "Data/Supply/4.1/Spell/Mantra_of_Strength.webp",
-        "thumb":  "thumbs/Supply/4.1/Spell/Mantra_of_Strength.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Spell/Mantra_of_Strength.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Mantra_of_Strength.webp"
     },
     {
         "id":  "[SD-052, SD-056]",
@@ -1573,8 +1573,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "While prepped once per turn during your main phase, you may discard a card in hand to deal 2 damage.\nCast: Deal 3 damage.",
-        "image":  "Data/Supply/4.1/Spell/Snap_Ritual.webp",
-        "thumb":  "thumbs/Supply/4.1/Spell/Snap_Ritual.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Spell/Snap_Ritual.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Snap_Ritual.webp"
     },
     {
         "id":  "[SD-037, SD-041]",
@@ -1586,8 +1586,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nIf there is another Storm Vapors in any player's discard pile, focus any player's breach.",
-        "image":  "Data/Supply/4.1/Spell/Storm_Vapors.webp",
-        "thumb":  "thumbs/Supply/4.1/Spell/Storm_Vapors.webp"
+        "image":  "Data/Supply/4.1_Shattered_Dreams/Spell/Storm_Vapors.webp",
+        "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Storm_Vapors.webp"
     },
     {
         "id":  "[TA-013, TA-019]",
@@ -1599,8 +1599,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Gain 3 Æ.\nPlace the next spell you gain this turn into your hand.",
-        "image":  "Data/Supply/4.2/Gem/Shining_Fluorite.webp",
-        "thumb":  "thumbs/Supply/4.2/Gem/Shining_Fluorite.webp"
+        "image":  "Data/Supply/4.2_The_Ancients/Gem/Shining_Fluorite.webp",
+        "thumb":  "thumbs/Supply/4.2_The_Ancients/Gem/Shining_Fluorite.webp"
     },
     {
         "id":  "[TA-025, TA-029]",
@@ -1612,8 +1612,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Any player destroys up to two cards in hand.\nOR\nDestroy this. Gravehold gains 3 life.",
-        "image":  "Data/Supply/4.2/Relic/Breach_Extractor.webp",
-        "thumb":  "thumbs/Supply/4.2/Relic/Breach_Extractor.webp"
+        "image":  "Data/Supply/4.2_The_Ancients/Relic/Breach_Extractor.webp",
+        "thumb":  "thumbs/Supply/4.2_The_Ancients/Relic/Breach_Extractor.webp"
     },
     {
         "id":  "[TA-030, TA-034]",
@@ -1627,8 +1627,8 @@
             "Attach"
         ],
         "effect":  "Attach this to any player's breach. At the end of that player's casting phase, focus this breach. When this breach is opened, destroy this card.",
-        "image":  "Data/Supply/4.2/Relic/Focusing_Conduit.webp",
-        "thumb":  "thumbs/Supply/4.2/Relic/Focusing_Conduit.webp"
+        "image":  "Data/Supply/4.2_The_Ancients/Relic/Focusing_Conduit.webp",
+        "thumb":  "thumbs/Supply/4.2_The_Ancients/Relic/Focusing_Conduit.webp"
     },
     {
         "id":  "[TA-020, TA-024]",
@@ -1640,8 +1640,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "If this is the first time you've played a Polyphase Turbine this turn, gain 2 Æ. Otherwise, gain 1 charge and 1 Æ.",
-        "image":  "Data/Supply/4.2/Relic/Polyphase_Turbine.webp",
-        "thumb":  "thumbs/Supply/4.2/Relic/Polyphase_Turbine.webp"
+        "image":  "Data/Supply/4.2_The_Ancients/Relic/Polyphase_Turbine.webp",
+        "thumb":  "thumbs/Supply/4.2_The_Ancients/Relic/Polyphase_Turbine.webp"
     },
     {
         "id":  "[TA-035, TA-039]",
@@ -1653,8 +1653,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nIf this is the first time you have cast Dual Flash during your casting phase this turn, you may cast any player's prepped Dual Flash without discarding it.",
-        "image":  "Data/Supply/4.2/Spell/Dual_Flash.webp",
-        "thumb":  "thumbs/Supply/4.2/Spell/Dual_Flash.webp"
+        "image":  "Data/Supply/4.2_The_Ancients/Spell/Dual_Flash.webp",
+        "thumb":  "thumbs/Supply/4.2_The_Ancients/Spell/Dual_Flash.webp"
     },
     {
         "id":  "[TA-040, TA-044]",
@@ -1666,8 +1666,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 4 damage.\nAny ally returns a card that costs 0 Æ from their discard pile to their hand.",
-        "image":  "Data/Supply/4.2/Spell/Dust_Caller.webp",
-        "thumb":  "thumbs/Supply/4.2/Spell/Dust_Caller.webp"
+        "image":  "Data/Supply/4.2_The_Ancients/Spell/Dust_Caller.webp",
+        "thumb":  "thumbs/Supply/4.2_The_Ancients/Spell/Dust_Caller.webp"
     },
     {
         "id":  "[TA-045, TA-049]",
@@ -1681,8 +1681,8 @@
             "Echo"
         ],
         "effect":  "If there is another Symbiotic Synapse in any player's discard pile, this gains Echo.\nCast: Deal 4 damage.",
-        "image":  "Data/Supply/4.2/Spell/Symbiotic_Synapse.webp",
-        "thumb":  "thumbs/Supply/4.2/Spell/Symbiotic_Synapse.webp"
+        "image":  "Data/Supply/4.2_The_Ancients/Spell/Symbiotic_Synapse.webp",
+        "thumb":  "thumbs/Supply/4.2_The_Ancients/Spell/Symbiotic_Synapse.webp"
     },
     {
         "id":  "[ITW-76, ITW-82]",
@@ -1694,8 +1694,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nOR\nGain 1 Æ. Return to your hand a card in your discard pile that costs 0 Æ.",
-        "image":  "Data/Supply/4.3/Gem/Jeweled_Brain.webp",
-        "thumb":  "thumbs/Supply/4.3/Gem/Jeweled_Brain.webp"
+        "image":  "Data/Supply/4.3_Into_The_Wild/Gem/Jeweled_Brain.webp",
+        "thumb":  "thumbs/Supply/4.3_Into_The_Wild/Gem/Jeweled_Brain.webp"
     },
     {
         "id":  "[ITW-83, ITW-87]",
@@ -1707,8 +1707,8 @@
         "cost":  8,
         "mechanics":  [],
         "effect":  "Cast any player's prepped spell three times without discarding it and then destroy it.",
-        "image":  "Data/Supply/4.3/Relic/Blast_Sphere.webp",
-        "thumb":  "thumbs/Supply/4.3/Relic/Blast_Sphere.webp"
+        "image":  "Data/Supply/4.3_Into_The_Wild/Relic/Blast_Sphere.webp",
+        "thumb":  "thumbs/Supply/4.3_Into_The_Wild/Relic/Blast_Sphere.webp"
     },
     {
         "id":  "[ITW-88, ITW-92]",
@@ -1722,8 +1722,8 @@
             "Echo"
         ],
         "effect":  "Echo\nCast: Deal 2 damage.\nIf this was cast from an opened III or IV breach, gain 1 life.",
-        "image":  "Data/Supply/4.3/Spell/Wound_Mender.webp",
-        "thumb":  "thumbs/Supply/4.3/Spell/Wound_Mender.webp"
+        "image":  "Data/Supply/4.3_Into_The_Wild/Spell/Wound_Mender.webp",
+        "thumb":  "thumbs/Supply/4.3_Into_The_Wild/Spell/Wound_Mender.webp"
     },
     {
         "id":  "[O-1a-16, O-1a-22]",
@@ -1735,8 +1735,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Gain 3 Æ.\nThe next time you gain a card this turn, you may discard a prepped spell that costs 1 Æ or more. If you do, any ally gains a card from the supply that costs less than or equal to the card you gained.",
-        "image":  "Data/Supply/5/Gem/Duplicating_Sazite.webp",
-        "thumb":  "thumbs/Supply/5/Gem/Duplicating_Sazite.webp"
+        "image":  "Data/Supply/5_Outcasts/Gem/Duplicating_Sazite.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Gem/Duplicating_Sazite.webp"
     },
     {
         "id":  "[O-2b-02, O-2b-08]",
@@ -1748,8 +1748,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nThe next time you focus or open a breach this turn, gain 1 charge.",
-        "image":  "Data/Supply/5/Gem/Elongated_Looq.webp",
-        "thumb":  "thumbs/Supply/5/Gem/Elongated_Looq.webp"
+        "image":  "Data/Supply/5_Outcasts/Gem/Elongated_Looq.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Gem/Elongated_Looq.webp"
     },
     {
         "id":  "[O-1d-08, O-1d-14]",
@@ -1761,8 +1761,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nXaxos: Outcast gains 1 charge.",
-        "image":  "Data/Supply/5/Gem/Galvanized_Sapphire.webp",
-        "thumb":  "thumbs/Supply/5/Gem/Galvanized_Sapphire.webp"
+        "image":  "Data/Supply/5_Outcasts/Gem/Galvanized_Sapphire.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Gem/Galvanized_Sapphire.webp"
     },
     {
         "id":  "[O-3b-02, O-3b-08]",
@@ -1774,8 +1774,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nYou may suffer 1 damage. If you do, destroy a card that costs 0 Æ in your hand.",
-        "image":  "Data/Supply/5/Gem/Helix_of_Amber.webp",
-        "thumb":  "thumbs/Supply/5/Gem/Helix_of_Amber.webp"
+        "image":  "Data/Supply/5_Outcasts/Gem/Helix_of_Amber.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Gem/Helix_of_Amber.webp"
     },
     {
         "id":  "[O-1a-02, O-1a-08]",
@@ -1787,8 +1787,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nIf this is the second time you have played Molten Peridot this turn, you may destroy this. If you do, gain a card that costs 4 Æ or less from any supply pile.",
-        "image":  "Data/Supply/5/Gem/Molten_Peridot.webp",
-        "thumb":  "thumbs/Supply/5/Gem/Molten_Peridot.webp"
+        "image":  "Data/Supply/5_Outcasts/Gem/Molten_Peridot.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Gem/Molten_Peridot.webp"
     },
     {
         "id":  "[O-1a-09, O-1a-15]",
@@ -1800,8 +1800,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nThe next time you gain a card this turn, you may cast any player's prepped spell.",
-        "image":  "Data/Supply/5/Gem/Petrified_Phoenixium.webp",
-        "thumb":  "thumbs/Supply/5/Gem/Petrified_Phoenixium.webp"
+        "image":  "Data/Supply/5_Outcasts/Gem/Petrified_Phoenixium.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Gem/Petrified_Phoenixium.webp"
     },
     {
         "id":  "[O-END-002, O-END-008]",
@@ -1813,8 +1813,8 @@
         "cost":  2,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nYou may destroy this. If you do, gain an additional 2 Æ.",
-        "image":  "Data/Supply/5/Gem/Unstable_Pyrite.webp",
-        "thumb":  "thumbs/Supply/5/Gem/Unstable_Pyrite.webp"
+        "image":  "Data/Supply/5_Outcasts/Gem/Unstable_Pyrite.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Gem/Unstable_Pyrite.webp"
     },
     {
         "id":  "[O-1d-15, O-1d-21]",
@@ -1826,8 +1826,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "When you gain this, if this is the second card you gained this turn, place this into your hand.\nGain 3 Æ.",
-        "image":  "Data/Supply/5/Gem/Vigorous_Sunstone.webp",
-        "thumb":  "thumbs/Supply/5/Gem/Vigorous_Sunstone.webp"
+        "image":  "Data/Supply/5_Outcasts/Gem/Vigorous_Sunstone.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Gem/Vigorous_Sunstone.webp"
     },
     {
         "id":  "[O-END-019, O-END-023]",
@@ -1839,8 +1839,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Xaxos: Outcast gains 3 charges.",
-        "image":  "Data/Supply/5/Relic/Bottled_Sun.webp",
-        "thumb":  "thumbs/Supply/5/Relic/Bottled_Sun.webp"
+        "image":  "Data/Supply/5_Outcasts/Relic/Bottled_Sun.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Relic/Bottled_Sun.webp"
     },
     {
         "id":  "[O-1d-22, O-1d-26]",
@@ -1852,8 +1852,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 1 Æ. You may destroy a card in hand to gain Æ equal to its cost.\nOR\nDestroy this. Focus your closed breach with the lowest focus cost twice.",
-        "image":  "Data/Supply/5/Relic/Carnivorous_Roox.webp",
-        "thumb":  "thumbs/Supply/5/Relic/Carnivorous_Roox.webp"
+        "image":  "Data/Supply/5_Outcasts/Relic/Carnivorous_Roox.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Relic/Carnivorous_Roox.webp"
     },
     {
         "id":  "[O-2b-09, O-2b-13]",
@@ -1865,8 +1865,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Focus any ally's breach.\nOR\nReturn a card in your discard pile to your hand that costs 6 Æ or less.",
-        "image":  "Data/Supply/5/Relic/Chain_of_Retrieval.webp",
-        "thumb":  "thumbs/Supply/5/Relic/Chain_of_Retrieval.webp"
+        "image":  "Data/Supply/5_Outcasts/Relic/Chain_of_Retrieval.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Relic/Chain_of_Retrieval.webp"
     },
     {
         "id":  "[O-1a-23, O-1a-27]",
@@ -1878,8 +1878,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Any ally may destroy a card in hand. That player may gain a card that costs up to 2 Æ more than the destroyed card and place it into their hand.\nOR\nDestroy this. Gain 2 charges.",
-        "image":  "Data/Supply/5/Relic/Destiny_Forger.webp",
-        "thumb":  "thumbs/Supply/5/Relic/Destiny_Forger.webp"
+        "image":  "Data/Supply/5_Outcasts/Relic/Destiny_Forger.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Relic/Destiny_Forger.webp"
     },
     {
         "id":  "[O-END-009, O-END-013]",
@@ -1891,8 +1891,8 @@
         "cost":  2,
         "mechanics":  [],
         "effect":  "Focus your closed breach with the lowest focus cost.\nOR\nDestroy this. Gain 1 charge.",
-        "image":  "Data/Supply/5/Relic/Orb_of_the_Deep.webp",
-        "thumb":  "thumbs/Supply/5/Relic/Orb_of_the_Deep.webp"
+        "image":  "Data/Supply/5_Outcasts/Relic/Orb_of_the_Deep.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Relic/Orb_of_the_Deep.webp"
     },
     {
         "id":  "[O-3b-09, O-3b-13]",
@@ -1904,8 +1904,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Xaxos: Outcast gains 1 charge. You may destroy a card in hand.",
-        "image":  "Data/Supply/5/Relic/Reconstituting_Circuit.webp",
-        "thumb":  "thumbs/Supply/5/Relic/Reconstituting_Circuit.webp"
+        "image":  "Data/Supply/5_Outcasts/Relic/Reconstituting_Circuit.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Relic/Reconstituting_Circuit.webp"
     },
     {
         "id":  "[O-END-014, O-END-018]",
@@ -1917,8 +1917,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain a card from any other supply pile that costs 3 Æ or less. You may destroy this to gain a card that costs up to 4 Æ instead. You may spend 1 Æ. If you do, place that card into your hand.",
-        "image":  "Data/Supply/5/Relic/Rift_Dagger.webp",
-        "thumb":  "thumbs/Supply/5/Relic/Rift_Dagger.webp"
+        "image":  "Data/Supply/5_Outcasts/Relic/Rift_Dagger.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Relic/Rift_Dagger.webp"
     },
     {
         "id":  "[O-1a-28, O-1a-32]",
@@ -1930,8 +1930,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Destroy this.\nYou may destroy a card in your hand or discard pile. Gain a card that costs up to 6 Æ from any supply pile.",
-        "image":  "Data/Supply/5/Relic/Transmuters_Lens.webp",
-        "thumb":  "thumbs/Supply/5/Relic/Transmuters_Lens.webp"
+        "image":  "Data/Supply/5_Outcasts/Relic/Transmuters_Lens.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Relic/Transmuters_Lens.webp"
     },
     {
         "id":  "[O-3b-14, O-3b-18]",
@@ -1943,8 +1943,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Any ally draws three cards. Then, they discard a card in hand.\nOR\nYou may focus any ally's breach. Any ally may return a card in their discard pile to their hand.",
-        "image":  "Data/Supply/5/Relic/Unhinged_Vortex.webp",
-        "thumb":  "thumbs/Supply/5/Relic/Unhinged_Vortex.webp"
+        "image":  "Data/Supply/5_Outcasts/Relic/Unhinged_Vortex.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Relic/Unhinged_Vortex.webp"
     },
     {
         "id":  "[O-2b-19, O-2b-23]",
@@ -1956,8 +1956,8 @@
         "cost":  8,
         "mechanics":  [],
         "effect":  "Cast: Any ally draws a card and then reveals their hand. Deal 4 damage. Deal 1 additional damage for each card in that ally's hand that costs 1 Æ or more.",
-        "image":  "Data/Supply/5/Spell/Arcane_Relay.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Arcane_Relay.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Arcane_Relay.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Arcane_Relay.webp"
     },
     {
         "id":  "[O-END-049, O-END-053]",
@@ -1969,8 +1969,8 @@
         "cost":  8,
         "mechanics":  [],
         "effect":  "Cast: Deal 6 damage. Reveal the turn order deck. Return it in any order.",
-        "image":  "Data/Supply/5/Spell/Dizzying_Burst.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Dizzying_Burst.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Dizzying_Burst.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Dizzying_Burst.webp"
     },
     {
         "id":  "[O-1a-33, O-1a-37]",
@@ -1982,8 +1982,8 @@
         "cost":  2,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nYou may discard a card in hand. If you do, deal 1 additional damage.",
-        "image":  "Data/Supply/5/Spell/Fortified_Frost.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Fortified_Frost.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Fortified_Frost.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Fortified_Frost.webp"
     },
     {
         "id":  "[O-END-034, O-END-038]",
@@ -1995,8 +1995,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nYou may gain a spell from any supply pile that costs 4 Æ or less and place it on top of your deck.",
-        "image":  "Data/Supply/5/Spell/Gathered_Will.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Gathered_Will.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Gathered_Will.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Gathered_Will.webp"
     },
     {
         "id":  "[O-END-039, O-END-043]",
@@ -2008,8 +2008,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "While prepped, when you gain card, you may place that card on top of your deck.\nCast: Deal 4 damage.",
-        "image":  "Data/Supply/5/Spell/Hasted_Intellect.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Hasted_Intellect.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Hasted_Intellect.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Hasted_Intellect.webp"
     },
     {
         "id":  "[O-1d-27, O-1d-31]",
@@ -2021,8 +2021,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nIf Xaxos: Outcast has 4 or less charges, he gains 1 charge.",
-        "image":  "Data/Supply/5/Spell/Infused_Ignition.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Infused_Ignition.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Infused_Ignition.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Infused_Ignition.webp"
     },
     {
         "id":  "[O-1a-43, O-1a-47]",
@@ -2034,8 +2034,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nYou may discard a card in hand. If you do, Gravehold gains 1 life.",
-        "image":  "Data/Supply/5/Spell/Lightning_Arrow.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Lightning_Arrow.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Lightning_Arrow.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Lightning_Arrow.webp"
     },
     {
         "id":  "[O-2b-14, O-2b-18]",
@@ -2049,8 +2049,8 @@
             "Link"
         ],
         "effect":  "LINK (Two spells with Link may be prepped to the same breach.)\nCast: Deal 2 damage.\nIf this is the second time you have cast a Paired Storm this turn, deal 2 additional damage.",
-        "image":  "Data/Supply/5/Spell/Paired_Storm.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Paired_Storm.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Paired_Storm.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Paired_Storm.webp"
     },
     {
         "id":  "[O-3b-19, O-3b-23]",
@@ -2062,8 +2062,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nAny ally may draw a card and then discard a card in hand.",
-        "image":  "Data/Supply/5/Spell/Radiant_Conflux.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Radiant_Conflux.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Radiant_Conflux.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Radiant_Conflux.webp"
     },
     {
         "id":  "[O-END-024, O-END-028]",
@@ -2075,8 +2075,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage. You may destroy a card in your hand.\nOR\nCast: Discard a gem in hand. If you do, deal 4 damage.",
-        "image":  "Data/Supply/5/Spell/Shattering_Bolt.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Shattering_Bolt.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Shattering_Bolt.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Shattering_Bolt.webp"
     },
     {
         "id":  "[O-END-044, O-END-048]",
@@ -2088,8 +2088,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 5 damage.\nYou may cast any player's prepped spell that costs 5 Æ or less.",
-        "image":  "Data/Supply/5/Spell/Swarm_of_Flame.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Swarm_of_Flame.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Swarm_of_Flame.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Swarm_of_Flame.webp"
     },
     {
         "id":  "[O-1a-48, O-1a-52]",
@@ -2101,8 +2101,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 5 damage. If you have no closed breaches, gain 1 charge.",
-        "image":  "Data/Supply/5/Spell/Tornado_of_Insight.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Tornado_of_Insight.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Tornado_of_Insight.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Tornado_of_Insight.webp"
     },
     {
         "id":  "[O-1a-38, O-1a-42]",
@@ -2114,8 +2114,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nIf this card's supply pile is empty, deal 1 additional damage.",
-        "image":  "Data/Supply/5/Spell/Twisted_Fang.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Twisted_Fang.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Twisted_Fang.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Twisted_Fang.webp"
     },
     {
         "id":  "[O-END-029, O-END-033]",
@@ -2127,8 +2127,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "While prepped, at the end of your casting phase deal 1 damage and gain 1 Æ.\nCast: Deal 4 damage.",
-        "image":  "Data/Supply/5/Spell/Unstable_Rift.webp",
-        "thumb":  "thumbs/Supply/5/Spell/Unstable_Rift.webp"
+        "image":  "Data/Supply/5_Outcasts/Spell/Unstable_Rift.webp",
+        "thumb":  "thumbs/Supply/5_Outcasts/Spell/Unstable_Rift.webp"
     },
     {
         "id":  "[RTG-01, RTG-05]",
@@ -2140,8 +2140,8 @@
         "cost":  1,
         "mechanics":  [],
         "effect":  "Gain 1 Æ.\nOR\nDestroy this and any number of copies of this card in hand. You may gain a card with cost up to three times the numbers of copies destroyed.",
-        "image":  "Data/Supply/5.1/Relic/Glass-Eyed_Oracle.webp",
-        "thumb":  "thumbs/Supply/5.1/Relic/Glass-Eyed_Oracle.webp"
+        "image":  "Data/Supply/5.1_Return_To_Gravehold/Relic/Glass-Eyed_Oracle.webp",
+        "thumb":  "thumbs/Supply/5.1_Return_To_Gravehold/Relic/Glass-Eyed_Oracle.webp"
     },
     {
         "id":  "[RTG-06, RTG-10]",
@@ -2153,8 +2153,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nIf you have 3 or less life, gain 1 life.",
-        "image":  "Data/Supply/5.1/Spell/Cleanse.webp",
-        "thumb":  "thumbs/Supply/5.1/Spell/Cleanse.webp"
+        "image":  "Data/Supply/5.1_Return_To_Gravehold/Spell/Cleanse.webp",
+        "thumb":  "thumbs/Supply/5.1_Return_To_Gravehold/Spell/Cleanse.webp"
     },
     {
         "id":  "[RTG-11, RTG-15]",
@@ -2166,8 +2166,8 @@
         "cost":  6,
         "mechanics":  [],
         "effect":  "Cast: Deal 3 damage.\nYou may destroy a card in hand. If you do, deal additional damage equal to the cost of the destroyed card.",
-        "image":  "Data/Supply/5.1/Spell/Memory_Break.webp",
-        "thumb":  "thumbs/Supply/5.1/Spell/Memory_Break.webp"
+        "image":  "Data/Supply/5.1_Return_To_Gravehold/Spell/Memory_Break.webp",
+        "thumb":  "thumbs/Supply/5.1_Return_To_Gravehold/Spell/Memory_Break.webp"
     },
     {
         "id":  "[SV-08, SV-14]",
@@ -2179,8 +2179,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "Gain 3 Æ.\nOR\nIf this is the second time you have played Jeweled Urup this turn, you may destroy this. If you do, gain a card from any supply pile that costs 7 Æ or less.",
-        "image":  "Data/Supply/5.2/Gem/Jeweled_Urup.webp",
-        "thumb":  "thumbs/Supply/5.2/Gem/Jeweled_Urup.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Gem/Jeweled_Urup.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Gem/Jeweled_Urup.webp"
     },
     {
         "id":  "[SV-01, SV-07]",
@@ -2192,8 +2192,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Gain 2 Æ.\nYou may discard a card in hand. If you do, focus any player's II breach.",
-        "image":  "Data/Supply/5.2/Gem/Quickening_Qitite.webp",
-        "thumb":  "thumbs/Supply/5.2/Gem/Quickening_Qitite.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Gem/Quickening_Qitite.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Gem/Quickening_Qitite.webp"
     },
     {
         "id":  "[SV-15, SV-19]",
@@ -2205,8 +2205,8 @@
         "cost":  1,
         "mechanics":  [],
         "effect":  "You cannot gain this card if you have gained another card this turn. You cannot gain any other cards the turn you gain this.\nGain 1 charge. You may destroy this. If you do, gain 1 Æ.",
-        "image":  "Data/Supply/5.2/Relic/Cats_Eye.webp",
-        "thumb":  "thumbs/Supply/5.2/Relic/Cats_Eye.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Relic/Cats_Eye.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Relic/Cats_Eye.webp"
     },
     {
         "id":  "[SV-25, SV-29]",
@@ -2220,8 +2220,8 @@
             "Attach"
         ],
         "effect":  "Attach this to any player's breach. When a spell is cast from this breach, the player who cast that spell gains 1 charge.",
-        "image":  "Data/Supply/5.2/Relic/Energized_Conduit.webp",
-        "thumb":  "thumbs/Supply/5.2/Relic/Energized_Conduit.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Relic/Energized_Conduit.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Relic/Energized_Conduit.webp"
     },
     {
         "id":  "[SV-20, SV-24]",
@@ -2233,8 +2233,8 @@
         "cost":  4,
         "mechanics":  [],
         "effect":  "Any ally gains a card that costs 5 Æ or less. If there are two or fewer Volt Replicators in the supply, you may destroy this. If you do, place the gained card into that ally's hand instead.",
-        "image":  "Data/Supply/5.2/Relic/Volt_Replicator.webp",
-        "thumb":  "thumbs/Supply/5.2/Relic/Volt_Replicator.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Relic/Volt_Replicator.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Relic/Volt_Replicator.webp"
     },
     {
         "id":  "[SV-40, SV-44]",
@@ -2246,8 +2246,8 @@
         "cost":  5,
         "mechanics":  [],
         "effect":  "While prepped, when you gain a card, deal 1 damage.\nCast: Deal 3 damage.",
-        "image":  "Data/Supply/5.2/Spell/Cinder_Shower.webp",
-        "thumb":  "thumbs/Supply/5.2/Spell/Cinder_Shower.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Spell/Cinder_Shower.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Spell/Cinder_Shower.webp"
     },
     {
         "id":  "[SV-50, SV-54]",
@@ -2259,8 +2259,8 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "Cast: Destroy a card in hand that costs 3 Æ or more. If you do, deal 10 damage.\nOR\nCast: Deal 5 damage. Reveal the top two cards of your deck and place any number on top of your discard pile.",
-        "image":  "Data/Supply/5.2/Spell/Erasure_of_Mind.webp",
-        "thumb":  "thumbs/Supply/5.2/Spell/Erasure_of_Mind.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Spell/Erasure_of_Mind.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Spell/Erasure_of_Mind.webp"
     },
     {
         "id":  "[SV-30, SV-34]",
@@ -2272,8 +2272,8 @@
         "cost":  1,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage to a minion.\nYou may destroy this. If you do, gain 1 Æ.",
-        "image":  "Data/Supply/5.2/Spell/Flame_Jab.webp",
-        "thumb":  "thumbs/Supply/5.2/Spell/Flame_Jab.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Spell/Flame_Jab.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Spell/Flame_Jab.webp"
     },
     {
         "id":  "[SV-35, SV-39]",
@@ -2285,8 +2285,8 @@
         "cost":  3,
         "mechanics":  [],
         "effect":  "Cast: Deal 2 damage.\nIf there are six or more other cards in your discard pile, focus any player's breach.",
-        "image":  "Data/Supply/5.2/Spell/Gathering_Winds.webp",
-        "thumb":  "thumbs/Supply/5.2/Spell/Gathering_Winds.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Spell/Gathering_Winds.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Spell/Gathering_Winds.webp"
     },
     {
         "id":  "[SV-45, SV-49]",
@@ -2298,7 +2298,7 @@
         "cost":  7,
         "mechanics":  [],
         "effect":  "While prepped, once per turn when you cast another spell, you may gain a card that costs 5 Æ or less from any supply pile.\nCast: Deal 5 damage.",
-        "image":  "Data/Supply/5.2/Spell/Reapers_Flame.webp",
-        "thumb":  "thumbs/Supply/5.2/Spell/Reapers_Flame.webp"
+        "image":  "Data/Supply/5.2_Southern_Village/Spell/Reapers_Flame.webp",
+        "thumb":  "thumbs/Supply/5.2_Southern_Village/Spell/Reapers_Flame.webp"
     }
 ]

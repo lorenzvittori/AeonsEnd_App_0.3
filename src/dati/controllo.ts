@@ -136,11 +136,14 @@ function livelloDi(tipo: string): number | null {
   return tipo.startsWith('Treasured ') ? 1 : null;
 }
 
-// Immagine e miniatura nella cartella della carta (Data/<cartella>/ e thumbs/<cartella>/)
+// Immagine e miniatura nella cartella della carta (Data/<cartella>/ e thumbs/<cartella>/), dentro la sottocartella della
+// scatola "<boxCode>_<BoxName>" (es. Data/Supply/1.1_The_Depths/...): il nome dopo il codice non si controlla
 function percorsi(cartella: string) {
-  return (c: { image: string; thumb: string }): string[] => [
+  return (c: { image: string; thumb: string; boxCode: string }): string[] => [
     ...(c.image.startsWith(`Data/${cartella}/`) ? [] : [`image deve essere in Data/${cartella}/`]),
-    ...(c.thumb.startsWith(`thumbs/${cartella}/`) ? [] : [`thumb deve essere in thumbs/${cartella}/`])
+    ...(c.thumb.startsWith(`thumbs/${cartella}/`) ? [] : [`thumb deve essere in thumbs/${cartella}/`]),
+    ...(c.image.startsWith(`Data/${cartella}/${c.boxCode}_`) ? [] : [`image deve stare nella cartella "${c.boxCode}_<scatola>"`]),
+    ...(c.thumb.startsWith(`thumbs/${cartella}/${c.boxCode}_`) ? [] : [`thumb deve stare nella cartella "${c.boxCode}_<scatola>"`])
   ];
 }
 
