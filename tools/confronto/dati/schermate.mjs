@@ -105,7 +105,7 @@ export const FOTO_IN_PIU = [
   // Turno giocatori: i comandi della carta al centro (un minion: la sua vita; un potere: Rimuovi)
   { id: 'turno giocatori: comandi di un minion', passi: [RIMETTI, ['scenario', 'full-queue'], PAUSA, ['js', "app.scrollToCard(app.partita.queue.find(e => e.data.type === 'Minion').uid, 'center')"], PAUSA],
     foto: 'turno-giocatori-comandi-minion', atteso: [['pulsante', 'endTurn'], '.queue-controls', ['assente', '.ae-regolazioni']] },
-  { id: 'turno giocatori: comandi di un potere rimovibile', passi: [['js', "app.scrollToCard(app.partita.queue.find(e => e.data.name === 'Morbid Gyre').uid, 'center')"], PAUSA],
+  { id: 'turno giocatori: comandi di un potere rimovibile', passi: [['js', "app.scrollToCard(app.partita.queue.find(e => e.data.name === 'Morbid Gyre' && e.data.boxCode === '4').uid, 'center')"], PAUSA],
     foto: 'turno-giocatori-comandi-potere-rimovibile', atteso: [['pulsante', 'endTurn'], 'removePowerShort'] },
   // Carte 1/2 e 3/4: chi gioca questo turno?
   // Finestra "Pesca nuovo turno": prima il dorso, poi la carta girata (di chi è il turno)

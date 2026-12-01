@@ -93,7 +93,7 @@ export const SCENARI: Scenario[] = [
     id: 'turn-deck', name: T.testScenari.turnDeck.name,
     desc: T.testScenari.turnDeck.desc,
     players: 2, nemesis: 'Maggoth', phase: 'nemesis', turn: 1, maxTier: 1,
-    deck: ['Hissing Acid', { name: 'Sunder', boxCode: '4' }, 'Thunderous Tempest', 'Drillbeak Wurm', 'Rend', 'Morbid Gyre'],
+    deck: ['Hissing Acid', { name: 'Sunder', boxCode: '4' }, 'Thunderous Tempest', 'Drillbeak Wurm', 'Rend', { name: 'Morbid Gyre', boxCode: '4' }],
     turnCards: ['nemesis', 'nemesis', 'nemesis', 'nemesis', 'nemesis', 'nemesis'],
     turnOrder: { left: ['nemesis', 'nemesis', 'nemesis', 'nemesis', 'nemesis'], drawn: ['nemesis'], round: 1 }
   },
@@ -117,7 +117,7 @@ export const SCENARI: Scenario[] = [
     desc: T.testScenari.fullQueue.desc,
     players: 2, nemesis: 'Arachnos', phase: 'players', turn: 4, maxTier: 3,
     queue: ['Volcanic Zala', { name: 'Carriode Colony', hp: 3 }, { name: 'Blind Enigma', hp: 2 },
-      'Morbid Gyre', 'Eye of Nothing', 'Chaos Orb', 'The End', { name: 'Spirit Snare', tokens: 5 },
+      { name: 'Morbid Gyre', boxCode: '4' }, 'Eye of Nothing', 'Chaos Orb', 'The End', { name: 'Spirit Snare', tokens: 5 },
       { name: 'Woven Sky', tokens: 7 }, 'Bleed Static'],
     deck: ['Gore', 'Eliminate'],
     turnOrder: { left: ['nemesis', 'p2', 'p1', 'nemesis', 'p2'], drawn: ['p1'], round: 2 }
@@ -127,7 +127,7 @@ export const SCENARI: Scenario[] = [
     desc: T.testScenari.victory.desc,
     players: 2, nemesis: 'Maggoth', phase: 'players', turn: 9, maxTier: 3,
     queue: [{ name: 'Drillbeak Wurm', hp: 1 }],
-    deck: ['Morbid Gyre'],
+    deck: [{ name: 'Morbid Gyre', boxCode: '4' }],
     turnOrder: { left: ['nemesis', 'p2', 'p1', 'nemesis', 'p2'], drawn: ['p1'], round: 3 },
     stats: { startedMinAgo: 45, tierMinAgo: { 2: 28, 3: 10 } }
   },
@@ -163,14 +163,14 @@ export const SCENARI: Scenario[] = [
     desc: T.testScenari.fullStats.desc,
     players: 2, nemesis: 'Maggoth', phase: 'players', turn: 8, maxTier: 3,
     queue: [{ name: 'Jagged One', hp: 9, bornTurn: 5 }, { name: 'Chaos Orb', tokens: 1, bornTurn: 7 }],
-    discard: ['Drillbeak Wurm', 'Rend', 'Carriode Colony', 'Disorient', 'Morbid Gyre', 'Blind Enigma', 'Eye of Nothing',
+    discard: ['Drillbeak Wurm', 'Rend', 'Carriode Colony', 'Disorient', { name: 'Morbid Gyre', boxCode: '4' }, 'Blind Enigma', 'Eye of Nothing',
       'Aether Shock', 'Woven Sky'],
     deck: ['Gore', 'Eliminate', 'Crushing Storm', 'Gnashing Maw'],
     turnOrder: { left: ['nemesis', 'p2', 'p1'], drawn: ['p2', 'nemesis', 'p1'], round: 3 },
     stats: {
       startedMinAgo: 52, tierMinAgo: { 2: 31, 3: 9 },
       minionsKilled: [{ name: 'Drillbeak Wurm', turns: 1 }, { name: 'Carriode Colony', turns: 3 }, { name: 'Blind Enigma', turns: 2 }],
-      powersPaid: ['Morbid Gyre', 'Eye of Nothing'], powersResolved: ['Woven Sky'],
+      powersPaid: [{ name: 'Morbid Gyre', boxCode: '4' }, 'Eye of Nothing'], powersResolved: ['Woven Sky'],
       attacksResolved: ['Rend', 'Disorient', 'Aether Shock'],
       mages: { p1: { damage: 14, powers: 1, kills: 2, aether: 2, nemesisDamage: 12, graveHeal: 3 },
         p2: { damage: 9, powers: 1, kills: 1, aether: 3, nemesisDamage: 7, graveHeal: 0 } }
