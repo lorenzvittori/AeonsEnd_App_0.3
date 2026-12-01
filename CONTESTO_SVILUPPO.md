@@ -136,8 +136,10 @@ Il tag `main-prima-ripristino` conserva la `main` che si sta sostituendo. Dopo i
 | **Box mazzo / box scarti** (`.ae-header-piles`, `.ae-pile`) | In testata, a sinistra, in entrambi i turni. |
 | **Bozza** (`ui.drafts`) | Turno giocatori: vita e costi pagati non ancora salvati. "Salva modifiche" / "Annulla modifiche". |
 | **Token automatico** (`.is-auto-token`) | Turno nemesi: sul potere da risolvere un token pulsa e diventa grigio da solo, su una copia sopra la pagina (`token-volo.ts`; solo visivo: lo toglie il tocco sul pulsante). |
-| **Crea mazzo** (`#deck-build`, `ui.deckBuilding`) | Schermata dei 9 mazzi dopo "Inizia partita", con lo slider (`deckSlider`). |
-| **Menu iniziale** (`startMode = 'home'`) | Partita in corso (Riprendi), Nuova partita, Opzioni. |
+| **Preparazione** (nel codice *Crea mazzo*: `#deck-build`, `ui.deckBuilding`, `data-turno="crea-mazzo"`) | Schermata dopo "Inizia partita", titolo PREPARAZIONE: mazzo nemesi compatto (9 mazzi), barre **Tesori** (livelli Lv1-Lv4 sbloccati dalla battaglia, quantità per giocatori: `regole/preparazione.ts`) e **Mercato** (`crea-mazzo-barre.ts`), cursore (`deckSlider`). Un tocco su una barra apre la Biblioteca nella sezione giusta con le scatole della collezione preselezionate, solo per quella volta; la X torna qui. Il menu laterale è ridotto, con "Torna alla selezione della nemesi" (aggancio `tornaAllaSelezione`). Il mazzo dei turni è già mescolato (giro 0). Dettagli: [docs/06](docs/06-schermata-partita.md). |
+| **Menu iniziale** (`startMode = 'home'`) | Titolo "Game Companion", lingua in alto a sinistra, box "Partita in corso" (Riprendi, cestino con conferma: `cancellaPartitaSalvata`), Nuova partita, Opzioni, Biblioteca. |
+| **Menu laterale** (`openSideMenu`) | In partita: tempo di gioco (si ferma a menu aperto), barra a tacche del mazzo nemesi con i Tier, sezioni Partita / Personalizzazione / Fine partita ("Nemesi sconfitta" da tenere premuto), Esci in fondo. In preparazione è ridotto. |
+| **Biblioteca** (`openLibrary`) | Archivio delle carte a tutto schermo, sezioni **Nemesi** (Carte Base, Carte Base Potenziate, Nemesis ancora vuota), **Mercato**, **Tesori** (livelli 1-4), **Preferiti** (carte con la stella). Il filtro **Box** (espansioni) è unico, in testata: salvato se si apre dal menu iniziale, temporaneo dalla preparazione. Dati: `cards_nemesis.json`, `cards_supply.json`, `cards_treasure.json`, `mechanics.json`. Dettagli: [docs/12](docs/12-biblioteca.md). |
 | **Collezione** | Prodotti posseduti (wave e mini espansioni), scelti in "La mia collezione". |
 | **Sfondo unico** (`--ae-battle-bg`, `BACKGROUNDS`) | Un'immagine sola su tutta l'app: maga a sinistra (turno giocatori), nemesi a destra (turno nemesi). Si sceglie nel Menu tra le anteprime (senza nomi): ogni `battle-bg*.webp` di `public/Assets/ui/decor/` è uno sfondo (elenco letto da `vite.config.ts`; un file nuovo si vede riavviando `npm run dev`). |
 | **BannerInfoNemesi** | Tolto in v105, recuperabile dal tag `v104-banner-info-nemesi`. |
@@ -151,18 +153,18 @@ Ogni cartella di codice ha un `README.md`: a cosa serve, il livello, cosa può i
 |---|---|
 | [`src/`](src/README.md) | `main.ts` (avvio, `window.app`) e `avvio.ts`; livelli e regole generali |
 | [`src/tipi/`](src/tipi/README.md) | i tipi dei dati, della partita e del salvataggio (livello 0) |
-| [`src/regole/`](src/regole/README.md) | le regole del gioco, funzioni pure (livello 0) |
+| [`src/regole/`](src/regole/README.md) | le regole del gioco, funzioni pure (livello 0); anche i filtri della Biblioteca (`biblioteca*.ts`, `tesori.ts`) e la preparazione (`preparazione.ts`) |
 | [`src/stato/`](src/stato/README.md) | catalogo, preferenze, partita con le azioni e l'undo, salvataggio (livello 1) |
 | [`src/dati/`](src/dati/README.md) | caricamento e controllo dei JSON, collezione, rete; formato dei dati di `public/` (livello 1) |
 | [`src/ui/`](src/ui/README.md) | base dell'interfaccia, coordinatore, agganci, testi e lingue; come si aggiunge una schermata, una finestra, un testo |
 | [`src/ui/componenti/`](src/ui/componenti/README.md) | testata, barra dei turni, vite, carte, scarti, dialoghi, sfondi (livello 3) |
-| [`src/ui/finestre/`](src/ui/finestre/README.md) | menu laterale, Opzioni, scheda carta, vita, statistiche, Modalità test e Regolazioni (livello 4) |
-| [`src/ui/schermate/`](src/ui/schermate/README.md) | menu, Nuova partita, Crea mazzo, turni, mazzo dei turni; la schermata "partita" a 7 zone (livello 5) |
+| [`src/ui/finestre/`](src/ui/finestre/README.md) | menu laterale (con tempo di gioco e barra del mazzo), Opzioni, Biblioteca (`biblioteca*.ts`, [docs/12](docs/12-biblioteca.md)), scheda carta, vita, statistiche, Modalità test e Regolazioni (livello 4) |
+| [`src/ui/schermate/`](src/ui/schermate/README.md) | menu, Nuova partita, Preparazione (`crea-mazzo*.ts`), turni, mazzo dei turni; la schermata "partita" a 7 zone (livello 5) |
 | [`src/stili/`](src/stili/README.md) | palette dei colori, token, ordine di tutti i CSS |
 | [`tests/`](tests/README.md) | i test (Vitest) |
 | [`tools/`](tools/README.md) | controllo dei moduli, ponte DataBase → app, icone, pubblicazione |
 | [`tools/confronto/`](tools/confronto/README.md) | lo strumento di confronto tra due versioni |
-| [`docs/`](docs/00-leggimi.md) | spiegazioni con diagrammi Mermaid, dal quadro generale al dettaglio (12 file, partenza `00-leggimi.md`) |
+| [`docs/`](docs/00-leggimi.md) | spiegazioni con diagrammi Mermaid, dal quadro generale al dettaglio (13 file, partenza `00-leggimi.md`) |
 | `public/` | file serviti così come sono: `Data/`, `thumbs/`, `Assets/`, JSON, `manifest.webmanifest`, `sw.js` |
 | `scheletri/` | la pagina delle misure (seconda pagina di Vite, di sviluppo; [README](scheletri/README.md)) |
 

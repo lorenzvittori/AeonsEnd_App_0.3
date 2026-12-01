@@ -24,8 +24,9 @@ parentesi sono le funzioni o i nomi che fanno quel lavoro nel codice.
 
 ```mermaid
 flowchart TD
-    A["Menu iniziale<br/>Riprendi, Nuova partita, Opzioni"] --> B["Nuova partita<br/>giocatori, wave, nemesi, opzioni del mazzo"]
-    B -->|"Inizia partita<br/>startGame in ui/navigazione.ts"| C["Crea mazzo<br/>i 9 mazzi, il cursore porta le carte nel mazzo"]
+    A["Menu iniziale<br/>Riprendi, Nuova partita, Opzioni, Biblioteca"] --> B["Nuova partita<br/>giocatori, wave, nemesi, opzioni del mazzo"]
+    B -->|"Inizia partita<br/>startGame in ui/navigazione.ts"| C["Preparazione<br/>mazzo nemesi, Tesori e Mercato, il cursore porta le carte nel mazzo"]
+    C -.->|"Torna alla selezione della nemesi<br/>dal menu laterale"| B
     C -->|"banner Partita iniziata"| D["Turno giocatori, in attesa<br/>pulsante Pesca carta turno"]
     D -->|"finestra Pesca nuovo turno<br/>pescaCartaTurno: esce la prima carta del mazzo dei turni"| E{"Che carta esce?"}
     E -->|"un giocatore o il wild"| F["Turno giocatori<br/>si modificano vite e costi, si salva"]
@@ -40,14 +41,20 @@ flowchart TD
 
 Passo per passo:
 
-1. **Menu iniziale.** Se c'è una partita salvata compare "Riprendi partita"; altrimenti si va a "Nuova partita". Se la collezione è
-   vuota, la Nuova partita è oscurata e si deve prima inserire la collezione (i prodotti che possiedi).
+1. **Menu iniziale.** Sotto il titolo "Aeon's End · Game Companion", con la scelta della lingua in alto a sinistra. Se c'è una partita salvata compare il
+   box "Partita in corso" con "Riprendi partita" e un **cestino**: toccandolo e confermando si elimina la sola partita salvata (non la collezione, i
+   preferiti o le impostazioni). Altrimenti si va a "Nuova partita". Se la collezione è vuota, la Nuova partita è oscurata e si deve prima inserire la
+   collezione (i prodotti che possiedi). Dal menu si apre anche la [Biblioteca](12-biblioteca.md).
 2. **Nuova partita.** Si scelgono giocatori (da 1 a 4), la nemesi e le opzioni del mazzo ("Modalità battaglia", "Unisci le carte della
    collezione"). "Inizia partita" crea la partita: il mazzo nemesi viene fatto subito, estratto a caso secondo la tabella del
-   *Nemesis Deck Setup* (`deck-setup.json`).
-3. **Crea mazzo.** Una schermata scura mostra i nove mazzi da cui nasce il mazzo nemesi (Tier 1, 2, 3 per Base, Potenziate, Specifiche).
-   Si trascina un cursore in basso e le carte volano nel mazzo in alto a sinistra, prima il Tier 3 poi il 2 poi l'1. A fine corsa compare
-   il banner "Partita iniziata". Il mazzo vero era già pronto: l'animazione lo mostra soltanto.
+   *Nemesis Deck Setup* (`deck-setup.json`); **anche il mazzo dei turni è già mescolato**, con il giro a 0.
+3. **Preparazione.** Una schermata scura intitolata PREPARAZIONE mostra, in piccolo, i nove mazzi da cui nasce il mazzo nemesi (Tier 1, 2, 3 per
+   Base, Potenziate, Specifiche), e sotto due barre: **Tesori** (i livelli Lv1-Lv4 con quante carte prendere; i livelli non ancora sbloccati dalla
+   battaglia sono oscurati) e **Mercato**. Toccando una barra si apre la [Biblioteca](12-biblioteca.md) già nella sezione giusta, con le scatole della
+   tua collezione scelte nel filtro Box (solo per quella volta); la X riporta alla Preparazione. Il menu laterale qui è ridotto e ha la voce
+   "Torna alla selezione della nemesi", che riapre Nuova partita con le scelte di prima. Per proseguire si trascina un cursore in basso e le carte volano
+   nel mazzo in alto a sinistra, prima il Tier 3 poi il 2 poi l'1. A fine corsa compare il banner "Partita iniziata". Il mazzo vero era già pronto:
+   l'animazione lo mostra soltanto. Il **tempo di gioco** del menu laterale parte da qui.
 4. **Attesa della carta turno.** Il pulsante in basso dice "Pesca carta turno" e lo sfondo sta al centro: tocca e si apre la finestra
    "Pesca nuovo turno" (il dorso delle carte turno); toccando il dorso si gira e si pesca la prima carta del mazzo dei turni.
 5. **Che carta esce?** Se esce un giocatore (o il wild) si gioca il turno al tavolo e nell'app si possono togliere punti vita ai
@@ -75,7 +82,17 @@ con 3 giocatori G1 G2 G3 e il *Wild*, con 4 giocatori G1 G2 G3 G4 (oppure, con l
 - l'app torna in attesa e la finestra "Pesca nuovo turno" pesca la prima carta del giro nuovo (se la si chiude prima, il pulsante dice
   "Pesca la prima carta turno").
 
+Anche **a inizio partita** il mazzo dei turni è già mescolato e pieno, ma il giro è ancora 0: nella testata non c'è "Turno N" finché non si pesca
+la prima carta turno.
+
 Il dettaglio (carte 1/2 e 3/4, Wild, rivelare e riordinare le carte) è nel [file 08](08-mazzo-dei-turni.md).
+
+## Il menu laterale
+
+Il pulsante **Menu** apre un pannello da destra. In partita mostra il **tempo di gioco** (si ferma finché il menu è aperto), una barra a tacche del
+**mazzo nemesi** con i Tier (le carte già uscite sono dorate), poi le sezioni *Partita* (Annulla, Carte scartate, Statistiche in corso),
+*Personalizzazione* (sfondi e dorso) e *Fine partita* ("Nemesi sconfitta", da tenere premuto), e in fondo "Esci dalla partita". Nella
+Preparazione è ridotto: solo la personalizzazione, "Torna alla selezione della nemesi" ed Esci. Il dettaglio è nel [file 06](06-schermata-partita.md).
 
 ## I Tier
 
@@ -108,9 +125,10 @@ stateDiagram-v2
     [*] --> Menu
     Menu --> NuovaPartita: Nuova partita
     NuovaPartita --> Menu: X o tasto Indietro
-    NuovaPartita --> CreaMazzo: Inizia partita
+    NuovaPartita --> Preparazione: Inizia partita
+    Preparazione --> NuovaPartita: Torna alla selezione della nemesi
     Menu --> TurnoGiocatori: Riprendi partita
-    CreaMazzo --> AttesaCartaTurno: banner Partita iniziata
+    Preparazione --> AttesaCartaTurno: banner Partita iniziata
     AttesaCartaTurno --> TurnoGiocatori: esce un giocatore
     AttesaCartaTurno --> Risoluzione: esce la nemesi
     TurnoGiocatori --> AttesaCartaTurno: Fine turno (a fine giro il mazzo si rimescola)
@@ -127,8 +145,8 @@ stateDiagram-v2
 Passo per passo (i nomi in `CamelCase` sono i momenti; nel codice la schermata attuale si chiama `schermataAttuale()` e vale `menu`,
 `nuova-partita`, `crea-mazzo`, `turno-giocatori`, `turno-nemesi`, o `mazzo-turni`, vedi il [file 06](06-schermata-partita.md)):
 
-1. **Si parte dal Menu**; da lì o si crea una partita (NuovaPartita, poi CreaMazzo) o si riprende quella salvata (che porta
-   direttamente al turno in cui eri).
+1. **Si parte dal Menu**; da lì o si crea una partita (NuovaPartita, poi Preparazione) o si riprende quella salvata (che porta
+   direttamente al turno in cui eri). Dalla Preparazione si può tornare a NuovaPartita dal menu laterale: la partita non è ancora iniziata.
 2. **AttesaCartaTurno** è il turno giocatori "vuoto" in cui la carta turno non è ancora uscita: la finestra "Pesca nuovo turno" la
    pesca (`pescaCartaTurno()`), con lo sfondo al centro. Succede a inizio partita e a **ogni fine turno** (dei giocatori o della nemesi:
    `closeTurn()` mette il turno in attesa, `turnOrder.waiting`, e a fine giro rimescola il mazzo dei turni).
@@ -152,5 +170,6 @@ Passo per passo (i nomi in `CamelCase` sono i momenti; nel codice la schermata a
 - Prima: [01 · Il progetto](01-il-progetto.md). Dopo: [03 · L'architettura](03-architettura.md).
 - Le sette zone dello schermo e i momenti della partita: [06 · La schermata della partita](06-schermata-partita.md).
 - Il turno nemesi nel dettaglio: [07 · Il turno nemesi](07-turno-nemesi.md). Il mazzo dei turni: [08](08-mazzo-dei-turni.md).
+- La Biblioteca delle carte (Nemesi, Mercato, Tesori, Preferiti): [12 · La Biblioteca](12-biblioteca.md).
 - Le regole di gioco scritte nel codice: [src/regole/README.md](../src/regole/README.md).
 - Parole del gioco e nomi nel codice: [11 · Glossario](11-glossario.md).

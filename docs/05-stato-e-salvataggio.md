@@ -262,13 +262,14 @@ flowchart TD
     H --> I["resumeSavedGame()<br/>settings e restore"]
     I --> J["preparaRipristino e restoreGame<br/>leggono le carte per id"]
     J --> K["applicaRipristino, impostaUndo<br/>e render()"]
+    L["Menu: cestino e conferma<br/>cancellaPartitaSalvata"] -->|"toglie la sola chiave"| F
 ```
 
 Passo per passo:
 
 1. **Quando salva.** `scriviPartita()` non scrive nei tre casi in cui sarebbe sbagliato: durante la **Modalità test** (`testRun`), con
    `noSave` vero (la pagina di misura `scheletri/`), e **prima del primo turno nemesi** a meno che la partita sia già stata salvata
-   (`gameSaved`). In particolare in "Crea mazzo" e nel primo turno dei giocatori non si scrive niente: resta l'eventuale partita di prima.
+   (`gameSaved`). In particolare nella Preparazione e nel primo turno dei giocatori non si scrive niente: resta l'eventuale partita di prima.
    Se il browser rifiuta (memoria piena, navigazione privata) l'app avvisa solo in console e continua.
 2. **Cosa scrive.** `buildSave()` mette insieme `{ version, settings, state, undo }`: `state` è `snapshot()`, `undo` è tutto `undoStack`.
 3. **Riprendi.** Dal menu `resumeGame()` legge il salvataggio con `readSave()`. `checkSave()` guarda la versione: se è diversa da
@@ -279,12 +280,28 @@ Passo per passo:
    una, errore e la partita in corso resta com'è), poi `applicaRipristino()` la sostituisce. Infine `impostaUndo()` rimette la
    cronologia, `gameSaved` diventa vero e si ridisegna.
 5. Lo stesso `restore()` serve all'**Undo** e agli **scenari** della Modalità test: un solo modo di "rimettere una fotografia".
+6. **Cancellare la partita salvata.** Nel menu iniziale, nel box "Partita in corso", il cestino apre una conferma ("Eliminare la
+   partita?"); con "Elimina" `cancellaPartitaSalvata()` (in `stato/salvataggio.ts`) toglie **solo** la chiave del salvataggio e rimette
+   `gameSaved` a falso, poi il menu si ridisegna senza il box. Collezione, preferiti della Biblioteca, impostazioni e lingua stanno in
+   altre chiavi e restano.
+
+### Il tempo di gioco
+
+L'orologio del menu laterale (`ui/finestre/menu-laterale-tempo.ts`) **non fa parte della partita**: non è nello stato, non passa
+dall'Undo e non è nel salvataggio. Lo tiene da solo, in `localStorage` alla chiave `ae-tempo-partita`, insieme all'ora di inizio della
+partita (`stats.startedAt`). Conta solo se la partita è iniziata (non durante la Preparazione), non è finita, la pagina è visibile e il
+menu laterale è chiuso (aprendolo si ferma). Riprendendo la stessa partita il conteggio continua da dove era; una partita nuova ha un'ora
+di inizio diversa e riparte da zero.
 
 ### Quando una partita ricomincia da zero
 
 `campiDaZero()` in `stato/partita.ts` è l'**unico** punto che costruisce una partita vuota: coda e scarti vuoti, vita di Gravehold a 30,
-statistiche azzerate, mazzo dei turni da cominciare. Lo usano `nuovaPartita()` (Nuova partita, Ricomincia, cambio dei giocatori in
-"Crea mazzo", avvio), `applicaRipristino()` (ripresa, Undo, scenari) ed `esciDalTest()`.
+statistiche azzerate, mazzo dei turni da cominciare. Lo usano `nuovaPartita()` (Nuova partita, Ricomincia, cambio dei giocatori nella
+Preparazione, avvio), `applicaRipristino()` (ripresa, Undo, scenari) ed `esciDalTest()`.
+
+Una cosa in più la fa `nuovaPartita()`: dopo aver costruito il mazzo nemesi **mescola subito anche il mazzo dei turni** (`shuffleTurnOrder`),
+così all'inizio è già pieno, con tutte le carte coperte, come dopo un giro. Il **giro resta 0**: nella testata non compare "Turno N" e il
+pulsante dice "Pesca carta turno" finché non si pesca la prima carta.
 
 ## I salvataggi delle versioni vecchie
 

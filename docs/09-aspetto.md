@@ -38,9 +38,22 @@ Passo per passo:
 6. **Le eccezioni** (rare) hanno un commento che dice perché; senza motivo il controllo fallisce. I colori dentro le immagini SVG dei CSS
    non si vedono: sono due casi segnalati.
 
+Gli ultimi restyling hanno aggiunto in `stili/palette.css` tre gruppi di colori base, ognuno con i suoi ruoli:
+
+- **Menu iniziale** (`--colore-menu-avorio`, `-argento`, `-grigio`, `-oro`, `-ottone`, `-pannello`, `-bordo`...): titolo "Game Companion", voci,
+  selettore della lingua, box "Partita in corso" con il cestino. I ruoli sono `--menu-*` (`--menu-testo`, `--menu-oro`, `--menu-pannello`...).
+- **Menu laterale della partita** (`--colore-menu-fondo`, `-testo`, `-icona`, `-spento`, `-linea`, `-tacca-spenta`, `-distintivo`,
+  `--colore-oro-menu`, `--colore-rosso-menu`...): fondo del pannello, icone, tacche del mazzo Nemesi, pulsanti "Nemesi sconfitta" ed "Esci".
+  Si usano in `ui/finestre/menu-laterale.css`.
+- **Biblioteca** (`--colore-biblioteca-intestazione`, `--colore-biblioteca-tendina-inattiva`): sfondo della testata e sezioni inattive della
+  tendina. Gli altri colori della Biblioteca sono quelli generali (oro, perla, nebbia...); i colori delle tipologie Attack, Minion e
+  Power del filtro Nemesi (`COLORE_TIPO_NEMESI` in `regole/biblioteca-nemesi.ts`) sono invece valori del codice, usati come tag colorati.
+
 In `stili/design-tokens.css` ci sono, oltre ai colori, gli altri "ingredienti" riusabili: spazi, raggi degli angoli, durate delle animazioni
 e i due font (Cinzel per i titoli, Inter per l'interfaccia, da Google Fonts: senza rete si usano i caratteri del sistema). Con la
-preferenza "riduci movimento" del telefono le durate scendono a zero o quasi.
+preferenza "riduci movimento" del telefono le durate scendono a zero o quasi. **Cinzel** (`--ae-font-display`, solo il peso 600) oggi si
+vede anche nei titoli del menu iniziale e del menu laterale, nella scritta PREPARAZIONE, nei titoli dei Tier e nelle scritte "Lv. n" della
+Biblioteca; il menu iniziale usa invece Inter per i dati (per esempio la versione).
 
 ## Le misure: nel CSS e nel codice
 
@@ -104,7 +117,7 @@ flowchart TD
     B --> C["3 · components.css, base.css, comuni.css<br/>pulsanti, pagina, colonna, regole comuni"]
     C --> D["4 · partita-misure.css e partita.css<br/>le misure e la mappa delle 7 zone"]
     D --> E["5 · i pezzi, in un ordine fisso<br/>dialoghi, scarti, barra turni, vite, mazzo dei turni..."]
-    E --> F["6 · turno-nemesi, componenti, turno-giocatori, testata<br/>crea-mazzo, statistiche, per ultimi"]
+    E --> F["6 · turno-nemesi, componenti, turno-giocatori, testata<br/>crea-mazzo (la Preparazione), statistiche, per ultimi"]
 ```
 
 Passo per passo:

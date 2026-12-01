@@ -204,7 +204,6 @@ export interface PreferenzeBiblioteca {
 
 export const PREFERENZE_BIBLIOTECA_PREDEFINITE: PreferenzeBiblioteca = { categoria: 'Gem' };
 
-// Legge le preferenze dal testo salvato: un valore sbagliato o assente dà quelle predefinite
 // Il filtro Box globale salvato (una lista di codici di espansione): si tengono solo i codici che esistono ancora nei
 // dati; testo guasto o assente = nessuna espansione scelta
 export function boxGlobaliSalvati(testo: string | null, validi: ReadonlySet<string>): string[] {
@@ -219,6 +218,7 @@ export function boxGlobaliSalvati(testo: string | null, validi: ReadonlySet<stri
   return [...new Set(dati.filter((c): c is string => typeof c === 'string' && validi.has(c)))];
 }
 
+// Legge le preferenze dal testo salvato: un valore sbagliato o assente dà quelle predefinite
 export function leggiPreferenzeBiblioteca(testo: string | null): PreferenzeBiblioteca {
   if (testo === null) return { ...PREFERENZE_BIBLIOTECA_PREDEFINITE };
   let dati: unknown;

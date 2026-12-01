@@ -42,6 +42,8 @@ Si va dal generale al particolare. Chi vuole solo il quadro può fermarsi al ter
 8. [09 · L'aspetto](09-aspetto.md): colori, misure, testi e lingue.
 9. [10 · Gli strumenti](10-strumenti.md): i comandi per provare, controllare e confrontare.
 10. [11 · Glossario](11-glossario.md): una parola del gioco, la sua parola nell'app e il suo nome nel codice. Si consulta quando serve.
+11. [12 · La Biblioteca](12-biblioteca.md): l'archivio delle carte (Nemesi, Mercato, Tesori, Preferiti), da dove si apre, i filtri e cosa ricorda l'app.
+    Si legge dopo il file 06, quando si vuole capire come la Preparazione apre la Biblioteca.
 
 ## La mappa dei documenti
 
@@ -62,8 +64,11 @@ flowchart TD
     I --> J
     J --> K["10 · Gli strumenti"]
     L["11 · Glossario"]
+    N["12 · La Biblioteca<br/>archivio delle carte"]
     A -.-> L
     C -.-> L
+    G -.-> N
+    N -.-> L
     K -.-> M["README.md delle cartelle<br/>e CONTESTO_SVILUPPO.md"]
 ```
 
@@ -75,7 +80,8 @@ Passo per passo:
 4. I file 06, 07 e 08 (`G`, `H`, `I`) sono il dettaglio delle schermate: la partita con le sue sette zone, il turno nemesi, il
    mazzo dei turni.
 5. I file 09 e 10 (`J`, `K`) riguardano il "contorno": aspetto, testi, e gli strumenti per lavorare.
-6. Il glossario (`L`) si apre quando una parola non è chiara, e dagli strumenti si arriva ai `README.md` delle cartelle e a
+6. La Biblioteca (`N`) è un approfondimento che si apre dal file 06 (la Preparazione la richiama) quando si vuole capire l'archivio delle carte.
+7. Il glossario (`L`) si apre quando una parola non è chiara, e dagli strumenti si arriva ai `README.md` delle cartelle e a
    `CONTESTO_SVILUPPO.md` per il dettaglio tecnico.
 
 ## Un'avvertenza sui nomi
@@ -88,5 +94,6 @@ Nel codice i nomi sono in **italiano e in inglese mescolati**: le parti più vec
 
 - [01 · Il progetto](01-il-progetto.md) (il prossimo file)
 - [11 · Glossario](11-glossario.md)
+- [12 · La Biblioteca](12-biblioteca.md)
 - [README.md](../README.md) in cima al repository e [CONTESTO_SVILUPPO.md](../CONTESTO_SVILUPPO.md): regole di lavoro e comandi.
 - I README delle cartelle: [src/](../src/README.md), [tools/](../tools/README.md), [tests/](../tests/README.md).

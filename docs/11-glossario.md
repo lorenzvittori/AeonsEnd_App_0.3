@@ -73,9 +73,12 @@ chiama nel codice e dove si trova. Serve a tradurre tra quello che si dice al ta
 | Parola del gioco | Nell'app (IT / EN) | Nome nel codice | Dove sta |
 |---|---|---|---|
 | nuova partita | Inizia partita / Start game | `startGame()`, `nuovaPartita()` | `ui/navigazione.ts`, `stato/partita.ts` |
-| Crea mazzo | Mazzo nemesi / Nemesis deck (titolo della schermata) | `ui.deckBuilding`; momento `crea-mazzo`; `showDeckBuild()` | `ui/schermate/crea-mazzo.ts` |
-| menu iniziale | Menu iniziale / Main menu | schermata `menu`; `openStart()`, `setStartMode('home')` | `ui/navigazione.ts`, `ui/schermate/menu.ts` |
+| Preparazione (nel codice ancora "Crea mazzo") | Preparazione / Preparation (titolo della schermata) | `ui.deckBuilding`; momento `crea-mazzo`; `showDeckBuild()` | `ui/schermate/crea-mazzo.ts` |
+| Torna alla selezione della nemesi | Torna alla selezione della nemesi / Back to nemesis selection | voce del menu laterale (solo in preparazione); aggancio `tornaAllaSelezione()` | `ui/finestre/menu-laterale.ts`, `ui/navigazione.ts` |
+| menu iniziale | Menu iniziale / Main menu (titolo Game Companion) | schermata `menu`; `openStart()`, `setStartMode('home')` | `ui/navigazione.ts`, `ui/schermate/menu.ts` |
+| eliminare la partita salvata | cestino, "Eliminare la partita?" / trash can | `cancellaPartitaSalvata()` | `stato/salvataggio.ts`, `ui/schermate/menu.ts` |
 | menu laterale | Menu | `openSideMenu()` | `ui/finestre/menu-laterale.ts` |
+| tempo di gioco | orologio del menu laterale | `tempoPartita()`, chiave `ae-tempo-partita` | `ui/finestre/menu-laterale-tempo.ts` |
 | collezione | La mia collezione / My collection | `preferenze.collection` (codici prodotto, per esempio `4.1`) | `dati/collezione.ts`, `stato/preferenze.ts` |
 | Modalità battaglia | Modalità battaglia / Battle mode | `settings.battleMode` | `stato/preferenze.ts` |
 | Unisci le carte della collezione | Unisci le carte della collezione / Merge collection cards | `settings.mergeCollection` | `stato/preferenze.ts` |
@@ -90,6 +93,23 @@ chiama nel codice e dove si trova. Serve a tradurre tra quello che si dice al ta
 | lingua | Lingua / Language | `lingua()`, `T`, chiave `aeonsend-app-0.2-language` | `stato/preferenze.ts`, `ui/testi.ts` |
 | un testo dell'app | - | `T.chiave`, `data-testo` | `ui/testi-it.ts`, `ui/testi-en.ts` |
 | ridisegnare | - | `render()`; aggancio `richiediRidisegno()` | `ui/navigazione.ts`, `ui/ridisegno.ts` |
+
+## La Biblioteca e la preparazione
+
+Il quadro completo è nel [file 12](12-biblioteca.md).
+
+| Parola del gioco | Nell'app (IT / EN) | Nome nel codice | Dove sta |
+|---|---|---|---|
+| Biblioteca (l'archivio di tutte le carte, a tutto schermo) | Biblioteca / Library | `openLibrary()` | `ui/finestre/biblioteca.ts` |
+| sezioni della Biblioteca | Nemesi, Mercato, Tesori, Preferiti / Nemesis, Market, Treasures, Favorites | tipo `Scheda`: `nemesi`, `mercato`, `tesori`, `preferiti` | `ui/finestre/biblioteca.ts` |
+| Mercato (le carte Supply: Gemme, Reliquie, Incantesimi) | Mercato / Market | carte di `cards_supply.json`, tipo `CartaSupply`; categorie `Gem`, `Relic`, `Spell` | `regole/biblioteca.ts` |
+| Tesori e livelli | Tesori, Lv. 1-4 / Treasures | `cards_treasure.json`, `LIVELLI_TESORO`, `categorieTesoro()` | `regole/tesori.ts` |
+| livelli sbloccati dalla battaglia | Lv1-Lv4 con ×quantità, i bloccati oscurati | `livelliPreparazione()` | `regole/preparazione.ts` |
+| Carte Base | Carte Base / Basic Cards | carte con `category` `Basic` e `inNemesisDeck`, Tier 1-3 | `regole/biblioteca-nemesi.ts` |
+| Carte Base Potenziate | Carte Base Potenziate / Upgraded Basic Cards | `category` `Upgraded` | `regole/biblioteca-nemesi.ts` |
+| filtro Box (le scatole, cioè le espansioni) | icona con il numero, "Set ed espansioni" / Sets and expansions | `stato.set`; `leggiBoxGlobali()`, `salvaBoxGlobali()`, chiave `aeonsend-app-0.2-library-box` | `ui/finestre/biblioteca.ts`, `ui/finestre/biblioteca-dati.ts` |
+| Preferiti (le carte con la stella) | Preferiti / Favorites | `alternaPreferita()`, `chiaveCarta()`, chiave `aeonsend-app-0.2-library-favorites` | `ui/finestre/biblioteca-preferiti.ts`, `regole/biblioteca.ts` |
+| barra Tesori e barra Mercato della preparazione | Tesori, Mercato | `buildTreasureBar()`, `buildMarketBar()` | `ui/schermate/crea-mazzo-barre.ts` |
 
 ## Parole del codice senza un corrispondente nel gioco
 

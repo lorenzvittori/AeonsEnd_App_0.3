@@ -1,11 +1,11 @@
 # 06 · La schermata della partita
 
 **Cosa trovi qui.** Come è fatta la schermata in cui si gioca: le sette zone dall'alto in basso, i "momenti" della partita (giocatori,
-nemesi, pesca, crea-mazzo) e cosa cambia in ciascuno, l'ordine in cui `render()` disegna, le schermate dell'app e il tasto Indietro.
+nemesi, pesca, preparazione) e cosa cambia in ciascuno, l'ordine in cui `render()` disegna, le schermate dell'app, il menu laterale e il tasto Indietro.
 
 ## Una schermata sola, sette zone
 
-Il turno dei giocatori, il turno nemesi, il passo Pesca e "Crea mazzo" **non sono quattro schermate**: sono una sola, `#app`, con
+Il turno dei giocatori, il turno nemesi, il passo Pesca e la Preparazione (nel codice "Crea mazzo") **non sono quattro schermate**: sono una sola, `#app`, con
 `data-schermata="partita"`, divisa in sette zone. Quello che cambia da un momento all'altro è cosa c'è dentro alcune zone e come si
 comportano. Così la testata, le vite e il pulsante stanno sempre nello stesso posto e le carte non "saltano".
 
@@ -36,7 +36,7 @@ Passo per passo (la tabella sotto dice chi disegna ogni zona):
 | 4 | vite | i due box: Gravehold e la nemesi. Si toccano per cambiarne la vita | `renderLives()` in `ui/componenti/vite.ts` |
 | 5 | carte grandi | **la coda** `#queue` (turno giocatori) oppure **il carosello** `#focus` (turno nemesi e Pesca): uno solo è visibile | `renderQueue()` o `renderFocus()` |
 | 6 | interattivi | lo **spazio riservato** ai comandi: la zona c'è sempre, alta `--interattivi-altezza`, vuota e invisibile. I comandi (−5 −1 +1, "Rimuovi · costo pagato") stanno **sotto ogni carta grande** del turno giocatori, in questo spazio, e scorrono con la carta | `cardControls()` in `ui/schermate/turno-giocatori.ts` (dentro `renderQueue()`) |
-| 7 | principale | **un solo** pulsante, con accanto "Annulla modifiche" quando serve; in "Crea mazzo" al suo posto c'è il cursore | `disegnaPulsantePrincipale()` in `ui/componenti/pulsante-principale.ts` |
+| 7 | principale | **un solo** pulsante, con accanto "Annulla modifiche" quando serve; nella Preparazione al suo posto c'è il cursore | `disegnaPulsantePrincipale()` in `ui/componenti/pulsante-principale.ts` |
 
 Come sono messe le zone e quanto sono grandi:
 
@@ -106,7 +106,7 @@ Passo per passo:
 
 ## I momenti e cosa cambia in ciascuno
 
-Il **momento** è l'attributo `data-turno` di `#app`: `giocatori`, `nemesi`, `pesca` o `crea-mazzo`. Lo decide una funzione sola,
+Il **momento** è l'attributo `data-turno` di `#app`: `giocatori`, `nemesi`, `pesca` o `crea-mazzo` (la Preparazione: il nome del valore è rimasto quello di prima). Lo decide una funzione sola,
 `variantePartita()` in `ui/partita-variante.ts`. È una funzione **pura**: riceve la partita e lo stato dell'interfaccia e restituisce una
 descrizione (il momento, cosa fa il pulsante, cosa fanno le carte grandi...) senza toccare niente. Per questo si prova
 con i test (`tests/partita-variante.test.ts`) in tutte e due le lingue.
@@ -125,7 +125,28 @@ Ogni riga della tabella è una variante; la colonna "Azione" è il valore di `da
 | `nemesi` | si guarda un'altra carta | carosello | no | `torna` | "Torna alla carta da risolvere" |
 | `pesca` | tutte risolte, si pesca | carta coperta | no | `pesca` | "Pesca" |
 | `nemesi` | la carta appena pescata | carosello | no | `risolvi` | "Metti in gioco · Fine turno nemesi" (attacco: "Effetto risolto · Fine turno") |
-| `crea-mazzo` | i 9 mazzi | coda (nascosta) | sì (nascosta) | `cursore` | nessuno: al suo posto il cursore |
+| `crea-mazzo` | Preparazione: mazzo nemesi, barre Tesori e Mercato | coda (nascosta) | sì (nascosta) | `cursore` | nessuno: al suo posto il cursore |
+
+### La Preparazione, un momento della stessa schermata
+
+La Preparazione (`ui/schermate/crea-mazzo.ts`) non è una pagina a parte: è uno strato (`#deck-build`) dentro `.ae-main`, mentre `ui.deckBuilding` è
+vero. Dall'alto in basso mostra:
+
+1. il titolo **PREPARAZIONE** con un piccolo ornamento;
+2. il **mazzo nemesi compatto**: titolo e totale delle carte, colonne Base / Potenziate / Specifiche e le tre righe dei Tier (i mazzi coperti con
+   il numero di carte da prendere, le Specifiche a ventaglio e toccabili);
+3. la barra **Tesori** (`buildTreasureBar()` in `ui/schermate/crea-mazzo-barre.ts`): i quattro livelli Lv1-Lv4 con la quantità di carte da prendere (`×n`);
+   i livelli non ancora sbloccati sono oscurati e senza quantità. Lo decide `livelliPreparazione()` in `regole/preparazione.ts`: nella battaglia
+   X sono sbloccati i livelli minori di X (battaglia 1: nessuno); Lv1, Lv3 e Lv4 sono personali (una carta a giocatore), il Lv2 è condiviso
+   (una carta sola). Senza Modalità battaglia, o con una nemesi senza battaglia, il riquadro dice "Non sono necessari tesori per questa partita"
+   ed è fermo;
+4. la barra **Mercato** (`buildMarketBar()`): un riquadro con l'icona e una riga di spiegazione.
+
+Un tocco su una barra (Tesori o Mercato) apre la [Biblioteca](12-biblioteca.md) sopra la partita, nella sezione giusta, con le scatole della
+collezione già scelte nel filtro Box, **solo per quella apertura**. La X della Biblioteca la chiude e si torna alla Preparazione. Il cursore
+in basso porta le carte nel mazzo e finisce con "Partita iniziata" (`ui/schermate/crea-mazzo-cursore.ts`).
+
+Il **menu laterale** in Preparazione è ridotto (vedi sotto, "Il menu laterale"): ha la voce "Torna alla selezione della nemesi".
 
 Dal passo **Pesca** fino alla carta pescata messa in gioco le carte piccole **non si toccano**: un tocco sulla fascia non fa niente (`viewCard()` esce subito, cursore normale, classe `is-bloccata` sulla fascia), il carosello resta sulla carta da pescare o pescata e il pulsante non cambia. Per questo al passo Pesca non esiste un'anteprima né il pulsante "Torna alla carta da pescare": `inAnteprima()` è sempre falso in quei momenti. Nel turno nemesi, prima, l'anteprima delle altre carte c'è ancora ("Torna alla carta da risolvere").
 
@@ -186,6 +207,7 @@ stateDiagram-v2
     nuovaPartita --> creaMazzo: Inizia partita, startGame
     menu --> turnoGiocatori: Riprendi partita, resumeGame
     creaMazzo --> turnoGiocatori: finishDeckBuild
+    creaMazzo --> nuovaPartita: Torna alla selezione della nemesi
     turnoGiocatori --> turnoNemesi: esce la nemesi, resolving vero
     turnoNemesi --> turnoGiocatori: fine del turno nemesi
     turnoGiocatori --> mazzoTurni: tocco sulla barra dei turni
@@ -202,15 +224,53 @@ Passo per passo (i nomi in `camelCase` del diagramma corrispondono ai valori `'m
 
 1. **`menu` e `nuovaPartita`** stanno nella stessa pagina iniziale (`#start`): non si accendono a vicenda, la pagina cambia solo
    contenuto. Il passaggio lo chiede chi lo vuole tramite l'aggancio `vaiA()`.
-2. **`creaMazzo`** è un momento della schermata "partita": `ui.deckBuilding` è vero finché non finisce il cursore.
+2. **`creaMazzo`** (la Preparazione) è un momento della schermata "partita": `ui.deckBuilding` è vero finché non finisce il cursore. Dal menu
+   laterale, "Torna alla selezione della nemesi" (aggancio `tornaAllaSelezione()` in `ui/navigazione.ts`) chiude finestre e Preparazione,
+   rimette a falso `ui.deckBuilding` e riapre la pagina Nuova partita con le scelte di prima (nemesi, modalità, battaglia, giocatori): la
+   partita non era ancora iniziata.
 3. **`turnoGiocatori` e `turnoNemesi`** si alternano in base a `partita.resolving`: non esiste un "stato di navigazione" separato, la
    schermata si ricava dalla partita.
 4. **`mazzoTurni`** è un foglio che scende sopra la partita; mentre è aperto, `schermataAttuale()` risponde `mazzo-turni`. Lo segna la
    schermata stessa con `impostaMazzoTurniAperto()`.
-5. **Esci dalla partita** (dal menu laterale, anche in "Crea mazzo") porta al menu iniziale; con la Modalità test in corso fa anche tornare le scelte di prima.
-   Da "Crea mazzo" (verificato giocando) il menu ha solo "Nuova partita", "Opzioni" e "Test": la partita appena iniziata non è salvata
+5. **Esci dalla partita** (dal menu laterale, anche nella Preparazione) porta al menu iniziale; con la Modalità test in corso fa anche tornare le scelte di prima.
+   Dalla Preparazione (verificato giocando) il menu ha solo "Nuova partita", "Opzioni" e "Test": la partita appena iniziata non è salvata
    (si salva dal primo turno nemesi), quindi non c'è "Riprendi partita" e la scelta del mazzo si perde; dietro il menu `ui.deckBuilding`
    resta vero finché non parte una nuova partita.
+
+## Il menu laterale
+
+Il pulsante **Menu** della testata apre un pannello che entra da destra (`openSideMenu()` in `ui/finestre/menu-laterale.ts`). Cosa contiene
+dipende dal momento: in partita è completo, nella Preparazione (`ui.deckBuilding` vero) è ridotto.
+
+```mermaid
+flowchart TD
+    A["Tocco su Menu<br/>openSideMenu"] --> B{"ui.deckBuilding?<br/>si è nella Preparazione"}
+    B -->|"no, in partita"| C["Tempo di gioco<br/>menu-laterale-tempo.ts"]
+    C --> D["Barra del mazzo Nemesi a tacche, con i Tier<br/>menu-laterale-mazzo.ts"]
+    D --> E["Partita: Annulla, Scarti, Statistiche"]
+    E --> F["Personalizzazione: sfondo, Gravehold, dorso"]
+    F --> G["Fine partita: Nemesi sconfitta, da tenere premuto"]
+    G --> H["Esci dalla partita, in fondo"]
+    B -->|"sì, preparazione"| I["Personalizzazione: sfondo, Gravehold, dorso"]
+    I --> J["Torna alla selezione della nemesi<br/>aggancio tornaAllaSelezione"]
+    J --> H
+```
+
+Passo per passo:
+
+1. **Tempo di gioco.** In cima, in partita, un orologio (HH:MM:SS). Non è nello stato né nel salvataggio: lo tiene `ui/finestre/menu-laterale-tempo.ts`
+   (vedi [file 05](05-stato-e-salvataggio.md)). Conta a partita iniziata e pagina visibile, e si **ferma mentre il menu è aperto**.
+2. **Barra del mazzo Nemesi.** Una sola barra con una tacca per carta del mazzo iniziale (`indicatoreMazzo()`): quelle già uscite sono dorate e
+   più grandi, quelle ancora nel mazzo grigie e più piccole; due separatori dividono i Tier, di cui si indica quello in corso. Le posizioni
+   sono fisse in percentuale della larghezza, così una pesca cambia solo colore e dimensione di una tacca.
+3. **Tre sezioni.** *Partita* (Annulla ultima azione, Carte scartate con il numero, Statistiche in corso), *Personalizzazione* (sfondo di gioco,
+   sfondo di Gravehold, dorso delle carte) e *Fine partita*.
+4. **Nemesi sconfitta** è un pulsante **da tenere premuto** (`holdToConfirm()`, `HOLD_EXIT_MS` = 900 ms): lasciandolo prima non succede
+   niente; allo scadere si apre la Vittoria. **Esci dalla partita** è in fondo, in rosso, e chiede conferma.
+5. **Nella Preparazione** non ci sono né il tempo, né il mazzo, né Partita e Fine partita: restano la Personalizzazione, la voce **Torna alla
+   selezione della nemesi** ed Esci. Quella voce usa l'aggancio `tornaAllaSelezione()` (vedi sopra, "Le schermate dell'app").
+6. Il pannello si chiude con la X sopra il pulsante Menu, toccando fuori o trascinandolo a destra (`swipeToClose()`). In Modalità test c'è
+   in più "Ricomincia lo scenario" e Esci diventa "Esci dal test".
 
 ## Il tasto Indietro
 
@@ -227,7 +287,7 @@ flowchart TD
     C -->|"sì"| C1["closeUndoFloat"]
     C -->|"no"| D{"Pesca carta sotto il mazzo?"}
     D -->|"sì"| D1["closeDeckPopover"]
-    D -->|"no"| E{"La mia collezione, Opzioni, Test?"}
+    D -->|"no"| E{"La mia collezione, Opzioni,<br/>Biblioteca, Test?"}
     E -->|"sì"| E1["si chiude quella in cima"]
     E -->|"no"| F{"La pila degli scarti è aperta?"}
     F -->|"sì"| F1["closeDiscard"]
