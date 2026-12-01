@@ -194,6 +194,9 @@
 }
 .ae-side-menu .ae-bg-choice-thumb { max-width: 71px; max-height: 41px; }
 .ae-side-menu .ae-bg-choice--gravehold .ae-bg-choice-thumb { max-width: 56px; max-height: 29px; }
+/* Gravehold: il bordo segue le proporzioni dell'immagine (niente altezza minima); l'area da toccare resta di 44 px con un'estensione invisibile */
+.ae-side-menu .ae-bg-choice--gravehold { position: relative; min-height: 0; }
+.ae-side-menu .ae-bg-choice--gravehold::after { content: ''; position: absolute; inset: -8px -4px; }
 .ae-side-menu .ae-back-choice-thumb { max-width: none; max-height: none; height: 42px; }
 
 /* Fine partita: pulsante distinto dorato con trofeo e didascalia (da tenere premuto) */
