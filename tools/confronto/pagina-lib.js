@@ -184,6 +184,8 @@
     a.ui.deckBuilding = false;
     a.ui.deckShown = null;
     a.ui.deckDark = false;
+    // Come a fine "Crea mazzo": la partita si salva (le versioni senza salvaInizioPartita salvano dal primo turno nemesi)
+    if (typeof a.salvaInizioPartita === 'function') a.salvaInizioPartita();
     a.closeStart();
     a.render();
   };
