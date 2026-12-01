@@ -48,7 +48,13 @@ Passo per passo:
    ingrandita (che ha anche una sua X), il campo di ricerca, la tendina delle sezioni, un menu di filtro, poi la Biblioteca.
 5. **Il Box.** Il filtro Box sta in testata, a destra, con il numero delle scatole scelte sull'icona (nascosto a zero), ed è **uno solo per
    tutte le sezioni**: scegli le scatole una volta e vale per Nemesi, Mercato, Tesori e Preferiti. L'elenco contiene tutte le espansioni che
-   compaiono nei dati, in ogni sezione.
+   compaiono nei dati, in ogni sezione. Toccando l'icona si apre il menu **"Sets and expansions"**, organizzato **per wave**: ogni wave è un
+   gruppo con il numero e il nome della scatola principale (per esempio "4 · The New Age"), il conteggio scelte/totale e una freccia per aprirlo o
+   chiuderlo (all'inizio sono tutte aperte, si possono tenere aperte più wave insieme). Dentro, "Standalone Box" (la scatola principale) e sotto,
+   indentate e unite da rami come in un file manager, le sue espansioni; in fondo "Select all / Deselect all", che agisce solo su quella wave.
+   Le caselle sono **indipendenti** (scegliere la scatola non sceglie le espansioni, né il contrario); una wave con almeno una scelta è dorata.
+   Come per gli altri filtri le scelte sono una bozza: valgono con "Applica" ("Azzera" le toglie tutte) e il numero sull'icona resta quello delle
+   singole scatole scelte, non quello delle wave.
 
 ## Le sezioni, una per una
 
@@ -132,6 +138,7 @@ flowchart TD
         BIB["biblioteca.ts<br/>openLibrary: stato, tendina, barre,<br/>disegnaTutto: disegnaFiltri, disegnaAttivi,<br/>disegnaCorpo, disegnaTesori, disegnaPreferite, disegnaNemesi"]
         DAT["biblioteca-dati.ts<br/>caricaCarte, caricaMeccaniche, caricaTesori<br/>leggiBoxGlobali, salvaBoxGlobali<br/>leggiPreferenze, salvaPreferenze"]
         FIL["biblioteca-filtri.ts<br/>creaMenuFiltro, creaChip"]
+        BOX["biblioteca-box.ts<br/>creaAlberoBox: wave, rami, Select all"]
         CAR["biblioteca-carte.ts<br/>voceCarta: carta, tag, stella"]
         ZOO["biblioteca-zoom.ts<br/>apriZoomCarta"]
         STE["biblioteca-stella.ts<br/>bottoneStella, aggiornaStelle"]
@@ -140,12 +147,15 @@ flowchart TD
     subgraph REG["regole/ · livello 0"]
         RB["biblioteca.ts<br/>filtra, raggruppaPerCosto, chiaveCarta,<br/>meccanicheConTipi, leggiPreferiti,<br/>boxGlobaliSalvati, leggiPreferenzeBiblioteca"]
         RN["biblioteca-nemesi.ts<br/>filtraNemesi, raggruppaPerTier"]
+        RW["biblioteca-box.ts<br/>raggruppaPerWave, contaSceltiWave, selezionaWave"]
         RT["tesori.ts<br/>categorieTesoro, filtraTesori"]
     end
     JSON["dati/dati.ts e dati/controllo.ts<br/>loadJson, checkSupplyCards, checkTreasureCards, checkMechanics"]
     LS[("localStorage")]
     BIB --> DAT
     BIB --> FIL
+    FIL --> BOX
+    BOX --> RW
     BIB --> CAR
     BIB --> ZOO
     BIB --> PRE
@@ -181,7 +191,10 @@ Passo per passo:
    aggiunge il percorso delle immagini e scrive e legge `localStorage` (categoria, Box). Le funzioni di lettura passano il testo salvato a quelle
    pure di `regole/biblioteca.ts`, che lo ripuliscono.
 5. **`ui/finestre/biblioteca-filtri.ts`** costruisce i pezzi della barra dei filtri: il box con icona e freccia, il menu a selezione multipla (le scelte sono una
-   *bozza*: valgono solo con "Applica"; un tocco fuori o Esc chiudono senza applicare) e il chip di un filtro attivo.
+   *bozza*: valgono solo con "Applica"; un tocco fuori o Esc chiudono senza applicare) e il chip di un filtro attivo. Per il Box (`albero: true`) l'elenco lo disegna **`src/ui/finestre/biblioteca-box.ts`** (`creaAlberoBox()`): raggruppa i codici di
+   `products.json` per wave con `raggruppaPerWave()` di `src/regole/biblioteca-box.ts` (`"4"` è la scatola, `"4.1"` una sua espansione: l'appartenenza viene
+   dai dati, nessun elenco scritto a mano), lavora sulla stessa bozza del menu e ridisegna conteggi, colori e Select all a ogni tocco. Le wave chiuse
+   dall'utente restano chiuse finché la Biblioteca è aperta. Prova: `tests/biblioteca-box-wave.test.ts`.
 6. **`ui/finestre/biblioteca-carte.ts`** disegna una carta (miniatura, box, tag delle meccaniche, stella) e `ui/finestre/biblioteca-zoom.ts` lo zoom. Tutte le stelle passano da
    **`ui/finestre/biblioteca-stella.ts`** e da **`ui/finestre/biblioteca-preferiti.ts`**, l'unico posto che conosce i preferiti: `alternaPreferita()` aggiunge o toglie la
    chiave, salva e **avvisa chi ascolta** (`ascoltaPreferite()`), così carta, zoom e griglia dei Preferiti restano allineati.

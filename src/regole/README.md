@@ -11,6 +11,9 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
 - `biblioteca.ts`: logica della Biblioteca (mercato): filtri combinabili (ricerca su nome, id ed effetto; set; meccaniche; costo),
   fasce di costo (8 e oltre in "8+"), raggruppamento a ordine fisso (costo crescente, nome) delle carte supply, set e meccaniche
   presenti, preferenze salvate (lettura da testo; il vecchio campo dell'ordinamento si ignora). Provata in `tests/biblioteca.test.ts`.
+- `biblioteca-box.ts`: l'albero del filtro Box della Biblioteca: i codici di `products.json` raggruppati per wave (`"4"` scatola, `"4.1"`
+  espansione), conteggi scelte/totale, Select all / Deselect all su una sola wave. Solo presentazione, il filtro delle carte non cambia.
+  Provata in `tests/biblioteca-box-wave.test.ts`.
 - `biblioteca-nemesi.ts`: le carte generiche della sezione Nemesi della Biblioteca (Basic e Upgraded Basic del mazzo nemesi, Tier 1-3,
   Attack, Minion e Power): filtri (ricerca, espansioni, tipologia in OR, un solo Tier, preferite) e gruppi per Tier. Provata in
   `tests/biblioteca-nemesi.test.ts`.

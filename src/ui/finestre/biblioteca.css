@@ -189,6 +189,54 @@
   outline: 2px solid var(--ae-focus); outline-offset: 1px;
 }
 
+/* Menu Box ad albero per wave: testata con il conteggio, elenco che scorre senza barra visibile, ogni wave un gruppo che si apre
+   e si chiude. Rami e righe da 32 px senza spazi, così le linee sono continue; icona e casella stanno in un contenitore da 20 px,
+   quindi lo Standalone Box sta sotto l'icona e il testo parte sulla stessa verticale del nome della wave */
+.biblioteca-fpanel--albero { padding: 12px; gap: 8px; border-radius: 10px; max-width: calc(100vw - 16px); }
+.biblioteca-fpanel--albero .biblioteca-fpanel-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 0 8px;
+  border-bottom: 1px solid var(--ae-border); font-weight: 500;
+}
+.biblioteca-fpanel-selected { color: var(--colore-menu-grigio-scuro); font: 400 11px/16px var(--ae-font-ui); white-space: nowrap; }
+.biblioteca-fpanel--albero .biblioteca-fpanel-list { scrollbar-width: none; }
+.biblioteca-fpanel--albero .biblioteca-fpanel-list::-webkit-scrollbar { display: none; }
+.biblioteca-wave + .biblioteca-wave { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ae-border); }
+.biblioteca-wave-head {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0; cursor: pointer; text-align: left;
+  background: none; border: 0; color: var(--colore-menu-grigio-scuro); font: 500 13px/18px var(--ae-font-ui);
+}
+.biblioteca-wave.is-selected .biblioteca-wave-head { color: var(--colore-menu-oro); }
+.biblioteca-wave-head:focus-visible, .biblioteca-wave-all:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: 1px; }
+.biblioteca-wave-slot { position: relative; flex: none; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
+.biblioteca-wave-slot svg { width: 20px; height: 20px; }
+.biblioteca-wave-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.biblioteca-wave-count { margin-left: auto; flex: none; font: 400 11px/16px var(--ae-font-ui); font-variant-numeric: tabular-nums; }
+.biblioteca-wave-chevron { flex: none; display: flex; color: var(--colore-menu-grigio-scuro); }
+.biblioteca-wave-chevron svg { width: 12px; height: 12px; }
+.biblioteca-wave.is-open .biblioteca-wave-chevron { transform: rotate(180deg); }
+.biblioteca-wave-rows { display: flex; flex-direction: column; }
+.biblioteca-wave-row {
+  display: flex; align-items: center; gap: 8px; height: 32px; cursor: pointer; color: var(--ae-text); font: 500 13px/18px var(--ae-font-ui);
+}
+.biblioteca-wave-row--figlia { color: var(--colore-biblioteca-tendina-inattiva); font-weight: 400; }
+.biblioteca-wave-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.biblioteca-wave-branch { flex: none; width: 24px; height: 32px; color: var(--colore-biblioteca-ramo); pointer-events: none; }
+.biblioteca-wave-check {
+  appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 0; cursor: pointer; box-sizing: border-box;
+  background: var(--colore-biblioteca-casella); border: 1px solid var(--colore-biblioteca-casella-bordo); border-radius: 3px;
+}
+.biblioteca-wave-check:checked { background: var(--colore-menu-oro); border-color: var(--colore-menu-oro); }
+.biblioteca-wave-check:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: 1px; }
+/* La spunta è disegnata sul contenitore: il colore del testo e dello sfondo non cambia con la scelta */
+.biblioteca-wave-slot:has(.biblioteca-wave-check:checked)::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 8px; box-sizing: border-box; pointer-events: none;
+  border: solid var(--colore-biblioteca-intestazione); border-width: 0 2px 2px 0; transform: translate(-50%, -62%) rotate(45deg);
+}
+.biblioteca-wave-all {
+  display: block; margin: 4px 0 0 28px; padding: 4px 0; background: none; border: 0; cursor: pointer;
+  color: var(--colore-menu-oro); font: 400 11px/16px var(--ae-font-ui);
+}
+
 /* La stella dei preferiti nella barra: nessun box; vuota grigia, piena dorata quando il filtro è attivo */
 .biblioteca-filter-star {
   flex: none; width: 34px; height: 34px; padding: 0; display: flex; align-items: center; justify-content: center;

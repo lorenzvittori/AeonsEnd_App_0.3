@@ -174,6 +174,14 @@ export function iconaFreccia(): SVGSVGElement {
   return svgElemento(SVG_FRECCIA);
 }
 
+// Il ramo dell'albero del filtro Box (24 × 32): a T per le espansioni intermedie, a L per l'ultima. Il colore è del CSS
+export function iconaRamo(ultimo: boolean): SVGSVGElement {
+  const tracciato = ultimo ? 'M10 0 V16 H24' : 'M10 0 V32 M10 16 H24';
+  const svg = svgElemento(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 32" fill="none"><path d="${tracciato}" stroke="currentColor" stroke-width="1.2"/></svg>`);
+  svg.classList.add('biblioteca-wave-branch');
+  return svg;
+}
+
 // Carte Base: la pila di carte. Carte Base Potenziate: la stessa pila con due chevron sulla carta in primo piano
 export function iconaCarteBase(): SVGSVGElement {
   return svgElemento(SVG_PILA_CARTE);

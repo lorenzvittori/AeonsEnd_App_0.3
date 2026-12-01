@@ -283,8 +283,9 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     titolo: T.librarySets,
     icona: iconaBox,
     testata: true,
-    // Sempre tutte le espansioni dei dati, in ogni sezione
-    voci: () => espansioniBiblioteca().map(s => ({ valore: s.codice, testo: `${s.codice} · ${s.nome}` })),
+    albero: true,
+    // Sempre tutte le espansioni dei dati, in ogni sezione (il menu le raggruppa per wave)
+    voci: () => espansioniBiblioteca().map(s => ({ valore: s.codice, testo: s.nome })),
     scelti: () => stato.set,
     applica: scelti => {
       stato.set = scelti;

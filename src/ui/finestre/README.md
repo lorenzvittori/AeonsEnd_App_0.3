@@ -9,11 +9,14 @@ Ogni finestra con stile ha il suo `.css` accanto.
   anche trascinandolo a destra: `swipeToClose`; il pulsante Menu diventa X: `menuCloseToggle`).
 - `opzioni.ts` + `.css`: Opzioni del menu iniziale, La mia collezione, finestra "nemesi non più in collezione" (`openMissingNemesis`).
 - `biblioteca.ts` + `.css` + `biblioteca-icone.ts` (icone), `biblioteca-carte.ts` (carte e pannelli), `biblioteca-zoom.ts` (zoom),
-  `biblioteca-filtri.ts` (box, menu e chip dei filtri), `biblioteca-stella.ts` (stella dei preferiti), `biblioteca-preferiti.ts`
+  `biblioteca-filtri.ts` (box, menu e chip dei filtri), `biblioteca-box.ts` (albero del menu Box), `biblioteca-stella.ts` (stella dei preferiti), `biblioteca-preferiti.ts`
   (preferiti in `localStorage`, un solo posto), `biblioteca-dati.ts` (carte, meccaniche, categoria): la Biblioteca a tutto schermo
   (`openLibrary`, dal menu iniziale). Testata "BIBLIOTECA · sezione ⌄" (tendina Nemesi/Mercato/Tesori/Preferiti). A destra, prima della X, il filtro **Box** (espansioni)
   è globale: una sola selezione per tutte le sezioni e sottoschede, con il contatore sull'icona (nascosto a zero); l'elenco
-  sono tutte le espansioni dei dati (`espansioniBiblioteca`). Salvato in localStorage dal menu principale (`boxGlobaliSalvati`
+  sono tutte le espansioni dei dati (`espansioniBiblioteca`), mostrate come **albero per wave** (`biblioteca-box.ts`, regole in
+  `regole/biblioteca-box.ts`): ogni wave è un gruppo che si apre e si chiude (tutte aperte all'inizio, lo stato resta finché la Biblioteca è
+  aperta) con "Standalone Box", le espansioni indentate con i rami, "Select all / Deselect all" e il conteggio scelte/totale; scelte
+  indipendenti, valgono solo con Applica, "n selected" in testata. Salvato in localStorage dal menu principale (`boxGlobaliSalvati`
   scarta gli identificativi non più validi); aperto dal setup della partita, la scelta vale solo per quell'apertura.
   Mercato: una riga di filtri (lente con campo di ricerca sovrapposto per nome, ID o effetto; box Meccaniche, Costo con menu
   a selezione multipla, Azzera/Applica, in sovrapposizione; stella = solo preferite), chip dei filtri attivi con la X; caroselli per

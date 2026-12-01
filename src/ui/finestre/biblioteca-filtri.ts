@@ -2,13 +2,16 @@
 // senza testo), il suo menu a selezione multipla (titolo, caselle, Azzera, Applica; il menu si sovrappone alle carte,
 // non le sposta) e il chip di un filtro attivo, con la X per toglierlo. Le scelte nel menu sono una bozza: valgono solo
 // con Applica; tocco fuori o Esc chiudono senza applicare.
-// Livello 4 (finestre). Dipende da: ui/dom.ts, ui/testi.ts, ui/finestre/biblioteca-icone.ts. Usato da: ui/finestre/biblioteca.ts.
+// Livello 4 (finestre). Dipende da: ui/dom.ts, ui/testi.ts, ui/finestre/biblioteca-icone.ts,
+// ui/finestre/biblioteca-box.ts. Usato da: ui/finestre/biblioteca.ts.
 // Stile: biblioteca.css.
 
 import { T } from '../testi.ts';
 import { el, icon } from '../dom.ts';
 import type { TipoSupply } from '../../tipi/dati.ts';
 import { iconaCategoria, iconaFreccia } from './biblioteca-icone.ts';
+import { creaAlberoBox } from './biblioteca-box.ts';
+import type { AlberoBox } from './biblioteca-box.ts';
 
 // Una voce del menu: il valore (la chiave della scelta), il testo, il numero di carte, il colore del tag (se è una
 // meccanica), i tipi di carta in cui compare (icone dopo il nome) e se è disabilitata (non scegliibile in questa categoria)
@@ -48,6 +51,8 @@ interface OpzioniMenu {
   unica?: boolean;
   // Il box nell'intestazione (il filtro globale): senza riquadro, solo icona e freccia
   testata?: boolean;
+  // L'elenco è un albero per wave (il Box): le voci sono set con codice di products.json, vedi biblioteca-box.ts
+  albero?: boolean;
 }
 
 // Il box di un filtro: sfondo scuro, bordo sottile, angoli 8 px; in evidenza (oro) quando il filtro è attivo
@@ -68,7 +73,10 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
   pannello.setAttribute('role', 'dialog');
   pannello.setAttribute('aria-label', opzioni.titolo);
   pannello.hidden = true;
-  const titolo = el('div', 'biblioteca-fpanel-title', opzioni.titolo);
+  const titolo = el('div', 'biblioteca-fpanel-title');
+  const contatoreBozza = el('span', 'biblioteca-fpanel-selected');
+  titolo.append(el('span', 'biblioteca-fpanel-title-text', opzioni.titolo), ...(opzioni.albero ? [contatoreBozza] : []));
+  if (opzioni.albero) pannello.classList.add('biblioteca-fpanel--albero');
   const elenco = el('div', 'biblioteca-fpanel-list');
   elenco.setAttribute('role', 'group');
   elenco.setAttribute('aria-label', opzioni.titolo);
@@ -84,6 +92,9 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
   let bozza = new Set<string>();
   let aperto = false;
   const caselle: HTMLInputElement[] = [];
+  // Albero del Box: le wave chiuse dall'utente restano chiuse finché la Biblioteca è aperta (all'inizio sono tutte aperte)
+  const waveChiuse = new Set<string>();
+  let albero: AlberoBox | null = null;
 
   function chiudi(): void {
     aperto = false;
@@ -94,7 +105,10 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
   function apri(voci: VoceFiltro[], scelti: ReadonlySet<string>): void {
     bozza = new Set(scelti);
     caselle.length = 0;
-    elenco.replaceChildren(...voci.map(v => {
+    if (opzioni.albero) {
+      albero = creaAlberoBox(voci.map(v => ({ valore: v.valore, testo: v.testo })), bozza, waveChiuse, contatoreBozza);
+      elenco.replaceChildren(albero.nodo);
+    } else elenco.replaceChildren(...voci.map(v => {
       const riga = el('label', 'biblioteca-fpanel-row');
       const casella = el('input');
       casella.type = 'checkbox';
@@ -138,9 +152,12 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
     pannello.hidden = false;
     box.setAttribute('aria-expanded', 'true');
     const r = box.getBoundingClientRect();
-    const larghezza = Math.min(260, window.innerWidth - 16);
+    const larghezza = Math.min(opzioni.albero ? 290 : 260, window.innerWidth - 16);
     pannello.style.width = `${larghezza}px`;
-    pannello.style.top = `${Math.round(r.bottom + 4)}px`;
+    const alto = Math.round(r.bottom + 4);
+    pannello.style.top = `${alto}px`;
+    // L'albero resta dentro lo schermo: scorre solo l'elenco, testata e pulsanti restano fissi
+    if (opzioni.albero) pannello.style.maxHeight = `${Math.max(160, window.innerHeight - alto - 8)}px`;
     pannello.style.left = `${Math.round(Math.max(8, Math.min(r.left, window.innerWidth - larghezza - 8)))}px`;
   }
 
@@ -151,6 +168,7 @@ export function creaMenuFiltro(opzioni: OpzioniMenu): MenuFiltro {
   azzera.addEventListener('click', () => {
     bozza.clear();
     caselle.forEach(c => { c.checked = false; });
+    albero?.aggiorna();
   });
   applicaBtn.addEventListener('click', () => {
     opzioni.applica(new Set(bozza));

@@ -221,6 +221,9 @@
   --colore-oro-bordo-menu: #8C7449;     /* Bordo desaturato del pulsante Nemesi sconfitta */
   --colore-biblioteca-intestazione: #111217; /* Sfondo dell'intestazione della Biblioteca: fondo delle icone Mercato e Tesori */
   --colore-biblioteca-tendina-inattiva: #BFC4CE; /* Sezioni inattive nel menu a tendina della Biblioteca */
+  --colore-biblioteca-ramo: #50545E;    /* Rami dell'albero delle wave nel filtro Box della Biblioteca */
+  --colore-biblioteca-casella: #303238; /* Sfondo della casella non scelta nel filtro Box */
+  --colore-biblioteca-casella-bordo: #686B73; /* Bordo della casella non scelta nel filtro Box */
   --colore-oro-testo-menu: #B9A17C;     /* Didascalia del pulsante Nemesi sconfitta */
   --colore-rosso-menu: #B65C60;         /* Bordo del pulsante Esci dalla partita */
   --colore-rosso-testo-menu: #E78B8B;   /* Testo del pulsante Esci dalla partita */
