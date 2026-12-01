@@ -5,7 +5,7 @@ Livello 4: importa da livelli 0-3; niente import tra finestre (se serve, un agga
 Ogni finestra con stile ha il suo `.css` accanto.
 
 ## File
-- `menu-laterale.ts` + `.css`: il menu della partita (pannello all'80%, con il selettore della lingua accanto al tempo; il blocco del mazzo Nemesi apre gli scarti; entra da destra, esce in `SIDE_MENU_OUT_MS` 0,22s, si chiude
+- `menu-laterale.ts` + `.css`: il menu della partita (pannello all'80%; il blocco del mazzo Nemesi apre gli scarti; entra da destra, esce in `SIDE_MENU_OUT_MS` 0,22s, si chiude
   anche trascinandolo a destra: `swipeToClose`; il pulsante Menu diventa X: `menuCloseToggle`).
 - `opzioni.ts` + `.css`: Opzioni del menu iniziale, La mia collezione, finestra "nemesi non più in collezione" (`openMissingNemesis`).
 - `biblioteca.ts` + `.css` + `biblioteca-icone.ts` (icone), `biblioteca-carte.ts` (carte e pannelli), `biblioteca-zoom.ts` (zoom),

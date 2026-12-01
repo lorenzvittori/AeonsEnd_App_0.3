@@ -1,10 +1,10 @@
-// ui/finestre/menu-laterale.ts: il menu laterale della partita (tempo di gioco e lingua, mazzo Nemesi che apre gli scarti,
+// ui/finestre/menu-laterale.ts: il menu laterale della partita (tempo di gioco, mazzo Nemesi che apre gli scarti,
 // Partita: Annulla, Statistiche; Personalizzazione: sfondi e dorso; Fine partita: Nemesi sconfitta; Esci). In preparazione ("Crea mazzo")
 // è ridotto: niente tempo, Partita e Fine partita, con "Torna alla selezione della nemesi". Con l'uscita animata,
 // lo swipe per chiuderlo e la X sopra il pulsante Menu; il pulsante da tenere premuto (holdToConfirm).
 // Le voci che portano altrove usano gli agganci (menu iniziale, fine partita, ricomincia il mazzo o lo scenario).
 // Livello 4 (ui/finestre/). Dipende da: stato/partita.ts (lettura), ui/ base (testi, pagina, dom, ridisegno),
-// ui/componenti (animazioni, dialoghi, pesca-undo, ripristino, scarti, selettore-lingua, sfondi), ui/finestre (icone, mazzo, tempo).
+// ui/componenti (animazioni, dialoghi, pesca-undo, ripristino, scarti, sfondi), ui/finestre (icone, mazzo, tempo).
 // Usato da: navigazione (pulsante Menu, aggancio apriMenuLaterale).
 
 import { T } from '../testi.ts';
@@ -17,7 +17,6 @@ import { button, dialogShell, openModal } from '../componenti/dialoghi.ts';
 import { openExitConfirm, openUndoFloat } from '../componenti/pesca-undo.ts';
 import { undo } from '../componenti/ripristino.ts';
 import { openDiscard } from '../componenti/scarti.ts';
-import { creaSelettoreLingua } from '../componenti/selettore-lingua.ts';
 import { backgroundChoiceButton, cardBackChoiceButton, GRAVEHOLD_BG_CHOICE } from '../componenti/sfondi.ts';
 import { type IconaMenu, iconaMenu } from './menu-laterale-icone.ts';
 import { indicatoreMazzo } from './menu-laterale-mazzo.ts';
@@ -66,7 +65,7 @@ export function openSideMenu(leave?: () => void): void {
   // Il menu in partita ha il tempo di gioco, che si ferma mentre il menu è aperto (menu-laterale-tempo.ts)
   const preparazione = ui.deckBuilding;
   let timer: ReturnType<typeof setInterval> | null = null;
-  // Seconda riga dell'intestazione: tempo a sinistra (solo in partita), lingua a destra
+  // Seconda riga dell'intestazione: tempo di gioco al centro (solo in partita)
   const tempo = el('div', 'ae-side-time');
   if (!preparazione) {
     const orologio = el('div', 'ae-side-clock');
@@ -76,10 +75,6 @@ export function openSideMenu(leave?: () => void): void {
     timer = setInterval(() => { valoreOrologio.textContent = formatoOrologio(tempoPartita()); }, 1000);
     sospendiTempo(true);
   }
-
-  const lingua = creaSelettoreLingua();
-  lingua.classList.add('ae-side-lingua');
-  tempo.append(lingua);
 
   // Mazzo Nemesi: un'unica barra con una tacca per carta (menu-laterale-mazzo.ts); un tocco su tutto il blocco apre gli scarti
   const mazzo = indicatoreMazzo(T.menuNemesisDeck, T.menuTier, { onClick: () => { go(); openDiscard(); }, etichetta: T.menuOpenDiscarded });
@@ -157,14 +152,12 @@ export function openSideMenu(leave?: () => void): void {
   allineaAllaX(panel);
 }
 
-// La X sta fuori dal pannello (è il pulsante Menu, fisso): il titolo si centra sul suo centro verticale e il centro della freccia
-// della lingua cade sulla sua verticale. Le due misure (centro in y, distanza del centro dal bordo destro) arrivano al CSS
-// come variabili; senza il pulsante visibile restano i valori di riserva del CSS.
+// La X sta fuori dal pannello (è il pulsante Menu, fisso): il titolo si centra sul suo centro verticale.
+// La misura (centro in y) arriva al CSS come variabile; senza il pulsante visibile resta il valore di riserva del CSS.
 function allineaAllaX(panel: HTMLElement): void {
   const r = menuBtn.getBoundingClientRect();
   if (!r.width) return;
   panel.style.setProperty('--ae-side-x-y', `${r.top + r.height / 2}px`);
-  panel.style.setProperty('--ae-side-x-d', `${document.documentElement.clientWidth - (r.left + r.width / 2)}px`);
 }
 
 // Pulsante Menu aperto: sopra il menu, nello stesso punto del pulsante, le tre linee diventano una X (animazione

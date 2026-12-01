@@ -245,7 +245,7 @@ dipende dal momento: in partita è completo, nella Preparazione (`ui.deckBuildin
 ```mermaid
 flowchart TD
     A["Tocco su Menu<br/>openSideMenu"] --> B{"ui.deckBuilding?<br/>si è nella Preparazione"}
-    B -->|"no, in partita"| C["Tempo di gioco e lingua<br/>menu-laterale-tempo.ts, selettore-lingua.ts"]
+    B -->|"no, in partita"| C["Tempo di gioco<br/>menu-laterale-tempo.ts"]
     C --> D["Barra del mazzo Nemesi a tacche, con i Tier<br/>tocco = Carte scartate<br/>menu-laterale-mazzo.ts"]
     D --> E["Partita: Annulla, Statistiche"]
     E --> F["Personalizzazione: sfondo, Gravehold, dorso"]
@@ -258,13 +258,13 @@ flowchart TD
 
 Passo per passo:
 
-1. **Intestazione.** Il titolo ha il centro verticale sulla X (il pulsante Menu: `allineaAllaX()` ne misura il centro all'apertura). Sotto, a sinistra, in partita, un orologio (HH:MM:SS); a destra il **selettore della lingua** (`creaSelettoreLingua()` in `src/ui/componenti/selettore-lingua.ts`, lo stesso del menu iniziale: stessa preferenza, scegliere l'altra lingua la salva e **ricarica l'app**, quindi il menu si chiude e la partita si riprende da "Riprendi partita"); il centro della sua freccia cade sotto la X. L'orologio non è nello stato né nel salvataggio: lo tiene `ui/finestre/menu-laterale-tempo.ts`
+1. **Intestazione.** Il titolo ha il centro verticale sulla X (il pulsante Menu: `allineaAllaX()` ne misura il centro all'apertura). Sotto, al centro, in partita, un orologio (HH:MM:SS). L'orologio non è nello stato né nel salvataggio: lo tiene `ui/finestre/menu-laterale-tempo.ts`
    (vedi [file 05](05-stato-e-salvataggio.md)). Conta a partita iniziata e pagina visibile, e si **ferma mentre il menu è aperto**.
 2. **Barra del mazzo Nemesi.** Una sola barra con una tacca per carta del mazzo iniziale (`indicatoreMazzo()`): quelle già uscite sono dorate e
    più grandi, quelle ancora nel mazzo grigie e più piccole; due separatori dividono i Tier, di cui si indica quello in corso. Le posizioni
    sono fisse in percentuale della larghezza, così una pesca cambia solo colore e dimensione di una tacca. **Tutto il blocco si tocca** (anche a mazzo intatto) e apre le **Carte scartate** con `openDiscard()`; una piccola freccia a destra del contatore lo indica.
 3. **Tre sezioni.** *Partita* (Annulla ultima azione, Statistiche in corso), *Personalizzazione* (sfondo di gioco,
-   sfondo di Gravehold, dorso delle carte; anteprime a filo del margine destro, con le proporzioni originali delle immagini) e *Fine partita*. Tra i blocchi principali c'è un po' più di spazio.
+   sfondo di Gravehold, dorso delle carte; anteprime con bordo, a filo del margine destro, con le proporzioni originali delle immagini) e *Fine partita*. Tra i blocchi principali c'è un po' più di spazio.
 4. **Nemesi sconfitta** è un pulsante **da tenere premuto** (`holdToConfirm()`, `HOLD_EXIT_MS` = 900 ms): lasciandolo prima non succede
    niente; allo scadere si apre la Vittoria. **Esci dalla partita** è in fondo, in rosso, e chiede conferma.
 5. **Nella Preparazione** non ci sono né il tempo, né il mazzo, né Partita e Fine partita: restano la Personalizzazione, la voce **Torna alla

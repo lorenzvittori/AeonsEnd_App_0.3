@@ -124,17 +124,11 @@
   border: 0; background: none; color: var(--colore-menu-chiudi); flex: 0 0 auto;
 }
 
-/* Seconda riga dell'intestazione: tempo di gioco (cifre tabulari) a sinistra, lingua a destra */
-.ae-side-time { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: 0; }
+/* Seconda riga dell'intestazione: tempo di gioco al centro (cifre tabulari) */
+.ae-side-time { display: flex; align-items: center; justify-content: center; min-height: 32px; padding: 0; }
 .ae-side-clock { display: flex; align-items: center; gap: 6px; font: 600 13px/18px var(--ae-font-ui); color: var(--colore-menu-testo); font-variant-numeric: tabular-nums; }
 .ae-side-clock-value { font-variant-numeric: tabular-nums; }
 .ae-side-menu .ae-side-clock .ae-menu-icon { color: var(--colore-menu-icona); }
-/* Lingua: il centro della freccia (11 px) cade sotto il centro della X (--ae-side-x-d, misurata all'apertura; 20 px = margine del
-   pannello). Su schermi larghi, dove la X sta lontano dal bordo del pannello, il margine si ferma prima di schiacciare il tempo. */
-.ae-side-lingua { position: relative; margin: 0 clamp(0px, calc(var(--ae-side-x-d, 32px) - 20px - 5.5px), calc(100% - 150px)) 0 auto; }
-.ae-side-menu .ae-side-lingua .start-lingua-toggle { gap: 6px; color: var(--colore-menu-icona); font-size: 12px; }
-.ae-side-lingua .ae-icon--chevron-down { color: var(--colore-menu-grigio-scuro); }
-.ae-side-lingua .start-lingua-menu { left: auto; right: 0; }
 .ae-side-sep { border: 0; height: 0; border-top: 1px solid var(--colore-menu-linea); margin: 0 0 12px; }
 
 /* Mazzo Nemesi: una sola barra, tacche centrate sullo stesso asse (posizioni in percentuale, fisse) */
@@ -191,10 +185,10 @@
 .ae-side-field.ae-side-field--row { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 47.7px; }
 .ae-side-field-label { font: 500 12.6px/18px var(--ae-font-ui); color: var(--colore-menu-testo); }
 .ae-side-menu .ae-bg-choice--compact, .ae-side-menu .ae-back-choice--compact {
-  display: flex; align-items: center; justify-content: flex-end; min-height: 44px; padding: 0; gap: 0;
-  border: 0; border-radius: 0; background: none;
+  display: flex; align-items: center; justify-content: flex-end; min-height: 44px; padding: 2px; gap: 0;
+  border: 1px solid var(--ae-border); border-radius: 4px; background: var(--ae-surface-raised);
 }
-/* Anteprime: ingombro massimo, proporzioni dell'immagine originale (niente ritaglio né deformazione), tutte a filo del margine destro */
+/* Anteprime: ingombro massimo, proporzioni dell'immagine originale (niente ritaglio né deformazione); è il bordo a stare a filo del margine destro */
 .ae-side-menu .ae-bg-choice-thumb, .ae-side-menu .ae-back-choice-thumb {
   display: block; flex-shrink: 0; box-sizing: border-box; width: auto; height: auto; object-fit: contain; border-radius: 3px;
 }
