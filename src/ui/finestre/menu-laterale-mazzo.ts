@@ -3,10 +3,11 @@
 // massima, quella dorata): la posizione di ogni tacca è fissa in percentuale della larghezza, così una pesca cambia solo
 // colore e dimensione della tacca, mai la posizione di altri elementi. Le carte pescate sono le prime della sequenza
 // (si pesca dal Tier 1 al Tier 3), quindi lo stato viene dal mazzo reale della partita (deck), non da un contatore a parte.
-// Livello 4 (ui/finestre/). Dipende da: stato/partita.ts (lettura), ui/dom.ts. Usato da: menu-laterale.ts.
+// Livello 4 (ui/finestre/). Dipende da: stato/partita.ts (lettura), ui/dom.ts, menu-laterale-icone.ts. Usato da: menu-laterale.ts.
 
 import { partita } from '../../stato/partita.ts';
 import { el } from '../dom.ts';
+import { iconaMenu } from './menu-laterale-icone.ts';
 
 // Geometria di riferimento (unità; distanze misurate bordo a bordo)
 const LARG_DORATA = 5;     // tacca pescata
@@ -91,7 +92,9 @@ export interface IndicatoreMazzo {
 
 // Costruisce il blocco del mazzo (intestazione, titoli dei Tier, barra, contatori). Il DOM si crea qui una volta: gli
 // aggiornamenti (aggiorna) cambiano solo classi e testi.
-export function indicatoreMazzo(titoloMazzo: string, titoloTier: (n: number) => string): IndicatoreMazzo {
+// apri (facoltativo): rende tutto il blocco un'area da toccare (voce di tastiera compresa), con la freccia accanto al contatore
+export function indicatoreMazzo(titoloMazzo: string, titoloTier: (n: number) => string,
+  apri?: { onClick: () => void; etichetta: string }): IndicatoreMazzo {
   const comp0 = composizioneMazzo();
   const { voci, larghezza, gruppi } = disponi(comp0);
   const pct = (v: number) => (v / larghezza * 100).toFixed(4) + '%';
@@ -100,7 +103,14 @@ export function indicatoreMazzo(titoloMazzo: string, titoloTier: (n: number) => 
   const testa = el('div', 'ae-deck-head');
   const etichetta = el('span', 'ae-deck-title', titoloMazzo);
   const contatore = el('span', 'ae-deck-count');
-  testa.append(etichetta, contatore);
+  const destra = el('span', 'ae-deck-head-right');
+  destra.appendChild(contatore);
+  if (apri) {
+    const freccia = el('span', 'ae-deck-open-arrow');
+    freccia.appendChild(iconaMenu('freccia', 12));
+    destra.appendChild(freccia);
+  }
+  testa.append(etichetta, destra);
 
   // Titoli e contatori dei Tier: posizioni fisse (centrati sul loro gruppo)
   const righeTier = el('div', 'ae-deck-tiers-top');
@@ -138,6 +148,16 @@ export function indicatoreMazzo(titoloMazzo: string, titoloTier: (n: number) => 
   const corpo = el('div', 'ae-deck-body');
   corpo.append(righeTier, barra, righeConta);
   radice.append(testa, corpo);
+  if (apri) {
+    radice.classList.add('is-openable');
+    radice.setAttribute('role', 'button');
+    radice.tabIndex = 0;
+    radice.setAttribute('aria-label', apri.etichetta);
+    radice.addEventListener('click', apri.onClick);
+    radice.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri.onClick(); }
+    });
+  }
 
   const aggiorna = () => {
     const comp = composizioneMazzo();

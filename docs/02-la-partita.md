@@ -89,8 +89,8 @@ Il dettaglio (carte 1/2 e 3/4, Wild, rivelare e riordinare le carte) è nel [fil
 
 ## Il menu laterale
 
-Il pulsante **Menu** apre un pannello da destra. In partita mostra il **tempo di gioco** (si ferma finché il menu è aperto), una barra a tacche del
-**mazzo nemesi** con i Tier (le carte già uscite sono dorate), poi le sezioni *Partita* (Annulla, Carte scartate, Statistiche in corso),
+Il pulsante **Menu** apre un pannello da destra. In cima ha il titolo e, sotto, il **tempo di gioco** (si ferma finché il menu è aperto) a sinistra e il selettore della **lingua** a destra. In partita segue una barra a tacche del
+**mazzo nemesi** con i Tier (le carte già uscite sono dorate; toccando tutto il blocco si aprono le carte scartate), poi le sezioni *Partita* (Annulla, Statistiche in corso),
 *Personalizzazione* (sfondi e dorso) e *Fine partita* ("Nemesi sconfitta", da tenere premuto), e in fondo "Esci dalla partita". Nella
 Preparazione è ridotto: solo la personalizzazione, "Torna alla selezione della nemesi" ed Esci. Il dettaglio è nel [file 06](06-schermata-partita.md).
 

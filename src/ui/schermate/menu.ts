@@ -5,13 +5,14 @@
 // Disegnata dal coordinatore (disegnaMenu, da setStartMode); "Nuova partita" e "Riprendi" usano gli agganci vaiA e
 // riprendiPartita.
 // Livello 5 (ui/schermate/). Dipende da: stato/ (salvataggio, catalogo, preferenze), ui/ base (testi, pagina, dom,
-// ridisegno), ui/componenti/dialoghi.ts, ui/finestre (opzioni, test). Usato da: navigazione, avvio.ts (errore).
+// ridisegno), ui/componenti (dialoghi, selettore-lingua), ui/finestre (opzioni, test). Usato da: navigazione, avvio.ts (errore).
 
-import { LINGUA, T } from '../testi.ts';
+import { T } from '../testi.ts';
 import { button, dialogShell, openModal } from '../componenti/dialoghi.ts';
+import { creaSelettoreLingua } from '../componenti/selettore-lingua.ts';
 import { cancellaPartitaSalvata, readSave } from '../../stato/salvataggio.ts';
 import { catalogo } from '../../stato/catalogo.ts';
-import { LINGUE, preferenze, setLingua } from '../../stato/preferenze.ts';
+import { preferenze } from '../../stato/preferenze.ts';
 import { retryBtn, startError, startErrorText, startLayer } from '../pagina.ts';
 import { el, icon, need, pageEl, query } from '../dom.ts';
 import type { SalvataggioValido } from '../../tipi/salvataggio.ts';
@@ -101,50 +102,9 @@ export function startHomeActions(): HTMLElement {
 export function startLanguagePicker(): HTMLElement {
   const existing = document.getElementById('start-lingua');
   if (existing) return existing;
-  const box = el('div', 'start-lingua');
+  const box = creaSelettoreLingua();
+  box.classList.add('start-lingua');
   box.id = 'start-lingua';
-  const toggle = el('button', 'start-lingua-toggle');
-  toggle.type = 'button';
-  toggle.setAttribute('aria-haspopup', 'listbox');
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.setAttribute('aria-label', T.language);
-  toggle.append(icon('globe'), el('span', 'start-lingua-sigla', LINGUA.toUpperCase()), icon('chevron-down'));
-  const list = el('div', 'start-lingua-menu');
-  list.setAttribute('role', 'listbox');
-  list.setAttribute('aria-label', T.language);
-  list.hidden = true;
-  let aperto = false;
-  const setOpen = (open: boolean) => {
-    aperto = open;
-    list.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-  };
-  LINGUE.forEach(code => {
-    const selected = code === LINGUA;
-    const option = el('button', 'start-lingua-voce');
-    option.type = 'button';
-    option.setAttribute('role', 'option');
-    option.setAttribute('aria-selected', String(selected));
-    option.append(el('span', 'start-lingua-nome', T.languageNames[code]));
-    const mark = el('span', 'start-lingua-spunta');
-    if (selected) mark.appendChild(icon('check'));
-    option.appendChild(mark);
-    option.addEventListener('click', () => {
-      if (selected) { setOpen(false); return; }
-      setLingua(code);
-      location.reload();
-    });
-    list.appendChild(option);
-  });
-  toggle.addEventListener('click', () => setOpen(!aperto));
-  box.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && aperto) { e.stopPropagation(); setOpen(false); toggle.focus(); }
-  });
-  // Un tocco fuori dal selettore lo chiude
-  document.addEventListener('pointerdown', e => {
-    if (aperto && e.target instanceof Node && !box.contains(e.target)) setOpen(false);
-  });
-  box.append(toggle, list);
   startLayer.appendChild(box);
   return box;
 }

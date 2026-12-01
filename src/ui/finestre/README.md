@@ -5,7 +5,7 @@ Livello 4: importa da livelli 0-3; niente import tra finestre (se serve, un agga
 Ogni finestra con stile ha il suo `.css` accanto.
 
 ## File
-- `menu-laterale.ts` + `.css`: il menu della partita (pannello al 70%, entra da destra, esce in `SIDE_MENU_OUT_MS` 0,22s, si chiude
+- `menu-laterale.ts` + `.css`: il menu della partita (pannello all'80%, con il selettore della lingua accanto al tempo; il blocco del mazzo Nemesi apre gli scarti; entra da destra, esce in `SIDE_MENU_OUT_MS` 0,22s, si chiude
   anche trascinandolo a destra: `swipeToClose`; il pulsante Menu diventa X: `menuCloseToggle`).
 - `opzioni.ts` + `.css`: Opzioni del menu iniziale, La mia collezione, finestra "nemesi non più in collezione" (`openMissingNemesis`).
 - `biblioteca.ts` + `.css` + `biblioteca-icone.ts` (icone), `biblioteca-carte.ts` (carte e pannelli), `biblioteca-zoom.ts` (zoom),
@@ -36,7 +36,7 @@ Ogni finestra con stile ha il suo `.css` accanto.
 
 ## Cosa fanno
 - **Menu:** turno nemesi e carte nel mazzo; *Annulla ultima azione* (chiude il menu e lascia un pulsante sospeso, ripetibile: il
-  primo toglie le modifiche non salvate); Scarti; *Statistiche in corso* (apre le Statistiche, aggancio `apriStatistiche`); *Nemesi uccisa* (apre la Vittoria); Sfondo, Dorso, Sfondo Gravehold (pulsanti con
+  primo toglie le modifiche non salvate); gli scarti si aprono dal blocco del mazzo Nemesi (nessuna voce a parte); *Statistiche in corso* (apre le Statistiche, aggancio `apriStatistiche`); *Nemesi uccisa* (apre la Vittoria); Sfondo, Dorso, Sfondo Gravehold (pulsanti con
   anteprima); *Ricomincia la partita*; *Esci dalla partita* (rosso, conferma "Uscire dalla partita?" con `openExitConfirm`; i pulsanti
   da tenere premuto usano `holdToConfirm`, `HOLD_EXIT_MS`). Nella Modalità test: "Ricomincia lo scenario", "Esci dal test".
 - **Opzioni:** La mia collezione (riepilogo wave · prodotti; un interruttore per wave con le sue mini espansioni, Seleziona/Deseleziona

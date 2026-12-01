@@ -1,10 +1,10 @@
-// ui/finestre/menu-laterale.ts: il menu laterale della partita (tempo di gioco, mazzo Nemesi, Partita: Annulla, Scarti,
-// Statistiche; Personalizzazione: sfondi e dorso; Fine partita: Nemesi sconfitta; Esci). In preparazione ("Crea mazzo")
+// ui/finestre/menu-laterale.ts: il menu laterale della partita (tempo di gioco e lingua, mazzo Nemesi che apre gli scarti,
+// Partita: Annulla, Statistiche; Personalizzazione: sfondi e dorso; Fine partita: Nemesi sconfitta; Esci). In preparazione ("Crea mazzo")
 // è ridotto: niente tempo, Partita e Fine partita, con "Torna alla selezione della nemesi". Con l'uscita animata,
 // lo swipe per chiuderlo e la X sopra il pulsante Menu; il pulsante da tenere premuto (holdToConfirm).
 // Le voci che portano altrove usano gli agganci (menu iniziale, fine partita, ricomincia il mazzo o lo scenario).
 // Livello 4 (ui/finestre/). Dipende da: stato/partita.ts (lettura), ui/ base (testi, pagina, dom, ridisegno),
-// ui/componenti (animazioni, dialoghi, pesca-undo, ripristino, scarti, sfondi), ui/finestre (icone, mazzo, tempo).
+// ui/componenti (animazioni, dialoghi, pesca-undo, ripristino, scarti, selettore-lingua, sfondi), ui/finestre (icone, mazzo, tempo).
 // Usato da: navigazione (pulsante Menu, aggancio apriMenuLaterale).
 
 import { T } from '../testi.ts';
@@ -17,6 +17,7 @@ import { button, dialogShell, openModal } from '../componenti/dialoghi.ts';
 import { openExitConfirm, openUndoFloat } from '../componenti/pesca-undo.ts';
 import { undo } from '../componenti/ripristino.ts';
 import { openDiscard } from '../componenti/scarti.ts';
+import { creaSelettoreLingua } from '../componenti/selettore-lingua.ts';
 import { backgroundChoiceButton, cardBackChoiceButton, GRAVEHOLD_BG_CHOICE } from '../componenti/sfondi.ts';
 import { type IconaMenu, iconaMenu } from './menu-laterale-icone.ts';
 import { indicatoreMazzo } from './menu-laterale-mazzo.ts';
@@ -65,19 +66,23 @@ export function openSideMenu(leave?: () => void): void {
   // Il menu in partita ha il tempo di gioco, che si ferma mentre il menu è aperto (menu-laterale-tempo.ts)
   const preparazione = ui.deckBuilding;
   let timer: ReturnType<typeof setInterval> | null = null;
-  let tempo: HTMLElement | null = null;
+  // Seconda riga dell'intestazione: tempo a sinistra (solo in partita), lingua a destra
+  const tempo = el('div', 'ae-side-time');
   if (!preparazione) {
     const orologio = el('div', 'ae-side-clock');
     const valoreOrologio = el('span', 'ae-side-clock-value', formatoOrologio(tempoPartita()));
     orologio.append(iconaMenu('orologio', 14), valoreOrologio);
-    tempo = el('div', 'ae-side-time');
     tempo.append(orologio);
     timer = setInterval(() => { valoreOrologio.textContent = formatoOrologio(tempoPartita()); }, 1000);
     sospendiTempo(true);
   }
 
-  // Mazzo Nemesi: un'unica barra con una tacca per carta (menu-laterale-mazzo.ts)
-  const mazzo = indicatoreMazzo(T.menuNemesisDeck, T.menuTier);
+  const lingua = creaSelettoreLingua();
+  lingua.classList.add('ae-side-lingua');
+  tempo.append(lingua);
+
+  // Mazzo Nemesi: un'unica barra con una tacca per carta (menu-laterale-mazzo.ts); un tocco su tutto il blocco apre gli scarti
+  const mazzo = indicatoreMazzo(T.menuNemesisDeck, T.menuTier, { onClick: () => { go(); openDiscard(); }, etichetta: T.menuOpenDiscarded });
   mazzo.radice.classList.add('ae-side-deck');
 
   // PARTITA: Annulla, Carte scartate, Statistiche (solo in partita); Modalità test: Ricomincia lo scenario
@@ -86,12 +91,9 @@ export function openSideMenu(leave?: () => void): void {
   // Undo: annulla l'ultima azione (prima le modifiche non salvate)
   const undoItem = riga(T.undoAction, () => { go(); undo(); openUndoFloat(); }, 'annulla');
   undoItem.disabled = partita.undoStack.length === 0 && ui.drafts.size === 0;
-  const conteggioScarti = el('span', 'ae-side-badge', String(partita.discard.length));
-  const discardOpen = riga(T.menuDiscarded, () => { go(); openDiscard(); }, 'scarti', conteggioScarti);
-  discardOpen.setAttribute('aria-label', T.discardButtonLabel(partita.discard.length));
   const freccia = () => { const s = el('span', 'ae-side-arrow'); s.appendChild(iconaMenu('freccia', 14)); return s; };
   const statsOpen = riga(T.statsInProgress, () => { go(); apriStatistiche(); }, 'statistiche', freccia());
-  partitaVoci.push(undoItem, discardOpen, statsOpen);
+  partitaVoci.push(undoItem, statsOpen);
 
   // PERSONALIZZAZIONE: anteprime reali di sfondo, sfondo di Gravehold e dorso (nessun box attorno alla riga)
   const bgRow = el('div', 'ae-side-field ae-side-field--row');
@@ -120,7 +122,7 @@ export function openSideMenu(leave?: () => void): void {
   const torna = riga(T.backToNemesisSelection, () => { go(); tornaAllaSelezione(); });
 
   const corpo: HTMLElement[] = [];
-  if (tempo) corpo.push(tempo, el('hr', 'ae-side-sep'));
+  corpo.push(tempo, el('hr', 'ae-side-sep'));
   if (!preparazione) corpo.push(mazzo.radice, sezione(T.menuGameSection), ...partitaVoci);
   corpo.push(sezione(T.menuCustomSection), bgRow, graveRow, backRow);
   if (preparazione) corpo.push(torna);
@@ -152,6 +154,17 @@ export function openSideMenu(leave?: () => void): void {
   if (backdrop) backdrop.classList.add('ae-modal-backdrop--side');
   swipeToClose(panel, cancel);
   if (backdrop) menuCloseToggle(menuBtn, backdrop, cancel);
+  allineaAllaX(panel);
+}
+
+// La X sta fuori dal pannello (è il pulsante Menu, fisso): il titolo si centra sul suo centro verticale e il centro della freccia
+// della lingua cade sulla sua verticale. Le due misure (centro in y, distanza del centro dal bordo destro) arrivano al CSS
+// come variabili; senza il pulsante visibile restano i valori di riserva del CSS.
+function allineaAllaX(panel: HTMLElement): void {
+  const r = menuBtn.getBoundingClientRect();
+  if (!r.width) return;
+  panel.style.setProperty('--ae-side-x-y', `${r.top + r.height / 2}px`);
+  panel.style.setProperty('--ae-side-x-d', `${document.documentElement.clientWidth - (r.left + r.width / 2)}px`);
 }
 
 // Pulsante Menu aperto: sopra il menu, nello stesso punto del pulsante, le tre linee diventano una X (animazione

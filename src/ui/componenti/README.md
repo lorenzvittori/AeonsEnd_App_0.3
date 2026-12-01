@@ -19,6 +19,7 @@ componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/i
 - `pulsante-principale.ts`: zona 7, l'unico pulsante e "Annulla modifiche"; disegnato dal coordinatore e dal carosello.
 - `ripristino.ts`: `restore`/`undo` lato interfaccia (animazioni ferme, finestre chiuse, carta da mostrare, `chiudiCreaMazzo`).
 - `scarti.ts` + `.css`: la pila degli scarti `#discard` (dalla più recente, tocco = carta grande in sola lettura).
+- `selettore-lingua.ts`: il selettore della lingua (`creaSelettoreLingua`: globo, sigla, freccia, tendina Italiano/English con spunta); salva la preferenza e ricarica l'app. Lo usano il menu iniziale e il menu della partita, ognuno lo colloca e lo stila.
 - `sfondi.ts`: sfondo dell'app (ogni `battle-bg*.webp` di `public/Assets/ui/decor/`, elenco letto da `vite.config.ts`: `BACKGROUNDS`, senza nomi), sfondo del box di Gravehold (`GRAVEHOLD_BGS`: Città o Torre) e dorso delle carte
   (29, `CARD_BACKS` in `ui/pagina.ts`, `setCardBack`): pulsanti con anteprima usati dal menu laterale e dalle Opzioni. Scelte nel browser, mai nell'undo.
 - `token-volo.ts`: le animazioni dei token (il potere da risolvere che pulsa e diventa grigio, i token della carta pescata che compaiono)
