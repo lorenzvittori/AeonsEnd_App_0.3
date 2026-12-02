@@ -3,6 +3,18 @@
 [x] Implementare biblioteca carte (Nemesi, Mercato, Tesori, Preferiti; box 1, 2, 4, 5 e mini espansioni)
 [] Assistente per la creazione del mercato
 
+# Stato al 01/12 (dai commit del 28-30/11)
+Fatto:
+- [x] Biblioteca Tesori: livelli in basso, categorie del livello in alto, griglia a due colonne, preferiti, scritta Lv. n in Cinzel
+- [x] Biblioteca Nemesi: barra in basso Carte Base / Carte Base Potenziate / Nemesis; filtri ricerca, espansione, tipologia (tag colorati Attack, Minion, Power), Tier; caroselli per Tier
+- [x] Biblioteca: sfondo legno blu, icone delle sezioni, filtro Box unico in testata con contatore (ricordato se aperta dal menu principale)
+- [x] Preparazione della partita: mazzo nemesi compatto, barre Tesori e Mercato che aprono la Biblioteca, "Torna alla selezione della nemesi" nel menu
+- [x] Menu laterale in partita rifatto: tempo di gioco, barra del mazzo nemesi a tacche, sezioni Partita / Personalizzazione / Fine partita
+- [x] Tolti 8 back delle carte; Morbid Gyre di War Eternal rifatta
+Da fare:
+- [] Biblioteca Nemesi: la scheda "Nemesis" è ancora vuota
+- [] Icone giocatori: gli svg players-1..4 ci sono ma non si usano, la testata usa ancora i png
+
 # Stato al 28/11 (dai commit del 26-27/11)
 Fatto:
 - [x] Biblioteca: pulsante nel menu, Mercato a tutto schermo, filtri su una riga (ricerca, box, meccaniche, costo), chip dei filtri attivi, preferiti con la stella e sezione Preferiti
@@ -27,17 +39,17 @@ Da fare:
     * togliere la collezione così nella biblioteca posso vedere tutto e poi la seleziono nel menu wave dentro nuova partita. in quesot modo posso fare boss anche che non ho. 
     * se invece tengo la collezione posso mettere un simbolo (lucchetto chiuso o aperto) per le nemesi che posso giocatore anche se non ho la scatola. 
 - [] mettere in ordine per battaglia le nemesi nel menu nemesi di nuova partita
-- [] utilzizare gli svg per i player-1...-4
+- [] utilzizare gli svg per i player-1...-4 (gli svg ci sono dal commit 97a409a, la testata usa ancora i png)
 
 
 # Biblioteca:
 - [] Togliere preferiti dal menu a tendina in alto
-- [] Aggiungere logi/icone per Nemesi, Mercato e Tesori
-- [] Rivedere il menu delle scatola, mettere le spedizioni indentate a destra sotto le wave e togliere x.y * NAME, tenere solo x * NAME
+- [x] Aggiungere logi/icone per Nemesi, Mercato e Tesori
+- [] Rivedere il menu delle scatola, mettere le spedizioni indentate a destra sotto le wave e togliere x.y * NAME, tenere solo x * NAME (il Box ora è un filtro unico in testata, commit 3f31986; l'indentazione è da controllare)
 - [] mettere il numero di carte avvianco al costo nel menu del costo
 - [] aggiungere "seleziona tutto" nel menu costo e boxes
 - [] aggiungere "tutti" nel menu in basso quindi gemme/reliqui/incantesimi insieme
-- [] nel menu meccaniche le voglio vedere tutte ma sono oscurate (non selezionabili) quelle relative a tipi di carte che non sto vedendo. affianco al nome della meccanica mettere il tipo, non solo il numero. Es: "Dual Breach"[icona incantesimo] (numero delle carte)
+- [x] nel menu meccaniche le voglio vedere tutte ma sono oscurate (non selezionabili) quelle relative a tipi di carte che non sto vedendo. affianco al nome della meccanica mettere il tipo, non solo il numero. Es: "Dual Breach"[icona incantesimo] (numero delle carte)
 
 
 # Scheda Mazzo Turno 
@@ -77,6 +89,7 @@ quella che lo scheletro chiama barra della fase è la barra dei turni, non la ba
 # Generale:
 - [x] cambiare visualizzazione di VITTORIA
 - [x] Fare una back senza la scritta da usare per i mazzi
+- [x] menu laterale in partita rifatto (commit 480c666)
 - non mettere il nome nemesi e le info al centro ma spostale attaccate a destra
 - [x] creare la time line
 - [x] inserire nelle statistiche il tempo della partita
@@ -94,7 +107,7 @@ quella che lo scheletro chiama barra della fase è la barra dei turni, non la ba
 
 # Menu Principale 
 - [x] togliere il box dei pulsanti, mostra solo le scritte
-- Ci deve essere: Nuova Partita, continua partita, opzioni, Biblioteca (Biblioteca fatta)
+- Ci deve essere: Nuova Partita, continua partita, opzioni, Biblioteca (Biblioteca fatta; Tesori e carte base Nemesi fatte il 28-30/11)
 - Opzioni -> collezione, scelta back, scelta sfondo, scelta lingua, scelta se fare animazione di creazione mazzo
 
 # Menu Nuova Partita
