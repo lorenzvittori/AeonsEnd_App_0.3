@@ -6,6 +6,9 @@ Il proprietario scrive in italiano: si risponde in italiano, in modo semplice e 
 **Prima di lavorare** leggi [CONTESTO_SVILUPPO.md](CONTESTO_SVILUPPO.md) e il `README.md` della cartella che tocchi.
 Qui ci sono solo le regole che non si sbagliano mai; il resto è là.
 
+Skill del repo (in `.claude/skills/`): `pubblica` (solo quando l'utente scrive "pubblica" o `/pubblica`) e
+`prompt-designer` (come tradurre nell'app un prompt di DesignerGPT).
+
 ## Branch
 - Si lavora e si fa push **SOLO su `sviluppo`**.
 - **MAI push su `main`.** `main` è il sito pubblicato. Si aggiorna solo quando l'utente scrive "pubblica":
