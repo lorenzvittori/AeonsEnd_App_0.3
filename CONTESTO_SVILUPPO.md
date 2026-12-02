@@ -4,6 +4,8 @@ Documento di partenza per una nuova sessione di sviluppo: cos'è l'app, come ci 
 di ogni cartella sono nel suo `README.md` (mappa nella sezione 6). La storia delle fasi (A-H, porting, inglese) è nei commit e nei
 tag; la versione lunga di questo file, con la descrizione dettagliata di ogni schermata, è nel tag `ts-prima-fase-F`.
 
+Le regole che non si possono mai sbagliare, in breve, stanno in [CLAUDE.md](CLAUDE.md) (letto da solo da Claude Code in ogni chat aperta nel repo).
+
 ## 1. Cos'è
 
 Web app personale, pensata prima di tutto per il telefono, che gestisce il **mazzo della nemesi** nel gioco da tavolo
