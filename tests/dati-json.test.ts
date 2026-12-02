@@ -4,8 +4,8 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkCards, checkDeckSetup, checkMechanics, checkNemesisArt, checkNemeses, checkProducts, checkSupplyCards,
-  checkTreasureCards } from '../src/dati/controllo.ts';
+import { checkCards, checkDeckSetup, checkMechanics, checkNemesisArt, checkNemeses, checkProducts, checkSchedeMaghi,
+  checkSchedeNemesi, checkSupplyCards, checkTreasureCards } from '../src/dati/controllo.ts';
 import { isRecord, parseJson } from '../src/regole/json.ts';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -94,6 +94,95 @@ describe('dati sbagliati', () => {
     expect(() => checkDeckSetup({ battles: [{ battle: 1, players: { 2: { basic: { 1: 1 } } } }] })).toThrow(/battaglia in posizione 0/);
     expect(checkNemeses([{ name: 'X', boxCode: 4 }]).problems[0]).toContain('nemesi X: boxCode');
     expect(checkProducts({ 'x': 'Y', '4': '' }).problems.length).toBe(2);
+  });
+});
+
+// Scheda Nemesis della Biblioteca: nemeses.json e mages.json (non letti all'avvio). Ogni voce ha tutti i campi, gli uid sono
+// unici, ogni percorso di immagine trova il suo file in public/ (0 mancanti), le immagini ci sono solo per le wave della collezione
+describe('nemeses.json e mages.json', () => {
+  const exists = (path: string): boolean => existsSync(join(ROOT, 'public', path));
+  const IMMAGINI = new Set(['image', 'imageBack', 'portrait', 'thumb', 'thumbBack', 'portraitThumb']);
+  // tutti i percorsi non null di una voce (a qualsiasi profondità)
+  const percorsi = (v: unknown): string[] => {
+    if (Array.isArray(v)) return v.flatMap(percorsi);
+    if (!isRecord(v)) return [];
+    return Object.entries(v).flatMap(([k, x]) => (IMMAGINI.has(k) ? (typeof x === 'string' ? [x] : []) : percorsi(x)));
+  };
+  const wave = (code: string | null): number => (code ? parseInt(code, 10) : 0);
+  const nemesi = checkSchedeNemesi(file('nemeses.json'));
+  const maghi = checkSchedeMaghi(file('mages.json'));
+  const carte = [...checkCards(file('cards_nemesis.json')).value, ...checkSupplyCards(file('cards_supply.json')).value,
+    ...checkTreasureCards(file('cards_treasure.json')).value];
+
+  it('ogni voce ha tutti i campi, con tipi e cartelle giuste', () => {
+    expect(nemesi.problems).toEqual([]);
+    expect(maghi.problems).toEqual([]);
+    expect(nemesi.value.length).toBe(73);
+    expect(maghi.value.length).toBe(104);
+  });
+
+  it('uid unici, anche tra le carte di cards_nemesis.json, cards_supply.json e cards_treasure.json', () => {
+    const uid = carte.map(c => c.uid);
+    expect(new Set(uid).size).toBe(uid.length);
+    expect(new Set(nemesi.value.map(n => n.uid)).size).toBe(nemesi.value.length);
+    expect(new Set(maghi.value.map(m => m.uid)).size).toBe(maghi.value.length);
+  });
+
+  it('tutti i percorsi di immagini e miniature trovano il file: 0 mancanti', () => {
+    const tutti = [...nemesi.value, ...maghi.value].flatMap(percorsi);
+    expect(tutti.length).toBeGreaterThan(500);
+    expect(tutti.filter(p => !exists(p))).toEqual([]);
+  });
+
+  it('immagini solo per le wave della collezione (1, 2, 4, 5); le altre scatole hanno i campi a null', () => {
+    [...nemesi.value, ...maghi.value].forEach(s => {
+      const inCollezione = [1, 2, 4, 5].includes(wave(s.boxCode));
+      const proprie = percorsi({ portrait: s.portrait, mat: s.mat, tokens: s.tokens });
+      if (!inCollezione) expect(proprie, `${s.name}: scatola ${s.boxCode} fuori collezione`).toEqual([]);
+    });
+    expect(nemesi.value.some(n => n.name === 'Horde-Crone' && n.mat?.image)).toBe(true);
+  });
+
+  it('le carte delle nemesi sono collegate per uid a cards_nemesis.json, con la stessa immagine', () => {
+    const per = new Map(checkCards(file('cards_nemesis.json')).value.map(c => [c.uid, c]));
+    nemesi.value.filter(n => [1, 2, 4, 5].includes(wave(n.boxCode))).forEach(n => n.cards.forEach(c => {
+      const a = per.get(c.uid);
+      expect(a, `${n.name}: carta ${c.uid} non è in cards_nemesis.json`).toBeDefined();
+      expect(c.image, `${n.name}: ${c.name}`).toBe(a?.image);
+    }));
+  });
+
+  it('i segni {carta:}, {token:}, {mat:} e il grassetto sono nei testi (nessun codice della wiki)', () => {
+    const testi = JSON.stringify([...nemesi.value, ...maghi.value]);
+    expect(/\{\{|'''/.test(testi)).toBe(false);
+    // anomalia nota del DataBase, non corretta qui: due link wiki "[[...]]" restano nel timing dell'abilità di Claudia e Thraxir (Legacy of Gravehold)
+    expect((testi.match(/\[\[/g) ?? []).length).toBeLessThanOrEqual(2);
+    expect(/\{(carta|token|mat):[^}]+\}/.test(testi)).toBe(true);
+  });
+
+  it('non si leggono all\'avvio', () => {
+    expect(readFileSync(join(ROOT, 'src', 'avvio.ts'), 'utf8')).not.toMatch(/nemeses\.json|mages\.json/);
+  });
+
+  it('voci sbagliate: campo mancante, immagine senza miniatura, fuori cartella, uid ripetuto, file non elenco', () => {
+    const [n] = nemesi.value;
+    const horde = nemesi.value.find(x => x.name === 'Horde-Crone');
+    if (!horde?.mat?.image) throw new Error('Horde-Crone senza plancia');
+    const senzaCampo: Record<string, unknown> = { ...n };
+    delete senzaCampo.rules;
+    const r = checkSchedeNemesi([senzaCampo, { ...horde, portraitThumb: null, portrait: horde.portrait },
+      { ...horde, uid: 'X|1', mat: { ...horde.mat, image: 'Data/Supply/x.webp', thumb: 'thumbs/Supply/x.webp' } },
+      { ...horde, uid: 'X|2', mat: { ...horde.mat, thumb: 'thumbs/altro.webp' } }, { ...horde }]);
+    expect(r.value.length).toBe(0);
+    const testo = r.problems.join('\n');
+    expect(testo).toContain(`nemeses.json, ${n.name}: campo rules mancante`);
+    expect(testo).toContain('portrait: immagine e miniatura devono esserci tutte e due o nessuna');
+    expect(testo).toContain('deve essere in Data/Nemesis/');
+    expect(testo).toContain('la miniatura thumbs/altro.webp non corrisponde');
+    expect(testo).toContain('uid ripetuto');
+    const [m] = maghi.value;
+    expect(checkSchedeMaghi([{ ...m, ability: null }]).problems.join('\n')).toContain('ability deve essere un oggetto');
+    expect(() => checkSchedeMaghi({})).toThrow(/mages\.json/);
   });
 });
 

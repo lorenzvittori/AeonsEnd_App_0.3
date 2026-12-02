@@ -1,5 +1,6 @@
 // tipi/dati.ts: i tipi dei dati letti all'avvio da public/ (cards_nemesis.json, nemesis.json, products.json,
-// deck-setup.json, Assets/nemesis/nemesis-art.json). Sono prodotti da tools/import-db.py dal DataBase.
+// deck-setup.json, Assets/nemesis/nemesis-art.json) e quelli della Biblioteca, letti dopo (cards_supply.json, cards_treasure.json,
+// mechanics.json, nemeses.json, mages.json). Sono prodotti da tools/import-db.py dal DataBase.
 // Non dipende da niente. Usato da: regole/, stato/, dati/ (anche dal controllo dei JSON in dati/controllo.ts), ui/.
 
 // Codice prodotto di products.json: "4" = scatola base della wave 4, "4.1" = sua mini espansione
@@ -20,6 +21,7 @@ export type Tier = number | '9+' | null;
 
 // Una carta di cards_nemesis.json
 export interface Carta {
+  uid: string;                   // chiave del DataBase ("The Depths|page:Night Raid"): collega la carta a nemeses.json e mages.json
   id: string;                    // identificativo unico ("AE204", "NA-1c-26"; più copie: "[D55, D58]")
   name: string;                  // nome inglese stampato sulla carta
   boxCode: CodiceProdotto;       // prodotto in cui è la carta
@@ -48,7 +50,8 @@ export interface Carta {
 
 // Una carta supply di cards_supply.json (per la biblioteca: non si legge all'avvio). Il costo è in Æ
 export interface CartaSupply {
-  id: string;                    // identificativo copiato dal DataBase così com'è ("[AE055, AE061]": più copie)
+  uid: string;                   // chiave del DataBase (come Carta.uid)
+  id: string;                   // identificativo copiato dal DataBase così com'è ("[AE055, AE061]": più copie)
   name: string;                  // nome inglese stampato sulla carta
   boxCode: CodiceProdotto;       // prodotto in cui è la carta (la mini espansione se c'è, altrimenti la scatola base)
   box: string | null;            // scatola grande (colonna Box, es. "The New Age")
@@ -88,6 +91,123 @@ export interface Nemesi {
   owned: boolean;                // posseduta secondo il DataBase (la collezione dell'app è a parte)
   life: number | null;           // vita iniziale della nemesi (null: non nota, vale 0)
   difficulty: number | null;     // difficoltà 1-10 stampata (null: non nota)
+}
+
+// ---- nemeses.json e mages.json (per la scheda Nemesis della Biblioteca: non si leggono all'avvio). Testi con i segni
+// {carta:uid} {token:uid} {mat:uid} e **grassetto**; un'immagine è null se la scatola non è tra quelle convertite.
+
+// Un uid del DataBase ("The Depths|page:Cinder"): lo stesso campo uid di cards_nemesis.json, cards_supply.json, cards_treasure.json
+export type UidDati = string;
+
+// Una faccia con la sua miniatura (percorsi in Data/ e thumbs/)
+export interface FacciaImmagine {
+  image: string | null;
+  thumb: string | null;
+}
+
+// Plancia (mat) di una nemesi o di un mago: fronte e, se c'è, retro
+export interface MatPersonaggio extends FacciaImmagine {
+  uid: UidDati;
+  imageBack: string | null;
+  thumbBack: string | null;
+}
+
+// Mat in più di una nemesi (tracciati, plance) o varco unico di un mago (image = lato aperto, imageBack = lato chiuso)
+export interface MatExtra extends MatPersonaggio {
+  name: string;
+  position?: number | null;      // solo i varchi dei maghi
+}
+
+// Token con la quantità (null: non ancora nota); uid null: il DataBase non ha la riga
+export interface TokenPersonaggio extends FacciaImmagine {
+  uid: UidDati | null;
+  name: string;
+  quantity: number | null;
+}
+
+// Carta di una nemesi: stessa immagine di cards_nemesis.json (collegata per uid); null se la carta non è nell'app
+export interface CartaDiNemesi extends FacciaImmagine {
+  uid: UidDati;
+  id: string;
+  name: string;
+  tier: Tier;
+  section: string | null;
+  campaign: string | null;
+  imageBack?: string | null;
+  thumbBack?: string | null;
+}
+
+// Una nemesi di nemeses.json
+export interface SchedaNemesi {
+  uid: UidDati;
+  name: string;
+  box: string | null;
+  miniExpansion: string | null;
+  boxCode: CodiceProdotto | null;   // null: scatola non riconosciuta (Promo), nessuna immagine
+  life: number | null;
+  lifeVariable: boolean;
+  difficulty: number | null;
+  battles: number[];
+  unleash: string | null;
+  increasedDifficulty: string | null;
+  rules: string | null;
+  setup: string | null;
+  portrait: string | null;
+  portraitThumb: string | null;
+  mat: MatPersonaggio | null;
+  mats: MatExtra[];
+  tokens: TokenPersonaggio[];
+  cards: CartaDiNemesi[];
+  expeditionModifiers: Record<string, string[]>;
+  errata: string[];
+  rulings: string[];
+}
+
+// Carta propria di un mago (immagine nuova in Data/Mages/...)
+export interface CartaDiMago extends FacciaImmagine {
+  uid: UidDati;
+  id: string;
+  name: string;
+  starter: boolean;
+}
+
+// Carta della mano o del mazzo iniziale: uid null se il DataBase non l'ha trovata; Crystal e Spark non sono nell'app
+export interface CartaIniziale {
+  uid: UidDati | null;
+  name: string;
+  quantity: number;
+}
+
+export interface AbilitaMago {
+  name: string | null;
+  cost: number | null;
+  chargeSpaces: number | null;
+  timing: string | null;
+  effect: string | null;
+}
+
+// Un mago di mages.json
+export interface SchedaMago {
+  uid: UidDati;
+  name: string;
+  title: string | null;
+  box: string | null;
+  miniExpansion: string | null;
+  boxCode: CodiceProdotto | null;
+  complexity: number | null;        // CR; null se manca nel DataBase
+  portrait: string | null;
+  portraitThumb: string | null;
+  mat: MatPersonaggio | null;
+  breaches: string[];
+  uniqueBreaches: MatExtra[];
+  ability: AbilitaMago;
+  rules: string | null;
+  startingHand: CartaIniziale[];
+  startingDeck: CartaIniziale[];
+  cards: CartaDiMago[];
+  tokens: TokenPersonaggio[];
+  errata: string[];
+  rulings: string[];
 }
 
 // products.json: codice prodotto -> nome del prodotto

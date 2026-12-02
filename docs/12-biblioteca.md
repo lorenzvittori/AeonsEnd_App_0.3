@@ -110,6 +110,24 @@ La Biblioteca non ha dati suoi: legge i file JSON dell'app, che nascono dal Data
 | `cards_treasure.json` | i Tesori con il livello | Tesori, Preferiti | alla prima apertura, in una lettura a parte |
 | `mechanics.json` | le meccaniche, con il nome nell'app | menu e tag delle Meccaniche | alla prima apertura, insieme alle carte Supply |
 | `products.json` | i nomi delle scatole (espansioni) | elenco del filtro Box | all'avvio, nel catalogo (`catalogo.products`) |
+| `nemeses.json` | le schede di 73 nemesi: vita, regole, plancia, token, carte, ritratto | la futura scheda Nemesis | **non ancora letto**: si leggerà all'apertura della scheda |
+| `mages.json` | le schede di 104 maghi: CR, plancia, varchi, abilità, mano e mazzo iniziali, carte | la futura scheda Nemesis | **non ancora letto**, come `nemeses.json` |
+
+**Le schede di nemesi e maghi (per la scheda Nemesis, ancora da fare).** `nemeses.json` e `mages.json` ci sono già in `public/` ma nessuna schermata li usa:
+la regola della Biblioteca vale anche per loro (si leggeranno all'apertura della scheda, non all'avvio, e passano dai controlli
+`checkSchedeNemesi` e `checkSchedeMaghi`). Ogni carta di `cards_nemesis.json`, `cards_supply.json` e `cards_treasure.json` ha il campo `uid`
+(lo stesso del DataBase): è il filo che lega le schede alle carte, perché i testi hanno i segni `{carta:uid}`, `{token:uid}`, `{mat:uid}` e le liste
+`cards` delle nemesi puntano alle carte che l'app ha già. Le immagini nuove (plance, varchi, token, ritratti, carte dei maghi) ci sono solo per
+le scatole della collezione; per le altre i campi immagine sono `null`.
+
+```mermaid
+flowchart LR
+    DB["DataBase<br/>nemeses.json, mages.json<br/>NEMESIS/SUPPLY/TREASURE_CARDS.xlsx (colonna UID)"] --> P["tools/import-db.py<br/>il ponte"]
+    P --> J["public/nemeses.json, mages.json<br/>uid in cards_nemesis, cards_supply, cards_treasure"]
+    P --> I["public/Data/ e thumbs/<br/>Nemesis/…/Mat, Tokens, Portrait<br/>Mages/…/Cards, Mat, Breaches, Tokens, Portrait"]
+    J -. "controllo.ts<br/>checkSchedeNemesi, checkSchedeMaghi" .-> S["scheda Nemesis<br/>(da progettare, legge all'apertura)"]
+    I -.-> S
+```
 
 Le carte Supply, i Tesori e le meccaniche si leggono **una volta sola** e restano in memoria: nel frattempo si vede "Caricamento…", e se la
 lettura fallisce un messaggio di errore (la volta dopo si riprova). Le meccaniche sono più "tolleranti": se mancano, il filtro Meccaniche resta

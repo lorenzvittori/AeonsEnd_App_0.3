@@ -27,6 +27,21 @@ Strumenti per chi sviluppa: non fanno parte dell'app costruita. Si lanciano dall
   MAIN contengono già le cartelle del DataBase `<CodeBox> - <BoxName>` (es. `1 - Aeons_End_Core_Box`) e `find_front()` li usa così
   come sono: se il file non c'è esce "immagine non trovata". Nell'app la cartella di ogni scatola è `<CodeBox>_<BoxName>` (es.
   `1.1_The_Depths`) in `Data/` e `thumbs/` per Nemesis, Supply e Treasure.
+  **Nemesi e maghi:** legge anche `Data/nemeses.json` e `Data/mages.json` del DataBase e scrive `public/nemeses.json` (73 nemesi) e
+  `public/mages.json` (104 maghi): stessa struttura, con i percorsi delle immagini dell'app, `expansion` → `miniExpansion` e le miniature in più
+  (`thumb`, `thumbBack`, `portraitThumb`). Entrano **tutte** le voci (i dati sono leggeri), ma le **immagini si convertono solo per le scatole
+  della collezione** (`COLLECTION_WAVES` = wave 1, 2, 4, 5, come in `src/dati/collezione.ts`): per le altre i campi immagine sono `null`. Cartelle:
+  `Data/Nemesis/<CodeBox>_<BoxName>/<Nemesi>/{Mat,Tokens,Portrait}/` (le carte restano in `Tier_N/`, non si riconvertono: la scheda le
+  collega per `uid` a `cards_nemesis.json`) e `Data/Mages/<CodeBox>_<BoxName>/<Mago>/{Cards,Mat,Breaches,Tokens,Portrait}/`, miniature
+  nello stesso albero sotto `thumbs/`. Lo stesso file sorgente si converte una sola volta. `--solo-personaggi` rifà solo questi due file
+  (`--box 1.1` converte le immagini di una scatola sola). Ogni carta di `cards_nemesis.json`, `cards_supply.json` e `cards_treasure.json` ha il campo
+  `uid` (colonna UID degli Excel): è il collegamento delle schede con le carte.
+  **Cose aperte (orfani):** alcuni `uid` citati dalle schede non esistono in nessun JSON dell'app, e lo script li segnala. Crystal e Spark
+  (mano e mazzo iniziale di quasi tutti i maghi, e un testo di Haze Fiend) sono carte base comuni: restano **citate senza immagine e senza
+  collegamento**, non si importano (decisione dell'utente). Rip, Help! (Into The Wild), Entwined Amethyst (Outcasts) e Mazra's Studies (The
+  Ancients) sono carte uniche di maghi citate nei testi ma non tra le `cards` del mago nel DataBase, quindi non hanno immagine nell'app.
+  Anomalie del DataBase (non corrette qui): `boxCode` vuoto per Kusiciele Okazji, Szalony Kotokronikarz e Xae; `complexity` null per molti maghi;
+  token senza uid; uid null in mano e mazzo iniziale di molti maghi.
   `python tools/import-db.py` (DataBase predefinito `..\DataBase`) o `python tools/import-db.py "C:\percorso\DataBase"`; `--no-images` rifà solo i
   JSON delle nemesi; `--solo-supply` rifà solo le supply e `--solo-tesori` solo i tesori; `--force` rifà anche immagini e miniature già presenti
   (senza, un file esistente non si sovrascrive). Due lanci di fila danno lo stesso risultato. I rinomini delle meccaniche (nome nel

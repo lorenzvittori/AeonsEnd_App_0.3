@@ -1,5 +1,6 @@
 [
     {
+        "uid":  "Aeon's End (Core Box)|page:Burning Opal",
         "id":  "[AE055, AE061]",
         "name":  "Burning Opal",
         "boxCode":  "1",
@@ -13,6 +14,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Burning_Opal.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Clouded Sapphire",
         "id":  "[AE062, AE068]",
         "name":  "Clouded Sapphire",
         "boxCode":  "1",
@@ -26,6 +28,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Clouded_Sapphire.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Diamond Cluster",
         "id":  "[AE069, AE075]",
         "name":  "Diamond Cluster",
         "boxCode":  "1",
@@ -39,6 +42,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Diamond_Cluster.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Jade",
         "id":  "[AE076, AE082]",
         "name":  "Jade",
         "boxCode":  "1",
@@ -52,6 +56,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Jade.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Searing Ruby",
         "id":  "[AE083, AE089]",
         "name":  "Searing Ruby",
         "boxCode":  "1",
@@ -65,6 +70,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Searing_Ruby.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Sifter's Pearl",
         "id":  "[AE090, AE096]",
         "name":  "Sifter's Pearl",
         "boxCode":  "1",
@@ -78,6 +84,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Sifters_Pearl.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:V'riswood Amber",
         "id":  "[AE097, AE103]",
         "name":  "V'riswood Amber",
         "boxCode":  "1",
@@ -91,6 +98,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Gem/Vriswood_Amber.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Blasting Staff",
         "id":  "[AE104, AE108]",
         "name":  "Blasting Staff",
         "boxCode":  "1",
@@ -104,6 +112,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Blasting_Staff.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Bottled Vortex",
         "id":  "[AE109, AE113]",
         "name":  "Bottled Vortex",
         "boxCode":  "1",
@@ -117,6 +126,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Bottled_Vortex.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Flexing Dagger",
         "id":  "[AE114, AE118]",
         "name":  "Flexing Dagger",
         "boxCode":  "1",
@@ -130,6 +140,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Flexing_Dagger.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Focusing Orb",
         "id":  "[AE119, AE123]",
         "name":  "Focusing Orb",
         "boxCode":  "1",
@@ -143,6 +154,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Focusing_Orb.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Mage's Talisman",
         "id":  "[AE124, AE128]",
         "name":  "Mage's Talisman",
         "boxCode":  "1",
@@ -156,6 +168,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Mages_Talisman.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Unstable Prism",
         "id":  "[AE129, AE133]",
         "name":  "Unstable Prism",
         "boxCode":  "1",
@@ -169,6 +182,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Relic/Unstable_Prism.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Amplify Vision",
         "id":  "[AE134, AE138]",
         "name":  "Amplify Vision",
         "boxCode":  "1",
@@ -182,6 +196,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Amplify_Vision.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Arcane Nexus",
         "id":  "[AE139, AE143]",
         "name":  "Arcane Nexus",
         "boxCode":  "1",
@@ -195,6 +210,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Arcane_Nexus.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Chaos Arc",
         "id":  "[AE144, AE148]",
         "name":  "Chaos Arc",
         "boxCode":  "1",
@@ -208,6 +224,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Chaos_Arc.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Consuming Void",
         "id":  "[AE149, AE153]",
         "name":  "Consuming Void",
         "boxCode":  "1",
@@ -221,6 +238,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Consuming_Void.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Dark Fire",
         "id":  "[AE154, AE158]",
         "name":  "Dark Fire",
         "boxCode":  "1",
@@ -234,6 +252,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Dark_Fire.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Essence Theft",
         "id":  "[AE159, AE163]",
         "name":  "Essence Theft",
         "boxCode":  "1",
@@ -247,6 +266,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Essence_Theft.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Feral Lightning",
         "id":  "[AE164, AE168]",
         "name":  "Feral Lightning",
         "boxCode":  "1",
@@ -260,6 +280,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Feral_Lightning.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Ignite",
         "id":  "[AE169, AE173]",
         "name":  "Ignite",
         "boxCode":  "1",
@@ -273,6 +294,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Ignite.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Lava Tendril",
         "id":  "[AE174, AE178]",
         "name":  "Lava Tendril",
         "boxCode":  "1",
@@ -286,6 +308,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Lava_Tendril.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Oblivion Swell",
         "id":  "[AE179, AE183]",
         "name":  "Oblivion Swell",
         "boxCode":  "1",
@@ -299,6 +322,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Oblivion_Swell.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Phoenix Flame",
         "id":  "[AE184, AE188]",
         "name":  "Phoenix Flame",
         "boxCode":  "1",
@@ -312,6 +336,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Phoenix_Flame.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Planar Insight",
         "id":  "[AE189, AE193]",
         "name":  "Planar Insight",
         "boxCode":  "1",
@@ -325,6 +350,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Planar_Insight.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Spectral Echo",
         "id":  "[AE194, AE198]",
         "name":  "Spectral Echo",
         "boxCode":  "1",
@@ -338,6 +364,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Spectral_Echo.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Wildfire Whip",
         "id":  "[AE199, AE203]",
         "name":  "Wildfire Whip",
         "boxCode":  "1",
@@ -351,6 +378,7 @@
         "thumb":  "thumbs/Supply/1_Aeons_End_Core_Box/Spell/Wildfire_Whip.webp"
     },
     {
+        "uid":  "The Depths|page:Banishing Topaz",
         "id":  "[D04, D10]",
         "name":  "Banishing Topaz",
         "boxCode":  "1.1",
@@ -364,6 +392,7 @@
         "thumb":  "thumbs/Supply/1.1_The_Depths/Gem/Banishing_Topaz.webp"
     },
     {
+        "uid":  "The Depths|page:Transmogrifier",
         "id":  "[D11, D15]",
         "name":  "Transmogrifier",
         "boxCode":  "1.1",
@@ -377,6 +406,7 @@
         "thumb":  "thumbs/Supply/1.1_The_Depths/Relic/Transmogrifier.webp"
     },
     {
+        "uid":  "The Depths|page:Vim Dynamo",
         "id":  "[D16, D20]",
         "name":  "Vim Dynamo",
         "boxCode":  "1.1",
@@ -390,6 +420,7 @@
         "thumb":  "thumbs/Supply/1.1_The_Depths/Relic/Vim_Dynamo.webp"
     },
     {
+        "uid":  "The Depths|page:Combustion",
         "id":  "[D21, D25]",
         "name":  "Combustion",
         "boxCode":  "1.1",
@@ -403,6 +434,7 @@
         "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Combustion.webp"
     },
     {
+        "uid":  "The Depths|page:Devouring Shadow",
         "id":  "[D26, D30]",
         "name":  "Devouring Shadow",
         "boxCode":  "1.1",
@@ -416,6 +448,7 @@
         "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Devouring_Shadow.webp"
     },
     {
+        "uid":  "The Depths|page:Disintegrating Scythe",
         "id":  "[D31, D35]",
         "name":  "Disintegrating Scythe",
         "boxCode":  "1.1",
@@ -429,6 +462,7 @@
         "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Disintegrating_Scythe.webp"
     },
     {
+        "uid":  "The Depths|page:Monstrous Inferno",
         "id":  "[D36, D40]",
         "name":  "Monstrous Inferno",
         "boxCode":  "1.1",
@@ -444,6 +478,7 @@
         "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Monstrous_Inferno.webp"
     },
     {
+        "uid":  "The Depths|page:Void Bond",
         "id":  "[D41, D45]",
         "name":  "Void Bond",
         "boxCode":  "1.1",
@@ -457,6 +492,7 @@
         "thumb":  "thumbs/Supply/1.1_The_Depths/Spell/Void_Bond.webp"
     },
     {
+        "uid":  "The Nameless|page:Leeching Agate",
         "id":  "[N02, N08]",
         "name":  "Leeching Agate",
         "boxCode":  "1.2",
@@ -470,6 +506,7 @@
         "thumb":  "thumbs/Supply/1.2_The_Nameless/Gem/Leeching_Agate.webp"
     },
     {
+        "uid":  "The Nameless|page:Molten Hammer",
         "id":  "[N09, N13]",
         "name":  "Molten Hammer",
         "boxCode":  "1.2",
@@ -483,6 +520,7 @@
         "thumb":  "thumbs/Supply/1.2_The_Nameless/Relic/Molten_Hammer.webp"
     },
     {
+        "uid":  "The Nameless|page:Temporal Helix",
         "id":  "[N14, N18]",
         "name":  "Temporal Helix",
         "boxCode":  "1.2",
@@ -496,6 +534,7 @@
         "thumb":  "thumbs/Supply/1.2_The_Nameless/Relic/Temporal_Helix.webp"
     },
     {
+        "uid":  "The Nameless|page:Blaze",
         "id":  "[N19, N23]",
         "name":  "Blaze",
         "boxCode":  "1.2",
@@ -509,6 +548,7 @@
         "thumb":  "thumbs/Supply/1.2_The_Nameless/Spell/Blaze.webp"
     },
     {
+        "uid":  "The Nameless|page:Radiance",
         "id":  "[N24, N28]",
         "name":  "Radiance",
         "boxCode":  "1.2",
@@ -522,6 +562,7 @@
         "thumb":  "thumbs/Supply/1.2_The_Nameless/Spell/Radiance.webp"
     },
     {
+        "uid":  "The Nameless|page:Sage's Brand",
         "id":  "[N29, N33]",
         "name":  "Sage's Brand",
         "boxCode":  "1.2",
@@ -537,6 +578,7 @@
         "thumb":  "thumbs/Supply/1.2_The_Nameless/Spell/Sages_Brand.webp"
     },
     {
+        "uid":  "The Nameless|page:Scrying Bolt",
         "id":  "[N34, N38]",
         "name":  "Scrying Bolt",
         "boxCode":  "1.2",
@@ -550,6 +592,7 @@
         "thumb":  "thumbs/Supply/1.2_The_Nameless/Spell/Scrying_Bolt.webp"
     },
     {
+        "uid":  "War Eternal|page:Bloodstone Jewel",
         "id":  "[W56, W62]",
         "name":  "Bloodstone Jewel",
         "boxCode":  "2",
@@ -563,6 +606,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Bloodstone_Jewel.webp"
     },
     {
+        "uid":  "War Eternal|page:Breach Ore",
         "id":  "[W63, W69]",
         "name":  "Breach Ore",
         "boxCode":  "2",
@@ -576,6 +620,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Breach_Ore.webp"
     },
     {
+        "uid":  "War Eternal|page:Dread Diamond",
         "id":  "[W70, W76]",
         "name":  "Dread Diamond",
         "boxCode":  "2",
@@ -589,6 +634,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Dread_Diamond.webp"
     },
     {
+        "uid":  "War Eternal|page:Erratic Ingot",
         "id":  "[W77, W83]",
         "name":  "Erratic Ingot",
         "boxCode":  "2",
@@ -602,6 +648,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Erratic_Ingot.webp"
     },
     {
+        "uid":  "War Eternal|page:Frozen Magmite",
         "id":  "[W84, W90]",
         "name":  "Frozen Magmite",
         "boxCode":  "2",
@@ -615,6 +662,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Frozen_Magmite.webp"
     },
     {
+        "uid":  "War Eternal|page:Scoria Slag",
         "id":  "[W91, W97]",
         "name":  "Scoria Slag",
         "boxCode":  "2",
@@ -628,6 +676,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Scoria_Slag.webp"
     },
     {
+        "uid":  "War Eternal|page:Volcanic Glass",
         "id":  "[W98, W104]",
         "name":  "Volcanic Glass",
         "boxCode":  "2",
@@ -641,6 +690,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Gem/Volcanic_Glass.webp"
     },
     {
+        "uid":  "War Eternal|page:Cairn Compass",
         "id":  "[W105, W109]",
         "name":  "Cairn Compass",
         "boxCode":  "2",
@@ -654,6 +704,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Cairn_Compass.webp"
     },
     {
+        "uid":  "War Eternal|page:Conclave Scroll",
         "id":  "[W110, W114]",
         "name":  "Conclave Scroll",
         "boxCode":  "2",
@@ -667,6 +718,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Conclave_Scroll.webp"
     },
     {
+        "uid":  "War Eternal|page:Fiend Catcher",
         "id":  "[W115, W119]",
         "name":  "Fiend Catcher",
         "boxCode":  "2",
@@ -680,6 +732,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Fiend_Catcher.webp"
     },
     {
+        "uid":  "War Eternal|page:Mage's Totem",
         "id":  "[W120, W124]",
         "name":  "Mage's Totem",
         "boxCode":  "2",
@@ -693,6 +746,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Mages_Totem.webp"
     },
     {
+        "uid":  "War Eternal|page:Primordial Fetish",
         "id":  "[W125, W129]",
         "name":  "Primordial Fetish",
         "boxCode":  "2",
@@ -706,6 +760,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Primordial_Fetish.webp"
     },
     {
+        "uid":  "War Eternal|page:Vortex Gauntlet",
         "id":  "[W130, W134]",
         "name":  "Vortex Gauntlet",
         "boxCode":  "2",
@@ -719,6 +774,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Relic/Vortex_Gauntlet.webp"
     },
     {
+        "uid":  "War Eternal|page:Aurora",
         "id":  "[W135, W139]",
         "name":  "Aurora",
         "boxCode":  "2",
@@ -732,6 +788,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Aurora.webp"
     },
     {
+        "uid":  "War Eternal|page:Carbonize",
         "id":  "[W140, W144]",
         "name":  "Carbonize",
         "boxCode":  "2",
@@ -745,6 +802,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Carbonize.webp"
     },
     {
+        "uid":  "War Eternal|page:Celestial Spire",
         "id":  "[W150, W154]",
         "name":  "Celestial Spire",
         "boxCode":  "2",
@@ -758,6 +816,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Celestial_Spire.webp"
     },
     {
+        "uid":  "War Eternal|page:Conjure the Lost",
         "id":  "[W145, W149]",
         "name":  "Conjure the Lost",
         "boxCode":  "2",
@@ -771,6 +830,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Conjure_the_Lost.webp"
     },
     {
+        "uid":  "War Eternal|page:Convection Field",
         "id":  "[W155, W159]",
         "name":  "Convection Field",
         "boxCode":  "2",
@@ -784,6 +844,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Convection_Field.webp"
     },
     {
+        "uid":  "War Eternal|page:Crystallize",
         "id":  "[W160, W164]",
         "name":  "Crystallize",
         "boxCode":  "2",
@@ -799,6 +860,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Crystallize.webp"
     },
     {
+        "uid":  "War Eternal|page:Equilibrium",
         "id":  "[W165, W169]",
         "name":  "Equilibrium",
         "boxCode":  "2",
@@ -812,6 +874,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Equilibrium.webp"
     },
     {
+        "uid":  "War Eternal|page:Fiery Torrent",
         "id":  "[W170, W174]",
         "name":  "Fiery Torrent",
         "boxCode":  "2",
@@ -825,6 +888,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Fiery_Torrent.webp"
     },
     {
+        "uid":  "War Eternal|page:Jagged Lightning",
         "id":  "[W175, W179]",
         "name":  "Jagged Lightning",
         "boxCode":  "2",
@@ -838,6 +902,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Jagged_Lightning.webp"
     },
     {
+        "uid":  "War Eternal|page:Kindle",
         "id":  "[W180, W184]",
         "name":  "Kindle",
         "boxCode":  "2",
@@ -851,6 +916,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Kindle.webp"
     },
     {
+        "uid":  "War Eternal|page:Nova Forge",
         "id":  "[W185, W189]",
         "name":  "Nova Forge",
         "boxCode":  "2",
@@ -864,6 +930,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Nova_Forge.webp"
     },
     {
+        "uid":  "War Eternal|page:Pyrotechnic Surge",
         "id":  "[W190, W194]",
         "name":  "Pyrotechnic Surge",
         "boxCode":  "2",
@@ -879,6 +946,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Pyrotechnic_Surge.webp"
     },
     {
+        "uid":  "War Eternal|page:Reduce to Ash",
         "id":  "[W195, W199]",
         "name":  "Reduce to Ash",
         "boxCode":  "2",
@@ -892,6 +960,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Reduce_to_Ash.webp"
     },
     {
+        "uid":  "War Eternal|page:Thoughtform Familiar",
         "id":  "[W200, W204]",
         "name":  "Thoughtform Familiar",
         "boxCode":  "2",
@@ -905,6 +974,7 @@
         "thumb":  "thumbs/Supply/2_War_Eternal/Spell/Thoughtform_Familiar.webp"
     },
     {
+        "uid":  "The Void|page:Fossilized Scarab",
         "id":  "[V03, V09]",
         "name":  "Fossilized Scarab",
         "boxCode":  "2.1",
@@ -918,6 +988,7 @@
         "thumb":  "thumbs/Supply/2.1_The_Void/Gem/Fossilized_Scarab.webp"
     },
     {
+        "uid":  "The Void|page:Dimensional Key",
         "id":  "[V10, V14]",
         "name":  "Dimensional Key",
         "boxCode":  "2.1",
@@ -931,6 +1002,7 @@
         "thumb":  "thumbs/Supply/2.1_The_Void/Relic/Dimensional_Key.webp"
     },
     {
+        "uid":  "The Void|page:Eternity Charm",
         "id":  "[V15, V19]",
         "name":  "Eternity Charm",
         "boxCode":  "2.1",
@@ -944,6 +1016,7 @@
         "thumb":  "thumbs/Supply/2.1_The_Void/Relic/Eternity_Charm.webp"
     },
     {
+        "uid":  "The Void|page:Conflagration",
         "id":  "[V25, V29]",
         "name":  "Conflagration",
         "boxCode":  "2.1",
@@ -959,6 +1032,7 @@
         "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Conflagration.webp"
     },
     {
+        "uid":  "The Void|page:Fulminate",
         "id":  "[V30, V34]",
         "name":  "Fulminate",
         "boxCode":  "2.1",
@@ -974,6 +1048,7 @@
         "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Fulminate.webp"
     },
     {
+        "uid":  "The Void|page:Inner Fire",
         "id":  "[V35, V39]",
         "name":  "Inner Fire",
         "boxCode":  "2.1",
@@ -989,6 +1064,7 @@
         "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Inner_Fire.webp"
     },
     {
+        "uid":  "The Void|page:Resonate",
         "id":  "[V20, V24]",
         "name":  "Resonate",
         "boxCode":  "2.1",
@@ -1002,6 +1078,7 @@
         "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Resonate.webp"
     },
     {
+        "uid":  "The Void|page:Thermal Dart",
         "id":  "[V40, V44]",
         "name":  "Thermal Dart",
         "boxCode":  "2.1",
@@ -1017,6 +1094,7 @@
         "thumb":  "thumbs/Supply/2.1_The_Void/Spell/Thermal_Dart.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Alien Element",
         "id":  "[O04, O10]",
         "name":  "Alien Element",
         "boxCode":  "2.2",
@@ -1030,6 +1108,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Gem/Alien_Element.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Haunted Berylite",
         "id":  "[O11, O17]",
         "name":  "Haunted Berylite",
         "boxCode":  "2.2",
@@ -1043,6 +1122,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Gem/Haunted_Berylite.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Pain Stone",
         "id":  "[O18, O24]",
         "name":  "Pain Stone",
         "boxCode":  "2.2",
@@ -1056,6 +1136,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Gem/Pain_Stone.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Astral Cube",
         "id":  "[O25, O29]",
         "name":  "Astral Cube",
         "boxCode":  "2.2",
@@ -1069,6 +1150,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Relic/Astral_Cube.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Riddlesphere",
         "id":  "[O30, O34]",
         "name":  "Riddlesphere",
         "boxCode":  "2.2",
@@ -1082,6 +1164,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Relic/Riddlesphere.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Catalyst",
         "id":  "[O40, O44]",
         "name":  "Catalyst",
         "boxCode":  "2.2",
@@ -1095,6 +1178,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Catalyst.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Char",
         "id":  "[O35, O39]",
         "name":  "Char",
         "boxCode":  "2.2",
@@ -1108,6 +1192,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Char.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Feedback Aura",
         "id":  "[O45, O49]",
         "name":  "Feedback Aura",
         "boxCode":  "2.2",
@@ -1121,6 +1206,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Feedback_Aura.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Nether Conduit",
         "id":  "[O50, O54]",
         "name":  "Nether Conduit",
         "boxCode":  "2.2",
@@ -1134,6 +1220,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Nether_Conduit.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Pyromancy",
         "id":  "[O55, O59]",
         "name":  "Pyromancy",
         "boxCode":  "2.2",
@@ -1147,6 +1234,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Pyromancy.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Scorch",
         "id":  "[O60, O64]",
         "name":  "Scorch",
         "boxCode":  "2.2",
@@ -1160,6 +1248,7 @@
         "thumb":  "thumbs/Supply/2.2_The_Outer_Dark/Spell/Scorch.webp"
     },
     {
+        "uid":  "The New Age|page:Energized Rubidium",
         "id":  "[NA-1a-16, NA-1a-22]",
         "name":  "Energized Rubidium",
         "boxCode":  "4",
@@ -1173,6 +1262,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Energized_Rubidium.webp"
     },
     {
+        "uid":  "The New Age|page:Exogranite",
         "id":  "[NA-1a-02, NA-1a-08]",
         "name":  "Exogranite",
         "boxCode":  "4",
@@ -1186,6 +1276,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Exogranite.webp"
     },
     {
+        "uid":  "The New Age|page:Lurking Sionite",
         "id":  "[NA-END-018, NA-END-024]",
         "name":  "Lurking Sionite",
         "boxCode":  "4",
@@ -1199,6 +1290,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Lurking_Sionite.webp"
     },
     {
+        "uid":  "The New Age|page:Recurring Jasper",
         "id":  "[NA-1a-09, NA-1a-15]",
         "name":  "Recurring Jasper",
         "boxCode":  "4",
@@ -1212,6 +1304,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Recurring_Jasper.webp"
     },
     {
+        "uid":  "The New Age|page:Resonant Pearl",
         "id":  "[NA-1d-10, NA-1d-16]",
         "name":  "Resonant Pearl",
         "boxCode":  "4",
@@ -1225,6 +1318,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Resonant_Pearl.webp"
     },
     {
+        "uid":  "The New Age|page:Unrefined Blaststone",
         "id":  "[NA-3b-17, NA-3b-23]",
         "name":  "Unrefined Blaststone",
         "boxCode":  "4",
@@ -1238,6 +1332,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Gem/Unrefined_Blaststone.webp"
     },
     {
+        "uid":  "The New Age|page:Aether Conduit",
         "id":  "[NA-1a-28, NA-1a-32]",
         "name":  "Aether Conduit",
         "boxCode":  "4",
@@ -1253,6 +1348,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Aether_Conduit.webp"
     },
     {
+        "uid":  "The New Age|page:Caged Fire",
         "id":  "[NA-1d-17, NA-1d-21]",
         "name":  "Caged Fire",
         "boxCode":  "4",
@@ -1266,6 +1362,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Caged_Fire.webp"
     },
     {
+        "uid":  "The New Age|page:Galvanized Bauble",
         "id":  "[NA-1a-23, NA-1a-27]",
         "name":  "Galvanized Bauble",
         "boxCode":  "4",
@@ -1279,6 +1376,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Galvanized_Bauble.webp"
     },
     {
+        "uid":  "The New Age|page:Link Conduit",
         "id":  "[NA-3b-24, NA-3b-28]",
         "name":  "Link Conduit",
         "boxCode":  "4",
@@ -1294,6 +1392,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Link_Conduit.webp"
     },
     {
+        "uid":  "The New Age|page:Marble Galaxy",
         "id":  "[NA-END-025, NA-END-029]",
         "name":  "Marble Galaxy",
         "boxCode":  "4",
@@ -1307,6 +1406,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Marble_Galaxy.webp"
     },
     {
+        "uid":  "The New Age|page:Pain Conduit",
         "id":  "[NA-2b-08, NA-2b-12]",
         "name":  "Pain Conduit",
         "boxCode":  "4",
@@ -1322,6 +1422,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Pain_Conduit.webp"
     },
     {
+        "uid":  "The New Age|page:Well of Energy",
         "id":  "[NA-1d-22, NA-1d-26]",
         "name":  "Well of Energy",
         "boxCode":  "4",
@@ -1335,6 +1436,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Relic/Well_of_Energy.webp"
     },
     {
+        "uid":  "The New Age|page:Bouncing Boom",
         "id":  "[NA-2b-18, NA-2b-22]",
         "name":  "Bouncing Boom",
         "boxCode":  "4",
@@ -1350,6 +1452,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Bouncing_Boom.webp"
     },
     {
+        "uid":  "The New Age|page:Deluge of Power",
         "id":  "[NA-END-030, NA-END-034]",
         "name":  "Deluge of Power",
         "boxCode":  "4",
@@ -1363,6 +1466,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Deluge_of_Power.webp"
     },
     {
+        "uid":  "The New Age|page:Fatal Harmony",
         "id":  "[NA-2b-13, NA-2b-17]",
         "name":  "Fatal Harmony",
         "boxCode":  "4",
@@ -1376,6 +1480,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Fatal_Harmony.webp"
     },
     {
+        "uid":  "The New Age|page:Force Amplifier",
         "id":  "[NA-1a-38, NA-1a-42]",
         "name":  "Force Amplifier",
         "boxCode":  "4",
@@ -1389,6 +1494,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Force_Amplifier.webp"
     },
     {
+        "uid":  "The New Age|page:Imbued Smash",
         "id":  "[NA-1a-43, NA-1a-47]",
         "name":  "Imbued Smash",
         "boxCode":  "4",
@@ -1402,6 +1508,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Imbued_Smash.webp"
     },
     {
+        "uid":  "The New Age|page:Patterned Strike",
         "id":  "[NA-1a-48, NA-1a-52]",
         "name":  "Patterned Strike",
         "boxCode":  "4",
@@ -1415,6 +1522,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Patterned_Strike.webp"
     },
     {
+        "uid":  "The New Age|page:Reverberating Shock",
         "id":  "[NA-3b-29, NA-3b-33]",
         "name":  "Reverberating Shock",
         "boxCode":  "4",
@@ -1430,6 +1538,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Reverberating_Shock.webp"
     },
     {
+        "uid":  "The New Age|page:Spirit Lift",
         "id":  "[NA-1d-27, NA-1d-31]",
         "name":  "Spirit Lift",
         "boxCode":  "4",
@@ -1443,6 +1552,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Spirit_Lift.webp"
     },
     {
+        "uid":  "The New Age|page:Tethered Darts",
         "id":  "[NA-1a-33, NA-1a-37]",
         "name":  "Tethered Darts",
         "boxCode":  "4",
@@ -1456,6 +1566,7 @@
         "thumb":  "thumbs/Supply/4_The_New_Age/Spell/Tethered_Darts.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Cache Glass",
         "id":  "[SD-010, SD-016]",
         "name":  "Cache Glass",
         "boxCode":  "4.1",
@@ -1469,6 +1580,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Gem/Cache_Glass.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Olivinite",
         "id":  "[SD-003, SD-009]",
         "name":  "Olivinite",
         "boxCode":  "4.1",
@@ -1482,6 +1594,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Gem/Olivinite.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Reflective Conduit",
         "id":  "[SD-017, SD-021]",
         "name":  "Reflective Conduit",
         "boxCode":  "4.1",
@@ -1497,6 +1610,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Relic/Reflective_Conduit.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Will Weaver",
         "id":  "[SD-022, SD-026]",
         "name":  "Will Weaver",
         "boxCode":  "4.1",
@@ -1510,6 +1624,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Relic/Will_Weaver.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Breach Seeker",
         "id":  "[SD-027, SD-031]",
         "name":  "Breach Seeker",
         "boxCode":  "4.1",
@@ -1525,6 +1640,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Breach_Seeker.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Crescendo Ray",
         "id":  "[SD-032, SD-036]",
         "name":  "Crescendo Ray",
         "boxCode":  "4.1",
@@ -1538,6 +1654,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Crescendo_Ray.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Embody Flame",
         "id":  "[SD-047, SD-051]",
         "name":  "Embody Flame",
         "boxCode":  "4.1",
@@ -1551,6 +1668,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Embody_Flame.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Mantra of Strength",
         "id":  "[SD-042, SD-046]",
         "name":  "Mantra of Strength",
         "boxCode":  "4.1",
@@ -1564,6 +1682,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Mantra_of_Strength.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Snap Ritual",
         "id":  "[SD-052, SD-056]",
         "name":  "Snap Ritual",
         "boxCode":  "4.1",
@@ -1577,6 +1696,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Snap_Ritual.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Storm Vapors",
         "id":  "[SD-037, SD-041]",
         "name":  "Storm Vapors",
         "boxCode":  "4.1",
@@ -1590,6 +1710,7 @@
         "thumb":  "thumbs/Supply/4.1_Shattered_Dreams/Spell/Storm_Vapors.webp"
     },
     {
+        "uid":  "The Ancients|page:Shining Fluorite",
         "id":  "[TA-013, TA-019]",
         "name":  "Shining Fluorite",
         "boxCode":  "4.2",
@@ -1603,6 +1724,7 @@
         "thumb":  "thumbs/Supply/4.2_The_Ancients/Gem/Shining_Fluorite.webp"
     },
     {
+        "uid":  "The Ancients|page:Breach Extractor",
         "id":  "[TA-025, TA-029]",
         "name":  "Breach Extractor",
         "boxCode":  "4.2",
@@ -1616,6 +1738,7 @@
         "thumb":  "thumbs/Supply/4.2_The_Ancients/Relic/Breach_Extractor.webp"
     },
     {
+        "uid":  "The Ancients|page:Focusing Conduit",
         "id":  "[TA-030, TA-034]",
         "name":  "Focusing Conduit",
         "boxCode":  "4.2",
@@ -1631,6 +1754,7 @@
         "thumb":  "thumbs/Supply/4.2_The_Ancients/Relic/Focusing_Conduit.webp"
     },
     {
+        "uid":  "The Ancients|page:Polyphase Turbine",
         "id":  "[TA-020, TA-024]",
         "name":  "Polyphase Turbine",
         "boxCode":  "4.2",
@@ -1644,6 +1768,7 @@
         "thumb":  "thumbs/Supply/4.2_The_Ancients/Relic/Polyphase_Turbine.webp"
     },
     {
+        "uid":  "The Ancients|page:Dual Flash",
         "id":  "[TA-035, TA-039]",
         "name":  "Dual Flash",
         "boxCode":  "4.2",
@@ -1657,6 +1782,7 @@
         "thumb":  "thumbs/Supply/4.2_The_Ancients/Spell/Dual_Flash.webp"
     },
     {
+        "uid":  "The Ancients|page:Dust Caller",
         "id":  "[TA-040, TA-044]",
         "name":  "Dust Caller",
         "boxCode":  "4.2",
@@ -1670,6 +1796,7 @@
         "thumb":  "thumbs/Supply/4.2_The_Ancients/Spell/Dust_Caller.webp"
     },
     {
+        "uid":  "The Ancients|page:Symbiotic Synapse",
         "id":  "[TA-045, TA-049]",
         "name":  "Symbiotic Synapse",
         "boxCode":  "4.2",
@@ -1685,6 +1812,7 @@
         "thumb":  "thumbs/Supply/4.2_The_Ancients/Spell/Symbiotic_Synapse.webp"
     },
     {
+        "uid":  "Into The Wild|page:Jeweled Brain",
         "id":  "[ITW-76, ITW-82]",
         "name":  "Jeweled Brain",
         "boxCode":  "4.3",
@@ -1698,6 +1826,7 @@
         "thumb":  "thumbs/Supply/4.3_Into_The_Wild/Gem/Jeweled_Brain.webp"
     },
     {
+        "uid":  "Into The Wild|page:Blast Sphere",
         "id":  "[ITW-83, ITW-87]",
         "name":  "Blast Sphere",
         "boxCode":  "4.3",
@@ -1711,6 +1840,7 @@
         "thumb":  "thumbs/Supply/4.3_Into_The_Wild/Relic/Blast_Sphere.webp"
     },
     {
+        "uid":  "Into The Wild|page:Wound Mender",
         "id":  "[ITW-88, ITW-92]",
         "name":  "Wound Mender",
         "boxCode":  "4.3",
@@ -1726,6 +1856,7 @@
         "thumb":  "thumbs/Supply/4.3_Into_The_Wild/Spell/Wound_Mender.webp"
     },
     {
+        "uid":  "Outcasts|page:Duplicating Sazite",
         "id":  "[O-1a-16, O-1a-22]",
         "name":  "Duplicating Sazite",
         "boxCode":  "5",
@@ -1739,6 +1870,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Gem/Duplicating_Sazite.webp"
     },
     {
+        "uid":  "Outcasts|page:Elongated Looq",
         "id":  "[O-2b-02, O-2b-08]",
         "name":  "Elongated Looq",
         "boxCode":  "5",
@@ -1752,6 +1884,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Gem/Elongated_Looq.webp"
     },
     {
+        "uid":  "Outcasts|page:Galvanized Sapphire",
         "id":  "[O-1d-08, O-1d-14]",
         "name":  "Galvanized Sapphire",
         "boxCode":  "5",
@@ -1765,6 +1898,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Gem/Galvanized_Sapphire.webp"
     },
     {
+        "uid":  "Outcasts|page:Helix of Amber",
         "id":  "[O-3b-02, O-3b-08]",
         "name":  "Helix of Amber",
         "boxCode":  "5",
@@ -1778,6 +1912,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Gem/Helix_of_Amber.webp"
     },
     {
+        "uid":  "Outcasts|page:Molten Peridot",
         "id":  "[O-1a-02, O-1a-08]",
         "name":  "Molten Peridot",
         "boxCode":  "5",
@@ -1791,6 +1926,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Gem/Molten_Peridot.webp"
     },
     {
+        "uid":  "Outcasts|page:Petrified Phoenixium",
         "id":  "[O-1a-09, O-1a-15]",
         "name":  "Petrified Phoenixium",
         "boxCode":  "5",
@@ -1804,6 +1940,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Gem/Petrified_Phoenixium.webp"
     },
     {
+        "uid":  "Outcasts|page:Unstable Pyrite",
         "id":  "[O-END-002, O-END-008]",
         "name":  "Unstable Pyrite",
         "boxCode":  "5",
@@ -1817,6 +1954,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Gem/Unstable_Pyrite.webp"
     },
     {
+        "uid":  "Outcasts|page:Vigorous Sunstone",
         "id":  "[O-1d-15, O-1d-21]",
         "name":  "Vigorous Sunstone",
         "boxCode":  "5",
@@ -1830,6 +1968,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Gem/Vigorous_Sunstone.webp"
     },
     {
+        "uid":  "Outcasts|page:Bottled Sun",
         "id":  "[O-END-019, O-END-023]",
         "name":  "Bottled Sun",
         "boxCode":  "5",
@@ -1843,6 +1982,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Relic/Bottled_Sun.webp"
     },
     {
+        "uid":  "Outcasts|page:Carnivorous Roox",
         "id":  "[O-1d-22, O-1d-26]",
         "name":  "Carnivorous Roox",
         "boxCode":  "5",
@@ -1856,6 +1996,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Relic/Carnivorous_Roox.webp"
     },
     {
+        "uid":  "Outcasts|page:Chain of Retrieval",
         "id":  "[O-2b-09, O-2b-13]",
         "name":  "Chain of Retrieval",
         "boxCode":  "5",
@@ -1869,6 +2010,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Relic/Chain_of_Retrieval.webp"
     },
     {
+        "uid":  "Outcasts|page:Destiny Forger",
         "id":  "[O-1a-23, O-1a-27]",
         "name":  "Destiny Forger",
         "boxCode":  "5",
@@ -1882,6 +2024,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Relic/Destiny_Forger.webp"
     },
     {
+        "uid":  "Outcasts|page:Orb of the Deep",
         "id":  "[O-END-009, O-END-013]",
         "name":  "Orb of the Deep",
         "boxCode":  "5",
@@ -1895,6 +2038,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Relic/Orb_of_the_Deep.webp"
     },
     {
+        "uid":  "Outcasts|page:Reconstituting Circuit",
         "id":  "[O-3b-09, O-3b-13]",
         "name":  "Reconstituting Circuit",
         "boxCode":  "5",
@@ -1908,6 +2052,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Relic/Reconstituting_Circuit.webp"
     },
     {
+        "uid":  "Outcasts|page:Rift Dagger",
         "id":  "[O-END-014, O-END-018]",
         "name":  "Rift Dagger",
         "boxCode":  "5",
@@ -1921,6 +2066,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Relic/Rift_Dagger.webp"
     },
     {
+        "uid":  "Outcasts|page:Transmuter's Lens",
         "id":  "[O-1a-28, O-1a-32]",
         "name":  "Transmuter's Lens",
         "boxCode":  "5",
@@ -1934,6 +2080,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Relic/Transmuters_Lens.webp"
     },
     {
+        "uid":  "Outcasts|page:Unhinged Vortex",
         "id":  "[O-3b-14, O-3b-18]",
         "name":  "Unhinged Vortex",
         "boxCode":  "5",
@@ -1947,6 +2094,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Relic/Unhinged_Vortex.webp"
     },
     {
+        "uid":  "Outcasts|page:Arcane Relay",
         "id":  "[O-2b-19, O-2b-23]",
         "name":  "Arcane Relay",
         "boxCode":  "5",
@@ -1960,6 +2108,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Arcane_Relay.webp"
     },
     {
+        "uid":  "Outcasts|page:Dizzying Burst",
         "id":  "[O-END-049, O-END-053]",
         "name":  "Dizzying Burst",
         "boxCode":  "5",
@@ -1973,6 +2122,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Dizzying_Burst.webp"
     },
     {
+        "uid":  "Outcasts|page:Fortified Frost",
         "id":  "[O-1a-33, O-1a-37]",
         "name":  "Fortified Frost",
         "boxCode":  "5",
@@ -1986,6 +2136,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Fortified_Frost.webp"
     },
     {
+        "uid":  "Outcasts|page:Gathered Will",
         "id":  "[O-END-034, O-END-038]",
         "name":  "Gathered Will",
         "boxCode":  "5",
@@ -1999,6 +2150,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Gathered_Will.webp"
     },
     {
+        "uid":  "Outcasts|page:Hasted Intellect",
         "id":  "[O-END-039, O-END-043]",
         "name":  "Hasted Intellect",
         "boxCode":  "5",
@@ -2012,6 +2164,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Hasted_Intellect.webp"
     },
     {
+        "uid":  "Outcasts|page:Infused Ignition",
         "id":  "[O-1d-27, O-1d-31]",
         "name":  "Infused Ignition",
         "boxCode":  "5",
@@ -2025,6 +2178,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Infused_Ignition.webp"
     },
     {
+        "uid":  "Outcasts|page:Lightning Arrow",
         "id":  "[O-1a-43, O-1a-47]",
         "name":  "Lightning Arrow",
         "boxCode":  "5",
@@ -2038,6 +2192,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Lightning_Arrow.webp"
     },
     {
+        "uid":  "Outcasts|page:Paired Storm",
         "id":  "[O-2b-14, O-2b-18]",
         "name":  "Paired Storm",
         "boxCode":  "5",
@@ -2053,6 +2208,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Paired_Storm.webp"
     },
     {
+        "uid":  "Outcasts|page:Radiant Conflux",
         "id":  "[O-3b-19, O-3b-23]",
         "name":  "Radiant Conflux",
         "boxCode":  "5",
@@ -2066,6 +2222,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Radiant_Conflux.webp"
     },
     {
+        "uid":  "Outcasts|page:Shattering Bolt",
         "id":  "[O-END-024, O-END-028]",
         "name":  "Shattering Bolt",
         "boxCode":  "5",
@@ -2079,6 +2236,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Shattering_Bolt.webp"
     },
     {
+        "uid":  "Outcasts|page:Swarm of Flame",
         "id":  "[O-END-044, O-END-048]",
         "name":  "Swarm of Flame",
         "boxCode":  "5",
@@ -2092,6 +2250,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Swarm_of_Flame.webp"
     },
     {
+        "uid":  "Outcasts|page:Tornado of Insight",
         "id":  "[O-1a-48, O-1a-52]",
         "name":  "Tornado of Insight",
         "boxCode":  "5",
@@ -2105,6 +2264,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Tornado_of_Insight.webp"
     },
     {
+        "uid":  "Outcasts|page:Twisted Fang",
         "id":  "[O-1a-38, O-1a-42]",
         "name":  "Twisted Fang",
         "boxCode":  "5",
@@ -2118,6 +2278,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Twisted_Fang.webp"
     },
     {
+        "uid":  "Outcasts|page:Unstable Rift",
         "id":  "[O-END-029, O-END-033]",
         "name":  "Unstable Rift",
         "boxCode":  "5",
@@ -2131,6 +2292,7 @@
         "thumb":  "thumbs/Supply/5_Outcasts/Spell/Unstable_Rift.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Glass-Eyed Oracle",
         "id":  "[RTG-01, RTG-05]",
         "name":  "Glass-Eyed Oracle",
         "boxCode":  "5.1",
@@ -2144,6 +2306,7 @@
         "thumb":  "thumbs/Supply/5.1_Return_To_Gravehold/Relic/Glass-Eyed_Oracle.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Cleanse",
         "id":  "[RTG-06, RTG-10]",
         "name":  "Cleanse",
         "boxCode":  "5.1",
@@ -2157,6 +2320,7 @@
         "thumb":  "thumbs/Supply/5.1_Return_To_Gravehold/Spell/Cleanse.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Memory Break",
         "id":  "[RTG-11, RTG-15]",
         "name":  "Memory Break",
         "boxCode":  "5.1",
@@ -2170,6 +2334,7 @@
         "thumb":  "thumbs/Supply/5.1_Return_To_Gravehold/Spell/Memory_Break.webp"
     },
     {
+        "uid":  "Southern Village|page:Jeweled Urup",
         "id":  "[SV-08, SV-14]",
         "name":  "Jeweled Urup",
         "boxCode":  "5.2",
@@ -2183,6 +2348,7 @@
         "thumb":  "thumbs/Supply/5.2_Southern_Village/Gem/Jeweled_Urup.webp"
     },
     {
+        "uid":  "Southern Village|page:Quickening Qitite",
         "id":  "[SV-01, SV-07]",
         "name":  "Quickening Qitite",
         "boxCode":  "5.2",
@@ -2196,6 +2362,7 @@
         "thumb":  "thumbs/Supply/5.2_Southern_Village/Gem/Quickening_Qitite.webp"
     },
     {
+        "uid":  "Southern Village|page:Cat's Eye",
         "id":  "[SV-15, SV-19]",
         "name":  "Cat's Eye",
         "boxCode":  "5.2",
@@ -2209,6 +2376,7 @@
         "thumb":  "thumbs/Supply/5.2_Southern_Village/Relic/Cats_Eye.webp"
     },
     {
+        "uid":  "Southern Village|page:Energized Conduit",
         "id":  "[SV-25, SV-29]",
         "name":  "Energized Conduit",
         "boxCode":  "5.2",
@@ -2224,6 +2392,7 @@
         "thumb":  "thumbs/Supply/5.2_Southern_Village/Relic/Energized_Conduit.webp"
     },
     {
+        "uid":  "Southern Village|page:Volt Replicator",
         "id":  "[SV-20, SV-24]",
         "name":  "Volt Replicator",
         "boxCode":  "5.2",
@@ -2237,6 +2406,7 @@
         "thumb":  "thumbs/Supply/5.2_Southern_Village/Relic/Volt_Replicator.webp"
     },
     {
+        "uid":  "Southern Village|page:Cinder Shower",
         "id":  "[SV-40, SV-44]",
         "name":  "Cinder Shower",
         "boxCode":  "5.2",
@@ -2250,6 +2420,7 @@
         "thumb":  "thumbs/Supply/5.2_Southern_Village/Spell/Cinder_Shower.webp"
     },
     {
+        "uid":  "Southern Village|page:Erasure of Mind",
         "id":  "[SV-50, SV-54]",
         "name":  "Erasure of Mind",
         "boxCode":  "5.2",
@@ -2263,6 +2434,7 @@
         "thumb":  "thumbs/Supply/5.2_Southern_Village/Spell/Erasure_of_Mind.webp"
     },
     {
+        "uid":  "Southern Village|page:Flame Jab",
         "id":  "[SV-30, SV-34]",
         "name":  "Flame Jab",
         "boxCode":  "5.2",
@@ -2276,6 +2448,7 @@
         "thumb":  "thumbs/Supply/5.2_Southern_Village/Spell/Flame_Jab.webp"
     },
     {
+        "uid":  "Southern Village|page:Gathering Winds",
         "id":  "[SV-35, SV-39]",
         "name":  "Gathering Winds",
         "boxCode":  "5.2",
@@ -2289,6 +2462,7 @@
         "thumb":  "thumbs/Supply/5.2_Southern_Village/Spell/Gathering_Winds.webp"
     },
     {
+        "uid":  "Southern Village|page:Reaper's Flame",
         "id":  "[SV-45, SV-49]",
         "name":  "Reaper's Flame",
         "boxCode":  "5.2",

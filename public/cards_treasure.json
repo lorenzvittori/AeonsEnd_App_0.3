@@ -1,5 +1,6 @@
 [
     {
+        "uid":  "The New Age|page:Adelheim's Amethyst Shard",
         "id":  "NA-END-057",
         "name":  "Adelheim's Amethyst Shard",
         "boxCode":  "4",
@@ -14,6 +15,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Adelheims_Amethyst_Shard.webp"
     },
     {
+        "uid":  "The New Age|page:Brama's Buried Light",
         "id":  "NA-1d-02",
         "name":  "Brama's Buried Light",
         "boxCode":  "4",
@@ -28,6 +30,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Bramas_Buried_Light.webp"
     },
     {
+        "uid":  "The New Age|page:Garu's Torch",
         "id":  "NA-1d-03",
         "name":  "Garu's Torch",
         "boxCode":  "4",
@@ -42,6 +45,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Garus_Torch.webp"
     },
     {
+        "uid":  "The New Age|page:Gex's Shattered Geode",
         "id":  "NA-END-058",
         "name":  "Gex's Shattered Geode",
         "boxCode":  "4",
@@ -56,6 +60,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Gexs_Shattered_Geode.webp"
     },
     {
+        "uid":  "The New Age|page:Jian's Moonstone Shard",
         "id":  "NA-END-059",
         "name":  "Jian's Moonstone Shard",
         "boxCode":  "4",
@@ -70,6 +75,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Jians_Moonstone_Shard.webp"
     },
     {
+        "uid":  "The New Age|page:Kadir's Emerald Shard",
         "id":  "NA-1d-04",
         "name":  "Kadir's Emerald Shard",
         "boxCode":  "4",
@@ -84,6 +90,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Kadirs_Emerald_Shard.webp"
     },
     {
+        "uid":  "The New Age|page:Lash's Quartz Shard",
         "id":  "NA-END-060",
         "name":  "Lash's Quartz Shard",
         "boxCode":  "4",
@@ -98,6 +105,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Lashs_Quartz_Shard.webp"
     },
     {
+        "uid":  "The New Age|page:Mist's Garnet Shard",
         "id":  "NA-1d-05",
         "name":  "Mist's Garnet Shard",
         "boxCode":  "4",
@@ -112,6 +120,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Mists_Garnet_Shard.webp"
     },
     {
+        "uid":  "The New Age|page:Xaxos's Flare",
         "id":  "NA-END-061",
         "name":  "Xaxos's Flare",
         "boxCode":  "4",
@@ -126,6 +135,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Xaxoss_Flare.webp"
     },
     {
+        "uid":  "The New Age|page:Xaxos's Pyre",
         "id":  "NA-1d-06",
         "name":  "Xaxos's Pyre",
         "boxCode":  "4",
@@ -140,6 +150,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_1/Xaxoss_Pyre.webp"
     },
     {
+        "uid":  "The New Age|page:Bones of Deathmind",
         "id":  "NA-2b-05",
         "name":  "Bones of Deathmind",
         "boxCode":  "4",
@@ -154,6 +165,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Bones_of_Deathmind.webp"
     },
     {
+        "uid":  "The New Age|page:Carapace Fragment",
         "id":  "NA-2b-02",
         "name":  "Carapace Fragment",
         "boxCode":  "4",
@@ -168,6 +180,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Carapace_Fragment.webp"
     },
     {
+        "uid":  "The New Age|page:Cleansing Amulet",
         "id":  "NA-END-063",
         "name":  "Cleansing Amulet",
         "boxCode":  "4",
@@ -182,6 +195,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Cleansing_Amulet.webp"
     },
     {
+        "uid":  "The New Age|page:Core of Rage",
         "id":  "NA-END-064",
         "name":  "Core of Rage",
         "boxCode":  "4",
@@ -196,6 +210,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Core_of_Rage.webp"
     },
     {
+        "uid":  "The New Age|page:Glutton's Tooth",
         "id":  "NA-END-065",
         "name":  "Glutton's Tooth",
         "boxCode":  "4",
@@ -210,6 +225,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Gluttons_Tooth.webp"
     },
     {
+        "uid":  "The New Age|page:Imbued Shackles",
         "id":  "NA-2b-03",
         "name":  "Imbued Shackles",
         "boxCode":  "4",
@@ -224,6 +240,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Imbued_Shackles.webp"
     },
     {
+        "uid":  "The New Age|page:Shimmering Cloak of the Magus",
         "id":  "NA-2b-04",
         "name":  "Shimmering Cloak of the Magus",
         "boxCode":  "4",
@@ -238,6 +255,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Shimmering_Cloak_of_the_Magus.webp"
     },
     {
+        "uid":  "The New Age|page:Thorned Whip",
         "id":  "NA-END-062",
         "name":  "Thorned Whip",
         "boxCode":  "4",
@@ -252,6 +270,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_2/Thorned_Whip.webp"
     },
     {
+        "uid":  "The New Age|page:Accelerating Gauntlets",
         "id":  "NA-3b-05",
         "name":  "Accelerating Gauntlets",
         "boxCode":  "4",
@@ -266,6 +285,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Accelerating_Gauntlets.webp"
     },
     {
+        "uid":  "The New Age|page:Bladed Crystal",
         "id":  "NA-END-067",
         "name":  "Bladed Crystal",
         "boxCode":  "4",
@@ -280,6 +300,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Bladed_Crystal.webp"
     },
     {
+        "uid":  "The New Age|page:Brooch of Attunment",
         "id":  "NA-END-068",
         "name":  "Brooch of Attunment",
         "boxCode":  "4",
@@ -294,6 +315,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Brooch_of_Attunment.webp"
     },
     {
+        "uid":  "The New Age|page:Essence Extractor",
         "id":  "NA-END-069",
         "name":  "Essence Extractor",
         "boxCode":  "4",
@@ -308,6 +330,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Essence_Extractor.webp"
     },
     {
+        "uid":  "The New Age|page:Flowing Mantle",
         "id":  "NA-3b-03",
         "name":  "Flowing Mantle",
         "boxCode":  "4",
@@ -322,6 +345,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Flowing_Mantle.webp"
     },
     {
+        "uid":  "The New Age|page:Forgotten Trinket",
         "id":  "NA-3b-04",
         "name":  "Forgotten Trinket",
         "boxCode":  "4",
@@ -336,6 +360,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Forgotten_Trinket.webp"
     },
     {
+        "uid":  "The New Age|page:Precision Magnifier",
         "id":  "NA-3b-07",
         "name":  "Precision Magnifier",
         "boxCode":  "4",
@@ -350,6 +375,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Precision_Magnifier.webp"
     },
     {
+        "uid":  "The New Age|page:Prism of Destruction",
         "id":  "NA-END-066",
         "name":  "Prism of Destruction",
         "boxCode":  "4",
@@ -364,6 +390,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Prism_of_Destruction.webp"
     },
     {
+        "uid":  "The New Age|page:Shroud of Obfuscation",
         "id":  "NA-3b-06",
         "name":  "Shroud of Obfuscation",
         "boxCode":  "4",
@@ -378,6 +405,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Shroud_of_Obfuscation.webp"
     },
     {
+        "uid":  "The New Age|page:Verdant Staff",
         "id":  "NA-3b-02",
         "name":  "Verdant Staff",
         "boxCode":  "4",
@@ -392,6 +420,7 @@
         "thumb":  "thumbs/Treasure/4_The_New_Age/Level_3/Verdant_Staff.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Mazahaedron's Worldheart Shard",
         "id":  "SD-069",
         "name":  "Mazahaedron's Worldheart Shard",
         "boxCode":  "4.1",
@@ -406,6 +435,7 @@
         "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_1/Mazahaedrons_Worldheart_Shard.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Phaedraxa's Tourmaline Shard",
         "id":  "SD-070",
         "name":  "Phaedraxa's Tourmaline Shard",
         "boxCode":  "4.1",
@@ -420,6 +450,7 @@
         "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_1/Phaedraxas_Tourmaline_Shard.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Fractured Shell",
         "id":  "SD-071",
         "name":  "Fractured Shell",
         "boxCode":  "4.1",
@@ -434,6 +465,7 @@
         "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_2/Fractured_Shell.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Extra-Dimensional Lens",
         "id":  "SD-073",
         "name":  "Extra-Dimensional Lens",
         "boxCode":  "4.1",
@@ -448,6 +480,7 @@
         "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_3/Extra-Dimensional_Lens.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Seer's Bracer",
         "id":  "SD-072",
         "name":  "Seer's Bracer",
         "boxCode":  "4.1",
@@ -462,6 +495,7 @@
         "thumb":  "thumbs/Treasure/4.1_Shattered_Dreams/Level_3/Seers_Bracer.webp"
     },
     {
+        "uid":  "The Ancients|page:Quilius's Erasure",
         "id":  "TA-061",
         "name":  "Quilius's Erasure",
         "boxCode":  "4.2",
@@ -476,6 +510,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_1/Quiliuss_Erasure.webp"
     },
     {
+        "uid":  "The Ancients|page:Remnant's Void Shard",
         "id":  "TA-060",
         "name":  "Remnant's Void Shard",
         "boxCode":  "4.2",
@@ -490,6 +525,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_1/Remnants_Void_Shard.webp"
     },
     {
+        "uid":  "The Ancients|page:Z'hana's Fleeting Ember",
         "id":  "TA-062",
         "name":  "Z'hana's Fleeting Ember",
         "boxCode":  "4.2",
@@ -504,6 +540,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_1/Zhanas_Fleeting_Ember.webp"
     },
     {
+        "uid":  "The Ancients|page:Blighted Root Clump",
         "id":  "TA-065",
         "name":  "Blighted Root Clump",
         "boxCode":  "4.2",
@@ -518,6 +555,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_2/Blighted_Root_Clump.webp"
     },
     {
+        "uid":  "The Ancients|page:Petrified Witch Finger",
         "id":  "TA-063",
         "name":  "Petrified Witch Finger",
         "boxCode":  "4.2",
@@ -532,6 +570,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_2/Petrified_Witch_Finger.webp"
     },
     {
+        "uid":  "The Ancients|page:Wayward Scraps",
         "id":  "TA-064",
         "name":  "Wayward Scraps",
         "boxCode":  "4.2",
@@ -546,6 +585,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_2/Wayward_Scraps.webp"
     },
     {
+        "uid":  "The Ancients|page:Entwined Aether Strands",
         "id":  "TA-068",
         "name":  "Entwined Aether Strands",
         "boxCode":  "4.2",
@@ -560,6 +600,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_3/Entwined_Aether_Strands.webp"
     },
     {
+        "uid":  "The Ancients|page:Gem Encrusted Anklet",
         "id":  "TA-066",
         "name":  "Gem Encrusted Anklet",
         "boxCode":  "4.2",
@@ -574,6 +615,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_3/Gem_Encrusted_Anklet.webp"
     },
     {
+        "uid":  "The Ancients|page:Siphoning Blade",
         "id":  "TA-067",
         "name":  "Siphoning Blade",
         "boxCode":  "4.2",
@@ -588,6 +630,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_3/Siphoning_Blade.webp"
     },
     {
+        "uid":  "The Ancients|page:True Sight Monocle",
         "id":  "TA-069",
         "name":  "True Sight Monocle",
         "boxCode":  "4.2",
@@ -602,6 +645,7 @@
         "thumb":  "thumbs/Treasure/4.2_The_Ancients/Level_3/True_Sight_Monocle.webp"
     },
     {
+        "uid":  "Into The Wild|page:Dezmodia's Oblivion Shard",
         "id":  "ITW-19",
         "name":  "Dezmodia's Oblivion Shard",
         "boxCode":  "4.3",
@@ -616,6 +660,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Dezmodias_Oblivion_Shard.webp"
     },
     {
+        "uid":  "Into The Wild|page:Indira's Lone Opal",
         "id":  "ITW-20",
         "name":  "Indira's Lone Opal",
         "boxCode":  "4.3",
@@ -630,6 +675,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Indiras_Lone_Opal.webp"
     },
     {
+        "uid":  "Into The Wild|page:Malastar's Immolate",
         "id":  "ITW-21",
         "name":  "Malastar's Immolate",
         "boxCode":  "4.3",
@@ -644,6 +690,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Malastars_Immolate.webp"
     },
     {
+        "uid":  "Into The Wild|page:Mist's Amethyst Paragon",
         "id":  "ITW-22",
         "name":  "Mist's Amethyst Paragon",
         "boxCode":  "4.3",
@@ -658,6 +705,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Mists_Amethyst_Paragon.webp"
     },
     {
+        "uid":  "Into The Wild|page:Ulgimor's Coal Fragment",
         "id":  "ITW-73",
         "name":  "Ulgimor's Coal Fragment",
         "boxCode":  "4.3",
@@ -672,6 +720,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Ulgimors_Coal_Fragment.webp"
     },
     {
+        "uid":  "Into The Wild|page:Yan Magda's Illuminate",
         "id":  "ITW-23",
         "name":  "Yan Magda's Illuminate",
         "boxCode":  "4.3",
@@ -686,6 +735,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_1/Yan_Magdas_Illuminate.webp"
     },
     {
+        "uid":  "Into The Wild|page:Crone's Amulet",
         "id":  "ITW-27",
         "name":  "Crone's Amulet",
         "boxCode":  "4.3",
@@ -700,6 +750,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Crones_Amulet.webp"
     },
     {
+        "uid":  "Into The Wild|page:Edible Fungus Chunks",
         "id":  "ITW-30",
         "name":  "Edible Fungus Chunks",
         "boxCode":  "4.3",
@@ -714,6 +765,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Edible_Fungus_Chunks.webp"
     },
     {
+        "uid":  "Into The Wild|page:Eye of the Maelstrom",
         "id":  "ITW-29",
         "name":  "Eye of the Maelstrom",
         "boxCode":  "4.3",
@@ -728,6 +780,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Eye_of_the_Maelstrom.webp"
     },
     {
+        "uid":  "Into The Wild|page:The Broken Mask",
         "id":  "ITW-28",
         "name":  "The Broken Mask",
         "boxCode":  "4.3",
@@ -742,6 +795,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/The_Broken_Mask.webp"
     },
     {
+        "uid":  "Into The Wild|page:Umbral Horn of War",
         "id":  "ITW-74",
         "name":  "Umbral Horn of War",
         "boxCode":  "4.3",
@@ -756,6 +810,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Umbral_Horn_of_War.webp"
     },
     {
+        "uid":  "Into The Wild|page:Well of Despair",
         "id":  "ITW-31",
         "name":  "Well of Despair",
         "boxCode":  "4.3",
@@ -770,6 +825,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_2/Well_of_Despair.webp"
     },
     {
+        "uid":  "Into The Wild|page:Alchemist's Alembic",
         "id":  "ITW-48",
         "name":  "Alchemist's Alembic",
         "boxCode":  "4.3",
@@ -784,6 +840,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Alchemists_Alembic.webp"
     },
     {
+        "uid":  "Into The Wild|page:Band of Retrieval",
         "id":  "ITW-75",
         "name":  "Band of Retrieval",
         "boxCode":  "4.3",
@@ -798,6 +855,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Band_of_Retrieval.webp"
     },
     {
+        "uid":  "Into The Wild|page:Purified Bangle",
         "id":  "ITW-46",
         "name":  "Purified Bangle",
         "boxCode":  "4.3",
@@ -812,6 +870,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Purified_Bangle.webp"
     },
     {
+        "uid":  "Into The Wild|page:Quicksilver",
         "id":  "ITW-45",
         "name":  "Quicksilver",
         "boxCode":  "4.3",
@@ -826,6 +885,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Quicksilver.webp"
     },
     {
+        "uid":  "Into The Wild|page:Soothsayer's Pouch",
         "id":  "ITW-49",
         "name":  "Soothsayer's Pouch",
         "boxCode":  "4.3",
@@ -840,6 +900,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Soothsayers_Pouch.webp"
     },
     {
+        "uid":  "Into The Wild|page:Suppressing Pin",
         "id":  "ITW-47",
         "name":  "Suppressing Pin",
         "boxCode":  "4.3",
@@ -854,6 +915,7 @@
         "thumb":  "thumbs/Treasure/4.3_Into_The_Wild/Level_3/Suppressing_Pin.webp"
     },
     {
+        "uid":  "Outcasts|page:Lost's Forged Spark",
         "id":  "O-1d-35",
         "name":  "Lost's Forged Spark",
         "boxCode":  "5",
@@ -868,6 +930,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Losts_Forged_Spark.webp"
     },
     {
+        "uid":  "Outcasts|page:Mazra's Thesis",
         "id":  "O-1d-36",
         "name":  "Mazra's Thesis",
         "boxCode":  "5",
@@ -882,6 +945,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Mazras_Thesis.webp"
     },
     {
+        "uid":  "Outcasts|page:Razra's Training Whistle",
         "id":  "O-1d-34",
         "name":  "Razra's Training Whistle",
         "boxCode":  "5",
@@ -896,6 +960,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Razras_Training_Whistle.webp"
     },
     {
+        "uid":  "Outcasts|page:Rhia's Planar Pocket",
         "id":  "O-1d-32",
         "name":  "Rhia's Planar Pocket",
         "boxCode":  "5",
@@ -910,6 +975,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Rhias_Planar_Pocket.webp"
     },
     {
+        "uid":  "Outcasts|page:Talix's Everburn",
         "id":  "O-1d-33",
         "name":  "Talix's Everburn",
         "boxCode":  "5",
@@ -924,6 +990,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_1/Talixs_Everburn.webp"
     },
     {
+        "uid":  "Outcasts|page:Broken Tooth",
         "id":  "O-2b-30",
         "name":  "Broken Tooth",
         "boxCode":  "5",
@@ -938,6 +1005,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_2/Broken_Tooth.webp"
     },
     {
+        "uid":  "Outcasts|page:Poison Heart",
         "id":  "O-2b-32",
         "name":  "Poison Heart",
         "boxCode":  "5",
@@ -952,6 +1020,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_2/Poison_Heart.webp"
     },
     {
+        "uid":  "Outcasts|page:Rejuvenating Diamond",
         "id":  "O-2b-31",
         "name":  "Rejuvenating Diamond",
         "boxCode":  "5",
@@ -966,6 +1035,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_2/Rejuvenating_Diamond.webp"
     },
     {
+        "uid":  "Outcasts|page:Armored Pauldrons",
         "id":  "O-3b-28",
         "name":  "Armored Pauldrons",
         "boxCode":  "5",
@@ -980,6 +1050,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/Armored_Pauldrons.webp"
     },
     {
+        "uid":  "Outcasts|page:Bloodshot Geode",
         "id":  "O-3b-32",
         "name":  "Bloodshot Geode",
         "boxCode":  "5",
@@ -994,6 +1065,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/Bloodshot_Geode.webp"
     },
     {
+        "uid":  "Outcasts|page:Rebound Gauntlet",
         "id":  "O-3b-29",
         "name":  "Rebound Gauntlet",
         "boxCode":  "5",
@@ -1008,6 +1080,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/Rebound_Gauntlet.webp"
     },
     {
+        "uid":  "Outcasts|page:Treasured Stone",
         "id":  "O-3b-31",
         "name":  "Treasured Stone",
         "boxCode":  "5",
@@ -1022,6 +1095,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/Treasured_Stone.webp"
     },
     {
+        "uid":  "Outcasts|page:World Marble",
         "id":  "O-3b-30",
         "name":  "World Marble",
         "boxCode":  "5",
@@ -1036,6 +1110,7 @@
         "thumb":  "thumbs/Treasure/5_Outcasts/Level_3/World_Marble.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Claudia's Aetherscope",
         "id":  "RTG-18",
         "name":  "Claudia's Aetherscope",
         "boxCode":  "5.1",
@@ -1050,6 +1125,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Claudias_Aetherscope.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Gygar's Tsunami",
         "id":  "RTG-22",
         "name":  "Gygar's Tsunami",
         "boxCode":  "5.1",
@@ -1064,6 +1140,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Gygars_Tsunami.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Qu's Void Radite",
         "id":  "RTG-20",
         "name":  "Qu's Void Radite",
         "boxCode":  "5.1",
@@ -1078,6 +1155,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Qus_Void_Radite.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Soskel's Lucky Coin",
         "id":  "RTG-19",
         "name":  "Soskel's Lucky Coin",
         "boxCode":  "5.1",
@@ -1092,6 +1170,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Soskels_Lucky_Coin.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Taqren's Gift of Spirit",
         "id":  "RTG-21",
         "name":  "Taqren's Gift of Spirit",
         "boxCode":  "5.1",
@@ -1106,6 +1185,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_1/Taqrens_Gift_of_Spirit.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Energized Husk",
         "id":  "RTG-23",
         "name":  "Energized Husk",
         "boxCode":  "5.1",
@@ -1120,6 +1200,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_2/Energized_Husk.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Sigil Pendant",
         "id":  "RTG-25",
         "name":  "Sigil Pendant",
         "boxCode":  "5.1",
@@ -1134,6 +1215,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_2/Sigil_Pendant.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Sparking Shards",
         "id":  "RTG-24",
         "name":  "Sparking Shards",
         "boxCode":  "5.1",
@@ -1148,6 +1230,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_2/Sparking_Shards.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Bursting Bracelet",
         "id":  "RTG-28",
         "name":  "Bursting Bracelet",
         "boxCode":  "5.1",
@@ -1162,6 +1245,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_3/Bursting_Bracelet.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Horn of Plenty",
         "id":  "RTG-26",
         "name":  "Horn of Plenty",
         "boxCode":  "5.1",
@@ -1176,6 +1260,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_3/Horn_of_Plenty.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Imbued Circlet",
         "id":  "RTG-27",
         "name":  "Imbued Circlet",
         "boxCode":  "5.1",
@@ -1190,6 +1275,7 @@
         "thumb":  "thumbs/Treasure/5.1_Return_To_Gravehold/Level_3/Imbued_Circlet.webp"
     },
     {
+        "uid":  "Southern Village|page:Inco's Spreading Emerald",
         "id":  "SV-57",
         "name":  "Inco's Spreading Emerald",
         "boxCode":  "5.2",
@@ -1204,6 +1290,7 @@
         "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_1/Incos_Spreading_Emerald.webp"
     },
     {
+        "uid":  "Southern Village|page:Lost's Forged Crystal",
         "id":  "SV-58",
         "name":  "Lost's Forged Crystal",
         "boxCode":  "5.2",
@@ -1218,6 +1305,7 @@
         "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_1/Losts_Forged_Crystal.webp"
     },
     {
+        "uid":  "Southern Village|page:Ashen Rib",
         "id":  "SV-60",
         "name":  "Ashen Rib",
         "boxCode":  "5.2",
@@ -1232,6 +1320,7 @@
         "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_2/Ashen_Rib.webp"
     },
     {
+        "uid":  "Southern Village|page:Onyx Elixir",
         "id":  "SV-59",
         "name":  "Onyx Elixir",
         "boxCode":  "5.2",
@@ -1246,6 +1335,7 @@
         "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_2/Onyx_Elixir.webp"
     },
     {
+        "uid":  "Southern Village|page:Cloak of Wisdom",
         "id":  "SV-62",
         "name":  "Cloak of Wisdom",
         "boxCode":  "5.2",
@@ -1260,6 +1350,7 @@
         "thumb":  "thumbs/Treasure/5.2_Southern_Village/Level_3/Cloak_of_Wisdom.webp"
     },
     {
+        "uid":  "Southern Village|page:Massacre Helm",
         "id":  "SV-61",
         "name":  "Massacre Helm",
         "boxCode":  "5.2",

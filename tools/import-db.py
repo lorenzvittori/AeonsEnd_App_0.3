@@ -19,6 +19,10 @@ Scrive nel repository dell'app (cartella di ogni scatola: "<CodeBox>_<BoxName>",
     Data/Supply/<CodeBox>_<BoxName>/<Gem | Relic | Spell>/<Nome>.webp e
         Data/Treasure/<CodeBox>_<BoxName>/<Level_N>/<Nome>.webp, con le
         miniature in thumbs/Supply e thumbs/Treasure (stessi formati e qualita' delle nemesi)
+    nemeses.json, mages.json   (tutte le voci; il campo "uid" e' anche in cards_nemesis/supply/treasure.json)
+    Data/Nemesis/<CodeBox>_<BoxName>/<Nemesi>/{Mat,Tokens,Portrait}/ e Data/Mages/<CodeBox>_<BoxName>/<Mago>/
+        {Cards,Mat,Breaches,Tokens,Portrait}/, miniature in thumbs/ nello stesso albero. Le immagini si convertono SOLO
+        per le scatole della collezione (COLLECTION_WAVES: wave 1, 2, 4, 5); per le altre i campi immagine sono null
     Assets/nemesis/<slug>.webp, -back.webp, -portrait.webp, nemesis-art.json   (illustrazioni delle nemesi, dalla
         plancia "mat" nel MAIN; si fanno solo per le nemesi che non hanno ancora la voce, --force-art le rifa tutte)
     tools/anteprima-nemesi/   con --anteprima: pagina per confrontare i ritagli (immagini fuori da git, non pubblicata)
@@ -34,6 +38,7 @@ Uso (dalla cartella del repository, servono openpyxl e Pillow):
     python tools/import-db.py --no-images          # solo i JSON delle nemesi e products.json
     python tools/import-db.py --solo-supply        # solo cards_supply.json e Data/Supply, thumbs/Supply
     python tools/import-db.py --solo-tesori        # solo cards_treasure.json e Data/Treasure, thumbs/Treasure
+    python tools/import-db.py --solo-personaggi    # solo nemeses.json, mages.json e le loro immagini (--box 1.1: una scatola)
     python tools/import-db.py --force              # rifa' anche le immagini e le miniature gia' presenti
 """
 
@@ -356,11 +361,11 @@ def write_image(src_png: Path, dst: Path):
         img.save(dst, 'WEBP', quality=WEBP_QUALITY, method=6)
 
 
-def write_thumb(src_webp: Path, dst: Path):
+def write_thumb(src_webp: Path, dst: Path, size=THUMB_SIZE):
     dst.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(src_webp) as img:
         img = img.convert('RGB')
-        img.thumbnail(THUMB_SIZE, Image.LANCZOS)
+        img.thumbnail(size, Image.LANCZOS)
         img.save(dst, 'WEBP', quality=THUMB_QUALITY, method=6)
 
 
@@ -466,7 +471,7 @@ def importa_extra(data: Path, main_rows, products, args, issues, kinds):
             if code is None:
                 issues.append(f'{label}: scatola "{product}" non e\' in BOXES_NAMES, saltata')
                 continue
-            card = {'id': str(r['ID']), 'name': str(r['Name']).strip(), 'boxCode': code,
+            card = {'uid': str(r['UID']), 'id': str(r['ID']), 'name': str(r['Name']).strip(), 'boxCode': code,
                     'box': text_or_none(r.get('Box')), 'miniExpansion': text_or_none(r.get('MiniExpansion')),
                     'type': str(r['Type']).strip(), 'mechanics': mechanics_list(r.get('Mechanics')),
                     'effect': text_or_none(r.get('Effect'))}
@@ -537,7 +542,7 @@ def importa_extra(data: Path, main_rows, products, args, issues, kinds):
 
         out = []
         for c in kept:
-            item = {'id': c['id'], 'name': c['name'], 'boxCode': c['boxCode'], 'box': c['box'],
+            item = {'uid': c['uid'], 'id': c['id'], 'name': c['name'], 'boxCode': c['boxCode'], 'box': c['box'],
                     'miniExpansion': c['miniExpansion'], 'type': c['type']}
             if kind == 'treasure':
                 item['level'] = c['level']
@@ -557,6 +562,206 @@ def importa_extra(data: Path, main_rows, products, args, issues, kinds):
     scrivi_mechanics(data, issues)
 
 
+# ------------------------------------------------------------------------------- nemesi e maghi (nemeses.json, mages.json)
+# Le immagini si convertono solo per le wave della collezione (come COLLECTION_WAVES in src/dati/collezione.ts); i JSON
+# hanno tutte le voci, con i campi immagine a null per le altre scatole.
+COLLECTION_WAVES = (1, 2, 4, 5)
+THUMB_OTHER = (480, 480)  # miniature di plance, token, varchi e ritratti (le carte usano THUMB_SIZE)
+SEGNI = re.compile(r'\{(carta|token|mat):([^}"]+)\}')
+
+
+def thumb_of(image):
+    """Percorso della miniatura: lo stesso sotto thumbs/ al posto di Data/."""
+    return None if image is None else 'thumbs/' + image.split('/', 1)[1]
+
+
+def importa_personaggi(data: Path, products, args, issues):
+    """public/nemeses.json e public/mages.json dal DataBase (Data/nemeses.json, Data/mages.json): stessa struttura, con i
+    percorsi delle immagini dell'app (webp in Data/<Nemesis|Mages>/<CodeBox>_<BoxName>/<Personaggio>/<Mat|Breaches|Tokens|
+    Cards|Portrait>/, miniature in thumbs/ con lo stesso albero). Le carte delle nemesi sono quelle gia' in cards_nemesis.json
+    (collegate per uid, non si riconvertono). Le immagini si convertono solo per le wave di COLLECTION_WAVES (e, con --box,
+    solo per quella scatola); per le altre i campi immagine sono null. Cambiano rispetto al DataBase solo: i percorsi, "expansion"
+    -> "miniExpansion" (come negli altri JSON) e le miniature in piu' (thumb, thumbBack, portraitThumb)."""
+    if args.no_images:
+        print('nemesi e maghi: saltati (--no-images, servono le immagini)')
+        return
+    app_cards = {}
+    for name in (CARDS_NEMESIS, 'cards_supply.json', 'cards_treasure.json'):
+        for c in json.loads((SITE / name).read_text(encoding='utf-8-sig')):
+            app_cards[c['uid']] = c
+    sources = {k: json.loads((data / f'{k}.json').read_text(encoding='utf-8-sig')) for k in ('nemeses', 'mages')}
+    stats = defaultdict(int)
+    size_bytes = [0]
+    cache, used = {}, {}
+
+    def wave_of(code):
+        return int(str(code).split('.')[0]) if code else None
+
+    def converte(src, folder, stem, enabled, size=THUMB_OTHER):
+        """Immagine del DataBase -> (image, thumb) dell'app. Lo stesso file sorgente si converte una volta sola."""
+        text = text_or_none(src)
+        if text is None or not enabled:
+            return None, None
+        if text in cache:
+            return cache[text]
+        f = data.joinpath(*text.replace('\\', '/').split('/'))
+        if not f.is_file():
+            issues.append(f'immagine non trovata nel DataBase: {text}')
+            return None, None
+        rel = folder / f'{slugify(stem)}.webp'
+        n = 2
+        while rel in used and used[rel] != text:
+            rel = folder / f'{slugify(stem)}_{n}.webp'
+            n += 1
+        used[rel] = text
+        image = rel.as_posix()
+        dst, thumb = SITE / image, SITE / thumb_of(image)
+        if not dst.exists() or args.force:
+            write_image(f, dst)
+            stats['immagini nuove (Data)'] += 1
+        if not thumb.exists() or args.force:
+            write_thumb(dst, thumb, size)
+            stats['miniature nuove (thumbs)'] += 1
+        size_bytes[0] += dst.stat().st_size + thumb.stat().st_size
+        cache[text] = (image, thumb_of(image))
+        return cache[text]
+
+    def faccia(d, src, back, folder, stem, enabled):
+        i, t = converte(src, folder, stem, enabled)
+        b, tb = converte(back, folder, f'{stem}_back', enabled)
+        d.update({'image': i, 'thumb': t})
+        d.update({'imageBack': b, 'thumbBack': tb})
+
+    out_all = {}
+    for kind, folder_name in (('nemeses', 'Nemesis'), ('mages', 'Mages')):
+        out = []
+        for o in sources[kind]:
+            label = f'{"nemesi" if kind == "nemeses" else "mago"} {o["name"]}'
+            code = o['boxCode'] or None
+            prod = products.get(code) if code else None
+            if code is None:
+                issues.append(f'{label} ({o["uid"]}): boxCode vuoto nel DataBase, nessuna immagine (dato non corretto qui)')
+            elif prod is None:
+                issues.append(f'{label}: boxCode "{code}" non e\' in BOXES_NAMES, nessuna immagine')
+            if prod is not None:
+                check_box(label, code, o.get('box'), o.get('expansion'), products, issues)
+            enabled = prod is not None and wave_of(code) in COLLECTION_WAVES and (not args.box or code == args.box)
+            base = Path('Data') / folder_name / cartella_app(code, prod) / slugify(o['name']) if prod else None
+
+            def sub(name):
+                return base / name if base else Path('x')
+            new = {}
+            for k, v in o.items():
+                if k == 'expansion':
+                    new['miniExpansion'] = v
+                elif k == 'boxCode':
+                    new[k] = code
+                elif k == 'portrait':
+                    p, pt = converte(v, sub('Portrait'), o['name'], enabled)
+                    new['portrait'], new['portraitThumb'] = p, pt
+                elif k == 'mat':
+                    if v is None:
+                        new['mat'] = None
+                    else:
+                        d = {'uid': v['uid']}
+                        faccia(d, v['image'], v['imageBack'], sub('Mat'), o['name'], enabled)
+                        new['mat'] = d
+                elif k in ('mats', 'uniqueBreaches'):
+                    lst = []
+                    for x in v:
+                        d = {key: x[key] for key in ('uid', 'name', 'position') if key in x}
+                        faccia(d, x['image'], x['imageBack'], sub('Mat' if kind == 'nemeses' else 'Breaches'), x['name'], enabled)
+                        lst.append(d)
+                    new[k] = lst
+                elif k == 'tokens':
+                    lst = []
+                    for x in v:
+                        d = {'uid': x['uid'], 'name': x['name'], 'quantity': x['quantity']}
+                        d['image'], d['thumb'] = converte(x.get('image'), sub('Tokens'), x['name'], enabled)
+                        lst.append(d)
+                        if x['uid'] is None:
+                            issues.append(f'{label}: token "{x["name"]}" senza uid nel DataBase (dato non corretto qui)')
+                    new[k] = lst
+                elif k == 'cards':
+                    lst = []
+                    for x in v:
+                        d = {key: x[key] for key in x if key not in ('image', 'imageBack')}
+                        if kind == 'nemeses':  # carte gia' nell'app: stessa immagine di cards_nemesis.json
+                            a = app_cards.get(x['uid'])
+                            d['image'] = a['image'] if a else None
+                            d['thumb'] = thumb_of(d['image'])
+                            if a and a.get('back'):
+                                d['imageBack'], d['thumbBack'] = a['back'], thumb_of(a['back'])
+                                tb = SITE / d['thumbBack']
+                                if not tb.exists() and (SITE / a['back']).exists():  # i retri non avevano miniatura
+                                    write_thumb(SITE / a['back'], tb)
+                                    stats['miniature dei retri delle carte nemesi (nuove)'] += 1
+                            elif 'imageBack' in x and a:
+                                issues.append(f'{label}: carta {x["name"]} ha il retro nel DataBase ma non in cards_nemesis.json')
+                        else:
+                            d['image'], d['thumb'] = converte(x['image'], sub('Cards'), x['name'], enabled, THUMB_SIZE)
+                        lst.append(d)
+                    new[k] = lst
+                else:
+                    new[k] = v
+            for key, what in (('portrait', 'ritratto'), ('mat', 'plancia')):
+                if enabled and new.get(key) in (None, {}) or (enabled and key == 'mat' and new['mat'] and new['mat']['image'] is None):
+                    issues.append(f'{label}: {what} mancante nel DataBase (scatola importata)')
+            if kind == 'mages' and o.get('complexity') is None:
+                issues.append(f'{label}: complexity null nel DataBase (dato non corretto qui)')
+            out.append(new)
+        out_all[kind] = out
+        text = json.dumps(out, indent=4, ensure_ascii=False, separators=(',', ':  '))
+        (SITE / f'{kind}.json').write_text(text + '\n', encoding='utf-8', newline='\n')
+
+    # ---- uid: unici, e ogni uid citato si trova in un JSON dell'app o e' di una scatola non importata
+    known = set(app_cards)
+    for kind in out_all:
+        uids = [o['uid'] for o in out_all[kind]]
+        if len(set(uids)) != len(uids):
+            issues.append(f'{kind}.json: uid ripetuti nelle voci')
+        for o in out_all[kind]:
+            known.add(o['uid'])
+            for part in ([o['mat']] if o.get('mat') else []) + o.get('mats', []) + o.get('uniqueBreaches', []) + o['tokens'] + \
+                    (o['cards'] if kind == 'mages' else []):
+                if part.get('uid'):
+                    known.add(part['uid'])
+    totals = defaultdict(int)
+    orfani = defaultdict(list)
+    orfani_null = []
+    for kind in out_all:
+        for o in out_all[kind]:
+            refs = [('carte della nemesi', c['uid']) for c in o['cards']] if kind == 'nemeses' else []
+            refs += [('mano/mazzo', x['uid']) for x in o.get('startingHand', []) + o.get('startingDeck', [])]
+            refs += [(s, u) for s, u in SEGNI.findall(json.dumps(o, ensure_ascii=False))]
+            for s, u in refs:
+                totals[s, 'citati'] += 1
+                if u is None:
+                    totals[s, 'senza uid nel DataBase'] += 1
+                    orfani_null.append(f'{kind}:{o["name"]}')
+                    continue
+                if u in known:
+                    totals[s, 'trovati'] += 1
+                    continue
+                pref = u.split('|')[0]
+                code = box_code_of(pref, products)
+                if code is not None and wave_of(code) in COLLECTION_WAVES:
+                    totals[s, 'orfani di scatole importate (ERRORE)'] += 1
+                    orfani[u].append(f'{kind}:{o["name"]}')
+                else:
+                    totals[s, 'di scatole non importate'] += 1
+    if orfani_null:
+        issues.append(f'uid null citato nel DataBase (mano/mazzo iniziale o carte): {", ".join(sorted(set(orfani_null)))}')
+    for u, where in sorted(orfani.items()):
+        issues.append(f'uid orfano di scatola importata: {u} (citato da {", ".join(sorted(set(where)))})')
+    print(f'nemeses.json: {len(out_all["nemeses"])} nemesi, mages.json: {len(out_all["mages"])} maghi')
+    for k, v in sorted(stats.items()):
+        print(f'  {k}: {v}')
+    print(f'  peso delle immagini nuove (Data + thumbs): {size_bytes[0] / 1e6:.1f} MB (comprese le gia\' presenti toccate dal giro)')
+    for (s, what), v in sorted(totals.items()):
+        print(f'  uid {s} {what}: {v}')
+
+
 def stampa_segnalazioni(issues):
     print(f'{len(issues)} segnalazioni:')
     for i in issues:
@@ -571,6 +776,8 @@ def main():
     ap.add_argument('--no-images', action='store_true', help='solo i JSON delle nemesi e products.json')
     ap.add_argument('--solo-supply', action='store_true', help='rifa solo cards_supply.json e le sue immagini')
     ap.add_argument('--solo-tesori', action='store_true', help='rifa solo cards_treasure.json e le sue immagini')
+    ap.add_argument('--solo-personaggi', action='store_true', help='rifa solo nemeses.json e mages.json e le loro immagini')
+    ap.add_argument('--box', help='con le nemesi e i maghi: converte le immagini solo di questa scatola (es. 1.1); i JSON restano completi')
     ap.add_argument('--force-art', action='store_true', help='rifa anche le illustrazioni delle nemesi gia presenti')
     ap.add_argument('--anteprima', action='store_true', help='crea anche tools/anteprima-nemesi/ (non pubblicata)')
     args = ap.parse_args()
@@ -591,6 +798,11 @@ def main():
     carica_naming(db)
     boxes = read_boxes_names(db / 'pipeline.py')
     products = {codice_scatola(k): v[0] for k, v in boxes.items()}  # v = [nome wiki, URL]
+
+    if args.solo_personaggi:
+        importa_personaggi(data, products, args, issues)
+        stampa_segnalazioni(issues)
+        return
 
     # ---- solo supply o solo tesori: il resto (nemesi, prodotti, illustrazioni) non si tocca
     if args.solo_supply or args.solo_tesori:
@@ -766,7 +978,7 @@ def main():
             for d in sorted((p for p in base.rglob('*') if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
                 rel = d.relative_to(SITE).as_posix()
                 if any(rel == f'{b}/{s}' or rel.startswith(f'{b}/{s}/')
-                       for b in ('Data', 'thumbs') for s in ('Nemesis', 'Supply', 'Treasure')):
+                       for b in ('Data', 'thumbs') for s in ('Nemesis', 'Mages', 'Supply', 'Treasure')):
                     continue
                 if not any(d.iterdir()):
                     d.rmdir()
@@ -775,7 +987,7 @@ def main():
                     if files and not any(s.is_dir() for s in d.iterdir()):
                         leftovers.append(rel)
         for d in SITE.joinpath('Data').iterdir():
-            if d.is_dir() and d.name not in ('Nemesis', 'Supply', 'Treasure') and not any(d.iterdir()):
+            if d.is_dir() and d.name not in ('Nemesis', 'Mages', 'Supply', 'Treasure') and not any(d.iterdir()):
                 d.rmdir()
         if leftovers:
             issues.append('cartelle vecchie non vuote (restano dove sono): ' + ', '.join(sorted(leftovers)))
@@ -796,7 +1008,7 @@ def main():
         box, mini = text_or_none(c['_row'].get('Box')), text_or_none(c['_row'].get('MiniExpansion'))
         check_box(c['id'], c['boxCode'], box, mini, products, issues)
         out_cards.append({
-            'id': c['id'], 'name': c['name'], 'boxCode': c['boxCode'], 'box': box, 'miniExpansion': mini,
+            'uid': str(c['_row']['UID']), 'id': c['id'], 'name': c['name'], 'boxCode': c['boxCode'], 'box': box, 'miniExpansion': mini,
             'category': c['category'],
             'nemesis': c['nemesis'], 'tier': c['tier'], 'type': c['type'], 'subType': c['subType'],
             'hp': c['hp'], 'hpVariable': c['hpVariable'], 'shield': c['shield'], 'powerTokens': c['powerTokens'],
@@ -823,6 +1035,9 @@ def main():
 
     # ---- supply e tesori (cards_supply.json, cards_treasure.json, Data/Supply, Data/Treasure, thumbs/...)
     importa_extra(data, main_rows, products, args, issues, ['supply', 'treasure'])
+
+    # ---- nemesi e maghi (nemeses.json, mages.json)
+    importa_personaggi(data, products, args, issues)
 
     # ---- riepilogo
     print(f'{len(rows)} righe in NEMESIS_CARDS -> {len(out_cards)} carte in {CARDS_NEMESIS}, {len(prod_out)} prodotti in products.json')

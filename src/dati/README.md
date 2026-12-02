@@ -5,7 +5,7 @@ Caricamento dei dati e uso della rete. Livello 1: importa da `tipi/`, `regole/` 
 ## File
 - `dati.ts`: lettura dei JSON di `public/` (senza cache del browser, il contenuto è `unknown`), caso del browser
   (`shuffle`), battaglia della nemesi.
-- `controllo.ts`: controllo dei JSON all'avvio (chiamato da `avvio.ts`): campi obbligatori, tipi, valori ammessi. Una carta o
+- `controllo.ts` (controlla anche, nei test, `nemeses.json` e `mages.json` della Biblioteca): controllo dei JSON all'avvio (chiamato da `avvio.ts`): campi obbligatori, tipi, valori ammessi. Una carta o
   una nemesi sbagliata si scarta con `console.error("Dati non validi: ...")` (id e campo); un file con la forma sbagliata, o un
   `deck-setup.json` sbagliato, ferma l'avvio. I messaggi sono in italiano, solo per la console.
 - `collezione.ts`: la collezione (wave e prodotti posseduti, salvata nel browser), nemesi giocabili, `waveLabel` (cifre romane
@@ -34,6 +34,27 @@ Caricamento dei dati e uso della rete. Livello 1: importa da `tipi/`, `regole/` 
 - Tutti e tre i file delle carte hanno `box`, `miniExpansion`, `boxCode` coerenti con `products.json` (la mini espansione, o la
   scatola grande, dà il nome del prodotto di `boxCode`); le incoerenze del DataBase vanno nelle segnalazioni dello script.
   Le nemesi non hanno la colonna Mechanics: `mechanics` è sempre `[]` in `cards_nemesis.json`.
+- `uid` (in `cards_nemesis.json`, `cards_supply.json`, `cards_treasure.json`): la chiave del DataBase della carta (`"The Depths|page:Night Raid"`),
+  unica tra tutte le carte. Collega le carte a `nemeses.json` e `mages.json`.
+- `nemeses.json` (73 nemesi) e `mages.json` (104 maghi), per la futura scheda Nemesis della Biblioteca: **non si leggono all'avvio** (si leggeranno
+  all'apertura della scheda); li controllano `checkSchedeNemesi` e `checkSchedeMaghi` (campi, uid unici, immagini nella cartella giusta con la
+  miniatura corrispondente) nei test. Stessa struttura del DataBase, con questi cambi: i percorsi sono quelli dell'app, `expansion` è `miniExpansion`,
+  `boxCode` è `null` se il DataBase non lo ha, e ogni immagine ha la sua miniatura (`thumb`, `thumbBack`, `portraitThumb`).
+  - Nemesi: `uid`, `name`, `box`, `miniExpansion`, `boxCode`, `life`, `lifeVariable`, `difficulty`, `battles`, `unleash`, `increasedDifficulty`,
+    `rules`, `setup`, `portrait`, `mat` (`{ uid, image, imageBack }` con le miniature), `mats` (mat in più: tracciati, plance), `tokens`
+    (`{ uid, name, quantity, image }`), `cards` (`{ uid, id, name, tier, section, campaign, image }`: **le stesse immagini di `cards_nemesis.json`**,
+    trovate per `uid`), `expeditionModifiers`, `errata`, `rulings`.
+  - Maghi: `uid`, `name`, `title`, `box`, `miniExpansion`, `boxCode`, `complexity` (CR), `portrait`, `mat`, `breaches` (posizioni dei varchi di partenza),
+    `uniqueBreaches` (varchi unici: `image` = lato aperto, `imageBack` = chiuso), `ability`, `rules`, `startingHand` e `startingDeck`
+    (`{ uid, name, quantity }`), `cards` (carte proprie del mago, con immagini nuove in `Data/Mages/`), `tokens`, `errata`, `rulings`.
+  - **Segni nei testi:** `{carta:uid}`, `{token:uid}`, `{mat:uid}` (il `uid` si cerca nelle carte dell'app o nelle voci dei due file) e `**grassetto**`.
+    Un testo mancante è `null`.
+  - **Immagini solo per le scatole della collezione** (wave 1, 2, 4, 5): per le altre i campi immagine sono `null`, ma i dati ci sono.
+  - **Cose aperte (orfani):** Crystal e Spark (mano e mazzo iniziale dei maghi) sono carte base comuni che nessun JSON dell'app ha: restano citate
+    senza immagine e senza collegamento (non si importano). Rip, Help! (Into The Wild), Entwined Amethyst (Outcasts) e Mazra's Studies (The
+    Ancients) sono carte uniche di maghi che i testi citano ma che il DataBase non mette tra le `cards` del mago: nessuna immagine. Nel DataBase
+    anche `complexity` null per molti maghi, token senza uid, uid null in mano e mazzo, e `boxCode` vuoto per Kusiciele Okazji, Szalony
+    Kotokronikarz e Xae (nessuna immagine): non corretti nell'app.
 - `mechanics.json`: le meccaniche delle carte **supply** del DataBase (tutte le righe, anche senza immagine), in ordine alfabetico
   del nome nell'app. Ogni voce: `name` (il nome nell'app, quello che hanno le carte in `cards_supply.json`), `dbName` (il nome nel
   DataBase: uguale a `name` tranne per i rinomini), `it` (nome italiano, ancora `null`), `cards` (quante carte di `cards_supply.json`

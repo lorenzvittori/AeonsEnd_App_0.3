@@ -1,5 +1,6 @@
 [
     {
+        "uid":  "Aeon's End (Core Box)|page:Agony Field",
         "id":  "AE204",
         "name":  "Agony Field",
         "boxCode":  "1",
@@ -24,6 +25,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_1/Agony_Field.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Bane Sire",
         "id":  "AE205",
         "name":  "Bane Sire",
         "boxCode":  "1",
@@ -48,6 +50,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_1/Bane_Sire.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Bleed Static",
         "id":  "AE206",
         "name":  "Bleed Static",
         "boxCode":  "1",
@@ -72,6 +75,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_1/Bleed_Static.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Eye of Nothing",
         "id":  "AE207",
         "name":  "Eye of Nothing",
         "boxCode":  "1",
@@ -96,6 +100,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_1/Eye_of_Nothing.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Haze Spewer",
         "id":  "AE208",
         "name":  "Haze Spewer",
         "boxCode":  "1",
@@ -120,6 +125,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_1/Haze_Spewer.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Skewer",
         "id":  "AE209",
         "name":  "Skewer",
         "boxCode":  "1",
@@ -144,6 +150,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_1/Skewer.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Slaughter",
         "id":  "AE210",
         "name":  "Slaughter",
         "boxCode":  "1",
@@ -168,6 +175,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_1/Slaughter.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Woven Sky",
         "id":  "AE211",
         "name":  "Woven Sky",
         "boxCode":  "1",
@@ -192,6 +200,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_1/Woven_Sky.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Awaken",
         "id":  "AE212",
         "name":  "Awaken",
         "boxCode":  "1",
@@ -216,6 +225,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_2/Awaken.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Cauterizer",
         "id":  "AE213",
         "name":  "Cauterizer",
         "boxCode":  "1",
@@ -240,6 +250,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_2/Cauterizer.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Dispel",
         "id":  "AE214",
         "name":  "Dispel",
         "boxCode":  "1",
@@ -264,6 +275,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_2/Dispel.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Needlemaw",
         "id":  "AE215",
         "name":  "Needlemaw",
         "boxCode":  "1",
@@ -288,6 +300,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_2/Needlemaw.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Lay Waste",
         "id":  "AE216",
         "name":  "Lay Waste",
         "boxCode":  "1",
@@ -312,6 +325,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_2/Lay_Waste.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Pulverizing Ray",
         "id":  "AE217",
         "name":  "Pulverizing Ray",
         "boxCode":  "1",
@@ -336,6 +350,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_2/Pulverizing_Ray.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Venomite",
         "id":  "AE218",
         "name":  "Venomite",
         "boxCode":  "1",
@@ -360,6 +375,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_2/Venomite.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Doom Aegis",
         "id":  "AE219",
         "name":  "Doom Aegis",
         "boxCode":  "1",
@@ -384,6 +400,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_3/Doom_Aegis.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Gather Darkness",
         "id":  "AE220",
         "name":  "Gather Darkness",
         "boxCode":  "1",
@@ -408,6 +425,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_3/Gather_Darkness.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Jagged One",
         "id":  "AE221",
         "name":  "Jagged One",
         "boxCode":  "1",
@@ -432,6 +450,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_3/Jagged_One.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Obliterate",
         "id":  "AE222",
         "name":  "Obliterate",
         "boxCode":  "1",
@@ -456,6 +475,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_3/Obliterate.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Reality Rupture",
         "id":  "AE223",
         "name":  "Reality Rupture",
         "boxCode":  "1",
@@ -480,6 +500,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_3/Reality_Rupture.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Sunder",
         "id":  "AE224",
         "name":  "Sunder",
         "boxCode":  "1",
@@ -504,6 +525,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_3/Sunder.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Topple",
         "id":  "AE225",
         "name":  "Topple",
         "boxCode":  "1",
@@ -528,6 +550,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/_Basics/Tier_3/Topple.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Broodwomb",
         "id":  "AE226",
         "name":  "Broodwomb",
         "boxCode":  "1",
@@ -552,6 +575,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Carapace_Queen/Tier_1/Broodwomb.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Endless Throng",
         "id":  "AE227",
         "name":  "Endless Throng",
         "boxCode":  "1",
@@ -576,6 +600,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Carapace_Queen/Tier_1/Endless_Throng.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Hatch",
         "id":  "AE228",
         "name":  "Hatch",
         "boxCode":  "1",
@@ -600,6 +625,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Carapace_Queen/Tier_1/Hatch.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Blot the Sun",
         "id":  "AE229",
         "name":  "Blot the Sun",
         "boxCode":  "1",
@@ -624,6 +650,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Carapace_Queen/Tier_2/Blot_the_Sun.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Foul Multitudes",
         "id":  "AE230",
         "name":  "Foul Multitudes",
         "boxCode":  "1",
@@ -648,6 +675,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Carapace_Queen/Tier_2/Foul_Multitudes.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Infest",
         "id":  "AE231",
         "name":  "Infest",
         "boxCode":  "1",
@@ -672,6 +700,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Carapace_Queen/Tier_2/Infest.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Legion Beacon",
         "id":  "AE232",
         "name":  "Legion Beacon",
         "boxCode":  "1",
@@ -696,6 +725,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Carapace_Queen/Tier_3/Legion_Beacon.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Maggot Engine",
         "id":  "AE233",
         "name":  "Maggot Engine",
         "boxCode":  "1",
@@ -720,6 +750,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Carapace_Queen/Tier_3/Maggot_Engine.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Spawn",
         "id":  "AE234",
         "name":  "Spawn",
         "boxCode":  "1",
@@ -744,6 +775,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Carapace_Queen/Tier_3/Spawn.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Blind Abandon",
         "id":  "AE244",
         "name":  "Blind Abandon",
         "boxCode":  "1",
@@ -768,6 +800,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Blind_Abandon.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Contagion",
         "id":  "AE245",
         "name":  "Contagion",
         "boxCode":  "1",
@@ -792,6 +825,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Contagion.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Delirium Veil",
         "id":  "AE246",
         "name":  "Delirium Veil",
         "boxCode":  "1",
@@ -816,6 +850,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Delirium_Veil.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Dire Wisdom",
         "id":  "AE247",
         "name":  "Dire Wisdom",
         "boxCode":  "1",
@@ -840,6 +875,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Dire_Wisdom.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Endless Hunger",
         "id":  "AE248",
         "name":  "Endless Hunger",
         "boxCode":  "1",
@@ -864,6 +900,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Endless_Hunger.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Fever of War",
         "id":  "AE249",
         "name":  "Fever of War",
         "boxCode":  "1",
@@ -888,6 +925,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Fever_of_War.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Grim Sight",
         "id":  "AE250",
         "name":  "Grim Sight",
         "boxCode":  "1",
@@ -912,6 +950,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Grim_Sight.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Insatiable Avarice",
         "id":  "AE251",
         "name":  "Insatiable Avarice",
         "boxCode":  "1",
@@ -936,6 +975,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Insatiable_Avarice.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Lust for Power",
         "id":  "AE252",
         "name":  "Lust for Power",
         "boxCode":  "1",
@@ -960,6 +1000,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Lust_for_Power.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Nothingness",
         "id":  "AE253",
         "name":  "Nothingness",
         "boxCode":  "1",
@@ -984,6 +1025,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Nothingness.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Reckless Might",
         "id":  "AE254",
         "name":  "Reckless Might",
         "boxCode":  "1",
@@ -1008,6 +1050,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_0/Reckless_Might.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Burden",
         "id":  "AE235",
         "name":  "Burden",
         "boxCode":  "1",
@@ -1032,6 +1075,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_1/Burden.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Corrupter",
         "id":  "AE236",
         "name":  "Corrupter",
         "boxCode":  "1",
@@ -1056,6 +1100,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_1/Corrupter.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Tempt",
         "id":  "AE237",
         "name":  "Tempt",
         "boxCode":  "1",
@@ -1080,6 +1125,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_1/Tempt.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Pain Sower",
         "id":  "AE238",
         "name":  "Pain Sower",
         "boxCode":  "1",
@@ -1104,6 +1150,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_2/Pain_Sower.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Twisting Madness",
         "id":  "AE239",
         "name":  "Twisting Madness",
         "boxCode":  "1",
@@ -1128,6 +1175,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_2/Twisting_Madness.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Vex",
         "id":  "AE240",
         "name":  "Vex",
         "boxCode":  "1",
@@ -1152,6 +1200,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_2/Vex.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Afflict (Crooked Mask)",
         "id":  "AE241",
         "name":  "Afflict (Crooked Mask)",
         "boxCode":  "1",
@@ -1176,6 +1225,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_3/Afflict_Crooked_Mask.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Bedlam Sage",
         "id":  "AE242",
         "name":  "Bedlam Sage",
         "boxCode":  "1",
@@ -1200,6 +1250,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_3/Bedlam_Sage.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Ruin Priest",
         "id":  "AE243",
         "name":  "Ruin Priest",
         "boxCode":  "1",
@@ -1224,6 +1275,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Crooked_Mask/Tier_3/Ruin_Priest.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Gorge",
         "id":  "AE255",
         "name":  "Gorge",
         "boxCode":  "1",
@@ -1248,6 +1300,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Prince_of_Gluttons/Tier_1/Gorge.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Lobotomize",
         "id":  "AE256",
         "name":  "Lobotomize",
         "boxCode":  "1",
@@ -1272,6 +1325,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Prince_of_Gluttons/Tier_1/Lobotomize.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Thought Biter",
         "id":  "AE257",
         "name":  "Thought Biter",
         "boxCode":  "1",
@@ -1296,6 +1350,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Prince_of_Gluttons/Tier_1/Thought_Biter.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Cerephage",
         "id":  "AE258",
         "name":  "Cerephage",
         "boxCode":  "1",
@@ -1320,6 +1375,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Prince_of_Gluttons/Tier_2/Cerephage.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Godfeeders",
         "id":  "AE259",
         "name":  "Godfeeders",
         "boxCode":  "1",
@@ -1344,6 +1400,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Prince_of_Gluttons/Tier_2/Godfeeders.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Mindguzzler",
         "id":  "AE260",
         "name":  "Mindguzzler",
         "boxCode":  "1",
@@ -1368,6 +1425,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Prince_of_Gluttons/Tier_2/Mindguzzler.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Digest",
         "id":  "AE261",
         "name":  "Digest",
         "boxCode":  "1",
@@ -1392,6 +1450,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Prince_of_Gluttons/Tier_3/Digest.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Memory Eater",
         "id":  "AE262",
         "name":  "Memory Eater",
         "boxCode":  "1",
@@ -1416,6 +1475,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Prince_of_Gluttons/Tier_3/Memory_Eater.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Vile Feast",
         "id":  "AE263",
         "name":  "Vile Feast",
         "boxCode":  "1",
@@ -1440,6 +1500,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Prince_of_Gluttons/Tier_3/Vile_Feast.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Convoke",
         "id":  "AE273",
         "name":  "Convoke",
         "boxCode":  "1",
@@ -1464,6 +1525,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_0/Convoke.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Devastate",
         "id":  "AE274",
         "name":  "Devastate",
         "boxCode":  "1",
@@ -1488,6 +1550,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_0/Devastate.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Eviscerate",
         "id":  "AE275",
         "name":  "Eviscerate",
         "boxCode":  "1",
@@ -1512,6 +1575,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_0/Eviscerate.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Frenzy",
         "id":  "AE276",
         "name":  "Frenzy",
         "boxCode":  "1",
@@ -1536,6 +1600,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_0/Frenzy.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Raze",
         "id":  "AE277",
         "name":  "Raze",
         "boxCode":  "1",
@@ -1560,6 +1625,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_0/Raze.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Seize",
         "id":  "AE278",
         "name":  "Seize",
         "boxCode":  "1",
@@ -1584,6 +1650,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_0/Seize.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Cleave",
         "id":  "AE264",
         "name":  "Cleave",
         "boxCode":  "1",
@@ -1608,6 +1675,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_1/Cleave.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Provoker",
         "id":  "AE265",
         "name":  "Provoker",
         "boxCode":  "1",
@@ -1632,6 +1700,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_1/Provoker.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Unrelenting Ire",
         "id":  "AE266",
         "name":  "Unrelenting Ire",
         "boxCode":  "1",
@@ -1656,6 +1725,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_1/Unrelenting_Ire.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Blood Cry",
         "id":  "AE267",
         "name":  "Blood Cry",
         "boxCode":  "1",
@@ -1680,6 +1750,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_2/Blood_Cry.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Invoke Carnage",
         "id":  "AE268",
         "name":  "Invoke Carnage",
         "boxCode":  "1",
@@ -1704,6 +1775,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_2/Invoke_Carnage.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Scorn",
         "id":  "AE269",
         "name":  "Scorn",
         "boxCode":  "1",
@@ -1728,6 +1800,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_2/Scorn.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Avatar of Wrath",
         "id":  "AE270",
         "name":  "Avatar of Wrath",
         "boxCode":  "1",
@@ -1752,6 +1825,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_3/Avatar_of_Wrath.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Onslaught",
         "id":  "AE271",
         "name":  "Onslaught",
         "boxCode":  "1",
@@ -1776,6 +1850,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_3/Onslaught.webp"
     },
     {
+        "uid":  "Aeon's End (Core Box)|page:Rolling Death",
         "id":  "AE272",
         "name":  "Rolling Death",
         "boxCode":  "1",
@@ -1800,6 +1875,7 @@
         "image":  "Data/Nemesis/1_Aeons_End_Core_Box/Rageborne/Tier_3/Rolling_Death.webp"
     },
     {
+        "uid":  "The Depths|page:Orp",
         "id":  "[D55, D58]",
         "name":  "Orp",
         "boxCode":  "1.1",
@@ -1824,6 +1900,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_0/Orp.webp"
     },
     {
+        "uid":  "The Depths|page:Yud",
         "id":  "[D59, D62]",
         "name":  "Yud",
         "boxCode":  "1.1",
@@ -1848,6 +1925,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_0/Yud.webp"
     },
     {
+        "uid":  "The Depths|page:Zom",
         "id":  "[D63, D66]",
         "name":  "Zom",
         "boxCode":  "1.1",
@@ -1872,6 +1950,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_0/Zom.webp"
     },
     {
+        "uid":  "The Depths|page:Crushing Masses",
         "id":  "D46",
         "name":  "Crushing Masses",
         "boxCode":  "1.1",
@@ -1896,6 +1975,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_1/Crushing_Masses.webp"
     },
     {
+        "uid":  "The Depths|page:Night Raid",
         "id":  "D47",
         "name":  "Night Raid",
         "boxCode":  "1.1",
@@ -1920,6 +2000,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_1/Night_Raid.webp"
     },
     {
+        "uid":  "The Depths|page:Overwhelm",
         "id":  "D48",
         "name":  "Overwhelm",
         "boxCode":  "1.1",
@@ -1944,6 +2025,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_1/Overwhelm.webp"
     },
     {
+        "uid":  "The Depths|page:Horde Hybrid",
         "id":  "D49",
         "name":  "Horde Hybrid",
         "boxCode":  "1.1",
@@ -1968,6 +2050,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_2/Horde_Hybrid.webp"
     },
     {
+        "uid":  "The Depths|page:Rabid Hysteria",
         "id":  "D50",
         "name":  "Rabid Hysteria",
         "boxCode":  "1.1",
@@ -1992,6 +2075,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_2/Rabid_Hysteria.webp"
     },
     {
+        "uid":  "The Depths|page:Servitude to Evil",
         "id":  "D51",
         "name":  "Servitude to Evil",
         "boxCode":  "1.1",
@@ -2016,6 +2100,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_2/Servitude_to_Evil.webp"
     },
     {
+        "uid":  "The Depths|page:Besiege",
         "id":  "D52",
         "name":  "Besiege",
         "boxCode":  "1.1",
@@ -2040,6 +2125,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_3/Besiege.webp"
     },
     {
+        "uid":  "The Depths|page:Underworld Totem",
         "id":  "D53",
         "name":  "Underworld Totem",
         "boxCode":  "1.1",
@@ -2064,6 +2150,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_3/Underworld_Totem.webp"
     },
     {
+        "uid":  "The Depths|page:Wreak Havoc",
         "id":  "D54",
         "name":  "Wreak Havoc",
         "boxCode":  "1.1",
@@ -2088,6 +2175,7 @@
         "image":  "Data/Nemesis/1.1_The_Depths/Horde-Crone/Tier_3/Wreak_Havoc.webp"
     },
     {
+        "uid":  "The Nameless|page:Tainted Jade",
         "id":  "[N48, N55]",
         "name":  "Tainted Jade",
         "boxCode":  "1.2",
@@ -2112,6 +2200,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_0/Tainted_Jade.webp"
     },
     {
+        "uid":  "The Nameless|page:Creeping Viridian",
         "id":  "N39",
         "name":  "Creeping Viridian",
         "boxCode":  "1.2",
@@ -2136,6 +2225,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_1/Creeping_Viridian.webp"
     },
     {
+        "uid":  "The Nameless|page:Shard Spitter",
         "id":  "N40",
         "name":  "Shard Spitter",
         "boxCode":  "1.2",
@@ -2160,6 +2250,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_1/Shard_Spitter.webp"
     },
     {
+        "uid":  "The Nameless|page:Vitrify",
         "id":  "N41",
         "name":  "Vitrify",
         "boxCode":  "1.2",
@@ -2184,6 +2275,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_1/Vitrify.webp"
     },
     {
+        "uid":  "The Nameless|page:Dread Plinth",
         "id":  "N42",
         "name":  "Dread Plinth",
         "boxCode":  "1.2",
@@ -2208,6 +2300,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_2/Dread_Plinth.webp"
     },
     {
+        "uid":  "The Nameless|page:Ossify",
         "id":  "N43",
         "name":  "Ossify",
         "boxCode":  "1.2",
@@ -2232,6 +2325,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_2/Ossify.webp"
     },
     {
+        "uid":  "The Nameless|page:Verdigra",
         "id":  "N44",
         "name":  "Verdigra",
         "boxCode":  "1.2",
@@ -2256,6 +2350,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_2/Verdigra.webp"
     },
     {
+        "uid":  "The Nameless|page:Glittering Doom",
         "id":  "N45",
         "name":  "Glittering Doom",
         "boxCode":  "1.2",
@@ -2280,6 +2375,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_3/Glittering_Doom.webp"
     },
     {
+        "uid":  "The Nameless|page:Petrify",
         "id":  "N46",
         "name":  "Petrify",
         "boxCode":  "1.2",
@@ -2304,6 +2400,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_3/Petrify.webp"
     },
     {
+        "uid":  "The Nameless|page:Slag Horror",
         "id":  "N47",
         "name":  "Slag Horror",
         "boxCode":  "1.2",
@@ -2328,6 +2425,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Blight_Lord/Tier_3/Slag_Horror.webp"
     },
     {
+        "uid":  "The Nameless|page:Blinking Terror",
         "id":  "N56",
         "name":  "Blinking Terror",
         "boxCode":  "1.2",
@@ -2352,6 +2450,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Wayward_One/Tier_1/Blinking_Terror.webp"
     },
     {
+        "uid":  "The Nameless|page:Irradiate",
         "id":  "N57",
         "name":  "Irradiate",
         "boxCode":  "1.2",
@@ -2376,6 +2475,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Wayward_One/Tier_1/Irradiate.webp"
     },
     {
+        "uid":  "The Nameless|page:Quantum Maze",
         "id":  "N58",
         "name":  "Quantum Maze",
         "boxCode":  "1.2",
@@ -2400,6 +2500,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Wayward_One/Tier_1/Quantum_Maze.webp"
     },
     {
+        "uid":  "The Nameless|page:Feedback Coil",
         "id":  "N59",
         "name":  "Feedback Coil",
         "boxCode":  "1.2",
@@ -2424,6 +2525,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Wayward_One/Tier_2/Feedback_Coil.webp"
     },
     {
+        "uid":  "The Nameless|page:Fractured Nebula",
         "id":  "N60",
         "name":  "Fractured Nebula",
         "boxCode":  "1.2",
@@ -2448,6 +2550,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Wayward_One/Tier_2/Fractured_Nebula.webp"
     },
     {
+        "uid":  "The Nameless|page:Warper",
         "id":  "N61",
         "name":  "Warper",
         "boxCode":  "1.2",
@@ -2472,6 +2575,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Wayward_One/Tier_2/Warper.webp"
     },
     {
+        "uid":  "The Nameless|page:Aether Flux",
         "id":  "N62",
         "name":  "Aether Flux",
         "boxCode":  "1.2",
@@ -2496,6 +2600,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Wayward_One/Tier_3/Aether_Flux.webp"
     },
     {
+        "uid":  "The Nameless|page:Netherspawn",
         "id":  "N63",
         "name":  "Netherspawn",
         "boxCode":  "1.2",
@@ -2520,6 +2625,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Wayward_One/Tier_3/Netherspawn.webp"
     },
     {
+        "uid":  "The Nameless|page:Shunt",
         "id":  "N64",
         "name":  "Shunt",
         "boxCode":  "1.2",
@@ -2544,6 +2650,7 @@
         "image":  "Data/Nemesis/1.2_The_Nameless/Wayward_One/Tier_3/Shunt.webp"
     },
     {
+        "uid":  "War Eternal|page:Afflict",
         "id":  "W205",
         "name":  "Afflict",
         "boxCode":  "2",
@@ -2568,6 +2675,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_1/Afflict.webp"
     },
     {
+        "uid":  "War Eternal|page:Catacomb Drone",
         "id":  "W206",
         "name":  "Catacomb Drone",
         "boxCode":  "2",
@@ -2592,6 +2700,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_1/Catacomb_Drone.webp"
     },
     {
+        "uid":  "War Eternal|page:Encroach",
         "id":  "W207",
         "name":  "Encroach",
         "boxCode":  "2",
@@ -2616,6 +2725,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_1/Encroach.webp"
     },
     {
+        "uid":  "War Eternal|page:Heart of Nothing",
         "id":  "W208",
         "name":  "Heart of Nothing",
         "boxCode":  "2",
@@ -2640,6 +2750,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_1/Heart_of_Nothing.webp"
     },
     {
+        "uid":  "War Eternal|page:Howling Spinners",
         "id":  "W209",
         "name":  "Howling Spinners",
         "boxCode":  "2",
@@ -2664,6 +2775,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_1/Howling_Spinners.webp"
     },
     {
+        "uid":  "War Eternal|page:Night Unending",
         "id":  "W210",
         "name":  "Night Unending",
         "boxCode":  "2",
@@ -2688,6 +2800,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_1/Night_Unending.webp"
     },
     {
+        "uid":  "War Eternal|page:Nix",
         "id":  "W211",
         "name":  "Nix",
         "boxCode":  "2",
@@ -2712,6 +2825,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_1/Nix.webp"
     },
     {
+        "uid":  "War Eternal|page:Planar Collision",
         "id":  "W212",
         "name":  "Planar Collision",
         "boxCode":  "2",
@@ -2736,6 +2850,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_1/Planar_Collision.webp"
     },
     {
+        "uid":  "War Eternal|page:Thrash",
         "id":  "W213",
         "name":  "Thrash",
         "boxCode":  "2",
@@ -2760,6 +2875,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_1/Thrash.webp"
     },
     {
+        "uid":  "War Eternal|page:Aphotic Sun",
         "id":  "W214",
         "name":  "Aphotic Sun",
         "boxCode":  "2",
@@ -2784,6 +2900,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_2/Aphotic_Sun.webp"
     },
     {
+        "uid":  "War Eternal|page:Chaos Flail",
         "id":  "W215",
         "name":  "Chaos Flail",
         "boxCode":  "2",
@@ -2808,6 +2925,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_2/Chaos_Flail.webp"
     },
     {
+        "uid":  "War Eternal|page:Mage Ender",
         "id":  "W216",
         "name":  "Mage Ender",
         "boxCode":  "2",
@@ -2832,6 +2950,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_2/Mage_Ender.webp"
     },
     {
+        "uid":  "War Eternal|page:Mangleroot",
         "id":  "W217",
         "name":  "Mangleroot",
         "boxCode":  "2",
@@ -2856,6 +2975,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_2/Mangleroot.webp"
     },
     {
+        "uid":  "War Eternal|page:Morbid Gyre",
         "id":  "W218",
         "name":  "Morbid Gyre",
         "boxCode":  "2",
@@ -2880,6 +3000,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_2/Morbid_Gyre.webp"
     },
     {
+        "uid":  "War Eternal|page:Mutilate",
         "id":  "W219",
         "name":  "Mutilate",
         "boxCode":  "2",
@@ -2904,6 +3025,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_2/Mutilate.webp"
     },
     {
+        "uid":  "War Eternal|page:Null Scion",
         "id":  "W220",
         "name":  "Null Scion",
         "boxCode":  "2",
@@ -2928,6 +3050,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_2/Null_Scion.webp"
     },
     {
+        "uid":  "War Eternal|page:Smite",
         "id":  "W221",
         "name":  "Smite",
         "boxCode":  "2",
@@ -2952,6 +3075,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_2/Smite.webp"
     },
     {
+        "uid":  "War Eternal|page:Apocalypse Ritual",
         "id":  "W222",
         "name":  "Apocalypse Ritual",
         "boxCode":  "2",
@@ -2976,6 +3100,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_3/Apocalypse_Ritual.webp"
     },
     {
+        "uid":  "War Eternal|page:Banish (Attack)",
         "id":  "W223",
         "name":  "Banish (Attack)",
         "boxCode":  "2",
@@ -3000,6 +3125,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_3/Banish_Attack.webp"
     },
     {
+        "uid":  "War Eternal|page:Cataclysmic Fate",
         "id":  "W224",
         "name":  "Cataclysmic Fate",
         "boxCode":  "2",
@@ -3024,6 +3150,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_3/Cataclysmic_Fate.webp"
     },
     {
+        "uid":  "War Eternal|page:Monstrosity of Omens",
         "id":  "W225",
         "name":  "Monstrosity of Omens",
         "boxCode":  "2",
@@ -3048,6 +3175,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_3/Monstrosity_of_Omens.webp"
     },
     {
+        "uid":  "War Eternal|page:Engulf",
         "id":  "W226",
         "name":  "Engulf",
         "boxCode":  "2",
@@ -3072,6 +3200,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_3/Engulf.webp"
     },
     {
+        "uid":  "War Eternal|page:Quell",
         "id":  "W227",
         "name":  "Quell",
         "boxCode":  "2",
@@ -3096,6 +3225,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_3/Quell.webp"
     },
     {
+        "uid":  "War Eternal|page:Throttle",
         "id":  "W228",
         "name":  "Throttle",
         "boxCode":  "2",
@@ -3120,6 +3250,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_3/Throttle.webp"
     },
     {
+        "uid":  "War Eternal|page:Withering Beam",
         "id":  "W229",
         "name":  "Withering Beam",
         "boxCode":  "2",
@@ -3144,6 +3275,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/_Basics/Tier_3/Withering_Beam.webp"
     },
     {
+        "uid":  "War Eternal|page:Deep Abomination",
         "id":  "W230",
         "name":  "Deep Abomination",
         "boxCode":  "2",
@@ -3168,6 +3300,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Gate_Witch/Tier_1/Deep_Abomination.webp"
     },
     {
+        "uid":  "War Eternal|page:Hasten",
         "id":  "W231",
         "name":  "Hasten",
         "boxCode":  "2",
@@ -3192,6 +3325,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Gate_Witch/Tier_1/Hasten.webp"
     },
     {
+        "uid":  "War Eternal|page:Temporal Nimbus",
         "id":  "W232",
         "name":  "Temporal Nimbus",
         "boxCode":  "2",
@@ -3216,6 +3350,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Gate_Witch/Tier_1/Temporal_Nimbus.webp"
     },
     {
+        "uid":  "War Eternal|page:Nether Spiral",
         "id":  "W233",
         "name":  "Nether Spiral",
         "boxCode":  "2",
@@ -3240,6 +3375,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Gate_Witch/Tier_2/Nether_Spiral.webp"
     },
     {
+        "uid":  "War Eternal|page:Paradox Beast",
         "id":  "W234",
         "name":  "Paradox Beast",
         "boxCode":  "2",
@@ -3264,6 +3400,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Gate_Witch/Tier_2/Paradox_Beast.webp"
     },
     {
+        "uid":  "War Eternal|page:Portal Wretch",
         "id":  "W235",
         "name":  "Portal Wretch",
         "boxCode":  "2",
@@ -3288,6 +3425,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Gate_Witch/Tier_2/Portal_Wretch.webp"
     },
     {
+        "uid":  "War Eternal|page:Distort",
         "id":  "W236",
         "name":  "Distort",
         "boxCode":  "2",
@@ -3312,6 +3450,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Gate_Witch/Tier_3/Distort.webp"
     },
     {
+        "uid":  "War Eternal|page:Infinite Emnity",
         "id":  "W237",
         "name":  "Infinite Enmity",
         "boxCode":  "2",
@@ -3336,6 +3475,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Gate_Witch/Tier_3/Infinite_Enmity.webp"
     },
     {
+        "uid":  "War Eternal|page:Rift Scourge",
         "id":  "W238",
         "name":  "Rift Scourge",
         "boxCode":  "2",
@@ -3360,6 +3500,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Gate_Witch/Tier_3/Rift_Scourge.webp"
     },
     {
+        "uid":  "War Eternal|page:Bezu",
         "id":  "W248",
         "name":  "Bezu",
         "boxCode":  "2",
@@ -3384,6 +3525,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_0/Bezu.webp"
     },
     {
+        "uid":  "War Eternal|page:Edryss Tragg",
         "id":  "W249",
         "name":  "Edryss Tragg",
         "boxCode":  "2",
@@ -3408,6 +3550,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_0/Edryss_Tragg.webp"
     },
     {
+        "uid":  "War Eternal|page:Holadran",
         "id":  "W250",
         "name":  "Holadran",
         "boxCode":  "2",
@@ -3432,6 +3575,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_0/Holadran.webp"
     },
     {
+        "uid":  "War Eternal|page:Kurgax",
         "id":  "W251",
         "name":  "Kurgax",
         "boxCode":  "2",
@@ -3456,6 +3600,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_0/Kurgax.webp"
     },
     {
+        "uid":  "War Eternal|page:Lurzan",
         "id":  "W252",
         "name":  "Lurzan",
         "boxCode":  "2",
@@ -3480,6 +3625,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_0/Lurzan.webp"
     },
     {
+        "uid":  "War Eternal|page:Mord",
         "id":  "W253",
         "name":  "Mord",
         "boxCode":  "2",
@@ -3504,6 +3650,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_0/Mord.webp"
     },
     {
+        "uid":  "War Eternal|page:Nhavkalas",
         "id":  "W254",
         "name":  "Nhavkalas",
         "boxCode":  "2",
@@ -3528,6 +3675,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_0/Nhavkalas.webp"
     },
     {
+        "uid":  "War Eternal|page:Ren-Goda",
         "id":  "W255",
         "name":  "Ren-Goda",
         "boxCode":  "2",
@@ -3552,6 +3700,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_0/Ren-Goda.webp"
     },
     {
+        "uid":  "War Eternal|page:Solara",
         "id":  "W256",
         "name":  "Solara",
         "boxCode":  "2",
@@ -3576,6 +3725,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_0/Solara.webp"
     },
     {
+        "uid":  "War Eternal|page:Beseech",
         "id":  "W239",
         "name":  "Beseech",
         "boxCode":  "2",
@@ -3600,6 +3750,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_1/Beseech.webp"
     },
     {
+        "uid":  "War Eternal|page:Enslave",
         "id":  "W240",
         "name":  "Enslave",
         "boxCode":  "2",
@@ -3624,6 +3775,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_1/Enslave.webp"
     },
     {
+        "uid":  "War Eternal|page:Thronewatch",
         "id":  "W241",
         "name":  "Thronewatch",
         "boxCode":  "2",
@@ -3648,6 +3800,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_1/Thronewatch.webp"
     },
     {
+        "uid":  "War Eternal|page:Ascend",
         "id":  "W242",
         "name":  "Ascend",
         "boxCode":  "2",
@@ -3672,6 +3825,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_2/Ascend.webp"
     },
     {
+        "uid":  "War Eternal|page:Infernal Domain",
         "id":  "W243",
         "name":  "Infernal Domain",
         "boxCode":  "2",
@@ -3696,6 +3850,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_2/Infernal_Domain.webp"
     },
     {
+        "uid":  "War Eternal|page:Reign",
         "id":  "W244",
         "name":  "Reign",
         "boxCode":  "2",
@@ -3720,6 +3875,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_2/Reign.webp"
     },
     {
+        "uid":  "War Eternal|page:Dominate",
         "id":  "W245",
         "name":  "Dominate",
         "boxCode":  "2",
@@ -3744,6 +3900,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_3/Dominate.webp"
     },
     {
+        "uid":  "War Eternal|page:Nameless Faith",
         "id":  "W246",
         "name":  "Nameless Faith",
         "boxCode":  "2",
@@ -3768,6 +3925,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_3/Nameless_Faith.webp"
     },
     {
+        "uid":  "War Eternal|page:Viscera Bride",
         "id":  "W247",
         "name":  "Viscera Bride",
         "boxCode":  "2",
@@ -3792,6 +3950,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Hollow_Crown/Tier_3/Viscera_Bride.webp"
     },
     {
+        "uid":  "War Eternal|page:Dusk Spawn",
         "id":  "W257",
         "name":  "Dusk Spawn",
         "boxCode":  "2",
@@ -3816,6 +3975,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Magus_of_Cloaks/Tier_1/Dusk_Spawn.webp"
     },
     {
+        "uid":  "War Eternal|page:Rising Dark",
         "id":  "W258",
         "name":  "Rising Dark",
         "boxCode":  "2",
@@ -3840,6 +4000,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Magus_of_Cloaks/Tier_1/Rising_Dark.webp"
     },
     {
+        "uid":  "War Eternal|page:Twilight Empire",
         "id":  "W259",
         "name":  "Twilight Empire",
         "boxCode":  "2",
@@ -3864,6 +4025,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Magus_of_Cloaks/Tier_1/Twilight_Empire.webp"
     },
     {
+        "uid":  "War Eternal|page:Ashen Haruspex",
         "id":  "W260",
         "name":  "Ashen Haruspex",
         "boxCode":  "2",
@@ -3888,6 +4050,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Magus_of_Cloaks/Tier_2/Ashen_Haruspex.webp"
     },
     {
+        "uid":  "War Eternal|page:Black Solstice",
         "id":  "W261",
         "name":  "Black Solstice",
         "boxCode":  "2",
@@ -3912,6 +4075,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Magus_of_Cloaks/Tier_2/Black_Solstice.webp"
     },
     {
+        "uid":  "War Eternal|page:Enshroud",
         "id":  "W262",
         "name":  "Enshroud",
         "boxCode":  "2",
@@ -3936,6 +4100,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Magus_of_Cloaks/Tier_2/Enshroud.webp"
     },
     {
+        "uid":  "War Eternal|page:Eclipse",
         "id":  "W263",
         "name":  "Eclipse",
         "boxCode":  "2",
@@ -3960,6 +4125,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Magus_of_Cloaks/Tier_3/Eclipse.webp"
     },
     {
+        "uid":  "War Eternal|page:Shadow's Reach",
         "id":  "W264",
         "name":  "Shadow's Reach",
         "boxCode":  "2",
@@ -3984,6 +4150,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Magus_of_Cloaks/Tier_3/Shadows_Reach.webp"
     },
     {
+        "uid":  "War Eternal|page:Veil Daughter",
         "id":  "W265",
         "name":  "Veil Daughter",
         "boxCode":  "2",
@@ -4008,6 +4175,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Magus_of_Cloaks/Tier_3/Veil_Daughter.webp"
     },
     {
+        "uid":  "War Eternal|page:Cryptid",
         "id":  "W266",
         "name":  "Cryptid",
         "boxCode":  "2",
@@ -4032,6 +4200,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Umbra_Titan/Tier_1/Cryptid.webp"
     },
     {
+        "uid":  "War Eternal|page:Grubber",
         "id":  "W267",
         "name":  "Grubber",
         "boxCode":  "2",
@@ -4056,6 +4225,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Umbra_Titan/Tier_1/Grubber.webp"
     },
     {
+        "uid":  "War Eternal|page:Seismic Roar",
         "id":  "W268",
         "name":  "Seismic Roar",
         "boxCode":  "2",
@@ -4080,6 +4250,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Umbra_Titan/Tier_1/Seismic_Roar.webp"
     },
     {
+        "uid":  "War Eternal|page:Maul",
         "id":  "W269",
         "name":  "Maul",
         "boxCode":  "2",
@@ -4104,6 +4275,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Umbra_Titan/Tier_2/Maul.webp"
     },
     {
+        "uid":  "War Eternal|page:Tombfright",
         "id":  "W270",
         "name":  "Tombfright",
         "boxCode":  "2",
@@ -4128,6 +4300,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Umbra_Titan/Tier_2/Tombfright.webp"
     },
     {
+        "uid":  "War Eternal|page:Vault Behemoth",
         "id":  "W271",
         "name":  "Vault Behemoth",
         "boxCode":  "2",
@@ -4152,6 +4325,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Umbra_Titan/Tier_2/Vault_Behemoth.webp"
     },
     {
+        "uid":  "War Eternal|page:Crumble",
         "id":  "W272",
         "name":  "Crumble",
         "boxCode":  "2",
@@ -4176,6 +4350,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Umbra_Titan/Tier_3/Crumble.webp"
     },
     {
+        "uid":  "War Eternal|page:Demi-Ancient",
         "id":  "W273",
         "name":  "Demi-Ancient",
         "boxCode":  "2",
@@ -4200,6 +4375,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Umbra_Titan/Tier_3/Demi-Ancient.webp"
     },
     {
+        "uid":  "War Eternal|page:Yawning Black",
         "id":  "W274",
         "name":  "Yawning Black",
         "boxCode":  "2",
@@ -4224,6 +4400,7 @@
         "image":  "Data/Nemesis/2_War_Eternal/Umbra_Titan/Tier_3/Yawning_Black.webp"
     },
     {
+        "uid":  "The Void|page:Fellblade",
         "id":  "V45",
         "name":  "Fellblade",
         "boxCode":  "2.1",
@@ -4248,6 +4425,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Knight_of_Shackles/Tier_1/Fellblade.webp"
     },
     {
+        "uid":  "The Void|page:March on Gravehold",
         "id":  "V46",
         "name":  "March on Gravehold",
         "boxCode":  "2.1",
@@ -4272,6 +4450,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Knight_of_Shackles/Tier_1/March_on_Gravehold.webp"
     },
     {
+        "uid":  "The Void|page:Siege",
         "id":  "V47",
         "name":  "Siege",
         "boxCode":  "2.1",
@@ -4296,6 +4475,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Knight_of_Shackles/Tier_1/Siege.webp"
     },
     {
+        "uid":  "The Void|page:Chainsworn",
         "id":  "V48",
         "name":  "Chainsworn",
         "boxCode":  "2.1",
@@ -4320,6 +4500,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Knight_of_Shackles/Tier_2/Chainsworn.webp"
     },
     {
+        "uid":  "The Void|page:Engine of War",
         "id":  "V49",
         "name":  "Engine of War",
         "boxCode":  "2.1",
@@ -4344,6 +4525,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Knight_of_Shackles/Tier_2/Engine_of_War.webp"
     },
     {
+        "uid":  "The Void|page:Rout",
         "id":  "V50",
         "name":  "Rout",
         "boxCode":  "2.1",
@@ -4368,6 +4550,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Knight_of_Shackles/Tier_2/Rout.webp"
     },
     {
+        "uid":  "The Void|page:Deathless Legion",
         "id":  "V51",
         "name":  "Deathless Legion",
         "boxCode":  "2.1",
@@ -4392,6 +4575,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Knight_of_Shackles/Tier_3/Deathless_Legion.webp"
     },
     {
+        "uid":  "The Void|page:End of All",
         "id":  "V52",
         "name":  "End of All",
         "boxCode":  "2.1",
@@ -4416,6 +4600,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Knight_of_Shackles/Tier_3/End_of_All.webp"
     },
     {
+        "uid":  "The Void|page:Invade",
         "id":  "V53",
         "name":  "Invade",
         "boxCode":  "2.1",
@@ -4440,6 +4625,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Knight_of_Shackles/Tier_3/Invade.webp"
     },
     {
+        "uid":  "The Void|page:Aether Barb",
         "id":  "V54",
         "name":  "Aether Barb",
         "boxCode":  "2.1",
@@ -4464,6 +4650,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Maiden_of_Thorns/Tier_1/Aether_Barb.webp"
     },
     {
+        "uid":  "The Void|page:Nettlewing",
         "id":  "V55",
         "name":  "Nettlewing",
         "boxCode":  "2.1",
@@ -4488,6 +4675,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Maiden_of_Thorns/Tier_1/Nettlewing.webp"
     },
     {
+        "uid":  "The Void|page:Puncture",
         "id":  "V56",
         "name":  "Puncture",
         "boxCode":  "2.1",
@@ -4512,6 +4700,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Maiden_of_Thorns/Tier_1/Puncture.webp"
     },
     {
+        "uid":  "The Void|page:Dreadwind Horrors",
         "id":  "V57",
         "name":  "Dreadwind Horrors",
         "boxCode":  "2.1",
@@ -4536,6 +4725,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Maiden_of_Thorns/Tier_2/Dreadwind_Horrors.webp"
     },
     {
+        "uid":  "The Void|page:Gruesome Feast",
         "id":  "V58",
         "name":  "Gruesome Feast",
         "boxCode":  "2.1",
@@ -4560,6 +4750,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Maiden_of_Thorns/Tier_2/Gruesome_Feast.webp"
     },
     {
+        "uid":  "The Void|page:Quillfiend",
         "id":  "V59",
         "name":  "Quillfiend",
         "boxCode":  "2.1",
@@ -4584,6 +4775,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Maiden_of_Thorns/Tier_2/Quillfiend.webp"
     },
     {
+        "uid":  "The Void|page:Molecular Razor",
         "id":  "V60",
         "name":  "Molecular Razor",
         "boxCode":  "2.1",
@@ -4608,6 +4800,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Maiden_of_Thorns/Tier_3/Molecular_Razor.webp"
     },
     {
+        "uid":  "The Void|page:Shrapnel Storm",
         "id":  "V61",
         "name":  "Shrapnel Storm",
         "boxCode":  "2.1",
@@ -4632,6 +4825,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Maiden_of_Thorns/Tier_3/Shrapnel_Storm.webp"
     },
     {
+        "uid":  "The Void|page:Writhing Obelisk",
         "id":  "V62",
         "name":  "Writhing Obelisk",
         "boxCode":  "2.1",
@@ -4656,6 +4850,7 @@
         "image":  "Data/Nemesis/2.1_The_Void/Maiden_of_Thorns/Tier_3/Writhing_Obelisk.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Labyrinth Wisp",
         "id":  "O65",
         "name":  "Labyrinth Wisp",
         "boxCode":  "2.2",
@@ -4680,6 +4875,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/_Basics/Tier_1/Labyrinth_Wisp.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Assail",
         "id":  "O66",
         "name":  "Assail",
         "boxCode":  "2.2",
@@ -4704,6 +4900,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/_Basics/Tier_2/Assail.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Dire Abbatoir",
         "id":  "O67",
         "name":  "Dire Abbatoir",
         "boxCode":  "2.2",
@@ -4728,6 +4925,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/_Basics/Tier_3/Dire_Abbatoir.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Fate Leech",
         "id":  "O68",
         "name":  "Fate Leech",
         "boxCode":  "2.2",
@@ -4752,6 +4950,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Thrice-Dead_Prophet/Tier_1/Fate_Leech.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Immortal Triumph",
         "id":  "O69",
         "name":  "Immortal Triumph",
         "boxCode":  "2.2",
@@ -4776,6 +4975,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Thrice-Dead_Prophet/Tier_1/Immortal_Triumph.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Rouse",
         "id":  "O70",
         "name":  "Rouse",
         "boxCode":  "2.2",
@@ -4800,6 +5000,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Thrice-Dead_Prophet/Tier_1/Rouse.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Chrysalis Shield",
         "id":  "O71",
         "name":  "Chrysalis Shield",
         "boxCode":  "2.2",
@@ -4824,6 +5025,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Thrice-Dead_Prophet/Tier_2/Chrysalis_Shield.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Eternal Edict",
         "id":  "O72",
         "name":  "Eternal Edict",
         "boxCode":  "2.2",
@@ -4848,6 +5050,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Thrice-Dead_Prophet/Tier_2/Eternal_Edict.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Gilded Effigy",
         "id":  "O73",
         "name":  "Gilded Effigy",
         "boxCode":  "2.2",
@@ -4872,6 +5075,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Thrice-Dead_Prophet/Tier_2/Gilded_Effigy.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Endure",
         "id":  "O74",
         "name":  "Endure",
         "boxCode":  "2.2",
@@ -4896,6 +5100,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Thrice-Dead_Prophet/Tier_3/Endure.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Lost Watcher",
         "id":  "O75",
         "name":  "Lost Watcher",
         "boxCode":  "2.2",
@@ -4920,6 +5125,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Thrice-Dead_Prophet/Tier_3/Lost_Watcher.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Siphon",
         "id":  "O76",
         "name":  "Siphon",
         "boxCode":  "2.2",
@@ -4944,6 +5150,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Thrice-Dead_Prophet/Tier_3/Siphon.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Abyssal Nightmare",
         "id":  "O77",
         "name":  "Abyssal Nightmare",
         "boxCode":  "2.2",
@@ -4968,6 +5175,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Wraithmonger/Tier_1/Abyssal_Nightmare.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Horrify",
         "id":  "O78",
         "name":  "Horrify",
         "boxCode":  "2.2",
@@ -4992,6 +5200,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Wraithmonger/Tier_1/Horrify.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Terror Coil",
         "id":  "O79",
         "name":  "Terror Coil",
         "boxCode":  "2.2",
@@ -5016,6 +5225,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Wraithmonger/Tier_1/Terror_Coil.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Manifest",
         "id":  "O80",
         "name":  "Manifest",
         "boxCode":  "2.2",
@@ -5040,6 +5250,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Wraithmonger/Tier_2/Manifest.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Sanity Hemorrhage",
         "id":  "O81",
         "name":  "Sanity Hemorrhage",
         "boxCode":  "2.2",
@@ -5064,6 +5275,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Wraithmonger/Tier_2/Sanity_Hemorrhage.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Somaplast",
         "id":  "O82",
         "name":  "Somaplast",
         "boxCode":  "2.2",
@@ -5088,6 +5300,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Wraithmonger/Tier_2/Somaplast.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Beyonder",
         "id":  "O83",
         "name":  "Beyonder",
         "boxCode":  "2.2",
@@ -5112,6 +5325,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Wraithmonger/Tier_3/Beyonder.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Pulsing Madness",
         "id":  "O84",
         "name":  "Pulsing Madness",
         "boxCode":  "2.2",
@@ -5136,6 +5350,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Wraithmonger/Tier_3/Pulsing_Madness.webp"
     },
     {
+        "uid":  "The Outer Dark|page:Unhinge",
         "id":  "O85",
         "name":  "Unhinge",
         "boxCode":  "2.2",
@@ -5160,6 +5375,7 @@
         "image":  "Data/Nemesis/2.2_The_Outer_Dark/Wraithmonger/Tier_3/Unhinge.webp"
     },
     {
+        "uid":  "The New Age|page:Drillbeak Wurm",
         "id":  "NA-1c-24",
         "name":  "Drillbeak Wurm",
         "boxCode":  "4",
@@ -5184,6 +5400,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Drillbeak_Wurm.webp"
     },
     {
+        "uid":  "The New Age|page:Carriode Colony",
         "id":  "NA-1c-26",
         "name":  "Carriode Colony",
         "boxCode":  "4",
@@ -5208,6 +5425,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Carriode_Colony.webp"
     },
     {
+        "uid":  "The New Age|page:Chaos Orb",
         "id":  "NA-1c-27",
         "name":  "Chaos Orb",
         "boxCode":  "4",
@@ -5232,6 +5450,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Chaos_Orb.webp"
     },
     {
+        "uid":  "The New Age|page:Disorient",
         "id":  "NA-1c-28",
         "name":  "Disorient",
         "boxCode":  "4",
@@ -5256,6 +5475,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Disorient.webp"
     },
     {
+        "uid":  "The New Age|page:Rend",
         "id":  "NA-1c-29",
         "name":  "Rend",
         "boxCode":  "4",
@@ -5280,6 +5500,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Rend.webp"
     },
     {
+        "uid":  "The New Age|page:Unnerving Howl",
         "id":  "NA-1c-30",
         "name":  "Unnerving Howl",
         "boxCode":  "4",
@@ -5304,6 +5525,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Unnerving_Howl.webp"
     },
     {
+        "uid":  "The New Age|page:Ceaseless Darkness",
         "id":  "NA-1c-31",
         "name":  "Ceaseless Darkness",
         "boxCode":  "4",
@@ -5328,6 +5550,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Ceaseless_Darkness.webp"
     },
     {
+        "uid":  "The New Age|page:Aether Shock",
         "id":  "NA-1c-32",
         "name":  "Aether Shock",
         "boxCode":  "4",
@@ -5352,6 +5575,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Aether_Shock.webp"
     },
     {
+        "uid":  "The New Age|page:Decimate",
         "id":  "NA-END-135",
         "name":  "Decimate",
         "boxCode":  "4",
@@ -5376,6 +5600,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Decimate.webp"
     },
     {
+        "uid":  "The New Age|page:Blind Enigma",
         "id":  "NA-END-136",
         "name":  "Blind Enigma",
         "boxCode":  "4",
@@ -5400,6 +5625,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Blind_Enigma.webp"
     },
     {
+        "uid":  "The New Age|page:Planar Collision",
         "id":  "NA-END-137",
         "name":  "Planar Collision",
         "boxCode":  "4",
@@ -5424,6 +5650,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Planar_Collision.webp"
     },
     {
+        "uid":  "The New Age|page:Spirit Snare",
         "id":  "NA-END-138",
         "name":  "Spirit Snare",
         "boxCode":  "4",
@@ -5448,6 +5675,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_1/Spirit_Snare.webp"
     },
     {
+        "uid":  "The New Age|page:Dement",
         "id":  "NA-1c-12",
         "name":  "Dement",
         "boxCode":  "4",
@@ -5472,6 +5700,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Dement.webp"
     },
     {
+        "uid":  "The New Age|page:Decay",
         "id":  "NA-1c-13",
         "name":  "Decay",
         "boxCode":  "4",
@@ -5496,6 +5725,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Decay.webp"
     },
     {
+        "uid":  "The New Age|page:Culling Scythe",
         "id":  "NA-1c-15",
         "name":  "Culling Scythe",
         "boxCode":  "4",
@@ -5520,6 +5750,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Culling_Scythe.webp"
     },
     {
+        "uid":  "The New Age|page:Fugue",
         "id":  "NA-1c-17",
         "name":  "Fugue",
         "boxCode":  "4",
@@ -5544,6 +5775,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Fugue.webp"
     },
     {
+        "uid":  "The New Age|page:Volcanic Zala",
         "id":  "NA-1c-18",
         "name":  "Volcanic Zala",
         "boxCode":  "4",
@@ -5568,6 +5800,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Volcanic_Zala.webp"
     },
     {
+        "uid":  "The New Age|page:Portal Guardian",
         "id":  "NA-1c-20",
         "name":  "Portal Guardian",
         "boxCode":  "4",
@@ -5592,6 +5825,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Portal_Guardian.webp"
     },
     {
+        "uid":  "The New Age|page:Obliterating Meteor",
         "id":  "NA-1c-21",
         "name":  "Obliterating Meteor",
         "boxCode":  "4",
@@ -5616,6 +5850,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Obliterating_Meteor.webp"
     },
     {
+        "uid":  "The New Age|page:Mutilate",
         "id":  "NA-END-139",
         "name":  "Mutilate",
         "boxCode":  "4",
@@ -5640,6 +5875,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Mutilate.webp"
     },
     {
+        "uid":  "The New Age|page:Needlemaw",
         "id":  "NA-END-140",
         "name":  "Needlemaw",
         "boxCode":  "4",
@@ -5664,6 +5900,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Needlemaw.webp"
     },
     {
+        "uid":  "The New Age|page:Morbid Gyre",
         "id":  "NA-END-141",
         "name":  "Morbid Gyre",
         "boxCode":  "4",
@@ -5688,6 +5925,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Morbid_Gyre.webp"
     },
     {
+        "uid":  "The New Age|page:Gravity Splinter",
         "id":  "NA-END-142",
         "name":  "Gravity Splinter",
         "boxCode":  "4",
@@ -5712,6 +5950,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_2/Gravity_Splinter.webp"
     },
     {
+        "uid":  "The New Age|page:Eliminate",
         "id":  "NA-1c-02",
         "name":  "Eliminate",
         "boxCode":  "4",
@@ -5736,6 +5975,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Eliminate.webp"
     },
     {
+        "uid":  "The New Age|page:Crushing Storm",
         "id":  "NA-1c-03",
         "name":  "Crushing Storm",
         "boxCode":  "4",
@@ -5760,6 +6000,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Crushing_Storm.webp"
     },
     {
+        "uid":  "The New Age|page:Gnashing Maw",
         "id":  "NA-1c-04",
         "name":  "Gnashing Maw",
         "boxCode":  "4",
@@ -5784,6 +6025,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Gnashing_Maw.webp"
     },
     {
+        "uid":  "The New Age|page:Disperse",
         "id":  "NA-1c-06",
         "name":  "Disperse",
         "boxCode":  "4",
@@ -5808,6 +6050,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Disperse.webp"
     },
     {
+        "uid":  "The New Age|page:Gore",
         "id":  "NA-1c-08",
         "name":  "Gore",
         "boxCode":  "4",
@@ -5832,6 +6075,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Gore.webp"
     },
     {
+        "uid":  "The New Age|page:Hex of Destruction",
         "id":  "NA-1c-09",
         "name":  "Hex of Destruction",
         "boxCode":  "4",
@@ -5856,6 +6100,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Hex_of_Destruction.webp"
     },
     {
+        "uid":  "The New Age|page:Eternal Watcher",
         "id":  "NA-1c-10",
         "name":  "Eternal Watcher",
         "boxCode":  "4",
@@ -5880,6 +6125,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Eternal_Watcher.webp"
     },
     {
+        "uid":  "The New Age|page:Sunder",
         "id":  "NA-END-143",
         "name":  "Sunder",
         "boxCode":  "4",
@@ -5904,6 +6150,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Sunder.webp"
     },
     {
+        "uid":  "The New Age|page:Topple (The New Age)",
         "id":  "NA-END-144",
         "name":  "Topple",
         "boxCode":  "4",
@@ -5928,6 +6175,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Topple.webp"
     },
     {
+        "uid":  "The New Age|page:Monstrosity of Omens",
         "id":  "NA-END-145",
         "name":  "Monstrosity of Omens",
         "boxCode":  "4",
@@ -5952,6 +6200,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Monstrosity_of_Omens.webp"
     },
     {
+        "uid":  "The New Age|page:Doom Aegis (The New Age)",
         "id":  "NA-END-146",
         "name":  "Doom Aegis",
         "boxCode":  "4",
@@ -5976,6 +6225,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Basics/Tier_3/Doom_Aegis.webp"
     },
     {
+        "uid":  "The New Age|page:Wreck",
         "id":  "NA-2a-02",
         "name":  "Wreck",
         "boxCode":  "4",
@@ -6000,6 +6250,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_1/Wreck.webp"
     },
     {
+        "uid":  "The New Age|page:Hissing Acid",
         "id":  "NA-3a-02",
         "name":  "Hissing Acid",
         "boxCode":  "4",
@@ -6024,6 +6275,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_1/Hissing_Acid.webp"
     },
     {
+        "uid":  "The New Age|page:Bane Commander",
         "id":  "NA-4-02",
         "name":  "Bane Commander",
         "boxCode":  "4",
@@ -6048,6 +6300,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_1/Bane_Commander.webp"
     },
     {
+        "uid":  "The New Age|page:Separate",
         "id":  "NA-2a-03",
         "name":  "Separate",
         "boxCode":  "4",
@@ -6072,6 +6325,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_2/Separate.webp"
     },
     {
+        "uid":  "The New Age|page:Sky Tremor",
         "id":  "NA-2a-04",
         "name":  "Sky Tremor",
         "boxCode":  "4",
@@ -6096,6 +6350,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_2/Sky_Tremor.webp"
     },
     {
+        "uid":  "The New Age|page:Engulfing Madness",
         "id":  "NA-2a-05",
         "name":  "Engulfing Madness",
         "boxCode":  "4",
@@ -6120,6 +6375,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_2/Engulfing_Madness.webp"
     },
     {
+        "uid":  "The New Age|page:Marked",
         "id":  "NA-3a-03",
         "name":  "Marked",
         "boxCode":  "4",
@@ -6144,6 +6400,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_2/Marked.webp"
     },
     {
+        "uid":  "The New Age|page:Needle Doom",
         "id":  "NA-4-03",
         "name":  "Needle Doom",
         "boxCode":  "4",
@@ -6168,6 +6425,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_2/Needle_Doom.webp"
     },
     {
+        "uid":  "The New Age|page:Sacrifice",
         "id":  "NA-2a-06",
         "name":  "Sacrifice",
         "boxCode":  "4",
@@ -6192,6 +6450,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_3/Sacrifice.webp"
     },
     {
+        "uid":  "The New Age|page:Eradicate",
         "id":  "NA-2a-07",
         "name":  "Eradicate",
         "boxCode":  "4",
@@ -6216,6 +6475,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_3/Eradicate.webp"
     },
     {
+        "uid":  "The New Age|page:Ray of Desolation",
         "id":  "NA-2a-08",
         "name":  "Ray of Desolation",
         "boxCode":  "4",
@@ -6240,6 +6500,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_3/Ray_of_Desolation.webp"
     },
     {
+        "uid":  "The New Age|page:Flash of Decay",
         "id":  "NA-3a-04",
         "name":  "Flash of Decay",
         "boxCode":  "4",
@@ -6264,6 +6525,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_3/Flash_of_Decay.webp"
     },
     {
+        "uid":  "The New Age|page:Terrify",
         "id":  "NA-3a-05",
         "name":  "Terrify",
         "boxCode":  "4",
@@ -6288,6 +6550,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_3/Terrify.webp"
     },
     {
+        "uid":  "The New Age|page:Burialskulk",
         "id":  "NA-4-04",
         "name":  "Burialskulk",
         "boxCode":  "4",
@@ -6312,6 +6575,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_3/Burialskulk.webp"
     },
     {
+        "uid":  "The New Age|page:Thunderous Tempest",
         "id":  "NA-4-05",
         "name":  "Thunderous Tempest",
         "boxCode":  "4",
@@ -6336,6 +6600,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/_Upgraded/Tier_3/Thunderous_Tempest.webp"
     },
     {
+        "uid":  "The New Age|page:Age Siphon",
         "id":  "NA-3a-10",
         "name":  "Age Siphon",
         "boxCode":  "4",
@@ -6360,6 +6625,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/Tier_1/Age_Siphon.webp"
     },
     {
+        "uid":  "The New Age|page:Enveloping Ooze",
         "id":  "NA-3a-11",
         "name":  "Enveloping Ooze",
         "boxCode":  "4",
@@ -6384,6 +6650,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/Tier_1/Enveloping_Ooze.webp"
     },
     {
+        "uid":  "The New Age|page:Temporal Leap",
         "id":  "NA-3a-12",
         "name":  "Temporal Leap",
         "boxCode":  "4",
@@ -6408,6 +6675,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/Tier_1/Temporal_Leap.webp"
     },
     {
+        "uid":  "The New Age|page:Timeless Serpent",
         "id":  "NA-3a-13",
         "name":  "Timeless Serpent",
         "boxCode":  "4",
@@ -6432,6 +6700,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/Tier_2/Timeless_Serpent.webp"
     },
     {
+        "uid":  "The New Age|page:Burden of Knowledge",
         "id":  "NA-3a-14",
         "name":  "Burden of Knowledge",
         "boxCode":  "4",
@@ -6456,6 +6725,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/Tier_2/Burden_of_Knowledge.webp"
     },
     {
+        "uid":  "The New Age|page:Rush of Madness",
         "id":  "NA-3a-15",
         "name":  "Rush of Madness",
         "boxCode":  "4",
@@ -6480,6 +6750,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/Tier_2/Rush_of_Madness.webp"
     },
     {
+        "uid":  "The New Age|page:Siege of Dust",
         "id":  "NA-3a-16",
         "name":  "Siege of Dust",
         "boxCode":  "4",
@@ -6504,6 +6775,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/Tier_3/Siege_of_Dust.webp"
     },
     {
+        "uid":  "The New Age|page:Forget",
         "id":  "NA-3a-17",
         "name":  "Forget",
         "boxCode":  "4",
@@ -6528,6 +6800,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/Tier_3/Forget.webp"
     },
     {
+        "uid":  "The New Age|page:Spire of Bone",
         "id":  "NA-3a-18",
         "name":  "Spire of Bone",
         "boxCode":  "4",
@@ -6552,6 +6825,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/Tier_3/Spire_of_Bone.webp"
     },
     {
+        "uid":  "The New Age|page:Curse of Aging",
         "id":  "[NA-3a-06, NA-3a-09]",
         "name":  "Curse of Aging",
         "boxCode":  "4",
@@ -6576,6 +6850,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Ageless_Walker/No_Tier/Curse_of_Aging.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 0)",
         "id":  "NA-2a-09",
         "name":  "World Devourer (Tier 0)",
         "boxCode":  "4",
@@ -6600,6 +6875,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_0/World_Devourer_Tier_0.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 1)",
         "id":  "NA-2a-10",
         "name":  "World Devourer (Tier 1)",
         "boxCode":  "4",
@@ -6624,6 +6900,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_1/World_Devourer_Tier_1.webp"
     },
     {
+        "uid":  "The New Age|page:Bolster",
         "id":  "NA-2a-19",
         "name":  "Bolster",
         "boxCode":  "4",
@@ -6648,6 +6925,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_1/Bolster.webp"
     },
     {
+        "uid":  "The New Age|page:The Chanters",
         "id":  "NA-2a-20",
         "name":  "The Chanters",
         "boxCode":  "4",
@@ -6672,6 +6950,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_1/The_Chanters.webp"
     },
     {
+        "uid":  "The New Age|page:Breach Stabilizer",
         "id":  "NA-2a-21",
         "name":  "Breach Stabilizer",
         "boxCode":  "4",
@@ -6696,6 +6975,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_1/Breach_Stabilizer.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 2)",
         "id":  "NA-2a-11",
         "name":  "World Devourer (Tier 2)",
         "boxCode":  "4",
@@ -6720,6 +7000,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_2/World_Devourer_Tier_2.webp"
     },
     {
+        "uid":  "The New Age|page:Unveil",
         "id":  "NA-2a-22",
         "name":  "Unveil",
         "boxCode":  "4",
@@ -6744,6 +7025,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_2/Unveil.webp"
     },
     {
+        "uid":  "The New Age|page:Flame Acolyte",
         "id":  "NA-2a-23",
         "name":  "Flame Acolyte",
         "boxCode":  "4",
@@ -6768,6 +7050,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_2/Flame_Acolyte.webp"
     },
     {
+        "uid":  "The New Age|page:Empower Ritual",
         "id":  "NA-2a-24",
         "name":  "Empower Ritual",
         "boxCode":  "4",
@@ -6792,6 +7075,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_2/Empower_Ritual.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 3)",
         "id":  "NA-2a-12",
         "name":  "World Devourer (Tier 3)",
         "boxCode":  "4",
@@ -6816,6 +7100,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_3/World_Devourer_Tier_3.webp"
     },
     {
+        "uid":  "The New Age|page:Terminate",
         "id":  "NA-2a-25",
         "name":  "Terminate",
         "boxCode":  "4",
@@ -6840,6 +7125,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_3/Terminate.webp"
     },
     {
+        "uid":  "The New Age|page:Ritual Guardian",
         "id":  "NA-2a-26",
         "name":  "Ritual Guardian",
         "boxCode":  "4",
@@ -6864,6 +7150,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_3/Ritual_Guardian.webp"
     },
     {
+        "uid":  "The New Age|page:The End",
         "id":  "NA-2a-27",
         "name":  "The End",
         "boxCode":  "4",
@@ -6888,6 +7175,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_3/The_End.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 4)",
         "id":  "NA-2a-13",
         "name":  "World Devourer (Tier 4)",
         "boxCode":  "4",
@@ -6912,6 +7200,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_4/World_Devourer_Tier_4.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 5)",
         "id":  "NA-2a-14",
         "name":  "World Devourer (Tier 5)",
         "boxCode":  "4",
@@ -6936,6 +7225,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_5/World_Devourer_Tier_5.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 6)",
         "id":  "NA-2a-15",
         "name":  "World Devourer (Tier 6)",
         "boxCode":  "4",
@@ -6960,6 +7250,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_6/World_Devourer_Tier_6.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 7)",
         "id":  "NA-2a-16",
         "name":  "World Devourer (Tier 7)",
         "boxCode":  "4",
@@ -6984,6 +7275,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_7/World_Devourer_Tier_7.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 8)",
         "id":  "NA-2a-17",
         "name":  "World Devourer (Tier 8)",
         "boxCode":  "4",
@@ -7008,6 +7300,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_8/World_Devourer_Tier_8.webp"
     },
     {
+        "uid":  "The New Age|page:World Devourer (Tier 9+)",
         "id":  "NA-2a-18",
         "name":  "World Devourer (Tier 9+)",
         "boxCode":  "4",
@@ -7032,6 +7325,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Arachnos/Tier_9+/World_Devourer_Tier_9.webp"
     },
     {
+        "uid":  "The New Age|page:Rending Claw",
         "id":  "[NA-4-06, NA-4-10]",
         "name":  "Rending Claw",
         "boxCode":  "4",
@@ -7056,6 +7350,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_0/Rending_Claw.webp"
     },
     {
+        "uid":  "The New Age|page:Dodge",
         "id":  "NA-4-11",
         "name":  "Dodge",
         "boxCode":  "4",
@@ -7080,6 +7375,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_1/Dodge.webp"
     },
     {
+        "uid":  "The New Age|page:Crazed Whelps",
         "id":  "NA-4-12",
         "name":  "Crazed Whelps",
         "boxCode":  "4",
@@ -7104,6 +7400,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_1/Crazed_Whelps.webp"
     },
     {
+        "uid":  "The New Age|page:Rally the Pack",
         "id":  "NA-4-13",
         "name":  "Rally the Pack",
         "boxCode":  "4",
@@ -7128,6 +7425,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_1/Rally_the_Pack.webp"
     },
     {
+        "uid":  "The New Age|page:Obscure",
         "id":  "NA-4-14",
         "name":  "Obscure",
         "boxCode":  "4",
@@ -7152,6 +7450,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_2/Obscure.webp"
     },
     {
+        "uid":  "The New Age|page:Hunting Claw",
         "id":  "NA-4-15",
         "name":  "Hunting Claw",
         "boxCode":  "4",
@@ -7176,6 +7475,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_2/Hunting_Claw.webp"
     },
     {
+        "uid":  "The New Age|page:Spring of Fury",
         "id":  "NA-4-16",
         "name":  "Spring of Fury",
         "boxCode":  "4",
@@ -7200,6 +7500,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_2/Spring_of_Fury.webp"
     },
     {
+        "uid":  "The New Age|page:Lacerate",
         "id":  "NA-4-17",
         "name":  "Lacerate",
         "boxCode":  "4",
@@ -7224,6 +7525,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_3/Lacerate.webp"
     },
     {
+        "uid":  "The New Age|page:Molten Alpha",
         "id":  "NA-4-18",
         "name":  "Molten Alpha",
         "boxCode":  "4",
@@ -7248,6 +7550,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_3/Molten_Alpha.webp"
     },
     {
+        "uid":  "The New Age|page:Aether Blizzard",
         "id":  "NA-4-19",
         "name":  "Aether Blizzard",
         "boxCode":  "4",
@@ -7272,6 +7575,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Fenrix/Tier_3/Aether_Blizzard.webp"
     },
     {
+        "uid":  "The New Age|page:Morph",
         "id":  "NA-1c-22",
         "name":  "Morph",
         "boxCode":  "4",
@@ -7296,6 +7600,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Maggoth/Tier_1/Morph.webp"
     },
     {
+        "uid":  "The New Age|page:Hive Surge",
         "id":  "NA-1c-23",
         "name":  "Hive Surge",
         "boxCode":  "4",
@@ -7320,6 +7625,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Maggoth/Tier_1/Hive_Surge.webp"
     },
     {
+        "uid":  "The New Age|page:Fly Throng",
         "id":  "NA-1c-25",
         "name":  "Fly Throng",
         "boxCode":  "4",
@@ -7344,6 +7650,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Maggoth/Tier_1/Fly_Throng.webp"
     },
     {
+        "uid":  "The New Age|page:Shape Death",
         "id":  "NA-1c-14",
         "name":  "Shape Death",
         "boxCode":  "4",
@@ -7368,6 +7675,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Maggoth/Tier_2/Shape_Death.webp"
     },
     {
+        "uid":  "The New Age|page:Vile Breeder",
         "id":  "NA-1c-16",
         "name":  "Vile Breeder",
         "boxCode":  "4",
@@ -7392,6 +7700,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Maggoth/Tier_2/Vile_Breeder.webp"
     },
     {
+        "uid":  "The New Age|page:Overrun",
         "id":  "NA-1c-19",
         "name":  "Overrun",
         "boxCode":  "4",
@@ -7416,6 +7725,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Maggoth/Tier_2/Overrun.webp"
     },
     {
+        "uid":  "The New Age|page:Vivify",
         "id":  "NA-1c-05",
         "name":  "Vivify",
         "boxCode":  "4",
@@ -7440,6 +7750,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Maggoth/Tier_3/Vivify.webp"
     },
     {
+        "uid":  "The New Age|page:Savage Spawner",
         "id":  "NA-1c-07",
         "name":  "Savage Spawner",
         "boxCode":  "4",
@@ -7464,6 +7775,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Maggoth/Tier_3/Savage_Spawner.webp"
     },
     {
+        "uid":  "The New Age|page:Egg Burst",
         "id":  "NA-1c-11",
         "name":  "Egg Burst",
         "boxCode":  "4",
@@ -7488,6 +7800,7 @@
         "image":  "Data/Nemesis/4_The_New_Age/Maggoth/Tier_3/Egg_Burst.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Cracked Onyx",
         "id":  "[SD-074, SD-093]",
         "name":  "Cracked Onyx",
         "boxCode":  "4.1",
@@ -7512,6 +7825,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_0/Cracked_Onyx.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Shatter (1-Player)",
         "id":  "SD-094",
         "name":  "Shatter (1-Player)",
         "boxCode":  "4.1",
@@ -7536,6 +7850,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_0/Shatter_1-Player.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Shatter (2-Player)",
         "id":  "SD-095",
         "name":  "Shatter (2-Player)",
         "boxCode":  "4.1",
@@ -7560,6 +7875,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_0/Shatter_2-Player.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Shatter (3-Player)",
         "id":  "SD-096",
         "name":  "Shatter (3-Player)",
         "boxCode":  "4.1",
@@ -7584,6 +7900,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_0/Shatter_3-Player.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Shatter (4-Player)",
         "id":  "SD-097",
         "name":  "Shatter (4-Player)",
         "boxCode":  "4.1",
@@ -7608,6 +7925,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_0/Shatter_4-Player.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Accelerate",
         "id":  "SD-098",
         "name":  "Accelerate",
         "boxCode":  "4.1",
@@ -7632,6 +7950,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_1/Accelerate.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Onyx Flood",
         "id":  "SD-099",
         "name":  "Onyx Flood",
         "boxCode":  "4.1",
@@ -7656,6 +7975,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_1/Onyx_Flood.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Ghostly Stalker",
         "id":  "SD-100",
         "name":  "Ghostly Stalker",
         "boxCode":  "4.1",
@@ -7680,6 +8000,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_1/Ghostly_Stalker.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Barrage",
         "id":  "SD-101",
         "name":  "Barrage",
         "boxCode":  "4.1",
@@ -7704,6 +8025,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_2/Barrage.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Sonic Skinwing",
         "id":  "SD-102",
         "name":  "Sonic Skinwing",
         "boxCode":  "4.1",
@@ -7728,6 +8050,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_2/Sonic_Skinwing.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Magma Skinwing",
         "id":  "SD-103",
         "name":  "Magma Skinwing",
         "boxCode":  "4.1",
@@ -7752,6 +8075,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_2/Magma_Skinwing.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Nullify",
         "id":  "SD-104",
         "name":  "Nullify",
         "boxCode":  "4.1",
@@ -7776,6 +8100,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_3/Nullify.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Shrapnel Skinwing",
         "id":  "SD-105",
         "name":  "Shrapnel Skinwing",
         "boxCode":  "4.1",
@@ -7800,6 +8125,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_3/Shrapnel_Skinwing.webp"
     },
     {
+        "uid":  "Shattered Dreams|page:Arc of Destruction",
         "id":  "SD-106",
         "name":  "Arc of Destruction",
         "boxCode":  "4.1",
@@ -7824,6 +8150,7 @@
         "image":  "Data/Nemesis/4.1_Shattered_Dreams/The_Wailing/Tier_3/Arc_of_Destruction.webp"
     },
     {
+        "uid":  "The Ancients|page:Rupture",
         "id":  "TA-083",
         "name":  "Rupture",
         "boxCode":  "4.2",
@@ -7848,6 +8175,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/_Upgraded/Tier_1/Rupture.webp"
     },
     {
+        "uid":  "The Ancients|page:Furrow of Destruction",
         "id":  "TA-086",
         "name":  "Furrow of Destruction",
         "boxCode":  "4.2",
@@ -7872,6 +8200,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/_Upgraded/Tier_1/Furrow_of_Destruction.webp"
     },
     {
+        "uid":  "The Ancients|page:Howling Slayer",
         "id":  "TA-084",
         "name":  "Howling Slayer",
         "boxCode":  "4.2",
@@ -7896,6 +8225,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/_Upgraded/Tier_2/Howling_Slayer.webp"
     },
     {
+        "uid":  "The Ancients|page:Mangle",
         "id":  "TA-085",
         "name":  "Mangle",
         "boxCode":  "4.2",
@@ -7920,6 +8250,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/_Upgraded/Tier_2/Mangle.webp"
     },
     {
+        "uid":  "The Ancients|page:Dampening Pylon",
         "id":  "[TA-070, TA-073]",
         "name":  "Dampening Pylon",
         "boxCode":  "4.2",
@@ -7944,6 +8275,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_0/Dampening_Pylon.webp"
     },
     {
+        "uid":  "The Ancients|page:Energizing Archon",
         "id":  "TA-074",
         "name":  "Energizing Archon",
         "boxCode":  "4.2",
@@ -7968,6 +8300,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_1/Energizing_Archon.webp"
     },
     {
+        "uid":  "The Ancients|page:Channeled Focus",
         "id":  "TA-075",
         "name":  "Channeled Focus",
         "boxCode":  "4.2",
@@ -7992,6 +8325,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_1/Channeled_Focus.webp"
     },
     {
+        "uid":  "The Ancients|page:Regenerative Light",
         "id":  "TA-076",
         "name":  "Regenerative Light",
         "boxCode":  "4.2",
@@ -8016,6 +8350,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_1/Regenerative_Light.webp"
     },
     {
+        "uid":  "The Ancients|page:Blazing Archon",
         "id":  "TA-077",
         "name":  "Blazing Archon",
         "boxCode":  "4.2",
@@ -8040,6 +8375,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_2/Blazing_Archon.webp"
     },
     {
+        "uid":  "The Ancients|page:Shield Archon",
         "id":  "TA-078",
         "name":  "Shield Archon",
         "boxCode":  "4.2",
@@ -8064,6 +8400,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_2/Shield_Archon.webp"
     },
     {
+        "uid":  "The Ancients|page:Protective Aura",
         "id":  "TA-079",
         "name":  "Protective Aura",
         "boxCode":  "4.2",
@@ -8088,6 +8425,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_2/Protective_Aura.webp"
     },
     {
+        "uid":  "The Ancients|page:Revive",
         "id":  "TA-080",
         "name":  "Revive",
         "boxCode":  "4.2",
@@ -8112,6 +8450,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_3/Revive.webp"
     },
     {
+        "uid":  "The Ancients|page:Meteor Pylon",
         "id":  "TA-081",
         "name":  "Meteor Pylon",
         "boxCode":  "4.2",
@@ -8136,6 +8475,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_3/Meteor_Pylon.webp"
     },
     {
+        "uid":  "The Ancients|page:Animate",
         "id":  "TA-082",
         "name":  "Animate",
         "boxCode":  "4.2",
@@ -8160,6 +8500,7 @@
         "image":  "Data/Nemesis/4.2_The_Ancients/The_Wanderer/Tier_3/Animate.webp"
     },
     {
+        "uid":  "Into The Wild|page:Brambles Rush 1",
         "id":  "[ITW-54, ITW-56]",
         "name":  "Brambles Rush 1",
         "boxCode":  "4.3",
@@ -8184,6 +8525,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_0/Brambles_Rush_1.webp"
     },
     {
+        "uid":  "Into The Wild|page:Brambles Rush 2",
         "id":  "[ITW-57, ITW-59]",
         "name":  "Brambles Rush 2",
         "boxCode":  "4.3",
@@ -8208,6 +8550,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_0/Brambles_Rush_2.webp"
     },
     {
+        "uid":  "Into The Wild|page:Bramble Reminder",
         "id":  "ITW-53",
         "name":  "Bramble Reminder",
         "boxCode":  "4.3",
@@ -8232,6 +8575,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_0/Bramble_Reminder.webp"
     },
     {
+        "uid":  "Into The Wild|page:Brambles Rush 0",
         "id":  "ITW-60",
         "name":  "Brambles Rush 0",
         "boxCode":  "4.3",
@@ -8256,6 +8600,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_0/Brambles_Rush_0.webp"
     },
     {
+        "uid":  "Into The Wild|page:Regroup",
         "id":  "ITW-61",
         "name":  "Regroup",
         "boxCode":  "4.3",
@@ -8280,6 +8625,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_1/Regroup.webp"
     },
     {
+        "uid":  "Into The Wild|page:Scorched Advance",
         "id":  "ITW-62",
         "name":  "Scorched Advance",
         "boxCode":  "4.3",
@@ -8304,6 +8650,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_1/Scorched_Advance.webp"
     },
     {
+        "uid":  "Into The Wild|page:March of Horror",
         "id":  "ITW-63",
         "name":  "March of Horror",
         "boxCode":  "4.3",
@@ -8328,6 +8675,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_1/March_of_Horror.webp"
     },
     {
+        "uid":  "Into The Wild|page:Frenzied Army",
         "id":  "ITW-64",
         "name":  "Frenzied Army",
         "boxCode":  "4.3",
@@ -8352,6 +8700,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_2/Frenzied_Army.webp"
     },
     {
+        "uid":  "Into The Wild|page:Sprawling Swamp",
         "id":  "ITW-65",
         "name":  "Sprawling Swamp",
         "boxCode":  "4.3",
@@ -8376,6 +8725,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_2/Sprawling_Swamp.webp"
     },
     {
+        "uid":  "Into The Wild|page:To The Walls",
         "id":  "ITW-66",
         "name":  "To The Walls",
         "boxCode":  "4.3",
@@ -8400,6 +8750,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_2/To_The_Walls.webp"
     },
     {
+        "uid":  "Into The Wild|page:Mob",
         "id":  "ITW-67",
         "name":  "Mob",
         "boxCode":  "4.3",
@@ -8424,6 +8775,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_3/Mob.webp"
     },
     {
+        "uid":  "Into The Wild|page:Entwined General",
         "id":  "ITW-68",
         "name":  "Entwined General",
         "boxCode":  "4.3",
@@ -8448,6 +8800,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_3/Entwined_General.webp"
     },
     {
+        "uid":  "Into The Wild|page:Rapid Germination",
         "id":  "ITW-69",
         "name":  "Rapid Germination",
         "boxCode":  "4.3",
@@ -8472,6 +8825,7 @@
         "image":  "Data/Nemesis/4.3_Into_The_Wild/Necroswarm/Tier_3/Rapid_Germination.webp"
     },
     {
+        "uid":  "Outcasts|page:Cursed Shard",
         "id":  "[O-1c-33, O-1c-36]",
         "name":  "Cursed Shard",
         "boxCode":  "5",
@@ -8496,6 +8850,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_0/Cursed_Shard.webp"
     },
     {
+        "uid":  "Outcasts|page:Cursed Manacles",
         "id":  "[O-1c-38, O-1c-39]",
         "name":  "Cursed Manacles",
         "boxCode":  "5",
@@ -8520,6 +8875,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_0/Cursed_Manacles.webp"
     },
     {
+        "uid":  "Outcasts|page:Cursed Bolt",
         "id":  "[O-1c-40, O-1c-42]",
         "name":  "Cursed Bolt",
         "boxCode":  "5",
@@ -8544,6 +8900,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_0/Cursed_Bolt.webp"
     },
     {
+        "uid":  "Outcasts|page:Curse of Rot",
         "id":  "O-1c-37",
         "name":  "Curse of Rot",
         "boxCode":  "5",
@@ -8568,6 +8925,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_0/Curse_of_Rot.webp"
     },
     {
+        "uid":  "Outcasts|page:Moonstruck Hound",
         "id":  "O-1c-25",
         "name":  "Moonstruck Hound",
         "boxCode":  "5",
@@ -8592,6 +8950,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_1/Moonstruck_Hound.webp"
     },
     {
+        "uid":  "Outcasts|page:Hemorrhage",
         "id":  "O-1c-26",
         "name":  "Hemorrhage",
         "boxCode":  "5",
@@ -8616,6 +8975,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_1/Hemorrhage.webp"
     },
     {
+        "uid":  "Outcasts|page:Wandering Lasher",
         "id":  "O-1c-27",
         "name":  "Wandering Lasher",
         "boxCode":  "5",
@@ -8640,6 +9000,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_1/Wandering_Lasher.webp"
     },
     {
+        "uid":  "Outcasts|page:Aura Drain",
         "id":  "O-1c-28",
         "name":  "Aura Drain",
         "boxCode":  "5",
@@ -8664,6 +9025,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_1/Aura_Drain.webp"
     },
     {
+        "uid":  "Outcasts|page:Noxious Winds",
         "id":  "O-1c-29",
         "name":  "Noxious Winds",
         "boxCode":  "5",
@@ -8688,6 +9050,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_1/Noxious_Winds.webp"
     },
     {
+        "uid":  "Outcasts|page:Haunted Force",
         "id":  "O-1c-30",
         "name":  "Haunted Force",
         "boxCode":  "5",
@@ -8712,6 +9075,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_1/Haunted_Force.webp"
     },
     {
+        "uid":  "Outcasts|page:Weeping Hex",
         "id":  "O-1c-31",
         "name":  "Weeping Hex",
         "boxCode":  "5",
@@ -8736,6 +9100,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_1/Weeping_Hex.webp"
     },
     {
+        "uid":  "Outcasts|page:Withering Rot",
         "id":  "O-1c-32",
         "name":  "Withering Rot",
         "boxCode":  "5",
@@ -8760,6 +9125,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_1/Withering_Rot.webp"
     },
     {
+        "uid":  "Outcasts|page:Wandering Observer",
         "id":  "O-1c-13",
         "name":  "Wandering Observer",
         "boxCode":  "5",
@@ -8784,6 +9150,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_2/Wandering_Observer.webp"
     },
     {
+        "uid":  "Outcasts|page:Toxic Subterfuge",
         "id":  "O-1c-15",
         "name":  "Toxic Subterfuge",
         "boxCode":  "5",
@@ -8808,6 +9175,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_2/Toxic_Subterfuge.webp"
     },
     {
+        "uid":  "Outcasts|page:Suffocating Haze",
         "id":  "O-1c-17",
         "name":  "Suffocating Haze",
         "boxCode":  "5",
@@ -8832,6 +9200,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_2/Suffocating_Haze.webp"
     },
     {
+        "uid":  "Outcasts|page:Chitin Crawler",
         "id":  "O-1c-18",
         "name":  "Chitin Crawler",
         "boxCode":  "5",
@@ -8856,6 +9225,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_2/Chitin_Crawler.webp"
     },
     {
+        "uid":  "Outcasts|page:Seeking Destruction",
         "id":  "O-1c-19",
         "name":  "Seeking Destruction",
         "boxCode":  "5",
@@ -8880,6 +9250,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_2/Seeking_Destruction.webp"
     },
     {
+        "uid":  "Outcasts|page:Conjured Grapple",
         "id":  "O-1c-20",
         "name":  "Conjured Grapple",
         "boxCode":  "5",
@@ -8904,6 +9275,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_2/Conjured_Grapple.webp"
     },
     {
+        "uid":  "Outcasts|page:Marked for Death",
         "id":  "O-1c-21",
         "name":  "Marked for Death",
         "boxCode":  "5",
@@ -8928,6 +9300,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_2/Marked_for_Death.webp"
     },
     {
+        "uid":  "Outcasts|page:Breach Spike",
         "id":  "O-1c-02",
         "name":  "Breach Spike",
         "boxCode":  "5",
@@ -8952,6 +9325,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_3/Breach_Spike.webp"
     },
     {
+        "uid":  "Outcasts|page:Apocalypse Ritual (Outcasts)",
         "id":  "O-1c-03",
         "name":  "Apocalypse Ritual",
         "boxCode":  "5",
@@ -8976,6 +9350,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_3/Apocalypse_Ritual.webp"
     },
     {
+        "uid":  "Outcasts|page:Topple (Outcasts)",
         "id":  "O-1c-04",
         "name":  "Topple",
         "boxCode":  "5",
@@ -9000,6 +9375,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_3/Topple.webp"
     },
     {
+        "uid":  "Outcasts|page:Nyx, the Spine Cruncher",
         "id":  "O-1c-05",
         "name":  "Nyx, the Spine Cruncher",
         "boxCode":  "5",
@@ -9024,6 +9400,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_3/Nyx_the_Spine_Cruncher.webp"
     },
     {
+        "uid":  "Outcasts|page:Endless Torment",
         "id":  "O-1c-07",
         "name":  "Endless Torment",
         "boxCode":  "5",
@@ -9048,6 +9425,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_3/Endless_Torment.webp"
     },
     {
+        "uid":  "Outcasts|page:Throttle (Outcasts)",
         "id":  "O-1c-09",
         "name":  "Throttle",
         "boxCode":  "5",
@@ -9072,6 +9450,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_3/Throttle.webp"
     },
     {
+        "uid":  "Outcasts|page:Darkening Depths",
         "id":  "O-1c-10",
         "name":  "Darkening Depths",
         "boxCode":  "5",
@@ -9096,6 +9475,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Basics/Tier_3/Darkening_Depths.webp"
     },
     {
+        "uid":  "Outcasts|page:Chaos Strike",
         "id":  "O-2a-12",
         "name":  "Chaos Strike",
         "boxCode":  "5",
@@ -9120,6 +9500,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_1/Chaos_Strike.webp"
     },
     {
+        "uid":  "Outcasts|page:Rain of Devastation",
         "id":  "O-3a-24",
         "name":  "Rain of Devastation",
         "boxCode":  "5",
@@ -9144,6 +9525,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_1/Rain_of_Devastation.webp"
     },
     {
+        "uid":  "Outcasts|page:Labyrinth Wraith",
         "id":  "O-4-22",
         "name":  "Labyrinth Wraith",
         "boxCode":  "5",
@@ -9168,6 +9550,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_1/Labyrinth_Wraith.webp"
     },
     {
+        "uid":  "Outcasts|page:Rescind",
         "id":  "O-2a-13",
         "name":  "Rescind",
         "boxCode":  "5",
@@ -9192,6 +9575,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_2/Rescind.webp"
     },
     {
+        "uid":  "Outcasts|page:Hunt the Weak",
         "id":  "O-2a-14",
         "name":  "Hunt the Weak",
         "boxCode":  "5",
@@ -9216,6 +9600,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_2/Hunt_the_Weak.webp"
     },
     {
+        "uid":  "Outcasts|page:Silent Decay",
         "id":  "O-2a-15",
         "name":  "Silent Decay",
         "boxCode":  "5",
@@ -9240,6 +9625,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_2/Silent_Decay.webp"
     },
     {
+        "uid":  "Outcasts|page:Harbinger of Monstrosity",
         "id":  "O-3a-25",
         "name":  "Harbinger of Monstrosity",
         "boxCode":  "5",
@@ -9264,6 +9650,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_2/Harbinger_of_Monstrosity.webp"
     },
     {
+        "uid":  "Outcasts|page:Mage Devourer",
         "id":  "O-4-23",
         "name":  "Mage Devourer",
         "boxCode":  "5",
@@ -9288,6 +9675,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_2/Mage_Devourer.webp"
     },
     {
+        "uid":  "Outcasts|page:Sky Crush",
         "id":  "O-2a-16",
         "name":  "Sky Crush",
         "boxCode":  "5",
@@ -9312,6 +9700,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_3/Sky_Crush.webp"
     },
     {
+        "uid":  "Outcasts|page:Scion of the Void",
         "id":  "O-2a-17",
         "name":  "Scion of the Void",
         "boxCode":  "5",
@@ -9336,6 +9725,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_3/Scion_of_the_Void.webp"
     },
     {
+        "uid":  "Outcasts|page:Ray of Desolation",
         "id":  "O-2a-18",
         "name":  "Ray of Desolation",
         "boxCode":  "5",
@@ -9360,6 +9750,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_3/Ray_of_Desolation.webp"
     },
     {
+        "uid":  "Outcasts|page:Sacrifice",
         "id":  "O-3a-26",
         "name":  "Sacrifice",
         "boxCode":  "5",
@@ -9384,6 +9775,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_3/Sacrifice.webp"
     },
     {
+        "uid":  "Outcasts|page:Blighted Magic",
         "id":  "O-3a-27",
         "name":  "Blighted Magic",
         "boxCode":  "5",
@@ -9408,6 +9800,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_3/Blighted_Magic.webp"
     },
     {
+        "uid":  "Outcasts|page:Scour",
         "id":  "O-4-24",
         "name":  "Scour",
         "boxCode":  "5",
@@ -9432,6 +9825,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_3/Scour.webp"
     },
     {
+        "uid":  "Outcasts|page:Blackened Stars",
         "id":  "O-4-25",
         "name":  "Blackened Stars",
         "boxCode":  "5",
@@ -9456,6 +9850,7 @@
         "image":  "Data/Nemesis/5_Outcasts/_Upgraded/Tier_3/Blackened_Stars.webp"
     },
     {
+        "uid":  "Outcasts|page:Corrupting Chitterer",
         "id":  "O-1c-22",
         "name":  "Corrupting Chitterer",
         "boxCode":  "5",
@@ -9480,6 +9875,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Experiment_153/Tier_1/Corrupting_Chitterer.webp"
     },
     {
+        "uid":  "Outcasts|page:Bound",
         "id":  "O-1c-23",
         "name":  "Bound",
         "boxCode":  "5",
@@ -9504,6 +9900,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Experiment_153/Tier_1/Bound.webp"
     },
     {
+        "uid":  "Outcasts|page:Cascading Casualties",
         "id":  "O-1c-24",
         "name":  "Cascading Casualties",
         "boxCode":  "5",
@@ -9528,6 +9925,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Experiment_153/Tier_1/Cascading_Casualties.webp"
     },
     {
+        "uid":  "Outcasts|page:Lunging Jaws",
         "id":  "O-1c-12",
         "name":  "Lunging Jaws",
         "boxCode":  "5",
@@ -9552,6 +9950,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Experiment_153/Tier_2/Lunging_Jaws.webp"
     },
     {
+        "uid":  "Outcasts|page:Scaled Flesh",
         "id":  "O-1c-14",
         "name":  "Scaled Flesh",
         "boxCode":  "5",
@@ -9576,6 +9975,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Experiment_153/Tier_2/Scaled_Flesh.webp"
     },
     {
+        "uid":  "Outcasts|page:Aural Carnivore",
         "id":  "O-1c-16",
         "name":  "Aural Carnivore",
         "boxCode":  "5",
@@ -9600,6 +10000,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Experiment_153/Tier_2/Aural_Carnivore.webp"
     },
     {
+        "uid":  "Outcasts|page:Divide and Devour",
         "id":  "O-1c-06",
         "name":  "Divide and Devour",
         "boxCode":  "5",
@@ -9624,6 +10025,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Experiment_153/Tier_3/Divide_and_Devour.webp"
     },
     {
+        "uid":  "Outcasts|page:Vein Worms",
         "id":  "O-1c-08",
         "name":  "Vein Worms",
         "boxCode":  "5",
@@ -9648,6 +10050,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Experiment_153/Tier_3/Vein_Worms.webp"
     },
     {
+        "uid":  "Outcasts|page:Restless Maws",
         "id":  "O-1c-11",
         "name":  "Restless Maws",
         "boxCode":  "5",
@@ -9672,6 +10075,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Experiment_153/Tier_3/Restless_Maws.webp"
     },
     {
+        "uid":  "Outcasts|page:Soulfire",
         "id":  "[O-4-02, O-4-11]",
         "name":  "Soulfire",
         "boxCode":  "5",
@@ -9696,6 +10100,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_0/Soulfire.webp"
     },
     {
+        "uid":  "Outcasts|page:Soul Reminder",
         "id":  "O-4-12",
         "name":  "Soul Reminder",
         "boxCode":  "5",
@@ -9720,6 +10125,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_0/Soul_Reminder.webp"
     },
     {
+        "uid":  "Outcasts|page:Energy Leech",
         "id":  "O-4-13",
         "name":  "Energy Leech",
         "boxCode":  "5",
@@ -9744,6 +10150,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_1/Energy_Leech.webp"
     },
     {
+        "uid":  "Outcasts|page:Arise",
         "id":  "O-4-14",
         "name":  "Arise",
         "boxCode":  "5",
@@ -9768,6 +10175,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_1/Arise.webp"
     },
     {
+        "uid":  "Outcasts|page:Loss of Will",
         "id":  "O-4-15",
         "name":  "Loss of Will",
         "boxCode":  "5",
@@ -9792,6 +10200,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_1/Loss_of_Will.webp"
     },
     {
+        "uid":  "Outcasts|page:Murky Voidborn",
         "id":  "O-4-16",
         "name":  "Murky Voidborn",
         "boxCode":  "5",
@@ -9816,6 +10225,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_2/Murky_Voidborn.webp"
     },
     {
+        "uid":  "Outcasts|page:Spirit Drain",
         "id":  "O-4-17",
         "name":  "Spirit Drain",
         "boxCode":  "5",
@@ -9840,6 +10250,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_2/Spirit_Drain.webp"
     },
     {
+        "uid":  "Outcasts|page:Soul Frenzy",
         "id":  "O-4-18",
         "name":  "Soul Frenzy",
         "boxCode":  "5",
@@ -9864,6 +10275,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_2/Soul_Frenzy.webp"
     },
     {
+        "uid":  "Outcasts|page:Starry Smogling",
         "id":  "O-4-19",
         "name":  "Starry Smogling",
         "boxCode":  "5",
@@ -9888,6 +10300,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_3/Starry_Smogling.webp"
     },
     {
+        "uid":  "Outcasts|page:Whirlpool",
         "id":  "O-4-20",
         "name":  "Whirlpool",
         "boxCode":  "5",
@@ -9912,6 +10325,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_3/Whirlpool.webp"
     },
     {
+        "uid":  "Outcasts|page:Rushing Tides",
         "id":  "O-4-21",
         "name":  "Rushing Tides",
         "boxCode":  "5",
@@ -9936,6 +10350,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Fountain_of_Souls/Tier_3/Rushing_Tides.webp"
     },
     {
+        "uid":  "Outcasts|page:Shambling Infantry (Real)",
         "id":  "[O-3a-03, O-3a-05]",
         "name":  "Shambling Infantry (Real)",
         "boxCode":  "5",
@@ -9961,6 +10376,7 @@
         "back":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_0/Shambling_Infantry_Real_back.webp"
     },
     {
+        "uid":  "Outcasts|page:Shambling Infantry (Illusion)",
         "id":  "[O-3a-06, O-3a-08]",
         "name":  "Shambling Infantry (Illusion)",
         "boxCode":  "5",
@@ -9986,6 +10402,7 @@
         "back":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_0/Shambling_Infantry_Illusion_back.webp"
     },
     {
+        "uid":  "Outcasts|page:Soldier of Rot (Real)",
         "id":  "[O-3a-09, O-3a-11]",
         "name":  "Soldier of Rot (Real)",
         "boxCode":  "5",
@@ -10011,6 +10428,7 @@
         "back":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_0/Soldier_of_Rot_Real_back.webp"
     },
     {
+        "uid":  "Outcasts|page:Soldier of Rot (Illusion)",
         "id":  "[O-3a-12, O-3a-14]",
         "name":  "Soldier of Rot (Illusion)",
         "boxCode":  "5",
@@ -10036,6 +10454,7 @@
         "back":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_0/Soldier_of_Rot_Illusion_back.webp"
     },
     {
+        "uid":  "Outcasts|page:Thrall Reminder",
         "id":  "O-3a-02",
         "name":  "Thrall Reminder",
         "boxCode":  "5",
@@ -10060,6 +10479,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_0/Thrall_Reminder.webp"
     },
     {
+        "uid":  "Outcasts|page:Imbue",
         "id":  "O-3a-15",
         "name":  "Imbue",
         "boxCode":  "5",
@@ -10084,6 +10504,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_1/Imbue.webp"
     },
     {
+        "uid":  "Outcasts|page:Vampiric Thrall",
         "id":  "O-3a-16",
         "name":  "Vampiric Thrall",
         "boxCode":  "5",
@@ -10108,6 +10529,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_1/Vampiric_Thrall.webp"
     },
     {
+        "uid":  "Outcasts|page:Engulfing Hordes",
         "id":  "O-3a-17",
         "name":  "Engulfing Hordes",
         "boxCode":  "5",
@@ -10132,6 +10554,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_1/Engulfing_Hordes.webp"
     },
     {
+        "uid":  "Outcasts|page:Twisting Deceit",
         "id":  "O-3a-18",
         "name":  "Twisting Deceit",
         "boxCode":  "5",
@@ -10156,6 +10579,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_2/Twisting_Deceit.webp"
     },
     {
+        "uid":  "Outcasts|page:Thrall Hybrid",
         "id":  "O-3a-19",
         "name":  "Thrall Hybrid",
         "boxCode":  "5",
@@ -10180,6 +10604,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_2/Thrall_Hybrid.webp"
     },
     {
+        "uid":  "Outcasts|page:Spiralling Illusion",
         "id":  "O-3a-20",
         "name":  "Spiralling Illusion",
         "boxCode":  "5",
@@ -10204,6 +10629,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_2/Spiralling_Illusion.webp"
     },
     {
+        "uid":  "Outcasts|page:Undying Force",
         "id":  "O-3a-21",
         "name":  "Undying Force",
         "boxCode":  "5",
@@ -10228,6 +10654,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_3/Undying_Force.webp"
     },
     {
+        "uid":  "Outcasts|page:Distortion Smoke",
         "id":  "O-3a-22",
         "name":  "Distortion Smoke",
         "boxCode":  "5",
@@ -10252,6 +10679,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_3/Distortion_Smoke.webp"
     },
     {
+        "uid":  "Outcasts|page:Cutting Image",
         "id":  "O-3a-23",
         "name":  "Cutting Image",
         "boxCode":  "5",
@@ -10276,6 +10704,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Risen_Thrall/Tier_3/Cutting_Image.webp"
     },
     {
+        "uid":  "Outcasts|page:Deluge of Magic",
         "id":  "O-2a-03",
         "name":  "Deluge of Magic",
         "boxCode":  "5",
@@ -10300,6 +10729,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Thief_of_Dreams/Tier_1/Deluge_of_Magic.webp"
     },
     {
+        "uid":  "Outcasts|page:Dream Devourer",
         "id":  "O-2a-04",
         "name":  "Dream Devourer",
         "boxCode":  "5",
@@ -10324,6 +10754,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Thief_of_Dreams/Tier_1/Dream_Devourer.webp"
     },
     {
+        "uid":  "Outcasts|page:Backlash",
         "id":  "O-2a-05",
         "name":  "Backlash",
         "boxCode":  "5",
@@ -10348,6 +10779,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Thief_of_Dreams/Tier_1/Backlash.webp"
     },
     {
+        "uid":  "Outcasts|page:Spiralling Nightmare",
         "id":  "O-2a-06",
         "name":  "Spiralling Nightmare",
         "boxCode":  "5",
@@ -10372,6 +10804,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Thief_of_Dreams/Tier_2/Spiralling_Nightmare.webp"
     },
     {
+        "uid":  "Outcasts|page:Scion of Dreams",
         "id":  "O-2a-07",
         "name":  "Scion of Dreams",
         "boxCode":  "5",
@@ -10396,6 +10829,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Thief_of_Dreams/Tier_2/Scion_of_Dreams.webp"
     },
     {
+        "uid":  "Outcasts|page:Fool's Bargain",
         "id":  "O-2a-08",
         "name":  "Fool's Bargain",
         "boxCode":  "5",
@@ -10420,6 +10854,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Thief_of_Dreams/Tier_2/Fools_Bargain.webp"
     },
     {
+        "uid":  "Outcasts|page:Aether Drain",
         "id":  "O-2a-09",
         "name":  "Aether Drain",
         "boxCode":  "5",
@@ -10444,6 +10879,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Thief_of_Dreams/Tier_3/Aether_Drain.webp"
     },
     {
+        "uid":  "Outcasts|page:Eternal Dreamer",
         "id":  "O-2a-10",
         "name":  "Eternal Dreamer",
         "boxCode":  "5",
@@ -10468,6 +10904,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Thief_of_Dreams/Tier_3/Eternal_Dreamer.webp"
     },
     {
+        "uid":  "Outcasts|page:Siphon Memories",
         "id":  "O-2a-11",
         "name":  "Siphon Memories",
         "boxCode":  "5",
@@ -10492,6 +10929,7 @@
         "image":  "Data/Nemesis/5_Outcasts/Thief_of_Dreams/Tier_3/Siphon_Memories.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Landslide Trap",
         "id":  "[RTG-29, RTG-46]",
         "name":  "Landslide Trap",
         "boxCode":  "5.1",
@@ -10516,6 +10954,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_0/Landslide_Trap.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Pit Trap",
         "id":  "[RTG-47, RTG-64]",
         "name":  "Pit Trap",
         "boxCode":  "5.1",
@@ -10540,6 +10979,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_0/Pit_Trap.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Collapsing Earth",
         "id":  "RTG-65",
         "name":  "Collapsing Earth",
         "boxCode":  "5.1",
@@ -10564,6 +11004,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_1/Collapsing_Earth.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Shard Breaker",
         "id":  "RTG-66",
         "name":  "Shard Breaker",
         "boxCode":  "5.1",
@@ -10588,6 +11029,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_1/Shard_Breaker.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Unstable Ground",
         "id":  "RTG-67",
         "name":  "Unstable Ground",
         "boxCode":  "5.1",
@@ -10612,6 +11054,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_1/Unstable_Ground.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Portalmaw",
         "id":  "RTG-68",
         "name":  "Portalmaw",
         "boxCode":  "5.1",
@@ -10636,6 +11079,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_2/Portalmaw.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Quicksand Lurker",
         "id":  "RTG-69",
         "name":  "Quicksand Lurker",
         "boxCode":  "5.1",
@@ -10660,6 +11104,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_2/Quicksand_Lurker.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Targeted Disintegrate",
         "id":  "RTG-70",
         "name":  "Targeted Disintegrate",
         "boxCode":  "5.1",
@@ -10684,6 +11129,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_2/Targeted_Disintegrate.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Magic Eater",
         "id":  "RTG-71",
         "name":  "Magic Eater",
         "boxCode":  "5.1",
@@ -10708,6 +11154,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_3/Magic_Eater.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Redeploy",
         "id":  "RTG-72",
         "name":  "Redeploy",
         "boxCode":  "5.1",
@@ -10732,6 +11179,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_3/Redeploy.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Unravel",
         "id":  "RTG-73",
         "name":  "Unravel",
         "boxCode":  "5.1",
@@ -10756,6 +11204,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Burrower/Tier_3/Unravel.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Fortress Reminder",
         "id":  "RTG-74",
         "name":  "Fortress Reminder",
         "boxCode":  "5.1",
@@ -10780,6 +11229,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_0/Fortress_Reminder.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Bolstering Strike",
         "id":  "RTG-75",
         "name":  "Bolstering Strike",
         "boxCode":  "5.1",
@@ -10804,6 +11254,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_1/Bolstering_Strike.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Crushing Weight",
         "id":  "RTG-76",
         "name":  "Crushing Weight",
         "boxCode":  "5.1",
@@ -10828,6 +11279,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_1/Crushing_Weight.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Rockslide Gnasher",
         "id":  "RTG-77",
         "name":  "Rockslide Gnasher",
         "boxCode":  "5.1",
@@ -10852,6 +11304,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_1/Rockslide_Gnasher.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Falling City",
         "id":  "RTG-78",
         "name":  "Falling City",
         "boxCode":  "5.1",
@@ -10876,6 +11329,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_2/Falling_City.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Plated in Stone",
         "id":  "RTG-79",
         "name":  "Plated in Stone",
         "boxCode":  "5.1",
@@ -10900,6 +11354,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_2/Plated_in_Stone.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Scavenging Squill",
         "id":  "RTG-80",
         "name":  "Scavenging Squill",
         "boxCode":  "5.1",
@@ -10924,6 +11379,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_2/Scavenging_Squill.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Armored Scalebane",
         "id":  "RTG-81",
         "name":  "Armored Scalebane",
         "boxCode":  "5.1",
@@ -10948,6 +11404,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_3/Armored_Scalebane.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Cloister",
         "id":  "RTG-82",
         "name":  "Cloister",
         "boxCode":  "5.1",
@@ -10972,6 +11429,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_3/Cloister.webp"
     },
     {
+        "uid":  "Return To Gravehold|page:Scuttling Strike",
         "id":  "RTG-83",
         "name":  "Scuttling Strike",
         "boxCode":  "5.1",
@@ -10996,6 +11454,7 @@
         "image":  "Data/Nemesis/5.1_Return_To_Gravehold/Fortress/Tier_3/Scuttling_Strike.webp"
     },
     {
+        "uid":  "Southern Village|page:The Burning Kor Player Aid",
         "id":  "[SV-63, SV-66]",
         "name":  "The Burning Kor Player Aid",
         "boxCode":  "5.2",
@@ -11021,6 +11480,7 @@
         "back":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_0/The_Burning_Kor_Player_Aid_back.webp"
     },
     {
+        "uid":  "Southern Village|page:Ember Reminder",
         "id":  "SV-67",
         "name":  "Ember Reminder",
         "boxCode":  "5.2",
@@ -11045,6 +11505,7 @@
         "image":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_0/Ember_Reminder.webp"
     },
     {
+        "uid":  "Southern Village|page:Voracious Ember",
         "id":  "SV-68",
         "name":  "Voracious Ember",
         "boxCode":  "5.2",
@@ -11069,6 +11530,7 @@
         "image":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_1/Voracious_Ember.webp"
     },
     {
+        "uid":  "Southern Village|page:Quicken Flame",
         "id":  "SV-69",
         "name":  "Quicken Flame",
         "boxCode":  "5.2",
@@ -11093,6 +11555,7 @@
         "image":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_1/Quicken_Flame.webp"
     },
     {
+        "uid":  "Southern Village|page:Obscuring Smog",
         "id":  "SV-70",
         "name":  "Obscuring Smog",
         "boxCode":  "5.2",
@@ -11117,6 +11580,7 @@
         "image":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_1/Obscuring_Smog.webp"
     },
     {
+        "uid":  "Southern Village|page:Blazing Ember",
         "id":  "SV-71",
         "name":  "Blazing Ember",
         "boxCode":  "5.2",
@@ -11141,6 +11605,7 @@
         "image":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_2/Blazing_Ember.webp"
     },
     {
+        "uid":  "Southern Village|page:Smother",
         "id":  "SV-72",
         "name":  "Smother",
         "boxCode":  "5.2",
@@ -11165,6 +11630,7 @@
         "image":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_2/Smother.webp"
     },
     {
+        "uid":  "Southern Village|page:All-Consuming Flame",
         "id":  "SV-73",
         "name":  "All-Consuming Flame",
         "boxCode":  "5.2",
@@ -11189,6 +11655,7 @@
         "image":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_2/All-Consuming_Flame.webp"
     },
     {
+        "uid":  "Southern Village|page:Ember Lord",
         "id":  "SV-74",
         "name":  "Ember Lord",
         "boxCode":  "5.2",
@@ -11213,6 +11680,7 @@
         "image":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_3/Ember_Lord.webp"
     },
     {
+        "uid":  "Southern Village|page:Endless Immolation",
         "id":  "SV-75",
         "name":  "Endless Immolation",
         "boxCode":  "5.2",
@@ -11237,6 +11705,7 @@
         "image":  "Data/Nemesis/5.2_Southern_Village/The_Burning_Kor/Tier_3/Endless_Immolation.webp"
     },
     {
+        "uid":  "Southern Village|page:Spontaneous Combustion",
         "id":  "SV-76",
         "name":  "Spontaneous Combustion",
         "boxCode":  "5.2",

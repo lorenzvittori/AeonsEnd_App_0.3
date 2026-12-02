@@ -1,5 +1,6 @@
 // dati/controllo.ts: controllo leggero dei JSON letti all'avvio (cards_nemesis.json, nemesis.json, products.json,
-// deck-setup.json, nemesis-art.json) e di quelli della biblioteca (cards_supply.json, cards_treasure.json, letti dopo):
+// deck-setup.json, nemesis-art.json) e di quelli della biblioteca (cards_supply.json, cards_treasure.json, mechanics.json,
+// nemeses.json, mages.json, letti dopo):
 // campi obbligatori, tipo di ogni campo e valori ammessi dei tipi in tipi/dati.ts.
 // I file li produce tools/import-db.py dal DataBase: se qualcosa non torna, l'errore dice quale carta (id) o nemesi
 // (nome) e quale campo. Una carta o una nemesi sbagliata si scarta (l'app continua con le altre) e si segnala in console;
@@ -9,7 +10,7 @@
 
 import { isRecord } from '../regole/json.ts';
 import type { ArteNemesi, ArteNemesiTutte, BattagliaDeckSetup, Carta, CartaSupply, CartaTesoro, Categoria, CartePerTier, DeckSetup,
-  Meccanica, Nemesi, Prodotti, RigaDeckSetup, TipoCarta, TipoSupply, TipoTesoro } from '../tipi/dati.ts';
+  Meccanica, Nemesi, Prodotti, RigaDeckSetup, SchedaMago, SchedaNemesi, TipoCarta, TipoSupply, TipoTesoro } from '../tipi/dati.ts';
 
 // Valori ammessi
 const CATEGORIE: readonly Categoria[] = ['Basic', 'Upgraded', 'Specific'];
@@ -33,6 +34,7 @@ const oneOf = (allowed: readonly string[]): Regola => v => (typeof v === 'string
 const tier: Regola = v => (v === null || v === '9+' || (typeof v === 'number' && Number.isInteger(v)) ? null : "deve essere un numero intero, '9+' o null");
 
 const REGOLE_CARTA: Record<keyof Omit<Carta, 'thumb' | 'back'>, Regola> = {
+  uid: v => (typeof v === 'string' && v.length > 0 ? null : 'deve essere un testo non vuoto'),
   id: v => (typeof v === 'string' && v.length > 0 ? null : 'deve essere un testo non vuoto'),
   name: str, boxCode: str, box: strOrNull, miniExpansion: strOrNull, mechanics: listaDiTesti, category: oneOf(CATEGORIE), nemesis: strOrNull, tier, type: str, subType: strOrNull,
   hp: numOrNull, hpVariable: bool, shield: numOrNull, powerTokens: numOrNull, removalCost: numOrNull, removable: bool,
@@ -100,13 +102,13 @@ const testoNonVuoto: Regola = v => (typeof v === 'string' && v.length > 0 ? null
 const livello: Regola = v => (v === 1 || v === 2 || v === 3 ? null : 'deve essere 1, 2 o 3');
 
 const REGOLE_SUPPLY: Record<keyof CartaSupply, Regola> = {
-  id: testoNonVuoto, name: testoNonVuoto, boxCode: str, box: strOrNull, miniExpansion: strOrNull, type: oneOf(TIPI_SUPPLY),
+  uid: testoNonVuoto, id: testoNonVuoto, name: testoNonVuoto, boxCode: str, box: strOrNull, miniExpansion: strOrNull, type: oneOf(TIPI_SUPPLY),
   cost: num, mechanics: listaDiTesti,
   effect: strOrNull, image: str, thumb: str
 };
 
 const REGOLE_TESORO: Record<keyof CartaTesoro, Regola> = {
-  id: testoNonVuoto, name: testoNonVuoto, boxCode: str, box: strOrNull, miniExpansion: strOrNull, type: oneOf(TIPI_TESORO),
+  uid: testoNonVuoto, id: testoNonVuoto, name: testoNonVuoto, boxCode: str, box: strOrNull, miniExpansion: strOrNull, type: oneOf(TIPI_TESORO),
   level: livello, cost: numOrNull, mechanics: listaDiTesti, effect: strOrNull, image: str, thumb: str
 };
 
@@ -127,6 +129,113 @@ export function checkMechanics(data: unknown): Controllato<Meccanica[]> {
     problems.push(...own.map(p => `mechanics.json, meccanica ${name}: ${p}`));
   });
   return { value, problems };
+}
+
+// ---- nemeses.json e mages.json (per la Biblioteca, non letti all'avvio): una voce per nemesi o mago. Una voce sbagliata si
+// scarta con il suo nome. In più dei campi: uid unici, e ogni immagine nella cartella giusta (Data/Nemesis/<boxCode>_..., Data/Mages/
+// <boxCode>_...) con la miniatura nello stesso posto sotto thumbs/; un'immagine è null solo insieme alla sua miniatura.
+const listaNumeri: Regola = v => (Array.isArray(v) && v.every(x => typeof x === 'number') ? null : 'deve essere un elenco di numeri');
+const modificatori: Regola = v => (isRecord(v) && Object.values(v).every(x => Array.isArray(x) && x.every(t => typeof t === 'string'))
+  ? null : 'deve essere un oggetto { battaglia: [testi] }');
+
+// Oggetto annidato con le sue regole (i campi in `facoltativi` possono mancare): il primo problema trovato
+function problemiAnnidati(v: unknown, regole: Record<string, Regola>, facoltativi: readonly string[]): string | null {
+  if (!isRecord(v)) return 'deve essere un oggetto';
+  const p = Object.entries(regole).flatMap(([field, rule]) => {
+    if (!(field in v)) return facoltativi.includes(field) ? [] : [`campo ${field} mancante`];
+    const r = rule(v[field]);
+    return r ? [`${field} ${r}`] : [];
+  });
+  return p.length ? p.join('; ') : null;
+}
+const oggetto = (regole: Record<string, Regola>, facoltativi: readonly string[] = []): Regola => v => problemiAnnidati(v, regole, facoltativi);
+const oggettoONull = (regole: Record<string, Regola>): Regola => v => (v === null ? null : problemiAnnidati(v, regole, []));
+const elenco = (regole: Record<string, Regola>, facoltativi: readonly string[] = []): Regola => v => {
+  if (!Array.isArray(v)) return 'deve essere un elenco';
+  const items: unknown[] = v;
+  for (let i = 0; i < items.length; i++) {
+    const p = problemiAnnidati(items[i], regole, facoltativi);
+    if (p) return `voce ${i + 1}: ${p}`;
+  }
+  return null;
+};
+
+const FACCIA = { image: strOrNull, thumb: strOrNull };
+const DUE_FACCE = { ...FACCIA, imageBack: strOrNull, thumbBack: strOrNull };
+const R_MAT = { uid: testoNonVuoto, ...DUE_FACCE };
+const R_MAT_EXTRA = { ...R_MAT, name: testoNonVuoto, position: numOrNull };
+const R_TOKEN = { uid: strOrNull, name: testoNonVuoto, quantity: numOrNull, ...FACCIA };
+const R_CARTA_NEMESI = { uid: testoNonVuoto, id: str, name: testoNonVuoto, tier, section: strOrNull, campaign: strOrNull, ...DUE_FACCE };
+const R_CARTA_MAGO = { uid: testoNonVuoto, id: str, name: testoNonVuoto, starter: bool, ...FACCIA };
+const R_INIZIALE = { uid: strOrNull, name: testoNonVuoto, quantity: num };
+const R_ABILITA = { name: strOrNull, cost: numOrNull, chargeSpaces: numOrNull, timing: strOrNull, effect: strOrNull };
+
+const R_SCHEDA = { uid: testoNonVuoto, name: testoNonVuoto, box: strOrNull, miniExpansion: strOrNull, boxCode: strOrNull,
+  portrait: strOrNull, portraitThumb: strOrNull, mat: oggettoONull(R_MAT), tokens: elenco(R_TOKEN), errata: listaDiTesti, rulings: listaDiTesti };
+
+const REGOLE_SCHEDA_NEMESI: Record<keyof SchedaNemesi, Regola> = { ...R_SCHEDA,
+  life: numOrNull, lifeVariable: bool, difficulty: numOrNull, battles: listaNumeri, unleash: strOrNull, increasedDifficulty: strOrNull,
+  rules: strOrNull, setup: strOrNull, mats: elenco(R_MAT_EXTRA, ['position']),
+  cards: elenco(R_CARTA_NEMESI, ['imageBack', 'thumbBack']), expeditionModifiers: modificatori };
+
+const REGOLE_SCHEDA_MAGO: Record<keyof SchedaMago, Regola> = { ...R_SCHEDA,
+  title: strOrNull, complexity: numOrNull, breaches: listaDiTesti, uniqueBreaches: elenco(R_MAT_EXTRA), ability: oggetto(R_ABILITA),
+  rules: strOrNull, startingHand: elenco(R_INIZIALE), startingDeck: elenco(R_INIZIALE), cards: elenco(R_CARTA_MAGO) };
+
+// Ogni { image, thumb, imageBack, thumbBack, portrait... } di una voce: cartella giusta, miniatura corrispondente
+function percorsiScheda(cartella: string, s: { boxCode: string | null; portrait: string | null; portraitThumb: string | null;
+  mat: unknown; tokens: unknown[]; cards: unknown[]; extra: unknown[] }, cartePropria: boolean): string[] {
+  const out: string[] = [];
+  const coppia = (image: unknown, thumb: unknown, dove: string, propria: boolean): void => {
+    if ((image === null || image === undefined) !== (thumb === null || thumb === undefined)) { out.push(`${dove}: immagine e miniatura devono esserci tutte e due o nessuna`); return; }
+    if (typeof image !== 'string' || typeof thumb !== 'string') return;
+    const base = `Data/${cartella}/`;
+    if (!image.startsWith(base)) out.push(`${dove}: ${image} deve essere in ${base}`);
+    else if (propria && !(s.boxCode && image.startsWith(`${base}${s.boxCode}_`))) out.push(`${dove}: ${image} deve stare nella cartella "${s.boxCode ?? '?'}_<scatola>"`);
+    if (thumb !== `thumbs/${image.slice(5)}`) out.push(`${dove}: la miniatura ${thumb} non corrisponde a ${image}`);
+  };
+  const facce = (x: unknown, dove: string, propria: boolean): void => {
+    if (!isRecord(x)) return;
+    coppia(x.image, x.thumb, `${dove} image`, propria);
+    if ('imageBack' in x || 'thumbBack' in x) coppia(x.imageBack, x.thumbBack, `${dove} imageBack`, propria);
+  };
+  coppia(s.portrait, s.portraitThumb, 'portrait', true);
+  facce(s.mat, 'mat', true);
+  s.extra.forEach((x, i) => facce(x, `mat/varco ${i + 1}`, true));
+  s.tokens.forEach((x, i) => facce(x, `token ${i + 1}`, true));
+  s.cards.forEach((x, i) => facce(x, `carta ${i + 1}`, cartePropria));
+  return out;
+}
+
+function checkSchede<T extends { uid: string; name: string }>(data: unknown, file: string, regole: Record<string, Regola>,
+  coerenza: (s: T) => string[]): Controllato<T[]> {
+  if (!Array.isArray(data)) throw new Error(`${file} non è un elenco`);
+  const value: T[] = [];
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  data.forEach((item: unknown, i) => {
+    if (!isRecord(item)) { problems.push(`${file}, posizione ${i}: non è un oggetto`); return; }
+    const name = typeof item.name === 'string' ? item.name : `(posizione ${i})`;
+    const own = problemsOf(item, regole);
+    if (!own.length && hasShape<T>(item, regole)) {
+      own.push(...coerenza(item));
+      if (seen.has(item.uid)) own.push('uid ripetuto');
+      seen.add(item.uid);
+      if (!own.length) { value.push(item); return; }
+    }
+    problems.push(...own.map(p => `${file}, ${name}: ${p}`));
+  });
+  return { value, problems };
+}
+
+// nemeses.json: le carte della nemesi sono quelle di cards_nemesis.json (stessa cartella Data/Nemesis/, collegate per uid)
+export function checkSchedeNemesi(data: unknown): Controllato<SchedaNemesi[]> {
+  return checkSchede<SchedaNemesi>(data, 'nemeses.json', REGOLE_SCHEDA_NEMESI, s => percorsiScheda('Nemesis', { ...s, extra: s.mats }, false));
+}
+
+// mages.json: tutte le immagini sono nuove, in Data/Mages/<boxCode>_...
+export function checkSchedeMaghi(data: unknown): Controllato<SchedaMago[]> {
+  return checkSchede<SchedaMago>(data, 'mages.json', REGOLE_SCHEDA_MAGO, s => percorsiScheda('Mages', { ...s, extra: s.uniqueBreaches }, true));
 }
 
 // Livello del tesoro dal suo Type: "Treasure Level N" -> N; "Treasured ..." -> 1; altro -> null
