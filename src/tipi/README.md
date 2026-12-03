@@ -11,6 +11,7 @@ Livello 0: non importa da niente (solo altri file di `tipi/`). Lo usano `regole/
   hpMax...), `MazzoTurni` (left, drawn, round, wild, picks, pairNext, history, known, waiting) e la sua bozza `BozzaTurni`,
   `Statistiche`, `Impostazioni`, `Partita` (i campi di gioco), `StatoPartita` (più `nextUid`, `undoStack`, `testRun`),
   `ProvaInCorso` (Modalità test).
+- `nuova-partita.ts`: i tipi del motore della futura Nuova partita in tre fasi (non ancora collegato): `ModalitaPartita`, `ModuliDigitali`, `ConfigurazionePartita` (nemesi per uid, Box della partita), `NemesiAmmessa`, `GruppoNemesi`, `AmbitoDado`, `CarenzaPool`. Il formato del salvataggio non cambia.
 - `salvataggio.ts`: il formato scritto oggi (`Fotografia`, `Salvataggio`) e quelli letti, anche vecchi, con i campi che
   possono mancare (`FotografiaLetta`, `SalvataggioLetto`, `SalvataggioValido`).
 

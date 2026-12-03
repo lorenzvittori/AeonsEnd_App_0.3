@@ -21,6 +21,10 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
   Gemme, Reliquie e Incantesimi al 4, nessuna al 2 e al 3), il filtro (livello, categoria, espansioni, ricerca, preferite) e
   l'ordine alfabetico. Provata in `tests/tesori.test.ts` sui dati veri di `cards_treasure.json`.
 - `preparazione.ts`: la barra dei Tesori della preparazione della partita: livelli sbloccati per battaglia (X sblocca i livelli minori di X), quantità per giocatori (Lv2 sempre 1), icona dei giocatori. Provata in `tests/preparazione.test.ts`.
+- `nemesi-ammesse.ts`: motore della futura Nuova partita in tre fasi (**non ancora collegato all'interfaccia**): nemesi supportate (prodotto, battaglia principale, carte Specific per uid) e compatibili col digitale (niente `section`, `mats`, `tokens`), nemesi ammesse dai Box della partita (con la selezione libera anche le compatibili esterne), ordine e gruppi (Standard per Box, Expedition per battaglia), battaglia effettiva (mai 5), regole aggiuntive Expedition, validità dopo una modifica. Dati: `nemeses.json` + `cards_nemesis.json`. Provata in `tests/nuova-partita-nemesi.test.ts`. Pagina: [docs/13](../../docs/13-nuova-partita-motore.md).
+- `nuova-partita-dado.ts`: il dado di quel motore: contatori per ambito (tutte, battaglie 1-4, la 5 "non disponibile") ed estrazione (la Battaglia 5 non esce mai).
+- `nuova-partita-mazzo.ts`: riga di `deck-setup.json` per Standard/Expedition, pool delle carte Basic e Upgraded dei soli Box della partita, validazione del pool (carenze), `buildDeckConBox` (stesso algoritmo di `buildDeck`, che resta quello usato dall'app). Provata in `tests/nuova-partita-mazzo.test.ts`.
+- `nuova-partita-config.ts`: Box di partenza (ultimi Box ancora in collezione, altrimenti tutta) e configurazione ricavata dalle scelte di oggi (`Impostazioni`). Non salva niente. Provata in `tests/nuova-partita-config.test.ts`.
 - `json.ts`: copie JSON tipizzate (`jsonCopy`), `parseJson` (restituisce `unknown`), `isRecord`.
 - `mazzo-nemesi.ts`: Nemesis Deck Setup (`buildDeck`), collezione, Modalità battaglia, Unisci e il suo blocco, mazzo corto,
   nemesi giocabili.

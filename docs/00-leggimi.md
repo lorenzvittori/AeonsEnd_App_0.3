@@ -44,6 +44,8 @@ Si va dal generale al particolare. Chi vuole solo il quadro può fermarsi al ter
 10. [11 · Glossario](11-glossario.md): una parola del gioco, la sua parola nell'app e il suo nome nel codice. Si consulta quando serve.
 11. [12 · La Biblioteca](12-biblioteca.md): l'archivio delle carte (Nemesi, Mercato, Tesori, Preferiti), da dove si apre, i filtri e cosa ricorda l'app.
     Si legge dopo il file 06, quando si vuole capire come la Preparazione apre la Biblioteca.
+12. [13 · Nuova partita in tre fasi — motore](13-nuova-partita-motore.md): la logica della futura Nuova partita (nemesi ammesse, Box della
+    partita, pool, mazzo). Non è ancora collegata all'interfaccia.
 
 ## La mappa dei documenti
 
@@ -65,8 +67,10 @@ flowchart TD
     J --> K["10 · Gli strumenti"]
     L["11 · Glossario"]
     N["12 · La Biblioteca<br/>archivio delle carte"]
+    Q["13 · Nuova partita, motore<br/>non ancora collegato"]
     A -.-> L
     C -.-> L
+    C -.-> Q
     G -.-> N
     N -.-> L
     K -.-> M["README.md delle cartelle<br/>e CONTESTO_SVILUPPO.md"]
@@ -95,5 +99,6 @@ Nel codice i nomi sono in **italiano e in inglese mescolati**: le parti più vec
 - [01 · Il progetto](01-il-progetto.md) (il prossimo file)
 - [11 · Glossario](11-glossario.md)
 - [12 · La Biblioteca](12-biblioteca.md)
+- [13 · Nuova partita in tre fasi — motore](13-nuova-partita-motore.md)
 - [README.md](../README.md) in cima al repository e [CONTESTO_SVILUPPO.md](../CONTESTO_SVILUPPO.md): regole di lavoro e comandi.
 - I README delle cartelle: [src/](../src/README.md), [tools/](../tools/README.md), [tests/](../tests/README.md).

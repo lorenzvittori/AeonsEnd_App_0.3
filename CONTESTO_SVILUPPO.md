@@ -166,7 +166,7 @@ Ogni cartella di codice ha un `README.md`: a cosa serve, il livello, cosa può i
 | [`tests/`](tests/README.md) | i test (Vitest) |
 | [`tools/`](tools/README.md) | controllo dei moduli, ponte DataBase → app, icone, pubblicazione |
 | [`tools/confronto/`](tools/confronto/README.md) | lo strumento di confronto tra due versioni |
-| [`docs/`](docs/00-leggimi.md) | spiegazioni con diagrammi Mermaid, dal quadro generale al dettaglio (13 file, partenza `00-leggimi.md`) |
+| [`docs/`](docs/00-leggimi.md) | spiegazioni con diagrammi Mermaid, dal quadro generale al dettaglio (14 file, partenza `00-leggimi.md`; il 13 è il motore, non ancora collegato, della futura Nuova partita in tre fasi) |
 | `public/` | file serviti così come sono: `Data/`, `thumbs/`, `Assets/`, JSON, `manifest.webmanifest`, `sw.js` |
 | `scheletri/` | la pagina delle misure (seconda pagina di Vite, di sviluppo; [README](scheletri/README.md)) |
 
