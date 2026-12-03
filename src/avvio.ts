@@ -1,24 +1,25 @@
 // avvio.ts: avvio dell'app (init: lettura e controllo dei dati, pagina iniziale), telefono in orizzontale, Riprova.
-// I dati letti vanno nel catalogo (stato/catalogo.ts); poi la prima partita da zero (nuovaPartita, come sempre: il mazzo
-// della nemesi scelta è pronto per la pagina iniziale), il primo disegno e il menu iniziale (ui/navigazione.ts).
-// Livello 7. Dipende da: stato/ (catalogo, partita), dati/ (dati, controllo), ui/ (pagina, testi, dom, dialoghi, banner,
-// schermate/menu e nuova-partita, navigazione). Usato da: main.ts (avvio, ultimo modulo).
+// I dati letti vanno nel catalogo (stato/catalogo.ts); le schede delle nemesi (nemeses.json) si leggono subito, perché la
+// nemesi di una partita salvata si trova per uid; poi la collezione, il primo disegno e il menu iniziale (ui/navigazione.ts).
+// Nessuna partita è pronta all'avvio: nasce dalla Preparazione, o si riprende da quella salvata.
+// Livello 7. Dipende da: stato/ catalogo, dati/ (dati, controllo, collezione, schede-nemesi), ui/ (pagina, testi, dom,
+// dialoghi, banner, schermate/menu, navigazione). Usato da: main.ts (avvio, ultimo modulo).
 
 import { T } from './ui/testi.ts';
 import { loadJson } from './dati/dati.ts';
 import { checkCards, checkDeckSetup, checkNemeses, checkNemesisArt, checkProducts,
   reportProblems } from './dati/controllo.ts';
-import { nuovaPartita } from './stato/partita.ts';
+import { loadCollection } from './dati/collezione.ts';
+import { caricaSchedeNemesi } from './dati/schede-nemesi.ts';
 import { loadImage, updateInert } from './ui/componenti/dialoghi.ts';
 import { showStartError } from './ui/schermate/menu.ts';
 import { caricaCatalogo } from './stato/catalogo.ts';
-import { CARD_BACK, DATA_ROOT, retryBtn, startBtn, startError, THUMB_DIR } from './ui/pagina.ts';
+import { CARD_BACK, DATA_ROOT, retryBtn, startError, THUMB_DIR } from './ui/pagina.ts';
 import { preloadBannerFont } from './ui/componenti/banner.ts';
 import { el } from './ui/dom.ts';
 import { render, setStartMode } from './ui/navigazione.ts';
-import { buildStartPage, showStartSkeleton } from './ui/schermate/nuova-partita.ts';
 
-// Avvio: legge cards_nemesis.json, deck-setup.json, nemesis.json e products.json (e le immagini delle nemesi, facoltative), li
+// Avvio: legge cards_nemesis.json, deck-setup.json, nemesis.json, nemeses.json e products.json (e le immagini delle nemesi, facoltative), li
 // controlla (dati/controllo.ts: carte e nemesi sbagliate si scartano con un errore in console) e mostra la pagina
 // iniziale (con "Riprendi partita" se ce n'è una salvata)
 export let initRunning = false;
@@ -27,13 +28,12 @@ export async function init(): Promise<void> {
   if (initRunning) return;
   initRunning = true;
   startError.hidden = true;
-  startBtn.disabled = true;
-  showStartSkeleton();
   updateInert();
   try {
     const [cardsData, setupData, nemesisData, productData, artData] = await Promise.all([
       loadJson(DATA_ROOT + 'cards_nemesis.json'), loadJson(DATA_ROOT + 'deck-setup.json'), loadJson(DATA_ROOT + 'nemesis.json'),
-      loadJson(DATA_ROOT + 'products.json'), loadJson('Assets/nemesis/nemesis-art.json').catch(() => ({}))
+      loadJson(DATA_ROOT + 'products.json'), loadJson('Assets/nemesis/nemesis-art.json').catch(() => ({})),
+      caricaSchedeNemesi()
     ]);
     const art = checkNemesisArt(artData || {});
     const products = checkProducts(productData || {});
@@ -49,8 +49,7 @@ export async function init(): Promise<void> {
       if (c.back) c.back = DATA_ROOT + c.back;
     });
     caricaCatalogo({ cards: cards.value, deckSetup: setup, nemeses: nemeses.value, products: products.value, nemesisArt: art.value });
-    buildStartPage();
-    nuovaPartita();
+    loadCollection();
     // Il retro si scarica subito, così alla prima pesca è già pronto
     loadImage(CARD_BACK);
     preloadBannerFont();
@@ -58,9 +57,6 @@ export async function init(): Promise<void> {
     setStartMode('home', true);
   } catch (err) {
     console.error(err);
-    // Senza replaceChildren: se l'errore viene da un browser vecchio, qui non deve fallire di nuovo
-    const list = document.getElementById('nemesis-list');
-    if (list) list.innerHTML = '';
     // Sotto il messaggio, il motivo tecnico (utile per capire il problema su un dispositivo che non si può ispezionare)
     showStartError(T.loadError + '\n(' + (err instanceof Error && err.message ? err.message : String(err)) + ')', true);
   } finally {

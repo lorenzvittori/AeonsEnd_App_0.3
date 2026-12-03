@@ -10,7 +10,7 @@
 // crea-mazzo-barre.ts, crea-mazzo-cursore.ts, crea-mazzo-riepilogo.ts. Usato da: navigazione.
 
 import { T } from '../testi.ts';
-import { schedeNemesiLette } from '../../dati/schede-nemesi.ts';
+import { schedaNemesiPerUid } from '../../dati/schede-nemesi.ts';
 import { specificDellaNemesi } from '../../regole/nuova-partita-mazzo.ts';
 import { preparazionePartita } from '../../regole/nuova-partita-preparazione.ts';
 import type { PreparazionePartita } from '../../regole/nuova-partita-preparazione.ts';
@@ -42,12 +42,10 @@ export function specificheDi(nemesi: SchedaNemesi, tier: number): Carta[] {
   return specificDellaNemesi(catalogo.allCards, nemesi, tier);
 }
 
-// Carte Specifiche della nemesi della partita in corso per un Tier (per uid; per nome solo nella Modalità test)
+// Carte Specifiche della nemesi della partita in corso per un Tier (la nemesi si trova solo per uid)
 export function specificCardsOf(tier: number): Carta[] {
-  const uid = preferenze.settings.nemesisUid;
-  const scheda = uid ? schedeNemesiLette()?.find(n => n.uid === uid) : undefined;
-  if (scheda) return specificheDi(scheda, tier);
-  return catalogo.allCards.filter(c => c.category === 'Specific' && c.nemesis === preferenze.settings.nemesis && c.inNemesisDeck === true && c.tier === tier);
+  const scheda = schedaNemesiPerUid(preferenze.settings.nemesisUid);
+  return scheda ? specificheDi(scheda, tier) : [];
 }
 
 // Un mazzo (Tier e colonna): coperto con il numero di carte da prendere, o a ventaglio per le Specifiche. Il contatore è il
@@ -136,9 +134,7 @@ function creaBersaglio(): HTMLElement {
 
 // Costruisce la schermata dalle scelte del flusso. null se la nemesi o i dati non ci sono (chi chiama torna alla Configurazione)
 function costruisci(): HTMLElement | null {
-  const schede = schedeNemesiLette();
-  const uid = configurazione.nemesiUid;
-  const nemesi = uid !== null && schede ? schede.find(n => n.uid === uid) : undefined;
+  const nemesi = schedaNemesiPerUid(configurazione.nemesiUid ?? '');
   if (!nemesi || !catalogo.deckSetup) return null;
   const prep = preparazionePartita({ cards: catalogo.allCards, deckSetup: catalogo.deckSetup }, nemesi,
     { players: configurazione.players, mode: configurazione.mode, boxPartita: configurazione.boxPartita });

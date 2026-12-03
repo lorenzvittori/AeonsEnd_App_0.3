@@ -114,7 +114,7 @@ export function disegnaConfigurazione(visibile: boolean): HTMLElement | null {
   const collezione = preferenze.collection ?? new Set<string>();
   iniziaConfigurazione({
     players: preferenze.settings.players,
-    mode: preferenze.settings.battleMode === false ? 'standard' : 'expedition',
+    mode: 'expedition',
     collezione,
     ultimiBox: loadUltimiBox()
   });

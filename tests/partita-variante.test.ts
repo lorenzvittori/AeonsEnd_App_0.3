@@ -1,5 +1,5 @@
 // Il momento della schermata "partita" e le sue varianti (src/ui/partita-variante.ts, variantePartita): turno
-// giocatori, turno nemesi, passo Pesca e "Crea mazzo", con e senza modifiche non salvate, e la carta guardata nel turno
+// giocatori, turno nemesi e passo Pesca, con e senza modifiche non salvate, e la carta guardata nel turno
 // nemesi ("Torna alla carta da risolvere"). La partita è quella vera, cambiata dalle sue azioni (src/stato/partita.ts),
 // con caso e orologio fissati. Il disegno delle zone (data-turno, pulsante, zona 6) si prova nel browser
 // (tools/confronto/README.md).
@@ -15,6 +15,7 @@ import type { UiPerVariante } from '../src/ui/partita-variante.ts';
 import { DIZIONARI } from '../src/ui/testi.ts';
 import type { BozzaCarta } from '../src/tipi/partita.ts';
 import { cards, deckSetup, nemeses, products, seeded, must } from './aiuto.ts';
+import { nuovaPartitaDiProva } from './aiuto-partita.ts';
 
 const { partita } = P;
 
@@ -26,7 +27,7 @@ function fissa(seed: number): void {
 
 // Stato dell'interfaccia che conta per le varianti (come ui di src/ui/pagina.ts)
 function uiDi(cambi: Partial<UiPerVariante> = {}): UiPerVariante {
-  return { deckBuilding: false, drafts: new Map<number, BozzaCarta>(), viewedUid: null, ...cambi };
+  return { drafts: new Map<number, BozzaCarta>(), viewedUid: null, ...cambi };
 }
 
 // Modifiche non salvate su una carta (bozza della vita di un minion)
@@ -70,20 +71,9 @@ describe.each([['it', DIZIONARI.it], ['en', DIZIONARI.en]] as const)('variantePa
   beforeEach(() => {
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} });
     fissa(5);
-    preferenze.settings = { players: 2, nemesis: 'Maggoth', battleMode: true, mergeCollection: true };
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Maggoth', 2);
   });
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
-
-  it('"Crea mazzo": cursore al posto del pulsante, stessa disposizione del turno giocatori', () => {
-    for (const drafts of [new Map<number, BozzaCarta>(), conModifiche()]) {
-      const v = variante(partita, uiDi({ deckBuilding: true, drafts }));
-      expect(v.momento).toBe('crea-mazzo');
-      expect(v.azione).toBe('cursore');
-      expect(v.carteGrandi).toBe('coda');
-      expect(v.annullaModifiche).toBe(false);
-    }
-  });
 
   it('turno giocatori senza modifiche: "Pesca carta turno", poi "Fine turno"', () => {
     let v = variante(partita, uiDi());
@@ -182,8 +172,7 @@ describe('variantePartita() in inglese: testo del pulsante principale', () => {
   beforeEach(() => {
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} });
     fissa(5);
-    preferenze.settings = { players: 2, nemesis: 'Maggoth', battleMode: true, mergeCollection: true };
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Maggoth', 2);
   });
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 

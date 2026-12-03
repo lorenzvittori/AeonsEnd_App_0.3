@@ -160,8 +160,10 @@ describe('nemeses.json e mages.json', () => {
     expect(/\{(carta|token|mat):[^}]+\}/.test(testi)).toBe(true);
   });
 
-  it('non si leggono all\'avvio', () => {
-    expect(readFileSync(join(ROOT, 'src', 'avvio.ts'), 'utf8')).not.toMatch(/nemeses\.json|mages\.json/);
+  it('le nemesi si leggono all\'avvio (per uid, per la ripresa) con caricaSchedeNemesi; i maghi no', () => {
+    const avvio = readFileSync(join(ROOT, 'src', 'avvio.ts'), 'utf8');
+    expect(avvio).toMatch(/caricaSchedeNemesi\(\)/);
+    expect(avvio).not.toMatch(/mages\.json/);
   });
 
   it('voci sbagliate: campo mancante, immagine senza miniatura, fuori cartella, uid ripetuto, file non elenco', () => {

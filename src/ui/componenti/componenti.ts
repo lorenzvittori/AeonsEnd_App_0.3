@@ -255,7 +255,7 @@ export function nextCardItem({ current = false, viewed = false }: { current?: bo
 
 export function needsPairChoice(): boolean {
   const cur = currentTurnCard();
-  return !partita.resolving && !ui.deckBuilding && isPairCard(cur) && !turnCardPlayer(cur);
+  return !partita.resolving && isPairCard(cur) && !turnCardPlayer(cur);
 }
 
 // Al caricamento non c'è niente da fare (main.ts chiama avvio() di ogni modulo)

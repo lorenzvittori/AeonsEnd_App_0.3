@@ -21,31 +21,28 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
   Gemme, Reliquie e Incantesimi al 4, nessuna al 2 e al 3), il filtro (livello, categoria, espansioni, ricerca, preferite) e
   l'ordine alfabetico. Provata in `tests/tesori.test.ts` sui dati veri di `cards_treasure.json`.
 - `preparazione.ts`: la barra dei Tesori della preparazione della partita: livelli sbloccati per battaglia (X sblocca i livelli minori di X), quantità per giocatori (Lv2 sempre 1), icona dei giocatori. Provata in `tests/preparazione.test.ts`.
-- `nemesi-ammesse.ts`: motore della futura Nuova partita in tre fasi (**non ancora collegato all'interfaccia**): nemesi supportate (prodotto, battaglia principale, carte Specific per uid) e compatibili col digitale (niente `section`, `mats`, `tokens`), nemesi ammesse dai Box della partita (con la selezione libera anche le compatibili esterne), ordine e gruppi (Standard per Box, Expedition per battaglia), battaglia effettiva (mai 5), regole aggiuntive Expedition, validità dopo una modifica. Dati: `nemeses.json` + `cards_nemesis.json`. Provata in `tests/nuova-partita-nemesi.test.ts`. Pagina: [docs/13](../../docs/13-nuova-partita-motore.md).
+- `nemesi-ammesse.ts`: motore della Nuova partita in tre fasi: nemesi supportate (prodotto, battaglia principale, carte Specific per uid) e compatibili col digitale (niente `section`, `mats`, `tokens`), nemesi ammesse dai Box della partita (con la selezione libera anche le compatibili esterne), ordine e gruppi (Standard per Box, Expedition per battaglia), battaglia effettiva (mai 5), regole aggiuntive Expedition, validità dopo una modifica. Dati: `nemeses.json` + `cards_nemesis.json`. Provata in `tests/nuova-partita-nemesi.test.ts`. Pagina: [docs/13](../../docs/13-nuova-partita-motore.md).
 - `nuova-partita-vista.ts`: la funzione unica che decide, per la Configurazione, quali nemesi sono ammesse e se si può continuare (`valutaConfigurazione`: ammesse, esterne disponibili, nemesi scelta o persa, battaglia, riga del mazzo, carenze, `pronta`); percorso del prodotto ("4 · The New Age · The Ancients") e tag Battaglia 5. Provata in `tests/nuova-partita-vista.test.ts`. Pagina: [docs/15](../../docs/15-nuova-partita-fase-2.md).
 - `nuova-partita-dado.ts`: il dado di quel motore: contatori per ambito (tutte, battaglie 1-4, la 5 "non disponibile") ed estrazione (la Battaglia 5 non esce mai).
-- `nuova-partita-mazzo.ts`: riga di `deck-setup.json` per Standard/Expedition, pool delle carte Basic e Upgraded dei soli Box della partita, validazione del pool (carenze), `buildDeckConBox` (stesso algoritmo di `buildDeck`, che resta quello usato dall'app). Provata in `tests/nuova-partita-mazzo.test.ts`.
+- `nuova-partita-mazzo.ts`: riga di `deck-setup.json` per Standard/Expedition, pool delle carte Basic e Upgraded dei soli Box della partita, validazione del pool (carenze), `buildDeckConBox` (il mazzo nemesi di ogni partita: l'app non ne ha altri). Provata in `tests/nuova-partita-mazzo.test.ts`.
 - `nuova-partita-preparazione.ts`: tutto quello che mostra la Preparazione, calcolato in un posto solo (`preparazionePartita`: battaglia effettiva, riga e piano delle 9 pile, totale, Regole aggiuntive, Tesori, carenze, `pronta`) e `pezziGrassetto` (il `**x**` dei testi). Provata in `tests/nuova-partita-preparazione.test.ts`.
-- `nuova-partita-config.ts`: Box di partenza (ultimi Box ancora in collezione, altrimenti tutta) e configurazione ricavata dalle scelte di oggi (`Impostazioni`). Non salva niente. Provata in `tests/nuova-partita-config.test.ts`.
+- `nuova-partita-config.ts`: Box di partenza (ultimi Box ancora in collezione, altrimenti tutta) (`boxDiPartenza`). Non salva niente. Provata in `tests/nuova-partita-config.test.ts`.
 - `json.ts`: copie JSON tipizzate (`jsonCopy`), `parseJson` (restituisce `unknown`), `isRecord`.
-- `mazzo-nemesi.ts`: Nemesis Deck Setup (`buildDeck`), collezione, Modalità battaglia, Unisci e il suo blocco, mazzo corto,
-  nemesi giocabili.
+- `codici-prodotto.ts`: i codici dei prodotti (`waveOfCode`: la wave di un codice, `isMiniCode`: se è una mini espansione). Provata da `tests/aiuto.ts` e dagli altri test che li usano.
 - `mazzo-turni.ts`: mazzo dei turni: carte per numero di giocatori, giri, pesca, wild, coppie 1/2 e 3/4, scarti dei turni,
   storia del giro, bozza della schermata, lettura dei salvataggi vecchi.
 - `turno-nemesi.ts`: carte in gioco, risoluzione, pesca, vittoria a mazzo vuoto, statistiche, fine del turno dei giocatori.
-- `vite.ts`: vite di Gravehold (`GRAVEHOLD_LIFE` = 30) e della nemesi (`nemesisStartLife`, campo `life` di nemesis.json),
+- `vite.ts`: vite di Gravehold (`GRAVEHOLD_LIFE` = 30) e della nemesi (il campo `life` della scheda di nemeses.json: la legge `nemesisStartLife()` di `stato/partita.ts`, per uid),
   tetto, minimo (`lifeFloor`: 0 per la nemesi, nessuno per Gravehold), Vittoria a 0 della nemesi e Sconfitta a 0 o meno di Gravehold.
 - `salvataggio.ts`: fotografia (salvataggio e undo), ripristino anche dai formati vecchi, controllo di `SAVE_VERSION`.
 - `versione.ts`: la versione dell'app (`componiVersione`: tag `vN.N` + numero di commit, es. `v0.3.12`; senza git `v0.3.?`).
   Non è una regola del gioco: è qui perché è una funzione pura e la usa `vite.config.ts` (test in `tests/versione.test.ts`).
 
 ## Regole di gioco
-- **Mazzo** (`buildDeck`): per ogni Tier 1-3 carte con `inNemesisDeck` e quel `tier`, scelte a caso tra Basic e Upgraded
-  dei prodotti della collezione (con "Unisci" spento solo della wave della nemesi: `deckPool`), nel numero della riga di
-  `deck-setup.json` (`deckSetupRow`: battaglia della nemesi, o battaglia 1 con "Modalità battaglia" spenta; se le carte
-  non bastano il Tier esce più corto, `deckShortfall`), più le Specific della nemesi. Ogni Tier è mescolato a parte, il Tier 1
-  in cima. `mergeLockedWave`: con Modalità battaglia attiva, se la battaglia chiede Upgraded e la wave non ne ha, "Unisci" resta
-  acceso e bloccato. Una nemesi è giocabile (`isPlayable`) con `boxCode`, battaglia, prodotto in collezione e carte Specific.
+- **Mazzo** (`buildDeckConBox`): per ogni Tier 1-3 carte con `inNemesisDeck` e quel `tier`, scelte a caso tra Basic e Upgraded
+  dei soli Box della partita, nel numero della riga di `deck-setup.json` (battaglia effettiva della modalità: Standard = battaglia 1 con
+  le Upgraded a 0; Expedition = la battaglia scelta; se le carte non bastano la Preparazione lo segnala e la partita non nasce), più le
+  Specific della nemesi (per uid). Ogni Tier è mescolato a parte, il Tier 1 in cima.
 - **Risoluzione** (`resolveCurrent`): potere con più di 1 token: −1 token e avanti; minion: resta e avanti; attacco o
   potere all'ultimo token: negli scarti. **Pesca** (`drawNewCard`): solo con "Pesca"; il mazzo non si rimescola (vuoto = niente
   pesca); un attacco pescato va negli scarti, le altre carte si mettono in gioco. **Inizio turno nemesi** (`nemesisTurn`):
@@ -69,5 +66,5 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
 ## Da sapere prima di modificare
 - Una regola nuova prende tutto come argomento; se serve il caso o l'ora, si aggiunge un parametro e lo passa `stato/partita.ts`.
 - Le regole che modificano la partita ricevuta sono elencate in `MUTATING_RULES` (`tools/check-moduli.mjs`): se ne aggiungi una, aggiungila lì.
-- Prova con i dati veri: `tests/mazzo-nemesi.test.ts`, `mazzo-turni.test.ts`, `turno-nemesi.test.ts`, `vite.test.ts`, `salvataggio.test.ts`.
+- Prova con i dati veri: `tests/nuova-partita-mazzo.test.ts`, `mazzo-turni.test.ts`, `turno-nemesi.test.ts`, `vite.test.ts`, `salvataggio.test.ts`.
 - `restoreGame` (`salvataggio.ts`) riporta al passo Pesca una fotografia con `currentIndex` = lunghezza della coda e mazzo non vuoto; a mazzo vuoto (salvataggi vecchi) `currentIndex` torna sull'ultima carta. Provato da `tests/salvataggio.test.ts` e `tests/partita.test.ts` (Undo e ripresa).

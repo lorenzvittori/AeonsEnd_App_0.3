@@ -26,7 +26,7 @@ import * as statoSalvataggio from './stato/salvataggio.ts';
 import * as statoFlusso from './stato/flusso-nuova-partita.ts';
 import * as datiSchedeNemesi from './dati/schede-nemesi.ts';
 import * as regoleCaso from './regole/caso.ts';
-import * as regoleMazzoNemesi from './regole/mazzo-nemesi.ts';
+import * as regoleCodiciProdotto from './regole/codici-prodotto.ts';
 import * as regoleMazzoTurni from './regole/mazzo-turni.ts';
 import * as regoleTurnoNemesi from './regole/turno-nemesi.ts';
 import * as regoleVite from './regole/vite.ts';
@@ -55,8 +55,6 @@ import * as menuLaterale from './ui/finestre/menu-laterale.ts';
 import * as schedaCarta from './ui/finestre/scheda-carta.ts';
 import * as test from './ui/finestre/test.ts';
 import * as menu from './ui/schermate/menu.ts';
-import * as nuovaPartita from './ui/schermate/nuova-partita.ts';
-import * as nuovaPartitaAnteprima from './ui/schermate/nuova-partita-anteprima.ts';
 import * as creaMazzo from './ui/schermate/crea-mazzo.ts';
 import * as creaMazzoCursore from './ui/schermate/crea-mazzo-cursore.ts';
 import * as turnoGiocatori from './ui/schermate/turno-giocatori.ts';
@@ -83,8 +81,8 @@ const MODULI: ModuloAvviato[] = [compatibilita, testi, pagina, dati, collezione,
 
 // Moduli senza avvio() le cui funzioni stanno comunque in window.app (stato e ripristino)
 const SENZA_AVVIO: object[] = [statoCatalogo, statoPreferenze, statoPartita, statoSalvataggio, statoFlusso, datiSchedeNemesi, ripristino, dom, ridisegno,
-  animazioni, banner, misure, vite, vita, nuovaPartita, mazzoTurniFinestra, mazzoTurniBozza, mazzoTurniDisegno,
-  mazzoTurniTrascina, nuovaPartitaAnteprima, creaMazzo, creaMazzoCursore, turnoNemesiCarosello, partitaVariante, pulsantePrincipale];
+  animazioni, banner, misure, vite, vita, mazzoTurniFinestra, mazzoTurniBozza, mazzoTurniDisegno,
+  mazzoTurniTrascina, creaMazzo, creaMazzoCursore, turnoNemesiCarosello, partitaVariante, pulsantePrincipale];
 
 // window.app: tutto quello che i moduli esportano (app.render(), app.makeEntry, app.act(), app.SCENARI, app.ui...) più
 // i campi dello stato, leggibili e (solo per il debug) assegnabili per nome: del catalogo (app.allCards, app.nemeses...),
@@ -105,7 +103,7 @@ function shareField(target: object, name: string): void {
   Object.defineProperty(debug, name, { enumerable: true, get: (): unknown => Reflect.get(target, name), set: (v: unknown) => { Reflect.set(target, name, v); } });
 }
 // Le regole pure (src/regole/), per provarle da console: app.regole.turnoNemesi.isVictory(app.partita)...
-Object.defineProperty(debug, 'regole', { value: { caso: regoleCaso, mazzoNemesi: regoleMazzoNemesi, mazzoTurni: regoleMazzoTurni,
+Object.defineProperty(debug, 'regole', { value: { caso: regoleCaso, codiciProdotto: regoleCodiciProdotto, mazzoTurni: regoleMazzoTurni,
   turnoNemesi: regoleTurnoNemesi, vite: regoleVite, salvataggio: regoleSalvataggio } });
 window.app = debug;
 

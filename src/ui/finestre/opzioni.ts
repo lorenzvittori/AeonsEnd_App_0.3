@@ -2,7 +2,7 @@
 // 1/2 e 3/4, lingua), la schermata La mia collezione e la finestra "nemesi non più nella collezione" della ripresa.
 // Livello 4 (ui/finestre/). Dipende da: dati/collezione.ts, stato/ (partita, preferenze), ui/ base (testi, pagina, dom,
 // ridisegno: aggiornaInizio dopo il salvataggio della collezione), ui/componenti (dialoghi, sfondi). Usato da: schermate
-// menu iniziale e Nuova partita, navigazione (ripresa).
+// menu iniziale, navigazione (ripresa).
 
 import { LINGUA, T } from '../testi.ts';
 import { collectionCatalog, collectionWaveEnabled, isMiniCode, productName, saveCollection, waveLabel,
@@ -15,13 +15,6 @@ import { startLayer } from '../pagina.ts';
 import { backgroundChoiceButton, cardBackChoiceButton } from '../componenti/sfondi.ts';
 import { el, icon, queryAll } from '../dom.ts';
 import { aggiornaInizio } from '../ridisegno.ts';
-
-// Il pulsante "La mia collezione" non è nella pagina "Nuova partita" (sta in Opzioni e nel Menu): si toglie anche da
-// un index.html vecchio
-export function ensureCollectionButton(): void {
-  const row = document.getElementById('collection-row');
-  if (row) row.remove();
-}
 
 export function collectionSummaryText(): string {
   const owned = preferenze.collection;
@@ -222,7 +215,7 @@ export function openCollection(trigger?: HTMLElement | null, onSaved?: () => voi
   x.focus();
 }
 
-export function openMissingNemesis(info: Nemesi, onContinue: () => void): void {
+export function openMissingNemesis(info: Pick<Nemesi, 'name' | 'boxCode'>, onContinue: () => void): void {
   let close = () => {};
   const cancel = () => close();
   const dialog = dialogShell(T.nemesisMissingTitle, '', cancel, { displayTitle: false });

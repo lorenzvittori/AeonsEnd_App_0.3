@@ -240,15 +240,15 @@
 /* Zona 7 nel turno giocatori: testo sempre su una riga, così "Salva modifiche" e "Annulla modifiche" restano alti come
    il pulsante principale anche sui telefoni stretti */
 /* Ordine: regola di menu-laterale.css; sta qui perché deve venire dopo ".ae-dock .ae-button" (stesso elemento, stessa specificità) */
-:is([data-turno="giocatori"], [data-turno="crea-mazzo"]) .ae-main-row > .ae-button {
+[data-turno="giocatori"] .ae-main-row > .ae-button {
   flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden;
   padding-left: var(--principale-margine-interno-giocatori); padding-right: var(--principale-margine-interno-giocatori);
 }
 /* Ordine: regola di menu-laterale.css; sta qui perché deve venire dopo ".ae-main-row>.ae-button" (stesso elemento, stessa specificità) */
-:is([data-turno="giocatori"], [data-turno="crea-mazzo"]) .ae-main-row > .ae-cancel-drafts { flex: 0 0 auto; }
+[data-turno="giocatori"] .ae-main-row > .ae-cancel-drafts { flex: 0 0 auto; }
 @media (max-width: 345px) {
   /* Ordine: regola di menu-laterale.css; sta qui perché deve venire dopo ".ae-main-row>.ae-button" (stesso elemento, stessa specificità) */
-  :is([data-turno="giocatori"], [data-turno="crea-mazzo"]) .ae-main-row > .ae-button {
+  [data-turno="giocatori"] .ae-main-row > .ae-button {
     font-size: 14px; padding-left: var(--principale-margine-interno-stretto); padding-right: var(--principale-margine-interno-stretto);
   }
 }

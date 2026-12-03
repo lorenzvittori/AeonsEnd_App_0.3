@@ -25,7 +25,7 @@
 /* Menu: scelta dello sfondo (menu a tendina con l'etichetta sopra) */
 .ae-side-field { display: flex; flex-direction: column; gap: 6px; }
 .ae-side-field-label { color: var(--ae-text-muted); font: 500 15px/20px var(--ae-font-ui); }
-.ae-side-field .ae-select { margin-bottom: 0; }
+
 /* Menu: dorso delle carte scelto (miniatura e nome), si tocca per la griglia dei dorsi */
 .ae-back-choice {
   min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 6px 12px 6px 6px; text-align: left;

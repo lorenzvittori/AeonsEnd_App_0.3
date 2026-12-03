@@ -6,11 +6,11 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { caricaCatalogo } from '../src/stato/catalogo.ts';
 import { preferenze } from '../src/stato/preferenze.ts';
-import { buildDeck, deckSetupRow, deckShortfall } from '../src/stato/partita.ts';
 import * as statoPartita from '../src/stato/partita.ts';
 import { shuffle, pickRandom } from '../src/regole/caso.ts';
 import { isRecord } from '../src/regole/json.ts';
 import { cards, deckSetup, nemeses, products, seeded, must } from './aiuto.ts';
+import { nuovaPartitaDiProva } from './aiuto-partita.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const TIERS = [1, 2, 3] as const;
@@ -108,20 +108,19 @@ describe('stato/partita.ts: regole con lo stato della partita (dati veri)', () =
     preferenze.collection = new Set(Object.keys(products));
   });
 
-  it('mazzo per le scelte della partita: righe di deck-setup.json, plan e ordine dei Tier', () => {
+  it('mazzo per le scelte della partita: righe di deck-setup.json, piano e ordine dei Tier', () => {
     for (const players of [2, 3, 4]) {
-      preferenze.settings = { players, nemesis: 'Maggoth', battleMode: true, mergeCollection: true };
-      const row = must(deckSetupRow(), 'riga del Deck Setup');
-      const deck = buildDeck();
-      for (const t of TIERS) {
-        const count = (kind: string) => must(statoPartita.deckPlan.find(p => p.tier === t && p.kind === kind), 'piano').count;
-        expect(count('basic')).toBe(row.basic[t]);
-        expect(count('upgraded')).toBe(row.upgradedBasic[t]);
-      }
-      expect(deckShortfall()).toBe(null);
-      expect(deck.length).toBe(statoPartita.deckPlan.reduce((s, p) => s + p.count, 0));
+      nuovaPartitaDiProva('Maggoth', players);
+      const row = must(must(deckSetup.battles.find(b => b.battle === statoPartita.battagliaDellaPartita()), 'battaglia').players[String(players)], 'riga del Deck Setup');
+      const deck = statoPartita.partita.deck;
       const tiers = deck.map(c => c.tier);
       expect(tiers).toEqual([...tiers].sort((a, b) => Number(b) - Number(a)));
+      for (const t of TIERS) {
+        const n = (category: string) => deck.filter(c => c.tier === t && c.category === category).length;
+        expect(n('Basic'), 'basic Tier ' + t).toBe(row.basic[t]);
+        expect(n('Upgraded'), 'upgraded Tier ' + t).toBe(row.upgradedBasic[t]);
+      }
+      expect(deck.length).toBeGreaterThan(0);
     }
   });
 });

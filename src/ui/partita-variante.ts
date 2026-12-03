@@ -1,4 +1,4 @@
-// ui/partita-variante.ts: il momento della schermata "partita" (giocatori, nemesi, pesca, crea-mazzo) e le sue
+// ui/partita-variante.ts: il momento della schermata "partita" (giocatori, nemesi, pesca) e le sue
 // varianti (variantePartita): se c'è la zona 6, testo e azione dell'unico pulsante della zona 7, come si comportano le
 // carte grandi della zona 5. Funzione pura: riceve la partita e lo stato dell'interfaccia e non tocca niente (provata in
 // tests/partita-variante.test.ts). Le zone e il loro disegno sono in index.html e ui/schermate/partita.css.
@@ -17,13 +17,11 @@ import type { Testi } from './testi.ts';
 // Momento della partita (attributo data-turno della schermata, #app):
 //   giocatori:  turno dei giocatori (coda delle carte grandi, comandi sotto la carta al centro);
 //   nemesi:     turno nemesi, carte da risolvere (carosello);
-//   pesca:      turno nemesi, passo Pesca (carta coperta da girare);
-//   crea-mazzo: prima del primo turno giocatori, i 9 mazzi da cui nasce il mazzo nemesi (cursore al posto del pulsante)
-export type MomentoPartita = 'giocatori' | 'nemesi' | 'pesca' | 'crea-mazzo';
+//   pesca:      turno nemesi, passo Pesca (carta coperta da girare)
+export type MomentoPartita = 'giocatori' | 'nemesi' | 'pesca';
 
 // Azione dell'unico pulsante della zona 7 ("principale")
 export type AzionePrincipale =
-  | 'cursore'            // "Crea mazzo": il pulsante non c'è, al suo posto il cursore
   | 'salva-modifiche'    // turno giocatori con modifiche non salvate
   | 'pesca-carta-turno'  // turno giocatori in attesa della carta del mazzo dei turni (apre la finestra "Pesca nuovo turno")
   | 'fine-turno'         // turno giocatori: fine del turno del giocatore (poi si apre la finestra "Pesca nuovo turno")
@@ -32,7 +30,7 @@ export type AzionePrincipale =
   | 'torna';             // turno nemesi, si guarda un'altra carta: torna alla carta da risolvere
 
 // Come si comporta la zona 5 ("carte-grandi"): stesso contenitore, stessa posizione
-//   coda:          scorrimento libero, il tocco sulla carta al centro apre la sua scheda (turno giocatori, crea-mazzo);
+//   coda:          scorrimento libero, il tocco sulla carta al centro apre la sua scheda (turno giocatori);
 //   carosello:     si ferma su ogni carta, il pulsante risolve la carta di turno (turno nemesi);
 //   carta-coperta: la carta da pescare, da girare (passo Pesca)
 export type CarteGrandi = 'coda' | 'carosello' | 'carta-coperta';
@@ -43,12 +41,12 @@ export interface VariantePartita {
   carteGrandi: CarteGrandi;      // comportamento della zona 5
   azione: AzionePrincipale;      // azione del pulsante della zona 7
   testo: string;                 // testo del pulsante della zona 7
-  annullaModifiche: boolean;     // "Annulla modifiche" accanto al pulsante (modifiche non salvate, non in crea-mazzo)
+  annullaModifiche: boolean;     // "Annulla modifiche" accanto al pulsante (modifiche non salvate)
 }
 
 // Cosa serve della partita e dell'interfaccia (solo lettura)
 export type PartitaPerVariante = Pick<Partita, 'resolving' | 'newIndex' | 'currentIndex' | 'queue' | 'turnOrder'>;
-export type UiPerVariante = Pick<StatoUi, 'deckBuilding' | 'drafts' | 'viewedUid'>;
+export type UiPerVariante = Pick<StatoUi, 'drafts' | 'viewedUid'>;
 
 // Testo del pulsante per la carta da risolvere. Anche sull'ultima carta si va solo avanti: la pesca è un passo a parte,
 // con il pulsante "Pesca". La carta appena pescata chiude il turno nemesi: "Effetto risolto · Fine turno" per un attacco,
@@ -89,7 +87,7 @@ export function variantePartita(p: PartitaPerVariante, u: UiPerVariante, t: Test
     const testo = drawStep || !active ? t.ctaDraw : actionText(active, p.newIndex >= 0, t);
     return { momento, carteGrandi, azione: drawStep ? 'pesca' : 'risolvi', testo, annullaModifiche: false };
   }
-  // Turno giocatori (e "Crea mazzo", che ha la stessa disposizione con il cursore al posto del pulsante)
+  // Turno giocatori
   const saving = u.drafts.size > 0;
   const awaiting = awaitingTurnCard(p.turnOrder, p.resolving);
   // "Fine turno" apre la finestra "Pesca nuovo turno"; chiusa senza pescare, il pulsante diventa "Pesca carta turno" (a
@@ -97,9 +95,6 @@ export function variantePartita(p: PartitaPerVariante, u: UiPerVariante, t: Test
   const testo = saving ? t.saveChanges
     : awaiting ? (p.turnOrder.round >= 1 && !(p.turnOrder.history || []).length ? t.drawFirstTurnCard : t.drawTurnCard)
     : t.endTurn;
-  if (u.deckBuilding) {
-    return { momento: 'crea-mazzo', carteGrandi: 'coda', azione: 'cursore', testo, annullaModifiche: false };
-  }
   const azione: AzionePrincipale = saving ? 'salva-modifiche' : awaiting ? 'pesca-carta-turno' : 'fine-turno';
   return { momento: 'giocatori', carteGrandi: 'coda', azione, testo, annullaModifiche: saving };
 }

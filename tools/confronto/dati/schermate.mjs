@@ -33,24 +33,21 @@ export const GIRO = [
   { id: 'collezione', passi: [['js', 'app.openCollection()']], foto: 'la-mia-collezione', atteso: ['myCollection', 'collectionHint', 'collectionSave', 'selectAll'] },
   { id: 'schermata Test', passi: [INDIETRO, INDIETRO, ['js', 'app.openTestScreen()']], foto: 'modalita-test-scenari', test: true, atteso: ['testTitle', 'testHint'] },
   { id: 'menu dopo la chiusura', passi: [['js', 'app.closeTestScreen()']] },
-  { id: 'Nuova partita', passi: [['js', "const b=document.querySelector('.start-home-new'); b.click(); app.setStartMode('setup', true);"]], anche: ['orizz', 'ridotto'], foto: 'nuova-partita', atteso: ['newGameTitle', 'startNew', 'deckOptions', 'battleMode', 'mergeCollection'],
-    forza: [['#start-btn', ['hover']], ['#start-btn', ['active']], ['#start-btn', ['focus-visible']]] },
-  { id: 'Nuova partita: menu delle wave', passi: [['clic', '.wave-dropdown-toggle']], foto: 'nuova-partita-onde', atteso: ['newGameTitle', '.wave-option'] },
-  { id: 'Nuova partita: wave IV e Maggoth, 4 giocatori', anche: ['orizz'], foto: 'nuova-partita-maggoth-4-giocatori', atteso: ['newGameTitle', 'startNew', ['testo', '#choices-players .is-selected, #choices-players [aria-pressed="true"]', '4']], passi: [
-    ['js', `[...document.querySelectorAll('.wave-option')].find(e => /^\\s*IV - /.test(e.textContent)).click();`],
-    ['js', `[...document.querySelectorAll('.wave-option')].find(e => /^\\s*I - /.test(e.textContent)).click();`],
-    ['clic', '.wave-dropdown-toggle'],
-    ['js', `[...document.querySelectorAll('.nemesis-item')].find(e => e.textContent.includes('Maggoth')).click();`],
-    ['js', `[...document.querySelectorAll('#choices-players button')].find(e => e.textContent.trim() === '4').click();`]] },
-  { id: 'Nuova partita: anteprima della nemesi', passi: [['js', 'app.setNemesisPreview(true)']], foto: 'nuova-partita-anteprima-nemesi', atteso: ['newGameTitle', '.nemesis-preview'] },
+  // --- Nuova partita: le tre fasi (Gestione digitale, Configurazione, Preparazione) ---
+  { id: 'Nuova partita: Gestione digitale', passi: [['clic', '.start-home-new']], anche: ['orizz', 'ridotto'], foto: 'nuova-partita-gestione-digitale', atteso: ['digitalTitle'],
+    forza: [['#gestione-digitale-continua', ['hover']], ['#gestione-digitale-continua', ['active']], ['#gestione-digitale-continua', ['focus-visible']]] },
+  { id: 'Nuova partita: Configurazione', passi: [['clic', '#gestione-digitale-continua']], anche: ['orizz', 'ridotto'], foto: 'nuova-partita-configurazione', atteso: ['configPlayers', 'configMode'] },
+  { id: 'Nuova partita: Configurazione con Maggoth, 4 giocatori', anche: ['orizz'], foto: 'nuova-partita-maggoth-4-giocatori', atteso: ['configPlayers'], passi: [
+    ['js', `[...document.querySelectorAll('.flusso-giocatori-voce')].find(e => e.textContent.trim() === '4').click();`],
+    ['clic', '.cfg-nemesi .cfg-riquadro'],
+    ['js', `[...document.querySelectorAll('.flusso-schermo-elenco .flusso-box-nemesi')].find(e => e.textContent.includes('Maggoth')).click();`]] },
 
-  // --- Crea mazzo ---
-  { id: 'Crea mazzo', passi: [['js', 'app.setNemesisPreview(false)'], ['clic', '#start-btn'], ['aspetta', 1500]], anche: ['orizz', 'ridotto'], foto: 'crea-mazzo', atteso: ['deckBuildTitle', 'slideToBuild'] },
-  { id: 'Crea mazzo: carte specifiche', passi: [['js', 'app.openSpecificViewer(1)']], foto: 'crea-mazzo-carte-specifiche', atteso: ['specificTitle', 'close'] },
-  { id: 'Crea mazzo: mazzo creato (Pesca carta turno)', passi: [CHIUDI, ['js', 'app.runDeckBuild()'], ['aspetta', 8000]], anche: ['orizz', 'ridotto'],
+  // --- Preparazione ---
+  { id: 'Preparazione', passi: [['clic', '#configurazione-continua'], ['aspetta', 1500]], anche: ['orizz', 'ridotto'], foto: 'preparazione', atteso: ['deckBuildTitle', 'slideToBuild'] },
+  { id: 'Preparazione: carte specifiche', passi: [['clic', ".deck-build-pile[data-kind=specific][data-tier=\"1\"]"]], foto: 'preparazione-carte-specifiche', atteso: ['specificTitle', 'close'] },
+  { id: 'Preparazione: partita nata (Pesca carta turno)', passi: [CHIUDI, ['js', 'app.runDeckBuild()'], ['aspetta', 8000]], anche: ['orizz', 'ridotto'],
     foto: 'turno-giocatori-coda-vuota', atteso: [['pulsante', 'drawTurnCard'], 'emptyHintStart', ['testo', '.ae-life-box--grave .ae-life-num', '30']],
     forza: [['#pulsante-principale', ['hover']], ['#pulsante-principale', ['active']], ['#pulsante-principale', ['focus-visible']]] },
-
   // --- Turno giocatori ---
   { id: 'turno giocatori: coda piena', passi: [['scenario', 'full-queue']], anche: ['orizz', 'ridotto'], foto: 'turno-giocatori-coda-piena', atteso: [['pulsante', 'endTurn'], 'notRemovable'] },
   { id: 'turno giocatori: con modifiche non salvate', anche: ['orizz'], foto: 'turno-giocatori-modifiche-non-salvate', atteso: ['saveChanges', 'cancelChanges'], passi: [
@@ -150,9 +147,9 @@ export const FOTO_IN_PIU = [
 // L'ordine dei file nella cartella degli screenshot (i nomi di `foto`); una foto che non c'è qui va in fondo, nell'ordine del giro
 export const ORDINE_FOTO = [
   'menu-iniziale', 'menu-iniziale-riprendi-partita',
-  'nuova-partita', 'nuova-partita-onde', 'nuova-partita-maggoth-4-giocatori', 'nuova-partita-anteprima-nemesi',
+  'nuova-partita-gestione-digitale', 'nuova-partita-configurazione', 'nuova-partita-maggoth-4-giocatori',
   'opzioni', 'la-mia-collezione',
-  'crea-mazzo', 'crea-mazzo-carte-specifiche',
+  'preparazione', 'preparazione-carte-specifiche',
   'turno-giocatori-coda-vuota', 'turno-giocatori-coda-piena', 'turno-giocatori-comandi-minion', 'turno-giocatori-comandi-potere-rimovibile',
   'turno-giocatori-modifiche-non-salvate', 'turno-giocatori-scheda-carta', 'turno-giocatori-vita-gravehold', 'turno-giocatori-vita-nemesi',
   'turno-giocatori-scarti', 'turno-giocatori-menu-laterale', 'turno-giocatori-statistiche',

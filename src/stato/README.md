@@ -6,11 +6,11 @@ Livello 1: importa da `tipi/` e `regole/`, mai da `ui/`.
 ## File
 - `flusso-nuova-partita.ts`: lo stato temporaneo del flusso Nuova partita in tre fasi: `moduliDigitali` (mazzo nemesi, turni, vite: oggi sempre `true`), `MODULI_BLOCCATI`, `azzeraFlusso`. Non è salvato e non tocca la partita.
 - `catalogo.ts`: `catalogo` (sola lettura): `allCards`, `cardsById`, `deckSetup`, `nemeses`, `products`, `nemesisArt`,
-  `startOptions`. Lo riempie `caricaCatalogo` all'avvio; la pagina Nuova partita cambia le sue scelte con `impostaSceltePagina`.
-- `preferenze.ts`: `preferenze`: `collection` (codici prodotto), `settings` (`players`, `nemesis`, `battleMode`,
-  `mergeCollection`; dalla Preparazione anche `nemesisUid`, `mode`, `battle`, `boxPartita`, `moduli`, tutti facoltativi), opzioni del mazzo, carte 1/2 e 3/4 (`aeonsend-app-0.2-turn-pairs`) e lingua (`lingua()`, `setLingua()`,
+  Lo riempie `caricaCatalogo` all'avvio.
+- `preferenze.ts`: `preferenze`: `collection` (codici prodotto), `settings` (le scelte della partita, tutte obbligatorie: `players`, `nemesis` (solo il nome da mostrare),
+  `nemesisUid` (con cui si trova la nemesi), `mode`, `battle`, `boxPartita`, `moduli`; `scelteVuote()` le dà a una partita non ancora nata), carte 1/2 e 3/4 (`aeonsend-app-0.2-turn-pairs`) e lingua (`lingua()`, `setLingua()`,
   `linguaDelBrowser`). Salvate nel browser; `settings` anche nel salvataggio.
-- `partita.ts`: `partita` (sola lettura): `queue`, `deck`, `discard`, `turn`, `resolving`, `currentIndex`, `newIndex`,
+- `partita.ts`: `nemesiDellaPartita()` (**l'unico modo di trovare la nemesi della partita**: per uid, con `schedaNemesiPerUid` di `dati/schede-nemesi.ts`), `nemesisStartLife()`, `arteNemesiDellaPartita()`, `battagliaDellaPartita()`, `nuovaPartitaDaConfigurazione` (la partita nasce solo da qui, con il mazzo di `buildDeckConBox`); `partita` (sola lettura): `queue`, `deck`, `discard`, `turn`, `resolving`, `currentIndex`, `newIndex`,
   `maxTierDrawn`, `graveLife`, `nemesisLife`, `stats`, `turnOrder`, `nextUid`, `undoStack`, `testRun`. **Solo le sue funzioni
   la cambiano.** Contiene le azioni, l'undo e il collegamento con le regole.
 - `salvataggio.ts`: la partita nel browser (`scriviPartita`, `scriviInizioPartita`, lettura); `statoSalvataggio.gameSaved` dice se è già scritta.
@@ -29,17 +29,16 @@ parte, `pescaCartaTurno`, dalla finestra "Pesca nuovo turno". `cambiaVita` aggiu
 alla nemesi (`nemesisDamage`) e dati a Gravehold (`graveHeal`). Il passo Pesca si riprende con Undo e ripresa (`restoreGame`).
 
 ## Partita da zero e ripristino
-- `campiDaZero()` è l'unico punto che costruisce una partita vuota. `nuovaPartita()` (Nuova partita, Ricomincia, cambio dei
-  giocatori in "Crea mazzo", avvio) = da zero + vite + mazzo nuovo. `nuovaPartitaDaConfigurazione(nemesi, conf)` (partita dalla Preparazione, solo se il controllo finale passa; scrive le scelte nuove) e `iniziaPartita(deck, vita)`. `applicaRipristino()` (ripresa, undo, scenari) = da zero +
+- `campiDaZero()` è l'unico punto che costruisce una partita vuota. `iniziaPartita(deck, vita)` = da zero + vita della nemesi + mazzo. La chiama solo `nuovaPartitaDaConfigurazione(nemesi, conf)` (partita dalla Preparazione, solo se il controllo finale passa; scrive tutte le scelte). `applicaRipristino()` (ripresa, undo, scenari) = da zero +
   fotografia (prima `preparaRipristino()` legge le carte senza cambiare niente). `esciDalTest()` = scelte di prima + da zero.
 - `nextUid` non riparte mai: le carte della partita di prima ancora nella pagina non si confondono con le nuove.
 
 ## Salvataggio e browser
 - Chiavi `localStorage` (diverse da quelle della v1, il dominio github.io è condiviso): `aeonsend-app-0.2-save`, `-collection`,
   `-background`, `-card-back`, `-deck-options`, `-gravehold-bg` (`city` | `tower`), `-turn-pairs`, `-language`, `-regolazioni`.
-- La partita si salva da sola, con la cronologia dell'undo, **da "Partita iniziata"** (fine di "Crea mazzo": `salvaInizioPartita()`
-  la scrive al turno 0 e segna `gameSaved`); in "Crea mazzo" `save()` non scrive niente e resta la partita salvata prima. Il formato ha `version` (`SAVE_VERSION`): un salvataggio
-  di un'altra versione si cancella senza errori. Con un test in corso (`testRun`) `save()` non scrive niente.
+- La partita si salva da sola, con la cronologia dell'undo, **da "Partita iniziata"** (fine dello slider della Preparazione: `salvaInizioPartita()`
+  la scrive al turno 0 e segna `gameSaved`); nella Preparazione `save()` non scrive niente e resta la partita salvata prima. Il formato ha `version` (`SAVE_VERSION`): un salvataggio
+  di un'altra versione (oggi la 3) si cancella senza errori. Con un test in corso (`testRun`) `save()` non scrive niente.
 - Un campo nuovo della partita: va in snapshot, ripristino, salvataggio e undo (vedi `tipi/salvataggio.ts`).
 
 ## Da sapere prima di modificare

@@ -2,8 +2,8 @@
 // `partita` in sola lettura (tipo Readonly; npm run check controlla che fuori da qui nessuno ne assegni i campi) e la
 // cambia chiamando le azioni qui sotto. Le regole di gioco (src/regole/) restano pure: qui le si chiama passando lo
 // stato, il caso (Math.random) e l'ora (Date.now).
-// Livello 1 (stato/). Dipende da: regole/, stato/preferenze.ts, stato/catalogo.ts, stato/salvataggio.ts
-// (scriviPartita), tipi/. Usato da: ui/ (lettura e azioni), dati/rete.ts, avvio.ts, main.ts, test.
+// Livello 1 (stato/). Dipende da: regole/, dati/schede-nemesi.ts, stato/preferenze.ts, stato/catalogo.ts,
+// stato/salvataggio.ts (scriviPartita), tipi/. Usato da: ui/ (lettura e azioni), dati/rete.ts, avvio.ts, main.ts, test.
 //
 // Il giro di ogni azione (act, la stessa di sempre):
 //   1. fotografia per l'undo (snapshot → undoStack, al massimo UNDO_LIMIT passi);
@@ -16,12 +16,10 @@
 // senza undo a ogni modifica, aggiungiPassoUndo aggiunge un solo passo alla chiusura) e la fine della partita
 // (segnaFinePartita: solo l'ora di fine, senza undo).
 //
-// Partita da zero: campiDaZero() è l'unico punto che costruisce i campi di una partita vuota; lo usano nuovaPartita()
-// (Nuova partita, Ricomincia, cambio dei giocatori in "Crea mazzo", avvio), applicaRipristino() (ripresa, undo,
-// scenari della Modalità test) ed esciDalTest(). nextUid non riparte: gli uid non tornano mai, così le carte della
+// Partita da zero: campiDaZero() è l'unico punto che costruisce i campi di una partita vuota; lo usano iniziaPartita()
+// (la partita nata dalla Preparazione), applicaRipristino() (ripresa, undo, scenari della Modalità test) ed esciDalTest(). nextUid non riparte: gli uid non tornano mai, così le carte della
 // partita di prima ancora nella pagina (animazioni) non si confondono con quelle nuove.
 
-import * as Mazzo from '../regole/mazzo-nemesi.ts';
 import * as Turni from '../regole/mazzo-turni.ts';
 import * as Nemesi from '../regole/turno-nemesi.ts';
 import * as Vite from '../regole/vite.ts';
@@ -33,10 +31,12 @@ import { preferenze, turnPairsSaved } from './preferenze.ts';
 import { scriviInizioPartita, scriviPartita } from './salvataggio.ts';
 import { buildDeckConBox } from '../regole/nuova-partita-mazzo.ts';
 import { preparazionePartita } from '../regole/nuova-partita-preparazione.ts';
-import type { Carta, DatiRegole, RigaDeckSetup, SchedaNemesi } from '../tipi/dati.ts';
+import { battagliaPrincipale } from '../regole/nemesi-ammesse.ts';
+import { schedaNemesiPerUid } from '../dati/schede-nemesi.ts';
+import type { ArteNemesi, Carta, SchedaNemesi } from '../tipi/dati.ts';
 import type { CarenzaPool, ModalitaPartita, ModuliDigitali } from '../tipi/nuova-partita.ts';
-import type { BozzaCarta, BozzaTurni, CartaTurno, Giocatore, GruppoStatistiche, MazzoTurni, Partita, PianoMazzo,
-  ProvaInCorso, SceltePerMazzo, Statistiche, StatisticheMago, TipoVita, TurnoStoria, VoceInGioco } from '../tipi/partita.ts';
+import type { BozzaCarta, BozzaTurni, CartaTurno, Giocatore, GruppoStatistiche, MazzoTurni, Partita,
+  ProvaInCorso, Statistiche, StatisticheMago, TipoVita, TurnoStoria, VoceInGioco } from '../tipi/partita.ts';
 import type { Fotografia, FotografiaLetta, StatoPartita } from '../tipi/salvataggio.ts';
 
 // Regole senza stato, usate così come sono
@@ -62,12 +62,6 @@ const stato: StatoPartita = { ...campiDaZero(), nextUid: 1, undoStack: [], testR
 export const partita: Readonly<StatoPartita> = stato;
 
 // --- Partita nuova, fotografia, ripristino, undo ---
-
-// Nuova partita con le scelte correnti: da zero, poi vite iniziali, mazzo nuovo (Math.random), statistiche con l'ora
-// di inizio. Finito "Crea mazzo" si aspetta "Pesca carta turno"
-export function nuovaPartita(): void {
-  iniziaPartita(buildDeck(), nemesisStartLife());
-}
 
 // Partita da zero con il mazzo e la vita iniziale della nemesi dati
 function iniziaPartita(deck: Carta[], vitaNemesi: number): void {
@@ -106,7 +100,6 @@ export function nuovaPartitaDaConfigurazione(nemesi: SchedaNemesi, conf: Configu
     players: conf.players, nemesis: nemesi.name, nemesisUid: nemesi.uid, mode: conf.mode, battle: prep.battaglia,
     boxPartita: [...conf.boxPartita], moduli: { ...conf.moduli }
   };
-  deckPlan = built.plan;
   iniziaPartita(built.deck, nemesi.life ?? 0);
   return { ok: true };
 }
@@ -120,7 +113,7 @@ export function snapshot(): Fotografia {
 // partita; una carta sconosciuta è un errore e la partita resta com'è. Gli uid nuovi si prendono da nextUid
 export function preparaRipristino(s: FotografiaLetta): ReturnType<typeof Salv.restoreGame> {
   return Salv.restoreGame(s, { cardsById: catalogo.cardsById, newUid: () => stato.nextUid++,
-    players: preferenze.settings.players, nemeses: catalogo.nemeses, nemesisName: preferenze.settings.nemesis,
+    players: preferenze.settings.players, nemesisLife: nemesisStartLife(),
     random: Math.random, cards: () => turnOrderCards(preferenze.settings.players) });
 }
 
@@ -188,36 +181,32 @@ export function esciDalTest(): void {
   stato.undoStack = [];
 }
 
-// --- Mazzo nemesi ---
+// --- La nemesi della partita ---
 
-// Dati per le regole del mazzo nemesi (deck-setup.json deve essere già caricato)
-export function rulesDb(): DatiRegole {
-  if (!catalogo.deckSetup) throw new Error('deck-setup.json non è ancora caricato');
-  return { cards: catalogo.allCards, nemeses: catalogo.nemeses, deckSetup: catalogo.deckSetup };
+// La scheda della nemesi della partita, cercata SEMPRE per uid (nemeses.json). Il nome non serve a trovarla: resta solo come
+// testo da mostrare. null: nessuna partita (uid vuoto) o schede non ancora lette
+export function nemesiDellaPartita(): SchedaNemesi | null {
+  return schedaNemesiPerUid(preferenze.settings.nemesisUid);
 }
 
-export function deckSetupRow(s: SceltePerMazzo = preferenze.settings): RigaDeckSetup | null { return Mazzo.deckSetupRow(rulesDb(), s); }
-export function ownedUpgradedInWave(wave: string | null): boolean { return Mazzo.ownedUpgradedInWave(rulesDb(), preferenze.collection, wave); }
-export function mergeLockedWave(s: SceltePerMazzo = preferenze.settings): string | null { return Mazzo.mergeLockedWave(rulesDb(), preferenze.collection, s); }
-export function mergeActive(s: SceltePerMazzo = preferenze.settings): boolean { return Mazzo.mergeActive(rulesDb(), preferenze.collection, s); }
-export function deckPool(category: 'Basic' | 'Upgraded', tier: number, s: SceltePerMazzo = preferenze.settings): Carta[] { return Mazzo.deckPool(rulesDb(), preferenze.collection, category, tier, s); }
-export function deckShortfall(s: SceltePerMazzo = preferenze.settings): Mazzo.MazzoCorto | null { return Mazzo.deckShortfall(rulesDb(), preferenze.collection, s); }
-
-// Ultimo mazzo creato: quante carte vengono da ognuno dei 9 mazzi (schermata "Crea mazzo")
-export let deckPlan: PianoMazzo[] = [];
-
-// Mazzo nemesi per le scelte della partita (vuoto se nessuna nemesi giocabile)
-export function buildDeck(): Carta[] {
-  const built = Mazzo.buildDeck(rulesDb(), preferenze.collection, preferenze.settings, Math.random);
-  deckPlan = built.plan;
-  return built.deck;
-}
-
-// Vita iniziale della nemesi della partita (regole/vite.ts)
+// Vita iniziale della nemesi della partita (campo `life` della sua scheda; 0 se manca)
 export function nemesisStartLife(): number {
-  return Vite.nemesisStartLife(catalogo.nemeses, preferenze.settings.nemesis);
+  return nemesiDellaPartita()?.life ?? 0;
 }
 
+// Immagini della nemesi della partita (nemesis-art.json, che si legge per nome: il nome è quello della scheda trovata per uid)
+export function arteNemesiDellaPartita(): ArteNemesi | undefined {
+  const nemesi = nemesiDellaPartita();
+  return nemesi ? catalogo.nemesisArt[nemesi.name] : undefined;
+}
+
+// Battaglia da mostrare in testata: quella effettiva salvata nelle scelte (Expedition); in Standard la battaglia principale
+// della nemesi (dalla sua scheda); null se non c'è
+export function battagliaDellaPartita(): number | null {
+  if (preferenze.settings.battle !== null) return preferenze.settings.battle;
+  const nemesi = nemesiDellaPartita();
+  return nemesi ? battagliaPrincipale(nemesi) : null;
+}
 // Statistiche di una partita nuova (regole/turno-nemesi.ts)
 export function emptyStats(deckSize: number): Statistiche {
   return Nemesi.emptyStats(deckSize);

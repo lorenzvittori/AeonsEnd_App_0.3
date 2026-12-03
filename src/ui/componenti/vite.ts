@@ -2,12 +2,11 @@
 // number scrubbing (trascinando in verticale la vita cambia), cifre che scorrono (renderLifeDigits, usate anche dalla
 // finestra della vita) e sfondo del box di Gravehold scelto nel Menu. Un tocco sul box apre la finestra della vita
 // (aggancio apriFinestraVita); a 0 la Vittoria o la Sconfitta (aggancio mostraFinePartita).
-// Livello 3 (ui/componenti/). Dipende da: regole/vite.ts, stato/ (catalogo, preferenze, partita: lettura e azione
+// Livello 3 (ui/componenti/). Dipende da: regole/vite.ts, stato/ (preferenze, partita: lettura e azione
 // cambiaVita), ui/ base (testi, pagina, dom, ridisegno), ui/componenti (animazioni, dialoghi, vite-scrub). Usato da:
 // sfondi, finestra della vita, navigazione (render).
 import * as Vite from '../../regole/vite.ts';
-import { catalogo } from '../../stato/catalogo.ts';
-import { cambiaVita, GRAVEHOLD_LIFE, nemesisStartLife, partita } from '../../stato/partita.ts';
+import { arteNemesiDellaPartita, cambiaVita, GRAVEHOLD_LIFE, nemesisStartLife, partita } from '../../stato/partita.ts';
 import { preferenze } from '../../stato/preferenze.ts';
 import type { TipoVita } from '../../tipi/partita.ts';
 import { animDone } from './animazioni.ts';
@@ -54,10 +53,9 @@ export function ensureLivesRow(): HTMLDivElement {
   return row;
 }
 
-// La riga sta sempre nella sua zona; non c'è durante "Crea mazzo"
+// La riga sta sempre nella sua zona
 export function renderLives(): void {
   const row = ensureLivesRow();
-  row.hidden = !!ui.deckBuilding;
   // Sfondi dei box: Gravehold = immagine scelta nel Menu; nemesi = ritratto della nemesi della partita
   const setBg = (b: HTMLElement, src: string | null | undefined) => {
     if (src) b.style.setProperty('--ae-life-bg', cssUrl(encodeURI(src)));
@@ -68,9 +66,9 @@ export function renderLives(): void {
   // Il box resta nascosto solo mentre la sua finestra è aperta
   if (!document.querySelector('.ae-life-modal')) queryAll(row, '.ae-life-box', HTMLElement).forEach(b => { b.style.visibility = ''; });
   setBg(lifeBox('grave'), currentGraveholdBg().src);
-  const art = preferenze.settings.nemesis ? catalogo.nemesisArt[preferenze.settings.nemesis] : undefined;
+  const art = arteNemesiDellaPartita();
   setBg(lifeBox('nemesis'), art && art.portrait);
-  const lives: [TipoVita, string, number][] = [['grave', T.graveholdName, partita.graveLife], ['nemesis', preferenze.settings.nemesis || '', partita.nemesisLife]];
+  const lives: [TipoVita, string, number][] = [['grave', T.graveholdName, partita.graveLife], ['nemesis', preferenze.settings.nemesis, partita.nemesisLife]];
   lives.forEach(([kind, name, value]) => {
     const b = lifeBox(kind);
     // Il numero si riscrive solo se è cambiato: dopo uno scrubbing le cifre stanno ancora scorrendo

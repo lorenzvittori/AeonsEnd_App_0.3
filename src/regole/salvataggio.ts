@@ -1,6 +1,6 @@
 // regole/salvataggio.ts: fotografia della partita (salvataggio nel browser e undo) e ripristino, anche dai formati vecchi.
 // Riceve `g`, la partita (tipo Partita in tipi/partita.ts) e, per il ripristino, `ctx` (ContestoRipristino qui sotto):
-// le carte per id, gli uid nuovi, i giocatori, le nemesi (vita iniziale), il caso e le carte del mazzo dei turni.
+// le carte per id, gli uid nuovi, i giocatori, la vita iniziale della nemesi, il caso e le carte del mazzo dei turni.
 // Restituisce oggetti nuovi; non cambia `g` né la fotografia.
 // Dipende da: regole/mazzo-turni.ts, regole/turno-nemesi.ts, regole/vite.ts, regole/json.ts, tipi/.
 // Usato da: stato/partita.ts (snapshot, preparaRipristino), stato/salvataggio.ts (save, readSave), test in tests/salvataggio.test.ts.
@@ -13,9 +13,9 @@
 import { restoreTurnOrder, emptyPairNext, playerKinds } from './mazzo-turni.ts';
 import type { Caso } from './caso.ts';
 import { emptyStats, isVariableMinion, makeEntry, mageStats } from './turno-nemesi.ts';
-import { GRAVEHOLD_LIFE, nemesisStartLife } from './vite.ts';
+import { GRAVEHOLD_LIFE } from './vite.ts';
 import { isRecord, jsonCopy } from './json.ts';
-import type { Carta, Nemesi } from '../tipi/dati.ts';
+import type { Carta } from '../tipi/dati.ts';
 import type { CartaTurno, Impostazioni, Partita, VoceInGioco } from '../tipi/partita.ts';
 import type { Fotografia, FotografiaLetta, Salvataggio, SalvataggioValido } from '../tipi/salvataggio.ts';
 
@@ -24,8 +24,7 @@ export interface ContestoRipristino {
   cardsById: ReadonlyMap<string, Carta>;   // carte di cards_nemesis.json per id
   newUid: () => number;                    // uid nuovo per ogni carta in gioco
   players: number;                         // giocatori della partita
-  nemeses: readonly Nemesi[];              // nemesis.json (vita iniziale della nemesi)
-  nemesisName: string | null;              // nemesi della partita
+  nemesisLife: number;                     // vita iniziale della nemesi della partita (dalla sua scheda, cercata per uid)
   random: Caso;                            // caso (solo per il mazzo dei turni dei salvataggi vecchi)
   cards: () => CartaTurno[];               // carte del mazzo dei turni per un giro nuovo
 }
@@ -90,7 +89,7 @@ export function restoreGame(s: FotografiaLetta, ctx: ContestoRipristino): { game
   const maxTierDrawn = typeof s.maxTierDrawn === 'number' ? s.maxTierDrawn
     : Math.max(0, ...queue.map(e => Number(e.data.tier || 0)), ...discard.map(c => Number(c.tier || 0)));
   const graveLife = typeof s.graveLife === 'number' ? s.graveLife : GRAVEHOLD_LIFE;
-  const nemesisLife = typeof s.nemesisLife === 'number' ? s.nemesisLife : nemesisStartLife(ctx.nemeses, ctx.nemesisName);
+  const nemesisLife = typeof s.nemesisLife === 'number' ? s.nemesisLife : ctx.nemesisLife;
   const stats = Object.assign(emptyStats(deck.length + queue.length + discard.length), s.stats ? jsonCopy(s.stats) : {});
   stats.minions = Array.isArray(stats.minions) ? stats.minions : [];
   stats.cards = Object.assign(emptyStats(0).cards, stats.cards || {});
@@ -132,10 +131,23 @@ export function restoreGame(s: FotografiaLetta, ctx: ContestoRipristino): { game
   return { game, view };
 }
 
-// Salvataggio che si può riprendere: un oggetto con le scelte e una partita con la coda (controllo leggero: il resto
+// Le scelte della partita sono complete: ogni campo di Impostazioni c'è e ha il tipo giusto (dalla versione 3 sono tutte
+// obbligatorie, niente ripiego sui campi vecchi o sul nome della nemesi)
+export function isImpostazioni(s: unknown): s is Impostazioni {
+  if (!isRecord(s) || !isRecord(s.moduli)) return false;
+  return typeof s.players === 'number' && typeof s.nemesis === 'string'
+    && typeof s.nemesisUid === 'string' && s.nemesisUid !== ''
+    && (s.mode === 'standard' || s.mode === 'expedition')
+    && (s.battle === null || typeof s.battle === 'number')
+    && Array.isArray(s.boxPartita) && s.boxPartita.every(c => typeof c === 'string')
+    && typeof s.moduli.nemesisDeck === 'boolean' && typeof s.moduli.turnOrder === 'boolean'
+    && typeof s.moduli.lifeCounters === 'boolean';
+}
+
+// Salvataggio che si può riprendere: scelte complete e una partita con la coda (controllo leggero: il resto
 // della fotografia si legge con i default di restoreGame)
 export function isResumableSave(saved: unknown): saved is SalvataggioValido {
-  return isRecord(saved) && isRecord(saved.state) && !!saved.settings && Array.isArray(saved.state.queue);
+  return isRecord(saved) && isRecord(saved.state) && isImpostazioni(saved.settings) && Array.isArray(saved.state.queue);
 }
 
 // Salvataggio letto dal browser (già convertito da JSON): 'ok' se si può riprendere, 'other-version' se è di un'altra

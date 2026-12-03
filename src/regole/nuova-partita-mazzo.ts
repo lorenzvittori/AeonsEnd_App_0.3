@@ -1,10 +1,8 @@
-// regole/nuova-partita-mazzo.ts: il mazzo della nuova "Nuova partita" con i Box della partita (motore, non ancora collegato
-// all'interfaccia): riga di deck-setup.json, pool delle carte generiche, validazione del pool, composizione del mazzo.
+// regole/nuova-partita-mazzo.ts: il mazzo della Nuova partita con i Box della partita: riga di deck-setup.json, pool delle carte generiche, validazione del pool, composizione del mazzo.
 // Riceve: carte (cards_nemesis.json), deck-setup.json, i Box della partita (Set di codici prodotto), la nemesi (SchedaNemesi), la
 // modalità, i giocatori e il caso (`random`). Non cambia niente di quello che riceve.
-// Differenze dal mazzo di oggi (regole/mazzo-nemesi.ts, che resta quello usato dall'app): Basic e Upgraded vengono solo dai Box
-// della partita (niente wave della nemesi, niente "Unisci", nessun allargamento automatico, nessuna eccezione per le carte senza
-// prodotto); le Specific vengono sempre dalla nemesi (per uid), anche se è esterna ai Box. Le quantità sono quelle di deck-setup.json.
+// Basic e Upgraded vengono solo dai Box della partita (niente wave della nemesi, niente "Unisci", nessun allargamento automatico,
+// nessuna eccezione per le carte senza prodotto); le Specific vengono sempre dalla nemesi (per uid), anche se è esterna ai Box. Le quantità sono quelle di deck-setup.json.
 // Standard = battaglia 1 con le Upgraded a 0; Expedition = battaglia principale della nemesi (mai la 5).
 // Dipende da: regole/caso.ts, regole/nemesi-ammesse.ts, tipi/. Usato da: stato/partita.ts (buildDeckConBox),
 // regole/nuova-partita-preparazione.ts, regole/nuova-partita-vista.ts, ui/schermate/crea-mazzo*.ts, test in tests/nuova-partita-mazzo.test.ts.
@@ -75,7 +73,7 @@ export function composizioneMazzo(db: { cards: readonly Carta[]; deckSetup: Deck
   const riga = rigaDeckSetupPartita(db.deckSetup, s.players, s.mode, battagliaEffettiva(nemesi, s.mode));
   if (!riga) return { riga: null, plan: [] };
   const plan: PianoMazzo[] = [];
-  // Stesso ordine del piano di buildDeck (Tier 3, 2, 1)
+  // Ordine del piano: Tier 3, 2, 1
   ([3, 2, 1] as const).forEach(tier => {
     const basic = Math.min(riga.basic[tier] || 0, poolGeneriche(db.cards, s.boxPartita, 'Basic', tier).length);
     const upgraded = Math.min(riga.upgradedBasic[tier] || 0, poolGeneriche(db.cards, s.boxPartita, 'Upgraded', tier).length);
@@ -85,7 +83,7 @@ export function composizioneMazzo(db: { cards: readonly Carta[]; deckSetup: Deck
   return { riga, plan };
 }
 
-// Mazzo nemesi con i Box della partita: { deck, plan }, stesso algoritmo e stesso ordine del caso di buildDeck (Tier 3, 2, 1:
+// Mazzo nemesi con i Box della partita: { deck, plan } (Tier 3, 2, 1:
 // Basic, Upgraded, poi mescola le carte del Tier; si pesca dalla fine). Le quantità sono quelle di composizioneMazzo. La
 // battaglia è quella effettiva calcolata dalla nemesi e dalla modalità. Senza riga di deck-setup.json: mazzo e plan vuoti
 export function buildDeckConBox(db: { cards: readonly Carta[]; deckSetup: DeckSetup }, nemesi: SchedaNemesi,

@@ -32,19 +32,19 @@ componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/i
 - **Testata:** a sinistra nome della nemesi, fiamma con la battaglia, giocatori, "Turno N"; a destra mazzo, scarti, Menu. **Turno N**
   conta i giri del mazzo dei turni (`turnOrder.round`), non i turni nemesi (`turn`, per le statistiche). `fitPhaseName` riduce il
   carattere del nome (da 18px, senza minimo) finché sta nella colonna: si ricalcola a ogni `render`, al `resize` e dopo
-  `document.fonts.ready`; è la stessa funzione per il nome di "Crea mazzo" e per la copia della testata nel mazzo dei turni.
+  `document.fonts.ready`; è la stessa funzione per la copia della testata nel mazzo dei turni.
   Mazzo e scarti si toccano su 44×44. Il volo delle carte verso gli scarti è `flyToDiscard`.
 - **Barra dei turni:** `renderTurnTrack` disegna la **storia del giro** (`turnOrder.history`: turni giocati, turno in corso, carte
   del mazzo): anche più di 6 caselle (`--ae-seg-n`). Casella accesa 122px (pulsa una volta quando cambia giocatore); sotto, "Giocatore N",
   "Wild · N" o "Nemesi · Risolvi/Pesca"; nei turni passati la sigla (N, 1-4, W, 1/2). Le carte note hanno il colore tenue
-  (`.is-known`). Colori dei giocatori: `--ae-turn-p1…p4` in `barra-turni.css`. Nascosta in "Crea mazzo". Contiene la scelta
+  (`.is-known`). Colori dei giocatori: `--ae-turn-p1…p4` in `barra-turni.css`. Contiene la scelta
   "Chi gioca questo turno?" (`renderPairChoice`: sfumatura dei due colori, tutto oscurato tranne la barra, `animatePairToDock` la
   riduce in due pulsanti in basso; il giocatore scelto si annulla con l'undo).
 - **Carte** (`componenti.ts`): poteri con 4-5 token rimpiccioliti (`zoom` 3/n), con più di 5 un token e il numero (`.is-count`); poteri non
   rimovibili: simbolo di divieto (`.ae-ban-badge`). Minion con danno in corso: "x/X" con X = vita prima del danno.
 - **Vite** (`vite.ts`): `renderLives` riscrive il numero solo se cambia (`data-shown`); `lifeScrub`: trascinando in verticale la
   vita cambia di 1 ogni 30px (`LIFE_SCRUB_PX`, parte dopo 6px, `touch-action: none`), al rilascio una sola `cambiaVita`
-  (un passo di undo); a 0 Vittoria o Sconfitta (`mostraFinePartita`); cifre che scorrono con `renderLifeDigits`. Non c'è in "Crea mazzo".
+  (un passo di undo); a 0 Vittoria o Sconfitta (`mostraFinePartita`); cifre che scorrono con `renderLifeDigits`.
 - **Misure:** per cambiare una misura si edita `partita-misure.css`; due variabili (`-giocatori` / `-nemesi`) dove i turni differiscono.
 - Un `render()` ricostruisce le carte del turno giocatori e interrompe le loro animazioni: `lockFor` deve durare almeno quanto
   le animazioni avviate. La colonna desktop (`sizeColumn`) è una sola per i due turni.

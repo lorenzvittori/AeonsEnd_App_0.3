@@ -7,6 +7,7 @@ import { preferenze } from '../src/stato/preferenze.ts';
 import * as P from '../src/stato/partita.ts';
 import { isDrawStep } from '../src/regole/turno-nemesi.ts';
 import { cards, deckSetup, nemeses, products, seeded, must } from './aiuto.ts';
+import { nuovaPartitaDiProva } from './aiuto-partita.ts';
 import type { VoceInGioco } from '../src/tipi/partita.ts';
 
 const { partita } = P;
@@ -60,8 +61,7 @@ describe('fine del turno nemesi da tutte le strade', () => {
     vi.spyOn(Math, 'random').mockImplementation(seeded(5));
     let now = 1700000000000;
     vi.spyOn(Date, 'now').mockImplementation(() => (now += 1000));
-    preferenze.settings = { players: 2, nemesis: 'Maggoth', battleMode: true, mergeCollection: true };
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Maggoth', 2);
   });
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 

@@ -1,11 +1,10 @@
 // Motore della nuova "Nuova partita": pool delle carte generiche dai Box, validazione del pool e mazzo con i Box
-// (src/regole/nuova-partita-mazzo.ts), sui dati veri di public/. Il confronto col vecchio buildDeck usa gli stessi dati e lo stesso caso.
+// (src/regole/nuova-partita-mazzo.ts), sui dati veri di public/.
 import { describe, it, expect } from 'vitest';
 import * as P from '../src/regole/nuova-partita-mazzo.ts';
 import * as N from '../src/regole/nemesi-ammesse.ts';
-import { buildDeck, isPlayable } from '../src/regole/mazzo-nemesi.ts';
 import { checkSchedeNemesi } from '../src/dati/controllo.ts';
-import { cards, nemeses as nemesiVecchie, db, deckSetup, allProducts, seeded, must, readJson } from './aiuto.ts';
+import { cards, deckSetup, allProducts, seeded, must, readJson } from './aiuto.ts';
 import type { SchedaNemesi } from '../src/tipi/dati.ts';
 
 const schede: SchedaNemesi[] = checkSchedeNemesi(readJson('nemeses.json')).value;
@@ -103,25 +102,20 @@ describe('mazzo con i Box', () => {
     const r = P.buildDeckConBox({ cards, deckSetup }, scheda('Maggoth'), { players: 9, mode: 'expedition', boxPartita: allProducts }, seeded(1));
     expect(r).toEqual({ deck: [], plan: [] });
   });
-  it('con Box = tutta la collezione e "Unisci" acceso il mazzo nuovo è identico al vecchio, a parità di caso', () => {
-    const giocabili = nemesiVecchie.filter(n => isPlayable(db, allProducts, n));
-    expect(giocabili.length).toBeGreaterThan(0);
+  it('con tutta la collezione, per ogni nemesi, giocatori e modalità: il mazzo segue il piano, ed è lo stesso a parità di caso', () => {
     let seed = 100;
     let provati = 0;
-    giocabili.forEach(vecchia => {
-      const nuova = scheda(vecchia.name);
-      expect(nuova.boxCode, vecchia.name).toBe(vecchia.boxCode);
+    schede.forEach(nemesi => {
       [1, 2, 3, 4].forEach(players => (['expedition', 'standard'] as const).forEach(mode => {
-        const s = { players, nemesis: vecchia.name, battleMode: mode === 'expedition', mergeCollection: true };
-        const dove = `${vecchia.name} · ${players}G · ${mode}`;
-        const vecchio = buildDeck(db, allProducts, s, seeded(seed));
-        const nuovo = P.buildDeckConBox({ cards, deckSetup }, nuova, { players, mode, boxPartita: allProducts }, seeded(seed));
+        const dove = `${nemesi.name} · ${players}G · ${mode}`;
+        const a = P.buildDeckConBox({ cards, deckSetup }, nemesi, { players, mode, boxPartita: allProducts }, seeded(seed));
+        const b = P.buildDeckConBox({ cards, deckSetup }, nemesi, { players, mode, boxPartita: allProducts }, seeded(seed));
         seed++;
         provati++;
-        expect(nuovo.deck.map(c => c.uid), dove).toEqual(vecchio.deck.map(c => c.uid));
-        expect(nuovo.plan, dove).toEqual(vecchio.plan);
+        expect(a.deck.length, dove).toBe(a.plan.reduce((s, p) => s + p.count, 0));
+        expect(b.deck.map(c => c.uid), dove).toEqual(a.deck.map(c => c.uid));
       }));
     });
-    expect(provati).toBe(giocabili.length * 8);
+    expect(provati).toBe(schede.length * 8);
   });
 });

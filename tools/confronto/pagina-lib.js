@@ -175,21 +175,36 @@
     carta: (() => { const p = app().partita; const act = p.queue[p.currentIndex]; return app().ui.viewedUid + '/' + (act ? act.uid : ''); })() });
   C.registro = () => JSON.stringify({ stato: app().snapshot(), vista: C.vista() });
 
-  // Collezione completa e scelte, senza passare dalle schermate (per le partite scritte come sequenze di azioni)
-  C.avviaApi = (giocatori, nemesi) => {
+  // Collezione completa e partita nuova, senza passare dalle schermate (per le partite scritte come sequenze di azioni): la partita
+  // nasce come alla fine della Preparazione (nuovaPartitaDaConfigurazione: nemesi per uid, Expedition, tutti i Box della collezione)
+  C.avviaApi = async (giocatori, nemesi) => {
     const a = app();
     a.collection = new Set(Object.keys(a.products));
-    a.settings = { players: giocatori, nemesis: nemesi, battleMode: true, mergeCollection: true };
-    a.nuovaPartita();
-    a.ui.deckBuilding = false;
+    const schede = await a.caricaSchedeNemesi();
+    const scheda = must(schede.find(n => n.name === nemesi), 'nemesi ' + nemesi);
+    const esito = a.nuovaPartitaDaConfigurazione(scheda, { players: giocatori, mode: 'expedition', boxPartita: new Set(a.collection),
+      moduli: { nemesisDeck: true, turnOrder: true, lifeCounters: true } });
+    if (!esito.ok) throw new Error('la partita di prova non e nata (carte insufficienti)');
     a.ui.deckShown = null;
     a.ui.deckDark = false;
-    // Come a fine "Crea mazzo": la partita si salva (le versioni senza salvaInizioPartita salvano dal primo turno nemesi)
-    if (typeof a.salvaInizioPartita === 'function') a.salvaInizioPartita();
+    a.salvaInizioPartita();
     a.closeStart();
     a.render();
   };
-  // Collezione completa (prima di aprire la pagina Nuova partita)
+  // Un salvataggio di tools/confronto/salvataggi/ diventa la partita salvata di questa build: stessa partita, nel formato che la build
+  // legge (versione del formato e scelte complete: nemesi per uid, modalita, battaglia, Box, moduli; i campi vecchi restano) e il menu
+  // iniziale si ridisegna (Riprendi partita)
+  C.mettiSalvataggio = async testo => {
+    const a = app();
+    const s = JSON.parse(testo);
+    const schede = await a.caricaSchedeNemesi();
+    const scheda = must(schede.find(n => n.name === s.settings.nemesis), 'nemesi ' + s.settings.nemesis);
+    s.version = a.SAVE_VERSION;
+    s.settings = { ...s.settings, nemesisUid: scheda.uid, mode: 'expedition', battle: (scheda.battles || []).find(b => b <= 4) ?? null,
+      boxPartita: Object.keys(a.products), moduli: { nemesisDeck: true, turnOrder: true, lifeCounters: true } };
+    localStorage.setItem('aeonsend-app-0.2-save', JSON.stringify(s));
+    a.aggiornaInizio();
+  };  // Collezione completa (prima di aprire la pagina Nuova partita)
   C.collezioneCompleta = () => {
     const a = app();
     a.collection = new Set(Object.keys(a.products));

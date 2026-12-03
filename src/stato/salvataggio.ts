@@ -15,8 +15,9 @@ import type { SalvataggioValido, StatoPartita } from '../tipi/salvataggio.ts';
 export const SAVE_KEY = 'aeonsend-app-0.2-save';
 
 // Versione del formato del salvataggio: le carte hanno gli id del DataBase; i salvataggi con un'altra versione (o
-// senza) si ignorano e si cancellano
-export const SAVE_VERSION = 2;
+// senza) si ignorano e si cancellano. Versione 3: le scelte della partita (Impostazioni) hanno sempre nemesisUid, mode,
+// battle, boxPartita e moduli; la nemesi si cerca per uid
+export const SAVE_VERSION = 3;
 
 // Pagina scheletri/ (misura dell'app in un iframe): app.noSave = true e la partita salvata non cambia
 export const opzioniSalvataggio = { noSave: false };

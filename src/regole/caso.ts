@@ -1,7 +1,7 @@
 // regole/caso.ts: il caso nelle regole (mescolare, scegliere a caso).
 // Riceve: una lista e `random`, una funzione che dà un numero in [0, 1) (nell'app Math.random, passata da
 // stato/partita.ts; nei test un generatore ripetibile). Restituisce liste nuove: non cambia quella ricevuta.
-// Non dipende da niente. Usato da: regole/mazzo-nemesi.ts, regole/mazzo-turni.ts, dati/dati.ts (con Math.random), test.
+// Non dipende da niente. Usato da: regole/nuova-partita-mazzo.ts, regole/mazzo-turni.ts, dati/dati.ts (con Math.random), test.
 
 // Funzione del caso: un numero in [0, 1)
 export type Caso = () => number;

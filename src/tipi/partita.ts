@@ -127,30 +127,19 @@ export interface Statistiche {
 
 // --- Scelte della partita ---
 
-// Le scelte della partita. La partita del nuovo flusso (Gestione digitale, Configurazione, Preparazione) salva la configurazione
-// nei campi `nemesisUid`, `mode`, `battle`, `boxPartita`, `moduli`; il nome della nemesi (`nemesis`) è una copia per i testi e per
-// i file che si leggono per nome (nemesis.json, nemesis-art.json). La Modalità test usa ancora i campi vecchi (`battleMode`,
-// `mergeCollection`) e il vecchio mazzo
+// Le scelte della partita, tutte obbligatorie (il salvataggio di versione 3 le contiene sempre). Vengono dal nuovo flusso
+// (Gestione digitale, Configurazione, Preparazione). La nemesi si cerca sempre per uid (`nemesisUid`, nemeses.json); il nome
+// (`nemesis`) è solo il testo da mostrare. Prima di una partita (e dopo l'uscita da un test) valgono i valori vuoti di
+// scelteVuote (stato/preferenze.ts): uid vuoto = nessuna nemesi
 export interface Impostazioni {
   players: number;               // numero di giocatori (1-4)
-  nemesis: string | null;        // nome della nemesi (null: nessuna giocabile)
-  nemesisUid?: string | null;    // la nemesi per uid (nemeses.json); mancante nella Modalità test
-  mode?: ModalitaPartita;        // Standard o Expedition
-  battle?: number | null;        // battaglia effettiva (1-4 in Expedition, null in Standard)
-  boxPartita?: string[];         // i Box della partita: la selezione propria di questa partita, non cambia con la collezione
-  moduli?: ModuliDigitali;       // i moduli digitali accesi
-  battleMode?: boolean;          // "Modalità battaglia" (mancante = accesa): Modalità test e vecchia Nuova partita
-  mergeCollection?: boolean;     // "Unisci le carte della collezione" (mancante = acceso): Modalità test e vecchia Nuova partita
+  nemesis: string;               // nome della nemesi, da mostrare ('' = nessuna)
+  nemesisUid: string;            // la nemesi per uid (nemeses.json; '' = nessuna)
+  mode: ModalitaPartita;         // Standard o Expedition
+  battle: number | null;         // battaglia effettiva (1-4 in Expedition, null in Standard)
+  boxPartita: string[];          // i Box della partita: la selezione propria di questa partita, non cambia con la collezione
+  moduli: ModuliDigitali;        // i moduli digitali accesi
 }
-
-// Le scelte che contano per il mazzo nemesi
-export interface SceltePerMazzo {
-  players: number;               // numero di giocatori
-  nemesis: string | null;        // nome della nemesi
-  battleMode?: boolean;          // "Modalità battaglia" (mancante = accesa)
-  mergeCollection?: boolean;     // "Unisci" (mancante = acceso)
-}
-
 // Un mazzo per ognuno dei 9 mazzi di "Crea mazzo": quante carte vengono da quel Tier e quella categoria
 export interface PianoMazzo {
   tier: 1 | 2 | 3;               // Tier

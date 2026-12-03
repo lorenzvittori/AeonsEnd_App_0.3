@@ -3,7 +3,7 @@
 // salvate; i Box della partita non seguono la collezione (scenario 33). Un controllo finale che non passa non crea niente (scenario 36).
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 import { caricaCatalogo } from '../src/stato/catalogo.ts';
-import { preferenze } from '../src/stato/preferenze.ts';
+import { preferenze, scelteVuote } from '../src/stato/preferenze.ts';
 import * as P from '../src/stato/partita.ts';
 import { readSave } from '../src/stato/salvataggio.ts';
 import { checkSchedeNemesi } from '../src/dati/controllo.ts';
@@ -27,8 +27,7 @@ describe('partita dalla Preparazione e salvataggio', () => {
     });
     vi.spyOn(Math, 'random').mockImplementation(seeded(3));
     preferenze.collection = new Set(allProducts);
-    preferenze.settings = { players: 2, nemesis: 'Maggoth', battleMode: true, mergeCollection: true };
-    P.nuovaPartita();
+    preferenze.settings = scelteVuote();
   });
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
@@ -59,7 +58,7 @@ describe('partita dalla Preparazione e salvataggio', () => {
     // la lista è una copia: cambiare il Set di partenza non tocca la partita
     boxPartita.clear();
     expect(P.partita.deck.length).toBeGreaterThan(0);
-    expect(preferenze.settings.boxPartita?.length).toBe(allProducts.size);
+    expect(preferenze.settings.boxPartita.length).toBe(allProducts.size);
   });
 
   it('controllo finale non passato: niente partita, niente salvataggio, scelte invariate (scenario 36)', () => {

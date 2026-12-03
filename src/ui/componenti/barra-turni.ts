@@ -80,8 +80,6 @@ export let turnTrackLabels: HTMLDivElement;
 export let turnTrackLabel: HTMLSpanElement;
 
 export function renderTurnTrack(): void {
-  turnTrack.hidden = !!ui.deckBuilding;
-  if (ui.deckBuilding) return;
   // Barra dei TURNI del giro, non delle carte: prima la storia (turni giocati e turno in corso, history), poi le carte
   // del mazzo dei turni (turni futuri, dalla cima). Una carta rimessa nel mazzo resta come turno passato e compare anche
   // come turno futuro, quindi le caselle possono essere più di 6 (si stringono: barra-turni.css --ae-seg-n)

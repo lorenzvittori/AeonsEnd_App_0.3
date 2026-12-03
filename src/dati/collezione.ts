@@ -1,9 +1,9 @@
-// dati/collezione.ts: collezione (wave e prodotti posseduti, salvata nel browser), nemesi giocabili e nome di una wave
+// dati/collezione.ts: collezione (wave e prodotti posseduti, salvata nel browser) e nome di una wave
 // ("IV - The New Age", waveLabel).
-// Livello 1 (dati/). Dipende da: regole/ (mazzo-nemesi, json), stato/ (catalogo, preferenze), tipi/. Usato da: ui/ (menu
-// iniziale, Nuova partita, collezione), main.ts (avvio); stato/partita.ts la legge attraverso preferenze.collection.
+// Livello 1 (dati/). Dipende da: regole/ (codici-prodotto, json), stato/ (catalogo, preferenze), tipi/. Usato da: ui/ (menu
+// iniziale, collezione), main.ts (avvio); stato/partita.ts la legge attraverso preferenze.collection.
 
-import * as Mazzo from '../regole/mazzo-nemesi.ts';
+import * as Codici from '../regole/codici-prodotto.ts';
 import { parseJson } from '../regole/json.ts';
 import type { CodiceProdotto, Nemesi } from '../tipi/dati.ts';
 import { preferenze } from '../stato/preferenze.ts';
@@ -25,23 +25,19 @@ export interface ProdottoCatalogo {
 
 // Wave di un codice prodotto: la parte prima del punto ("4.1" -> "4")
 export function waveOfCode(code: CodiceProdotto | null | undefined): string | null {
-  return Mazzo.waveOfCode(code);
+  return Codici.waveOfCode(code);
 }
 
 export function isMiniCode(code: CodiceProdotto | null | undefined): boolean {
-  return Mazzo.isMiniCode(code);
+  return Codici.isMiniCode(code);
 }
 
 export function productName(code: CodiceProdotto): string {
   return catalogo.products[code] || String(code);
 }
 
-export function waveOfNemesis(info: Nemesi): string | null {
+export function waveOfNemesis(info: Pick<Nemesi, 'boxCode'>): string | null {
   return waveOfCode(info.boxCode);
-}
-
-export function productOfNemesis(info: Nemesi): CodiceProdotto | null {
-  return info.boxCode;
 }
 
 // Tutti i prodotti per wave, nell'ordine delle wave: [{ wave, products: [{ id, name, isBase }] }]; baseName è il nome
@@ -101,22 +97,6 @@ export function saveCollection(): void {
     if (!preferenze.collection) throw new TypeError('collezione non ancora letta');
     localStorage.setItem(COLLECTION_KEY, JSON.stringify([...preferenze.collection]));
   } catch (err) { console.warn(err); }
-}
-
-export function ownsProduct(id: CodiceProdotto): boolean {
-  return Mazzo.ownsProduct(preferenze.collection, id);
-}
-
-// Carta Basic / Upgraded ammessa: il suo prodotto (boxCode) è nella collezione (o non si sa di che prodotto è)
-export function cardAllowed(card: { boxCode: CodiceProdotto | null }): boolean {
-  return Mazzo.cardAllowed(preferenze.collection, card);
-}
-
-// Un boss si può scegliere solo se ha un prodotto e una battaglia, le sue carte sono nel progetto e il suo prodotto è
-// nella collezione. Un minion a vita variabile nel mazzo non lo impedisce: entra in gioco con la vita "?" e la si
-// imposta nella finestra della vita (makeEntry / hpUnset)
-export function isPlayable(info: Nemesi): boolean {
-  return Mazzo.isPlayable({ cards: catalogo.allCards }, preferenze.collection, info);
 }
 
 // Numero della wave in cifre romane per mostrarla ("4 - The New Age" → "IV - The New Age"); il valore resta quello di

@@ -1,6 +1,6 @@
 // stato/preferenze.ts: le preferenze, cioè quello che sopravvive tra una partita e l'altra: la collezione (prodotti
-// posseduti), le scelte della partita (giocatori, nemesi, opzioni del mazzo) e le opzioni ricordate nel browser
-// ("Modalità battaglia", "Unisci", carte turno 1/2 e 3/4) e la lingua dell'interfaccia.
+// posseduti), le scelte della partita (Impostazioni: giocatori, nemesi per uid, modalità, battaglia, Box della partita,
+// moduli), i Box usati l'ultima volta, le carte turno 1/2 e 3/4 e la lingua dell'interfaccia.
 // Le scelte (settings) entrano anche nel salvataggio della partita; la Modalità test le sostituisce finché dura e le
 // rimette all'uscita (stato/partita.ts). La collezione si legge e si scrive nel browser in dati/collezione.ts.
 // Livello 1 (stato/). Dipende da: tipi/. Usato da: stato/ (partita, salvataggio), dati/, ui/.
@@ -13,26 +13,15 @@ export interface Preferenze {
   settings: Impostazioni;        // scelte della partita
 }
 
-// Valori di prima della lettura: la collezione si legge con la pagina iniziale (dati/collezione.ts, loadCollection) e
-// le scelte si scrivono con lei (ui/schermate/menu.ts, buildStartPage)
-export const preferenze: Preferenze = { collection: null, settings: { players: 2, nemesis: null } };
-
-// Opzioni del mazzo ("Modalità battaglia", "Unisci le carte della collezione"): preferenza del browser, ricordata tra
-// le partite e copiata nelle scelte della partita (settings). Mancanti = attive
-export const DECK_OPTIONS_KEY = 'aeonsend-app-0.2-deck-options';
-
-export function loadDeckOptions(): { battleMode: boolean; mergeCollection: boolean } {
-  let saved: unknown = null;
-  try { saved = JSON.parse(localStorage.getItem(DECK_OPTIONS_KEY) || 'null'); } catch (err) { /* predefinite */ }
-  const off = (key: string) => typeof saved === 'object' && saved !== null && key in saved && Reflect.get(saved, key) === false;
-  return { battleMode: !off('battleMode'), mergeCollection: !off('mergeCollection') };
+// Scelte "vuote": prima di una partita (e dopo l'uscita da un test) non c'è nessuna nemesi (uid vuoto), Standard, 2 giocatori,
+// nessun Box e tre moduli accesi. Ogni partita le sostituisce per intero (nuovaPartitaDaConfigurazione, ripresa, scenario)
+export function scelteVuote(): Impostazioni {
+  return { players: 2, nemesis: '', nemesisUid: '', mode: 'standard', battle: null, boxPartita: [],
+    moduli: { nemesisDeck: true, turnOrder: true, lifeCounters: true } };
 }
 
-export function saveDeckOptions(): void {
-  try {
-    localStorage.setItem(DECK_OPTIONS_KEY, JSON.stringify({ battleMode: preferenze.settings.battleMode !== false, mergeCollection: preferenze.settings.mergeCollection !== false }));
-  } catch (err) { console.warn(err); }
-}
+// Valori di prima della lettura: la collezione si legge con la pagina iniziale (dati/collezione.ts, loadCollection)
+export const preferenze: Preferenze = { collection: null, settings: scelteVuote() };
 
 // Ultimi Box della partita usati (Configurazione della Nuova partita): preferenza del browser, non fa parte del salvataggio
 // della partita. null = mai salvati o illeggibili

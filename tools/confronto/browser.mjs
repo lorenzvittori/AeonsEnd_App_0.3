@@ -43,7 +43,6 @@ export async function apri(browser, build, opz = {}) {
   await ctx.clock.install({ time: ORA - 1000 });
   await ctx.clock.pauseAt(ORA);
   await ctx.addInitScript(LIB);
-  if (opz.salvataggio) await ctx.addInitScript(`try { if (!sessionStorage.getItem('__salv')) { localStorage.setItem(${JSON.stringify(SAVE_KEY)}, ${JSON.stringify(opz.salvataggio)}); sessionStorage.setItem('__salv', '1'); } } catch {}`);
   if (opz.lingua) await ctx.addInitScript(`try { localStorage.setItem(${JSON.stringify(LANGUAGE_KEY)}, ${JSON.stringify(opz.lingua)}); } catch {}`);
   const page = await ctx.newPage();
   const errori = [];
@@ -51,6 +50,9 @@ export async function apri(browser, build, opz = {}) {
   page.on('pageerror', e => { if (!IGNORA.test(e.message)) errori.push('ECCEZIONE ' + senzaPorta(e.message)); });
   const pg = new Pagina(ctx, page, build, errori, opz);
   await pg.carica();
+  // Il salvataggio si mette dopo il caricamento, adattato al formato di questa build (C.mettiSalvataggio in pagina-lib.js)
+  // e la pagina si ricarica, così l'app lo legge all'avvio (come un salvataggio vero) in tutte e due le build
+  if (opz.salvataggio) { await pg.c('mettiSalvataggio', opz.salvataggio); await pg.carica(); }
   return pg;
 }
 
@@ -146,8 +148,7 @@ export class Pagina {
         return;
       // Un salvataggio di tools/confronto/salvataggi/ (file `a`) diventa la partita salvata e il menu iniziale si ridisegna (Riprendi partita)
       case 'salvataggio':
-        await this.page.evaluate(([k, t]) => { localStorage.setItem(k, t); }, [SAVE_KEY, readFileSync(join(import.meta.dirname, 'salvataggi', a), 'utf8')]);
-        await this.js('app.aggiornaInizio()');
+        await this.c('mettiSalvataggio', readFileSync(join(import.meta.dirname, 'salvataggi', a), 'utf8'));
         break;
       // Tasto Indietro: lo stesso evento che manda il browser (l'app chiude il livello in primo piano e rimette la voce in più)
       case 'indietro': await this.js("window.dispatchEvent(new PopStateEvent('popstate'))"); break;

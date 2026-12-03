@@ -90,12 +90,7 @@
 /* Niente dissolvenza nel turno nemesi e dal turno nemesi al turno giocatori (le carte non spariscono: toPlayersTurn
    in turno-giocatori.ts aggiunge is-from-nemesis) */
 :is([data-turno="nemesi"], [data-turno="pesca"]) > .ae-main > [data-zona], .ae-main.is-from-nemesis > [data-zona] { animation: none; }
-/* "Crea mazzo": le zone 3-6 ci sono (stesse misure del turno giocatori) ma non si vedono; sopra c'è la schermata dei
-   9 mazzi (crea-mazzo.css), al posto del pulsante principale il cursore */
-[data-turno="crea-mazzo"] > .ae-main > :is([data-zona="carte-piccole"], [data-zona="vite"], [data-zona="carte-grandi"], [data-zona="interattivi"]) {
-  visibility: hidden;
-}
-/* Zona 7: la riga del pulsante principale (con "Annulla modifiche" accanto e il cursore di "Crea mazzo" al suo posto) e
+/* Zona 7: la riga del pulsante principale (con "Annulla modifiche" accanto) e
    la sua altezza minima (nel turno nemesi la fissa turno-nemesi.css; testo, spazi e a capo: turno-nemesi.css) */
 .ae-main-row { display: flex; gap: var(--principale-spazio); }
 [data-zona="principale"] .ae-button { min-height: var(--principale-altezza); }

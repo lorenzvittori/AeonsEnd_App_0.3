@@ -7,7 +7,7 @@
 // ui/navigazione.ts.
 
 // Le schermate della pagina iniziale a cui si va con vaiA
-export type SchermataInizio = 'menu' | 'gestione-digitale' | 'configurazione' | 'preparazione' | 'nuova-partita';
+export type SchermataInizio = 'menu' | 'gestione-digitale' | 'configurazione' | 'preparazione';
 
 // Cosa serve a schermo dopo un'azione del turno nemesi già fatta nello stato: se la carta è stata scartata (vola negli
 // scarti), la sua immagine (ghostSource), se era il passo della carta appena pescata, l'uid della carta, il turno e il
@@ -29,8 +29,6 @@ export interface Agganci {
   finePartita: (esito: 'victory' | 'defeat') => void;
   chiudiCreaMazzo: () => void;
   menuLaterale: (leave?: () => void) => void;
-  ricominciaMazzo: () => void;
-  tornaAllaSelezione: () => void;
   ricominciaScenario: () => void;
   partitaDaScenario: () => void;
   turnoGiocatoriDaNemesi: (morphUid: number | null, fromNode?: HTMLElement | null) => void;
@@ -54,8 +52,6 @@ const gestori: Agganci = {
   finePartita: mancante('finePartita'),
   chiudiCreaMazzo: mancante('chiudiCreaMazzo'),
   menuLaterale: mancante('menuLaterale'),
-  ricominciaMazzo: mancante('ricominciaMazzo'),
-  tornaAllaSelezione: mancante('tornaAllaSelezione'),
   ricominciaScenario: mancante('ricominciaScenario'),
   partitaDaScenario: mancante('partitaDaScenario'),
   turnoGiocatoriDaNemesi: mancante('turnoGiocatoriDaNemesi'),
@@ -102,17 +98,7 @@ export function apriMenuLaterale(leave?: () => void): void {
   gestori.menuLaterale(leave);
 }
 
-// "Ricomincia la partita" del menu laterale durante "Crea mazzo" (la schermata sta sopra il menu)
-export function ricominciaMazzo(): void {
-  gestori.ricominciaMazzo();
-}
-
 // "Ricomincia lo scenario" del menu laterale nella Modalità test (le due finestre sono allo stesso livello)
-// Preparazione ("Crea mazzo"): torna alla scelta della nemesi (la pagina Nuova partita)
-export function tornaAllaSelezione(): void {
-  gestori.tornaAllaSelezione();
-}
-
 export function ricominciaScenario(): void {
   gestori.ricominciaScenario();
 }
@@ -145,7 +131,7 @@ export function apriPescaTurno(): void {
   gestori.apriPescaTurno();
 }
 
-// Menu iniziale ↔ fasi della Nuova partita (gestione digitale, configurazione, preparazione) e Nuova partita di oggi: le
+// Menu iniziale ↔ fasi della Nuova partita (gestione digitale, configurazione, preparazione): le
 // schermate stanno nella pagina iniziale e non si accendono a vicenda
 export function vaiA(schermata: SchermataInizio): void {
   gestori.vaiA(schermata);
@@ -161,8 +147,7 @@ export function riprendiPartita(): void {
   gestori.riprendiPartita();
 }
 
-// La collezione è cambiata (La mia collezione, dalle Opzioni o dal menu): si ridisegnano le scelte della Nuova partita
-// e il menu iniziale
+// La collezione è cambiata (La mia collezione, dalle Opzioni o dal menu): si ridisegna il menu iniziale
 export function aggiornaInizio(): void {
   gestori.aggiornaInizio();
 }

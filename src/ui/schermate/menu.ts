@@ -11,6 +11,7 @@ import { LINGUA, T } from '../testi.ts';
 import { button, dialogShell, openModal } from '../componenti/dialoghi.ts';
 import { cancellaPartitaSalvata, readSave } from '../../stato/salvataggio.ts';
 import { catalogo } from '../../stato/catalogo.ts';
+import { schedaNemesiPerUid } from '../../dati/schede-nemesi.ts';
 import { LINGUE, preferenze, setLingua } from '../../stato/preferenze.ts';
 import { retryBtn, startError, startErrorText, startLayer } from '../pagina.ts';
 import { el, icon, need, pageEl, query } from '../dom.ts';
@@ -187,11 +188,12 @@ export function disegnaMenu(saved: SalvataggioValido | null, isHome: boolean): H
   updateHomeCollection();
   if (saved) {
     const head = pageEl(panel, '.start-choice-head', HTMLElement);
-    pageEl(head, '.start-choice-info', HTMLElement).textContent = saved.settings.nemesis || '';
+    pageEl(head, '.start-choice-info', HTMLElement).textContent = saved.settings.nemesis;
     const old = head.querySelector('.nemesis-art');
     if (old) old.remove();
-    const nemesis = saved.settings.nemesis;
-    const art = nemesis !== null ? catalogo.nemesisArt[nemesis] : undefined;
+    // Il ritratto si legge per nome (nemesis-art.json): il nome è quello della scheda trovata per uid
+    const nemesi = schedaNemesiPerUid(saved.settings.nemesisUid);
+    const art = nemesi ? catalogo.nemesisArt[nemesi.name] : undefined;
     head.classList.toggle('has-art', !!art);
     if (art) {
       const portrait = el('span', 'nemesis-art');

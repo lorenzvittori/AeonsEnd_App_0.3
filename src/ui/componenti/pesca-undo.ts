@@ -117,6 +117,6 @@ export function avvio(): void {
   // Tocco sul mazzo in alto (testata): compare il pulsante "Pesca carta" (per gli effetti che fanno pescare o guardare la
   // carta in cima); non con la scelta del giocatore 1/2 o 3/4 in sospeso
   dockDeck.addEventListener('click', () => {
-    if (!ui.isTransitioning && !modals.length && !ui.deckBuilding && !needsPairChoice()) openDeckPopover();
+    if (!ui.isTransitioning && !modals.length && !needsPairChoice()) openDeckPopover();
   });
 }

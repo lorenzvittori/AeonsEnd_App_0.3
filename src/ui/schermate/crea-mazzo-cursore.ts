@@ -6,7 +6,7 @@
 // (partita, flusso), ui/ base (testi, pagina, dom, ridisegno), ui/componenti (animazioni, dialoghi, flusso-icone),
 // ui/finestre/menu-laterale-tempo.ts. Usato da: crea-mazzo.ts, navigazione (disegnaCursore), main.ts (window.app).
 import { shuffle } from '../../dati/dati.ts';
-import { schedeNemesiLette } from '../../dati/schede-nemesi.ts';
+import { schedaNemesiPerUid } from '../../dati/schede-nemesi.ts';
 import { preparazionePartita } from '../../regole/nuova-partita-preparazione.ts';
 import { catalogo } from '../../stato/catalogo.ts';
 import { azzeraFlusso, configurazione, moduliDigitali } from '../../stato/flusso-nuova-partita.ts';
@@ -56,9 +56,7 @@ export let deckFlight: VoloMazzo | null = null;
 
 // La nemesi della Preparazione (dallo stato del flusso); null se non c'è o nemeses.json non è letto
 export function schedaPreparazione(): SchedaNemesi | null {
-  const uid = configurazione.nemesiUid;
-  const schede = schedeNemesiLette();
-  return uid === null || !schede ? null : schede.find(n => n.uid === uid) ?? null;
+  return schedaNemesiPerUid(configurazione.nemesiUid ?? '');
 }
 
 // Controllo finale, le stesse funzioni della Configurazione: il mazzo si può costruire adesso?

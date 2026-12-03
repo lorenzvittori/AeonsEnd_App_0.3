@@ -42,7 +42,7 @@ export interface OpzioniApertura {
 }
 
 export function turnDeckBlocked(): boolean {
-  return ui.isTransitioning || ui.deckBuilding || !!ui.trackShuffle || modals.length > 0;
+  return ui.isTransitioning || !!ui.trackShuffle || modals.length > 0;
 }
 
 // Finestra aperta (per le verifiche e per il ridisegno al cambio di misura)
@@ -293,7 +293,7 @@ export function openTurnScreen(opzioni: OpzioniApertura = {}): void {
 // nessun tocco per pescare; a fine pesca la schermata si chiude e si torna alla partita (passaAlTurnoNemesi se il turno è
 // della nemesi)
 export function openDrawTurn(): void {
-  if (ui.pescaTurnoAperta || turnDeckBlocked() || ui.deckBuilding || partita.resolving || !awaitingTurnCard()) return;
+  if (ui.pescaTurnoAperta || turnDeckBlocked() || partita.resolving || !awaitingTurnCard()) return;
   ui.pescaTurnoAperta = true;
   app.classList.add('is-draw-turn');
   openTurnScreen({ pesca: { fine: () => {

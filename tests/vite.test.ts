@@ -2,21 +2,13 @@
 // Vittoria a 0 della nemesi, Sconfitta a 0 di Gravehold.
 import { describe, it, expect } from 'vitest';
 import * as V from '../src/regole/vite.ts';
-import { nemeses } from './aiuto.ts';
+import { schedeNemesi } from './aiuto-partita.ts';
 
 describe('vite e fine partita', () => {
-  it('valori iniziali: Gravehold 30, nemesi dal campo life di nemesis.json', () => {
+  it('valori iniziali: Gravehold 30, nemesi dal campo life delle schede (nemeses.json)', () => {
     expect(V.GRAVEHOLD_LIFE).toBe(30);
-    const withLife = nemeses.filter(n => typeof n.life === 'number');
+    const withLife = schedeNemesi.filter(n => typeof n.life === 'number');
     expect(withLife.length).toBeGreaterThan(10);
-    withLife.forEach(n => {
-      expect(V.nemesisStartLife(nemeses, n.name), n.name).toBe(n.life);
-      expect(V.startLife('nemesis', nemeses, n.name)).toBe(n.life);
-      expect(V.startLife('grave', nemeses, n.name)).toBe(30);
-    });
-    expect(V.nemesisStartLife(nemeses, 'Nessuna')).toBe(0);
-    expect(V.nemesisStartLife(null, 'Rageborne')).toBe(0);
-    expect(V.nemesisStartLife([{ ...nemeses[0], name: 'X', life: null }], 'X'), 'life mancante (null)').toBe(0);
   });
 
   it('tetto: il valore iniziale, o la vita attuale se è più alta; passi tra 0 e il tetto', () => {

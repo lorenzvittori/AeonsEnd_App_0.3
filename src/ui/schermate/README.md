@@ -5,7 +5,7 @@ aggancio di `ui/ridisegno.ts`) salvo i file di supporto della stessa schermata (
 
 ## File
 - `gestione-digitale.ts` + `.css`: Nuova partita, **fase 1 di 3 "Gestione digitale"**. Tre righe (mazzo nemesi, ordine dei turni, contatori vita) con interruttori accesi e bloccati (`moduliDigitali`), nota e Continua. Sta in `#start`; `setStartMode('gestione-digitale')` la mostra (`Inizio = 'gestione-digitale'`, classe `is-fase1`). "Nuova partita" del menu apre questa; **Continua apre la Nuova partita di oggi** (la fase 2 non c'è ancora); la X e Indietro tornano al menu senza creare né cambiare partite. Misure verticali in variabili (`--riga-altezza` ecc.): a 812 px sono quelle del design, più in basso si stringono e il contenuto scorre.
-- `menu.ts` + `.css`: menu iniziale (Riprendi partita, Nuova partita, Opzioni, Test); scrive la versione in alto a destra (`#versione-app`, da `__VERSIONE__`; hash del commit nel suggerimento). `nuova-partita.ts` + `nuova-partita-anteprima.ts`:
+- `menu.ts` + `.css`: menu iniziale (Riprendi partita, Nuova partita, Opzioni, Test); scrive la versione in alto a destra (`#versione-app`, da `__VERSIONE__`; hash del commit nel suggerimento). `gestione-digitale.ts`, `configurazione*.ts` e `crea-mazzo*.ts`: le tre fasi della Nuova partita (sotto).
   Nuova partita e la carta della nemesi scelta (`buildNemesisFlip`, zoom a due dita, `resetNemesisZoom`).
 - `partita.css`: la mappa delle 7 zone. `partita-misure.css`: tutte le misure delle zone come variabili. `turno-giocatori.ts` + `.css`,
   `turno-nemesi.ts` + `turno-nemesi-carosello.ts` + `.css`: i due turni. `crea-mazzo.ts` + `crea-mazzo-riepilogo.ts` + `crea-mazzo-cursore.ts` + `crea-mazzo-barre.ts` + `.css`: la Preparazione (fase 3 della Nuova partita, pagina di `#start`): riepilogo della nemesi, Regole aggiuntive, mazzo nemesi a griglia 3x3, riquadri Tesori e Mercato (aprono la Biblioteca con ambito = Box della partita), Indietro e cursore. La partita nasce solo a fine cursore.
@@ -23,7 +23,7 @@ aggancio di `ui/ridisegno.ts`) salvo i file di supporto della stessa schermata (
   (nome parlante e commento; i due turni hanno le stesse misure, una variabile sola; **ogni variabile è una misura vera**: l'altezza di una cosa o lo
   spazio tra due cose, con il disegno della zona in cima; la prova `misure` di `tools/confronto` lo controlla); il codice le legge con `misura()`.
   Zona 5 dal basso: carta, `--carte-grandi-riga-stato-distanza`, riga vita/token; l'avanzo si divide con i pesi `--carte-grandi-avanzo-sopra` / `-sotto`.
-- `data-turno` = `giocatori` | `nemesi` | `pesca` | `crea-mazzo`, deciso da `variantePartita` (`ui/partita-variante.ts`):
+- `data-turno` = `giocatori` | `nemesi` | `pesca`, deciso da `variantePartita` (`ui/partita-variante.ts`):
   testo e azione (`data-azione`) del pulsante (`pesca-carta-turno`, `fine-turno`, `salva-modifiche`, `risolvi`, `pesca`, `torna`,
   `cursore`), contenuto della zona 5 (`coda`, `carosello`, `carta-coperta`), sfondo (nemesi e Pesca mostrano il lato destro).
 - **Crea mazzo** è un momento della stessa schermata (sfondo nero `is-deck-dark` fino al banner "Partita iniziata"): i 9 mazzi (Tier 1-3

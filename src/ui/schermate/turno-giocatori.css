@@ -1,7 +1,7 @@
 /* turno-giocatori.css: turno giocatori, dentro la schermata "partita" (partita.css): carte grandi della coda con i
    comandi (zone 5 e 6), fascia piccola nel turno giocatori (zona 3)
    Elementi creati da: ui/schermate/turno-giocatori.ts, index.html.
-   Misure: partita-misure.css. Il turno giocatori è data-turno="giocatori" (e "crea-mazzo", stessa disposizione).
+   Misure: partita-misure.css. Il turno giocatori è data-turno="giocatori".
    Ordine: deve venire dopo turno-nemesi.css (ritoccano gli stessi elementi con la stessa specificità: qui vince questo file). Si importa da src/stili/indice.ts. */
 
 /* --- Zona 5, coda del turno giocatori --- */
@@ -47,10 +47,10 @@
 }
 /* --- Turno giocatori --- */
 /* Nessun glow sulle carte (resta l'etichetta NUOVA), nella fascia piccola e nelle carte grandi */
-:is([data-turno="giocatori"], [data-turno="crea-mazzo"]) .ae-queue-item.is-new .ae-card-art { --ae-glow: 0 0 0 transparent; }
+[data-turno="giocatori"] .ae-queue-item.is-new .ae-card-art { --ae-glow: 0 0 0 transparent; }
 /* Potere con costo pagato e salvato: carta grigia fino al turno nemesi */
-:is([data-turno="giocatori"], [data-turno="crea-mazzo"]) .ae-queue-item.is-paid .ae-card-art { filter: grayscale(1) brightness(.6); }
-:is([data-turno="giocatori"], [data-turno="crea-mazzo"]) .ae-queue-item.is-paid .ae-status-badge { filter: grayscale(1); }
+[data-turno="giocatori"] .ae-queue-item.is-paid .ae-card-art { filter: grayscale(1) brightness(.6); }
+[data-turno="giocatori"] .ae-queue-item.is-paid .ae-status-badge { filter: grayscale(1); }
 .queue-note.is-paid::before { display: none; }
 /* Box vita / token sopra la carta, grande come nel turno nemesi (24px, token 39px), senza scatola */
 .queue-slot { position: relative; }
@@ -75,7 +75,7 @@
 .queue-slot:not(.is-centred) > .queue-controls { opacity: 0; visibility: hidden; pointer-events: none; }
 
 /* --- Zona 3 nel turno giocatori: la fascia piccola senza riga intorno, un po' più alta (turno nemesi: turno-nemesi.css) --- */
-:is([data-turno="giocatori"], [data-turno="crea-mazzo"]) .ae-compact-rail {
+[data-turno="giocatori"] .ae-compact-rail {
   margin-top: var(--carte-piccole-distanza-sopra); border-top: 0; border-bottom: 0; background: none;
   flex-basis: var(--carte-piccole-altezza); height: var(--carte-piccole-altezza);
 }
@@ -83,7 +83,7 @@
 :is([data-turno="nemesi"], [data-turno="pesca"]) [data-zona="carte-piccole"] { border-top: 0; border-bottom: 0; background: none; margin-top: var(--carte-piccole-distanza-sopra); }
 
 /* Turno giocatori: carte senza il bordo bianco */
-:is([data-turno="giocatori"], [data-turno="crea-mazzo"]) .ae-queue-item .ae-card-art { border: 0; }
+[data-turno="giocatori"] .ae-queue-item .ae-card-art { border: 0; }
 
 /* Carte grandi: il blocco vita/token + carta sta nella zona 5 come dice partita.css (spazio sopra, avanzo sopra e sotto);
    i comandi stanno sotto ogni carta */

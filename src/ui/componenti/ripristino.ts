@@ -24,8 +24,7 @@ export function restore(s: FotografiaLetta): void {
   clearTransition();
   ui.drafts.clear();
   ui.flyingDiscards = 0;
-  // Una creazione del mazzo interrotta (ripresa o undo): si va direttamente alla partita
-  ui.deckBuilding = false;
+  // Un'animazione di inizio partita interrotta (ripresa o undo): si va direttamente alla partita
   ui.deckShown = null;
   ui.deckDark = false;
   chiudiCreaMazzo();

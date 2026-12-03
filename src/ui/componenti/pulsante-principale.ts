@@ -5,9 +5,8 @@
 // Livello 3 (ui/componenti/). Dipende da: stato/ (partita, catalogo, preferenze: lettura), ui/ base (pagina,
 // partita-variante). Usato da: navigazione (render), turno-nemesi-carosello.ts (carta mostrata cambiata).
 
-import { awaitingTurnCard, currentTurnCard, isPairCard, turnCardPlayer } from '../../stato/partita.ts';
+import { arteNemesiDellaPartita, awaitingTurnCard, currentTurnCard, isPairCard, turnCardPlayer } from '../../stato/partita.ts';
 import { catalogo } from '../../stato/catalogo.ts';
-import { preferenze } from '../../stato/preferenze.ts';
 import { annullaModificheBtn, cssUrl, pulsantePrincipale, ui } from '../pagina.ts';
 import type { VariantePartita } from '../partita-variante.ts';
 
@@ -35,9 +34,8 @@ function disegna(b: HTMLButtonElement, v: VariantePartita): void {
   b.classList.toggle('ae-button--secondary', torna);
   // "Annulla modifiche" accanto, solo con modifiche non salvate
   annullaModificheBtn.hidden = !v.annullaModifiche;
-  if (v.momento === 'giocatori' || v.momento === 'crea-mazzo') {
-    // "Crea mazzo": al posto del pulsante il cursore
-    b.hidden = v.azione === 'cursore';
+  if (v.momento === 'giocatori') {
+    b.hidden = false;
     b.disabled = !catalogo.deckSetup;
     // Turno di un giocatore: niente illustrazione, fondo tenue del colore del giocatore (wild: il colore del giocatore
     // che è wild nel giro; carta 1/2 o 3/4 non ancora scelta: sfumatura dei due colori; attesa di "Pesca carta turno":
@@ -48,7 +46,7 @@ function disegna(b: HTMLButtonElement, v: VariantePartita): void {
     b.classList.toggle('has-player-color', !!playerKind);
     if (playerKind) b.dataset.kind = playerKind;
     else delete b.dataset.kind;
-    const nemesisArtNow = !playerKind && preferenze.settings.nemesis ? catalogo.nemesisArt[preferenze.settings.nemesis] : undefined;
+    const nemesisArtNow = !playerKind ? arteNemesiDellaPartita() : undefined;
     b.classList.toggle('has-nemesis-art', !!nemesisArtNow);
     if (nemesisArtNow) b.style.setProperty('--ae-nemesis-art', cssUrl(encodeURI(String(nemesisArtNow.portrait))));
     else b.style.removeProperty('--ae-nemesis-art');

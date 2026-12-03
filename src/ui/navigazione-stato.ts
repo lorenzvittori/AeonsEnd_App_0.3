@@ -1,19 +1,18 @@
 // ui/navigazione-stato.ts: lo stato della navigazione, senza DOM: dove si è (schermataAttuale) e cosa chiude il tasto
 // Indietro (cosaChiudeIndietro). Lo stato è solo quello che la partita non sa già: la pagina iniziale aperta e in quale
-// modo (inizio); "Crea mazzo" (ui.deckBuilding) e il turno (partita.resolving) si leggono da dove stanno. File di
+// modo (inizio); il turno (partita.resolving) si legge da dove sta. File di
 // supporto di navigazione.ts, che mostra e nasconde i blocchi della pagina di conseguenza; senza DOM si prova nei test.
-// Livello 2 (ui/ base). Dipende da: stato/partita.ts (lettura), ui/pagina.ts (ui). Usato da: ui/navigazione.ts, ui/schermate/mazzo-turni.ts (impostaMazzoTurniAperto),
+// Livello 2 (ui/ base). Dipende da: stato/partita.ts (lettura). Usato da: ui/navigazione.ts, ui/schermate/mazzo-turni.ts (impostaMazzoTurniAperto),
 // tests/navigazione.test.ts.
 
 import { partita } from '../stato/partita.ts';
-import { ui } from './pagina.ts';
 
 // Le schermate dell'app
-export type Schermata = 'menu' | 'gestione-digitale' | 'configurazione' | 'preparazione' | 'nuova-partita' | 'crea-mazzo' | 'turno-giocatori' | 'turno-nemesi' | 'mazzo-turni';
+export type Schermata = 'menu' | 'gestione-digitale' | 'configurazione' | 'preparazione' | 'turno-giocatori' | 'turno-nemesi' | 'mazzo-turni';
 
-// Pagina iniziale (#start): aperta nel menu iniziale, in una fase del flusso Nuova partita (gestione digitale, configurazione)
-// o nella Nuova partita di oggi, oppure chiusa (null: si è nella partita)
-export type Inizio = 'menu' | 'gestione-digitale' | 'configurazione' | 'preparazione' | 'nuova-partita' | null;
+// Pagina iniziale (#start): aperta nel menu iniziale o in una fase del flusso Nuova partita (gestione digitale, configurazione,
+// preparazione), oppure chiusa (null: si è nella partita)
+export type Inizio = 'menu' | 'gestione-digitale' | 'configurazione' | 'preparazione' | null;
 
 // All'apertura dell'app la pagina iniziale è aperta (index.html la mostra) nel menu iniziale
 let inizio: Inizio = 'menu';
@@ -34,12 +33,11 @@ export function impostaMazzoTurniAperto(aperto: boolean): void {
   mazzoTurniAperto = aperto;
 }
 
-// La schermata in primo piano: la pagina iniziale se è aperta, il mazzo dei turni se è aperto, altrimenti "Crea mazzo"
-// (prima del primo turno giocatori) o il turno in corso della partita
+// La schermata in primo piano: la pagina iniziale se è aperta, il mazzo dei turni se è aperto, altrimenti il turno in corso
+// della partita
 export function schermataAttuale(): Schermata {
   if (inizio !== null) return inizio;
   if (mazzoTurniAperto) return 'mazzo-turni';
-  if (ui.deckBuilding) return 'crea-mazzo';
   return partita.resolving ? 'turno-nemesi' : 'turno-giocatori';
 }
 
@@ -53,7 +51,7 @@ export interface Livelli {
   scarti: boolean;               // pila degli scarti aperta
 }
 
-// Cosa chiude Indietro: il livello più in alto; senza livelli, dalla pagina Nuova partita (o dalla fase 1) si torna al menu
+// Cosa chiude Indietro: il livello più in alto; senza livelli, dalla fase 1 si torna al menu
 // iniziale, dalla Configurazione alla fase 1 e dalla Preparazione alla Configurazione; null = niente da chiudere (il primo Indietro avvisa, il secondo esce dall'app)
 export type ChiusuraIndietro = 'finestra' | 'annulla-sospeso' | 'pesca-carta' | 'collezione' | 'scarti' | 'menu' | 'gestione-digitale' | 'configurazione' | null;
 
@@ -65,6 +63,6 @@ export function cosaChiudeIndietro(l: Livelli, schermata: Schermata = schermataA
   if (l.scarti) return 'scarti';
   if (schermata === 'preparazione') return 'configurazione';
   if (schermata === 'configurazione') return 'gestione-digitale';
-  if (schermata === 'nuova-partita' || schermata === 'gestione-digitale') return 'menu';
+  if (schermata === 'gestione-digitale') return 'menu';
   return null;
 }

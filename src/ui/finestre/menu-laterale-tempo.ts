@@ -60,9 +60,9 @@ function allinea(): void {
 // Conta solo con partita in corso (non finita) e pagina visibile; passa da attivo a pausa salvando il totale
 function aggiorna(): void {
   allinea();
-  // Non conta durante "Crea mazzo" (la partita non è ancora iniziata) né con il menu laterale aperto
+  // Non conta con la pagina iniziale aperta né con il menu laterale aperto
   const deveContare = typeof document === 'undefined' || document.visibilityState !== 'hidden'
-    ? inizio !== null && !partita.stats.endedAt && !sospeso && !ui.deckBuilding
+    ? inizio !== null && !partita.stats.endedAt && !sospeso
     : false;
   if (deveContare && da === null) da = Date.now();
   if (!deveContare && da !== null) {

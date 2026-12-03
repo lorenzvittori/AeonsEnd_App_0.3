@@ -26,7 +26,7 @@ export default {
           await pg.c('seme', SEME);
           await pg.ora(0);
           // La partita salvata può avere una nemesi di una wave non spuntata: la finestra "manca nella collezione" si conferma
-          await pg.clic('button:has-text("Riprendi partita")');
+          try { await pg.clic('button:has-text("Riprendi partita")'); } catch (err) { throw new Error(`${pg.build.nome}: ${String(err.message || err).split('\n')[0]}`); }
           await pg.assesta(1500);
           const continua = pg.page.locator('button:has-text("Continua"):visible');
           if (await continua.count() && await continua.first().isVisible()) { await continua.first().click({ force: true }); await pg.assesta(1500); }

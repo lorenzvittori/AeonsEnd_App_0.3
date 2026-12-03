@@ -1,4 +1,4 @@
-// Il modulo della partita (src/stato/partita.ts) con i dati veri, il caso e l'orologio fissati: nuovaPartita() dà sempre
+// Il modulo della partita (src/stato/partita.ts) con i dati veri, il caso e l'orologio fissati: la partita nuova dà sempre
 // lo stesso stato; due partite di fila con lo stesso caso danno lo stesso risultato (anche dopo un'altra partita); ogni
 // azione è un solo passo di undo; salvataggio → ripresa = stesso stato (save e readSave con un localStorage finto).
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
@@ -8,7 +8,7 @@ import * as P from '../src/stato/partita.ts';
 import { SAVE_KEY, opzioniSalvataggio, readSave, statoSalvataggio } from '../src/stato/salvataggio.ts';
 import { isDrawStep } from '../src/regole/turno-nemesi.ts';
 import { cards, deckSetup, nemeses, products, seeded, must } from './aiuto.ts';
-import type { Impostazioni } from '../src/tipi/partita.ts';
+import { nuovaPartitaDiProva, scelte } from './aiuto-partita.ts';
 
 const { partita } = P;
 
@@ -32,8 +32,6 @@ function localStorageFinto(): Storage {
   };
 }
 
-const scelte = (nemesis: string, players: number): Impostazioni => ({ players, nemesis, battleMode: true, mergeCollection: true });
-
 // Un passo di gioco con le sole azioni del modulo (come i tocchi dell'app): restituisce il nome dell'azione
 function passo(i: number): string {
   if (P.awaitingTurnCard()) { P.pescaCartaTurno(); return 'pesca carta turno'; }
@@ -54,12 +52,11 @@ function passo(i: number): string {
   return 'risolvi';
 }
 
-// Una partita intera da nuovaPartita(): le fotografie dopo ogni azione, fino a `n` azioni o al turno giocatori dopo
+// Una partita intera da nuovaPartitaDaConfigurazione(): le fotografie dopo ogni azione, fino a `n` azioni o al turno giocatori dopo
 // almeno `n` azioni
 function gioca(nemesis: string, players: number, seed: number, n: number): string[] {
   fissa(seed);
-  preferenze.settings = scelte(nemesis, players);
-  P.nuovaPartita();
+  nuovaPartitaDiProva(nemesis, players);
   const out = [JSON.stringify(P.snapshot())];
   for (let i = 0; i < n || partita.resolving; i++) {
     if (partita.deck.length === 0 && P.isVictory()) break;
@@ -80,10 +77,9 @@ describe('stato/partita.ts: la partita in corso', () => {
   beforeEach(() => { vi.stubGlobal('localStorage', localStorageFinto()); });
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-  it('nuovaPartita() dà sempre lo stesso stato con lo stesso caso, anche dopo un\'altra partita', () => {
+  it('la partita nuova dà sempre lo stesso stato con lo stesso caso, anche dopo un\'altra partita', () => {
     fissa(7);
-    preferenze.settings = scelte('Maggoth', 4);
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Maggoth', 4);
     const first = JSON.stringify(P.snapshot());
     expect(partita.queue).toEqual([]);
     expect(partita.undoStack).toEqual([]);
@@ -94,8 +90,7 @@ describe('stato/partita.ts: la partita in corso', () => {
     expect(partita.undoStack.length).toBeGreaterThan(0);
     vi.restoreAllMocks();
     fissa(7);
-    preferenze.settings = scelte('Maggoth', 4);
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Maggoth', 4);
     expect(JSON.stringify(P.snapshot())).toBe(first);
     expect(partita.undoStack).toEqual([]);
   });
@@ -157,8 +152,7 @@ describe('stato/partita.ts: la partita in corso', () => {
 
   it('Undo dopo la pesca al passo Pesca con carte in coda: si torna a pescare, non all\'ultima carta', () => {
     fissa(11);
-    preferenze.settings = scelte('Rageborne', 2);
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Rageborne', 2);
     finoAlPassoPescaConCoda();
     const prima = JSON.stringify(P.snapshot());
     const coda = partita.queue.length;
@@ -176,8 +170,7 @@ describe('stato/partita.ts: la partita in corso', () => {
 
   it('ripresa al passo Pesca con carte in coda: la partita riparte da lì', () => {
     fissa(11);
-    preferenze.settings = scelte('Rageborne', 2);
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Rageborne', 2);
     finoAlPassoPescaConCoda();
     const snap = JSON.stringify(P.snapshot());
     P.save();
@@ -195,10 +188,9 @@ describe('stato/partita.ts: la partita in corso', () => {
 
   it('Preparazione: nessun salvataggio finché non compare "Partita iniziata"; resta la partita di prima', () => {
     fissa(5);
-    preferenze.settings = scelte('Maggoth', 2);
     statoSalvataggio.gameSaved = false;
     localStorage.setItem(SAVE_KEY, 'vecchia');
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Maggoth', 2);
     P.save();
     P.scartaCimaDelMazzo();
     expect(localStorage.getItem(SAVE_KEY)).toBe('vecchia');
@@ -207,10 +199,9 @@ describe('stato/partita.ts: la partita in corso', () => {
 
   it('"Partita iniziata": si salva al turno 0, prende il posto della vecchia e si riprende com\'era', () => {
     fissa(5);
-    preferenze.settings = scelte('Maggoth', 2);
     statoSalvataggio.gameSaved = false;
     localStorage.setItem(SAVE_KEY, 'vecchia');
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Maggoth', 2);
     P.salvaInizioPartita();
     expect(statoSalvataggio.gameSaved).toBe(true);
     expect(partita.turn).toBe(0);
@@ -235,10 +226,9 @@ describe('stato/partita.ts: la partita in corso', () => {
 
   it('"Partita iniziata" nella Modalità test o con noSave: non scrive niente', () => {
     fissa(5);
-    preferenze.settings = scelte('Maggoth', 2);
     statoSalvataggio.gameSaved = false;
     localStorage.removeItem(SAVE_KEY);
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Maggoth', 2);
     opzioniSalvataggio.noSave = true;
     try { P.salvaInizioPartita(); } finally { opzioniSalvataggio.noSave = false; }
     expect(localStorage.getItem(SAVE_KEY)).toBe(null);
@@ -251,8 +241,7 @@ describe('stato/partita.ts: la partita in corso', () => {
 
   it('Modalità test: all\'uscita tornano le scelte di prima e la partita riparte da zero', () => {
     fissa(1);
-    preferenze.settings = scelte('Maggoth', 4);
-    P.nuovaPartita();
+    nuovaPartitaDiProva('Maggoth', 4);
     const vera = JSON.stringify(preferenze.settings);
     P.iniziaProva({ id: 'x', name: 'prova', pairs: null, turnCards: null });
     preferenze.settings = scelte('Rageborne', 2);

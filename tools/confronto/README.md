@@ -58,5 +58,6 @@ del giro da cui si raggiunge; `forza` per i pulsanti); un passo di Indietro = un
 Animazioni vere (si guarda il punto d'arrivo), gesti con più dita, scorrimento inerziale, il telefono vero (Android/iOS), le immagini come pixel (solo le
 proprietà CSS), la rete lenta o assente, il service worker (spento). Il browser interno di Claude non esegue animazioni né transizioni, `requestAnimationFrame`
 non scatta e gli eventi `scroll` nativi non arrivano: lì si verifica con stato e misure (telefono: `resize_window` preset `mobile` 375×812, poi di nuovo `desktop`). `:hover`/`:active`/`:focus-visible` sono forzati solo sui pulsanti
-elencati in `dati/schermate.mjs`. Una nemesi scelta da console: la pagina Nuova partita mostra solo le nemesi delle wave spuntate (`selectedWaves`):
-per giocare la nemesi voluta si spunta prima la sua wave, come farebbe un utente.
+elencati in `dati/schermate.mjs`. La partita di una nemesi si fa nascere con `__c.avviaApi(giocatori, nome)` (stessa funzione della Preparazione, `nuovaPartitaDaConfigurazione`, con la nemesi trovata per uid e tutti i Box della collezione) o dalle tre fasi della Nuova partita con i clic veri (prova partite, via ui).
+
+I salvataggi di `salvataggi/` hanno il formato di una versione vecchia: `__c.mettiSalvataggio` li adatta alla build che li apre (versione del formato e scelte complete: nemesi per uid, modalità, battaglia, Box, moduli), così le due build riprendono la stessa partita.

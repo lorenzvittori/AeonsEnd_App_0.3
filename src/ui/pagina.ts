@@ -32,8 +32,6 @@ export let menuBtn: HTMLButtonElement;
 export let pulsantePrincipale: HTMLButtonElement;
 export let annullaModificheBtn: HTMLButtonElement;
 export let startLayer: HTMLDivElement;
-export let startBtn: HTMLButtonElement;
-export let resumeBtn: HTMLButtonElement;
 export let startError: HTMLDivElement;
 export let startErrorText: HTMLParagraphElement;
 export let retryBtn: HTMLButtonElement;
@@ -133,7 +131,6 @@ export interface StatoUi {
   bgSlideUntil: number;          // fine dello scorrimento dello sfondo verso il lato della nemesi
   autoTokenKey: string | null;   // potere da risolvere su cui è partita l'animazione del token ...
   autoTokenAt: number;           // ... e quando è partita (la fascia e la carta grande restano allineate)
-  deckBuilding: boolean;         // schermata "Crea mazzo" prima del primo turno giocatori
   deckShown: number | null;      // durante "Crea mazzo": carte già arrivate nel mazzo in alto (null = mazzo vero)
   deckDark: boolean;             // sfondo nero da "Crea mazzo" fino alla fine del banner "Partita iniziata"
   trackPreview?: boolean;        // barra dei turni in anteprima nella finestra del mazzo dei turni
@@ -162,7 +159,6 @@ export const ui: StatoUi = {
   bgSlideUntil: 0,
   autoTokenKey: null,
   autoTokenAt: 0,
-  deckBuilding: false,
   deckShown: null,
   deckDark: false,
   victoryKey: ''
@@ -204,8 +200,6 @@ export function avvio(): void {
   pulsantePrincipale = byId('pulsante-principale', HTMLButtonElement);
   annullaModificheBtn = byId('annulla-modifiche', HTMLButtonElement);
   startLayer = byId('start', HTMLDivElement);
-  startBtn = byId('start-btn', HTMLButtonElement);
-  resumeBtn = byId('resume-btn', HTMLButtonElement);
   startError = byId('start-error', HTMLDivElement);
   startErrorText = byId('start-error-text', HTMLParagraphElement);
   retryBtn = byId('retry-btn', HTMLButtonElement);

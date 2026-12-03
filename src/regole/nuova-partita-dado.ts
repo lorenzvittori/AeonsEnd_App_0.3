@@ -1,6 +1,6 @@
 // regole/nuova-partita-dado.ts: il dado della nuova "Nuova partita" (motore, non ancora collegato all'interfaccia):
 // quante nemesi estrae ogni ambito e l'estrazione a caso.
-// Riceve: le nemesi ammesse (nemesiAmmesse), la modalità, l'ambito e il caso (`random`, come in buildDeck). Non cambia niente.
+// Riceve: le nemesi ammesse (nemesiAmmesse), la modalità, l'ambito e il caso (`random`, come in buildDeckConBox). Non cambia niente.
 // Standard: estrazione uniforme tra tutte le ammesse (l'ambito si ignora). Expedition: "tutte" o una battaglia 1-4 = le
 // ammesse di quella battaglia principale (una nemesi compatibile con la 5 conta una sola volta, nella sua principale).
 // Battaglia 5: mai estraibile (in nessuna modalità), il conteggio dice "non disponibile" (diverso da zero).

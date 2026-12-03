@@ -99,13 +99,6 @@
    tra i due così le aree non si sovrappongono */
 .ae-header-piles { gap: var(--testata-pile-spazio); margin-left: 6px; }
 .ae-header-piles .ae-pile::before { content: ''; position: absolute; inset: 0 -6px; }
-/* Mazzo e scarti in alto non si toccano durante "Crea mazzo" */
-[data-turno="crea-mazzo"] .ae-header-piles { pointer-events: none; }
-/* Nome della nemesi toccabile durante "Crea mazzo" (apre nemesi e giocatori) */
-.ae-phase-name--button {
-  min-height: 32px; padding: 2px 8px; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit;
-  text-transform: inherit; cursor: pointer; text-decoration: underline dotted color-mix(in srgb, var(--ae-gold) 70%, transparent); text-underline-offset: 4px;
-}
 /* Modalità test. Scritta "TEST · <scenario>" sotto il nome della nemesi nella testata; schermata degli scenari */
 .ae-phase-test {
   max-width: 100%; overflow-x: clip; overflow-y: visible; text-overflow: ellipsis; white-space: nowrap;
@@ -122,6 +115,5 @@
 .ae-shell.clear-header > .ae-header > .ae-phase { order: 1; justify-self: start; align-items: flex-start; text-align: left; }
 /* Il blocco del nome della nemesi non supera la sua colonna; se il nome non ci sta il carattere scende (testata.ts fitPhaseName). L'ellissi resta come rete */
 .ae-shell.clear-header > .ae-header > .ae-phase { max-width: 100%; }
-.ae-phase-name--button { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ae-shell.clear-header > .ae-header > .ae-header-piles { order: 2; justify-self: end; margin-left: 0; margin-right: var(--testata-pile-margine-destro); }
 .ae-shell.clear-header > .ae-header > .ae-menu-button { order: 3; }

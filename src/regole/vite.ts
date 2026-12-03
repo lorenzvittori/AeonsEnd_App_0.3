@@ -1,33 +1,22 @@
 // regole/vite.ts: le vite di Gravehold e della nemesi, e la fine della partita a 0.
-// Riceve: kind ('grave' = Gravehold, 'nemesis' = nemesi), i valori delle vite, nemeses (nemesis.json) e il nome della
-// nemesi; setLife riceve `g` (la partita) e ne cambia graveLife / nemesisLife.
+// Riceve: kind ('grave' = Gravehold, 'nemesis' = nemesi) e i valori delle vite; setLife riceve `g` (la partita) e ne
+// cambia graveLife / nemesisLife. La vita iniziale della nemesi non si calcola qui: la dà la scheda della nemesi
+// (campo `life`, cercata per uid in stato/partita.ts).
 // Restituisce numeri (vite, tetto) o l'esito della partita ('victory', 'defeat', null); solo setLife modifica qualcosa.
 // Dipende da: tipi/. Usato da: stato/partita.ts, ui/schermate/turno-nemesi.ts (finestra della vita),
 // regole/salvataggio.ts, test in tests/vite.test.ts.
 //
-// Come funziona: Gravehold parte da 30, la nemesi dal campo "life" di nemesis.json (0 se manca). Nella finestra della
+// Come funziona: Gravehold parte da 30, la nemesi dal campo "life" della sua scheda (0 se manca). Nella finestra della
 // vita i passi (−5 −1 +1 +5) non salgono sopra il tetto (il valore iniziale, o la vita attuale se è più alta) e la
 // nemesi non scende sotto 0; Gravehold può andare nei negativi. Alla chiusura, se la vita è appena arrivata a 0 o meno:
 // nemesi a 0 = Vittoria, Gravehold a 0 o meno = Sconfitta.
 
-import type { Nemesi } from '../tipi/dati.ts';
 import type { Partita, TipoVita } from '../tipi/partita.ts';
 
 // Esito della partita dopo un cambio di vita
 export type EsitoVita = 'victory' | 'defeat' | null;
 
 export const GRAVEHOLD_LIFE = 30;
-
-// Vita iniziale della nemesi (campo "life" di nemesis.json); 0 se la nemesi non c'è o non ha il campo
-export function nemesisStartLife(nemeses: readonly Nemesi[] | null, nemesisName: string | null): number {
-  const n = (nemeses || []).find(x => x.name === nemesisName);
-  return n && typeof n.life === 'number' ? n.life : 0;
-}
-
-// Vita iniziale di Gravehold o della nemesi
-export function startLife(kind: TipoVita, nemeses: readonly Nemesi[] | null, nemesisName: string | null): number {
-  return kind === 'grave' ? GRAVEHOLD_LIFE : nemesisStartLife(nemeses, nemesisName);
-}
 
 // Tetto della vita: il valore iniziale, o la vita attuale se è più alta
 export function lifeCap(current: number, start: number): number {

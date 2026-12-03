@@ -1,8 +1,8 @@
-// Aiuti comuni ai test (npm test, Vitest): i dati veri di public/ (già controllati e tipizzati da
+﻿// Aiuti comuni ai test (npm test, Vitest): i dati veri di public/ (giÃ  controllati e tipizzati da
 // src/dati/controllo.ts), un caso ripetibile e le collezioni.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { waveOfCode } from '../src/regole/mazzo-nemesi.ts';
+import { waveOfCode } from '../src/regole/codici-prodotto.ts';
 import { checkCards, checkDeckSetup, checkNemeses, checkProducts } from '../src/dati/controllo.ts';
 import { parseJson } from '../src/regole/json.ts';
 import type { Carta, DatiRegole } from '../src/tipi/dati.ts';
@@ -19,7 +19,7 @@ export const products = checkProducts(readJson('products.json')).value;
 export const db: DatiRegole = { cards, nemeses, deckSetup };
 export const cardsById = new Map(cards.map(c => [c.id, c]));
 
-// Valore che nel test c'è di sicuro (carta trovata, riga del Deck Setup...): se manca il test fallisce con il motivo
+// Valore che nel test c'Ã¨ di sicuro (carta trovata, riga del Deck Setup...): se manca il test fallisce con il motivo
 export function must<T>(value: T | null | undefined, what: string): T {
   if (value === null || value === undefined) throw new Error('manca: ' + what);
   return value;

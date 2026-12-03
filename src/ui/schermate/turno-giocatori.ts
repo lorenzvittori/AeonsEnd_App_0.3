@@ -246,8 +246,6 @@ export function saveAllDrafts(): void {
 // Tocco sul pulsante principale nel turno giocatori ("Fine turno", "Pesca carta turno", "Salva modifiche")
 export function onPulsanteTurnoGiocatori(): void {
   if (partita.resolving || ui.isTransitioning || !catalogo.deckSetup) return;
-  // Durante "Crea mazzo" al posto del pulsante c'è il cursore (deckSlider)
-  if (ui.deckBuilding) return;
   // Con modifiche non salvate il pulsante è "Salva modifiche"
   if (ui.drafts.size) {
     saveAllDrafts();

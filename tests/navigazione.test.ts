@@ -3,18 +3,14 @@
 // (impostaInizio), e cosa chiude il tasto Indietro con e senza finestre aperte (cosaChiudeIndietro). I blocchi della
 // pagina mostrati e nascosti (ui/navigazione.ts) si provano nel browser (tools/confronto/README.md).
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { caricaCatalogo } from '../src/stato/catalogo.ts';
 import { preferenze } from '../src/stato/preferenze.ts';
 import * as P from '../src/stato/partita.ts';
 import { isDrawStep } from '../src/regole/turno-nemesi.ts';
-import { isResumableSave } from '../src/regole/salvataggio.ts';
-import { ui } from '../src/ui/pagina.ts';
 import { cosaChiudeIndietro, impostaInizio, paginaIniziale, schermataAttuale } from '../src/ui/navigazione-stato.ts';
 import type { Livelli } from '../src/ui/navigazione-stato.ts';
-import { parseJson } from '../src/regole/json.ts';
 import { cards, deckSetup, nemeses, products, seeded, must } from './aiuto.ts';
+import { nuovaPartitaDiProva, scelte } from './aiuto-partita.ts';
 
 const { partita } = P;
 
@@ -38,11 +34,9 @@ function localStorageFinto(): Storage {
   };
 }
 
-// "Inizia partita" come lo fa il coordinatore (startGame): partita nuova, "Crea mazzo", poi la pagina iniziale si chiude
+// Fine dello slider della Preparazione: partita nuova dal motore nuovo (tutti i Box), poi la pagina iniziale si chiude
 function iniziaPartita(nemesis: string, players: number): void {
-  preferenze.settings = { players, nemesis, battleMode: true, mergeCollection: true };
-  P.nuovaPartita();
-  ui.deckBuilding = true;
+  nuovaPartitaDiProva(nemesis, players);
   impostaInizio(null);
 }
 
@@ -75,37 +69,35 @@ describe('schermataAttuale()', () => {
   });
   beforeEach(() => {
     vi.stubGlobal('localStorage', localStorageFinto());
-    // come all'apertura dell'app: pagina iniziale nel menu, nessun "Crea mazzo"
+    // come all'apertura dell'app: pagina iniziale nel menu
     impostaInizio('menu');
-    ui.deckBuilding = false;
     fissa(3);
   });
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-  it('avvio: il menu iniziale (anche con la prima partita da zero già pronta)', () => {
-    P.nuovaPartita();
+  it('avvio: il menu iniziale (anche con una partita da zero già pronta)', () => {
+    iniziaPartita('Maggoth', 2);
+    impostaInizio('menu');
     expect(paginaIniziale()).toBe('menu');
     expect(schermataAttuale()).toBe('menu');
   });
 
-  it('Nuova partita: dal menu alla pagina Nuova partita e ritorno', () => {
-    impostaInizio('nuova-partita');
-    expect(schermataAttuale()).toBe('nuova-partita');
+  it('Nuova partita: dal menu alle tre fasi e ritorno', () => {
+    for (const fase of ['gestione-digitale', 'configurazione', 'preparazione'] as const) {
+      impostaInizio(fase);
+      expect(schermataAttuale()).toBe(fase);
+    }
     impostaInizio('menu');
     expect(schermataAttuale()).toBe('menu');
   });
 
-  it('Inizia partita: "Crea mazzo", poi il turno giocatori', () => {
+  it('fine della Preparazione: pagina iniziale chiusa, turno giocatori', () => {
     iniziaPartita('Maggoth', 2);
-    expect(schermataAttuale()).toBe('crea-mazzo');
-    // fine di "Crea mazzo" (finishDeckBuild)
-    ui.deckBuilding = false;
     expect(schermataAttuale()).toBe('turno-giocatori');
   });
 
   it('turno giocatori → turno nemesi → turno giocatori, con le azioni della partita', () => {
     iniziaPartita('Maggoth', 2);
-    ui.deckBuilding = false;
     finoAlTurnoNemesi();
     expect(partita.resolving).toBe(true);
     expect(schermataAttuale()).toBe('turno-nemesi');
@@ -116,39 +108,37 @@ describe('schermataAttuale()', () => {
 
   it('pagina iniziale aperta sopra la partita (Esci dalla partita): il menu, qualunque sia il turno', () => {
     iniziaPartita('Maggoth', 2);
-    ui.deckBuilding = false;
     finoAlTurnoNemesi();
     impostaInizio('menu');
     expect(schermataAttuale()).toBe('menu');
   });
 
-  it('ripresa di un salvataggio (main v228): il turno della fotografia, a pagina iniziale chiusa', () => {
-    const saved = parseJson(readFileSync(join(import.meta.dirname, 'dati', 'salvataggio-main-v228.json'), 'utf8'));
-    if (!isResumableSave(saved)) throw new Error('salvataggio di main v228 non valido');
-    // come resumeSavedGame: scelte del salvataggio, ripristino (ui/componenti/ripristino.ts chiude "Crea mazzo"), undo
-    preferenze.settings = saved.settings;
-    ui.deckBuilding = true;
-    const { game } = P.preparaRipristino(saved.state);
+  it('ripresa di un salvataggio: il turno della fotografia, a pagina iniziale chiusa (nemesi trovata per uid)', () => {
+    iniziaPartita('Maggoth', 2);
+    finoAlTurnoNemesi();
+    const foto = P.snapshot();
+    const scelte = { ...preferenze.settings };
+    // come resumeSavedGame: scelte del salvataggio, ripristino, undo
+    impostaInizio('menu');
+    preferenze.settings = scelte;
+    const { game } = P.preparaRipristino(foto);
     P.applicaRipristino(game);
-    ui.deckBuilding = false;
-    P.impostaUndo(Array.isArray(saved.undo) ? saved.undo : []);
+    P.impostaUndo([]);
     expect(schermataAttuale()).toBe('menu');
     impostaInizio(null);
-    expect(schermataAttuale()).toBe(partita.resolving ? 'turno-nemesi' : 'turno-giocatori');
+    expect(schermataAttuale()).toBe('turno-nemesi');
     expect(partita.turn).toBeGreaterThan(0);
   });
-
   it('Modalità test: lo scenario porta alla partita; uscendo si torna al menu iniziale con la partita da zero', () => {
     const prima = preferenze.settings;
     // uno scenario nel turno nemesi: una partita giocata fino al turno nemesi, fotografata e ripristinata come scenario
     iniziaPartita('Maggoth', 2);
-    ui.deckBuilding = false;
     finoAlTurnoNemesi();
     const foto = P.snapshot();
     impostaInizio('menu');
     preferenze.settings = prima;
     P.iniziaProva({ id: 'prova', name: 'Prova', pairs: null, turnCards: null });
-    preferenze.settings = { players: 2, nemesis: 'Maggoth', battleMode: true, mergeCollection: true };
+    preferenze.settings = scelte('Maggoth', 2);
     P.applicaRipristino(P.preparaRipristino(foto).game);
     impostaInizio(null);
     expect(partita.testRun).not.toBe(null);
@@ -168,17 +158,18 @@ describe('schermataAttuale()', () => {
 describe('tasto Indietro (cosaChiudeIndietro)', () => {
   const niente: Livelli = { finestre: 0, annullaSospeso: false, pescaCarta: false, schermiCollezione: 0, scarti: false };
 
-  it('senza finestre: nel menu iniziale e nei turni non chiude niente (avviso, poi uscita); dalla Nuova partita torna al menu', () => {
+  it('senza finestre: nel menu iniziale e nei turni non chiude niente (avviso, poi uscita); dalle fasi della Nuova partita si torna indietro di una', () => {
     expect(cosaChiudeIndietro(niente, 'menu')).toBe(null);
     expect(cosaChiudeIndietro(niente, 'turno-giocatori')).toBe(null);
     expect(cosaChiudeIndietro(niente, 'turno-nemesi')).toBe(null);
-    expect(cosaChiudeIndietro(niente, 'crea-mazzo')).toBe(null);
-    expect(cosaChiudeIndietro(niente, 'nuova-partita')).toBe('menu');
+    expect(cosaChiudeIndietro(niente, 'gestione-digitale')).toBe('menu');
+    expect(cosaChiudeIndietro(niente, 'configurazione')).toBe('gestione-digitale');
+    expect(cosaChiudeIndietro(niente, 'preparazione')).toBe('configurazione');
   });
 
-  it('con le finestre aperte chiude prima quella in cima, anche sopra la pagina Nuova partita', () => {
+  it('con le finestre aperte chiude prima quella in cima, anche sopra la Configurazione', () => {
     expect(cosaChiudeIndietro({ ...niente, finestre: 2 }, 'turno-giocatori')).toBe('finestra');
-    expect(cosaChiudeIndietro({ ...niente, finestre: 1 }, 'nuova-partita')).toBe('finestra');
+    expect(cosaChiudeIndietro({ ...niente, finestre: 1 }, 'configurazione')).toBe('finestra');
     expect(cosaChiudeIndietro({ ...niente, finestre: 1, scarti: true, schermiCollezione: 1 }, 'menu')).toBe('finestra');
   });
 
@@ -199,8 +190,8 @@ describe('tasto Indietro (cosaChiudeIndietro)', () => {
     expect(cosaChiudeIndietro({ ...niente, scarti: true }, 'turno-nemesi')).toBe('scarti');
   });
 
-  it('il giro completo: Nuova partita con una finestra aperta, poi la pagina, poi il menu (niente da chiudere)', () => {
-    impostaInizio('nuova-partita');
+  it('il giro completo: Gestione digitale con una finestra aperta, poi la pagina, poi il menu (niente da chiudere)', () => {
+    impostaInizio('gestione-digitale');
     const passi: (string | null)[] = [];
     let livelli: Livelli = { ...niente, finestre: 1 };
     for (let i = 0; i < 4; i++) {

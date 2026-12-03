@@ -21,9 +21,9 @@
 </style>
 </head>
 <body>
-  <!-- Schermata "partita": una sola schermata per turno giocatori, turno nemesi, passo Pesca e "Crea mazzo", divisa in
+  <!-- Schermata "partita": una sola schermata per turno giocatori, turno nemesi e passo Pesca, divisa in
        7 zone dall'alto in basso (data-zona). Disposizione: src/ui/schermate/partita.css (griglia, una riga per zona);
-       misure: src/ui/schermate/partita-misure.css. data-turno (giocatori | nemesi | pesca | crea-mazzo) è il momento della
+       misure: src/ui/schermate/partita-misure.css. data-turno (giocatori | nemesi | pesca) è il momento della
        partita: lo imposta il coordinatore (src/ui/navigazione.ts) da variantePartita() (src/ui/partita-variante.ts). -->
   <div class="ae-shell" id="app" data-schermata="partita" data-turno="giocatori">
     <!-- 1 testata: mazzo e scarti, nome della nemesi con battaglia, giocatori e turno, Menu -->
@@ -83,7 +83,7 @@
     </footer>
   </div>
 
-  <!-- Pagina iniziale: giocatori, nemesi, carte base potenziate, riprendi / nuova partita -->
+  <!-- Pagina iniziale: menu iniziale e fasi della Nuova partita (le schermate le crea il codice) -->
   <div id="start" class="start-screen">
     <!-- Illustrazione del menu principale (solo nel menu, non in Nuova partita): sta sotto i testi, con un velo leggero -->
     <div class="menu-sfondo" aria-hidden="true"></div>
@@ -92,31 +92,9 @@
       <!-- Separatore decorativo sotto il titolo: due linee sottili e un rombo dorato (solo decorazione) -->
       <div class="start-separatore" aria-hidden="true"><span class="start-separatore-rombo"></span></div>
 
-      <section class="start-group" aria-labelledby="players-label">
-        <h2 id="players-label" class="start-label" data-testo="playersTitle"></h2>
-        <div class="choices" id="choices-players" role="group" aria-labelledby="players-label"></div>
-      </section>
-
-      <section class="start-group" aria-labelledby="nemesis-label">
-        <h2 id="nemesis-label" class="start-label" data-testo="nemesisWord"></h2>
-        <label class="visually-hidden" for="wave-select" data-testo="wave"></label>
-        <select id="wave-select" class="ae-select"></select>
-        <div id="nemesis-list" class="nemesis-list" role="group" aria-labelledby="nemesis-label"></div>
-        <!-- Nemesi non disponibili: solo il nome, barrate, non cliccabili -->
-        <ul id="nemesis-unavailable" class="nemesis-unavailable" data-testo-aria="unavailableNemeses" hidden></ul>
-        <!-- Carta della nemesi scelta (solo se c'è l'immagine: Assets/nemesis/nemesis-art.json) -->
-        <figure id="nemesis-preview" class="nemesis-preview" hidden><img alt="" decoding="async"></figure>
-        <p id="nemesis-empty" class="start-note" data-testo="noNemesisInWave" hidden></p>
-      </section>
-
       <div id="start-error" class="start-error" role="alert" hidden>
         <p id="start-error-text"></p>
         <button id="retry-btn" class="ae-button ae-button--secondary" type="button" data-testo="retry" hidden></button>
-      </div>
-
-      <div class="start-actions">
-        <button id="resume-btn" class="ae-button ae-button--primary ae-button--full" type="button" data-testo="resumeGame" hidden></button>
-        <button id="start-btn" class="ae-button ae-button--primary ae-button--full" type="button" data-testo="startNew" disabled></button>
       </div>
     </div>
     <!-- Versione in alto a destra (dato, non testo: lo scrive ui/schermate/menu.ts da __VERSIONE__ e __COMMIT__). In fondo,

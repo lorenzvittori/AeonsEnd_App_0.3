@@ -7,29 +7,27 @@ import { coppia } from '../browser.mjs';
 import { diffErrori, diffJson, eStato, nuove } from '../differenze.mjs';
 import { PARTITE } from '../dati/partite.mjs';
 
-// Dalla pagina Nuova partita con i clic veri, fino al turno giocatori con il mazzo fatto
-export async function avviaDaInterfaccia(pg, { nemesi, giocatori, onda }) {
+// Dalle tre fasi della Nuova partita con i clic veri (Gestione digitale, Configurazione: giocatori e nemesi, Preparazione), fino al
+// turno giocatori con la partita nata
+export async function avviaDaInterfaccia(pg, { nemesi, giocatori }) {
   await pg.js('__c.collezioneCompleta()');
-  await pg.js("const b=document.querySelector('.start-home-new'); b.click(); app.setStartMode('setup', true);");
-  if (onda) {
-    await pg.clic('.wave-dropdown-toggle');
-    const opzioni = pg.page.locator('.wave-option');
-    await opzioni.filter({ hasText: new RegExp('^\\s*' + onda + ' - ') }).first().click({ force: true });
-    await opzioni.filter({ hasText: /^\s*I - / }).first().click({ force: true });
-    await pg.page.keyboard.press('Escape');
-    await pg.assesta(300);
-  }
-  await pg.page.locator('.nemesis-item').filter({ hasText: nemesi }).first().click({ force: true });
+  await pg.clic('.start-home-new');
+  await pg.assesta(400);
+  await pg.clic('#gestione-digitale-continua');
+  await pg.assesta(400);
+  await pg.page.locator('.flusso-giocatori-voce').filter({ hasText: new RegExp('^\\s*' + giocatori + '\\s*$') }).first().click({ force: true });
   await pg.assesta(300);
-  await pg.page.locator('#choices-players *', { hasText: new RegExp('^\\s*' + giocatori + '\\s*$') }).first().click({ force: true });
-  await pg.clic('#start-btn');
+  await pg.clic('.cfg-nemesi .cfg-riquadro');
+  await pg.assesta(300);
+  await pg.page.locator('.flusso-schermo-elenco .flusso-box-nemesi').filter({ hasText: nemesi }).first().click({ force: true });
+  await pg.assesta(300);
+  await pg.clic('#configurazione-continua');
   await pg.assesta(1500);
-  // Crea mazzo: il pulsante è il cursore da trascinare; qui si lancia direttamente la creazione che parte a fine trascinamento
+  // Preparazione: il pulsante e lo slider da trascinare; qui si lancia direttamente il completamento che parte a fine corsa
   await pg.js('app.runDeckBuild()');
   await pg.assesta(8000);
-  if (await pg.js('return app.ui.deckBuilding')) throw new Error('il mazzo non è stato creato (Crea mazzo)');
+  if (!(await pg.js('return app.startLayer.hidden'))) throw new Error('la partita non e nata (Preparazione)');
 }
-
 async function avvia(pg, p) {
   await pg.c('seme', p.seme);
   if (p.via === 'ui') await avviaDaInterfaccia(pg, p);

@@ -1,16 +1,15 @@
 // ui/componenti/testata.ts: la testata della partita (zona 1 della schermata "partita"): nome della nemesi con
 // battaglia, giocatori e turno (disegnaTestata, fitPhaseName), il mazzo nemesi e la pila degli scarti in alto
 // (renderDockPiles), il pulsante Menu e il volo delle carte verso gli scarti (flyToDiscard).
-// Livello 3 (ui/componenti/). Dipende da: stato/ (partita, preferenze: lettura), dati/dati.ts, ui/ base (testi, pagina,
+// Livello 3 (ui/componenti/). Dipende da: stato/ (partita, preferenze: lettura), ui/ base (testi, pagina,
 // dom), ui/componenti/scarti.ts. Usato da: barra dei turni, pesca-undo, finestre (scheda della carta),
-// schermate (mazzo dei turni, crea mazzo, turni), navigazione (render).
+// schermate (mazzo dei turni, turni), navigazione (render).
 
 import { T } from '../testi.ts';
-import { partita } from '../../stato/partita.ts';
+import { battagliaDellaPartita, partita } from '../../stato/partita.ts';
 import { openDiscard } from './scarti.ts';
 import { byId, CARD_BACK, cssUrl, menuBtn, phaseLabel, reducedMotion, ui } from '../pagina.ts';
 import { el, query } from '../dom.ts';
-import { battleOf } from '../../dati/dati.ts';
 import { preferenze } from '../../stato/preferenze.ts';
 
 // In testata, uno accanto all'altro e uguali nei due turni: il mazzo nemesi (dorso con il numero di carte rimaste) e la
@@ -104,8 +103,7 @@ export function flyToDiscard(nodes: readonly (Element | null)[]): void {
 // Nome della nemesi in testata: il blocco è largo al massimo quanto la sua colonna (testata.css .ae-phase max-width) e,
 // se a 18px il nome non ci sta, il carattere scende in proporzione finché ci sta tutto, senza limite inferiore.
 // L'altezza della riga resta 24px (line-height in px) e il letter-spacing in em segue la dimensione.
-// root: la testata della partita o la sua copia (finestra del mazzo dei turni). Vale anche per il nome toccabile di
-// "Crea mazzo" (.ae-phase-name--button). Si ricalcola a ogni render, al ridimensionamento e dopo il caricamento dei
+// root: la testata della partita o la sua copia (finestra del mazzo dei turni). Si ricalcola a ogni render, al ridimensionamento e dopo il caricamento dei
 // caratteri (document.fonts.ready), così non si misura con il carattere di riserva.
 export function fitPhaseName(root: ParentNode | null = phaseLabel): void {
   const name = root && query(root, '.ae-phase-name', HTMLElement);
@@ -130,10 +128,9 @@ export function fitPhaseName(root: ParentNode | null = phaseLabel): void {
 // Testata della partita, tra Undo e Menu, nei due turni: il nome della nemesi della partita e sotto la riga con la
 // battaglia (numero nella fiamma, Assets/ui/icons/flame.png), l'icona del numero di giocatori
 // (Assets/ui/icons/players-1..4.png, usata come maschera) e "Turno N" (giri del mazzo dei turni, nascosto prima del primo
-// turno nemesi); separati da |. Durante "Crea mazzo" il nome si tocca e apre la finestra con nemesi e giocatori
-// (onNameClick, della schermata "Crea mazzo"). La misura del nome (fitPhaseName) la chiede il coordinatore dopo le
+// turno nemesi); separati da |. La misura del nome (fitPhaseName) la chiede il coordinatore dopo le
 // classi dell'app
-export function disegnaTestata(onNameClick: () => void): void {
+export function disegnaTestata(): void {
   const turnLine = el('span', 'ae-phase-turn');
   const players = Math.max(1, Math.min(4, Number(preferenze.settings.players) || 1));
   const playersIcon = el('span', 'ae-players-icon');
@@ -142,8 +139,8 @@ export function disegnaTestata(onNameClick: () => void): void {
   playersIcon.setAttribute('aria-label', T.players(players));
   const turnText = el('span', '', T.turnN(partita.turnOrder.round));
   turnText.hidden = !(partita.turnOrder.round >= 1);
-  // Partita della nuova Nuova partita: la battaglia effettiva e salvata nelle scelte; altrimenti quella della nemesi
-  const battleNo = preferenze.settings.battle ?? battleOf(preferenze.settings.nemesis);
+  // La battaglia effettiva è salvata nelle scelte (Expedition); in Standard quella della nemesi, trovata per uid
+  const battleNo = battagliaDellaPartita();
   const battle = el('span', 'ae-battle-flame', battleNo ? String(battleNo) : '?');
   battle.setAttribute('role', 'img');
   battle.setAttribute('aria-label', battleNo ? T.battle(battleNo) : T.battleMissing);
@@ -151,18 +148,9 @@ export function disegnaTestata(onNameClick: () => void): void {
   const sep2 = sep();
   sep2.hidden = partita.turn < 1;
   turnLine.append(battle, sep(), playersIcon, sep2, turnText);
-  phaseLabel.replaceChildren(el('span', 'ae-phase-name', preferenze.settings.nemesis || ''), turnLine);
+  phaseLabel.replaceChildren(el('span', 'ae-phase-name', preferenze.settings.nemesis), turnLine);
   // Modalità test: "TEST · <scenario>" sempre visibile, sotto il nome della nemesi (non copre i comandi)
   if (partita.testRun) phaseLabel.appendChild(el('span', 'ae-phase-test', T.testLabel(String(partita.testRun.name))));
-  // Nome della nemesi: durante "Crea mazzo" si tocca e apre la finestra con nemesi e giocatori
-  const phaseName = phaseLabel.querySelector('.ae-phase-name');
-  if (ui.deckBuilding && phaseName) {
-    const nameBtn = el('button', 'ae-phase-name ae-phase-name--button', preferenze.settings.nemesis || '');
-    nameBtn.type = 'button';
-    nameBtn.setAttribute('aria-haspopup', 'dialog');
-    nameBtn.addEventListener('click', onNameClick);
-    phaseName.replaceWith(nameBtn);
-  }
 }
 
 // Codice eseguito all'avvio, nell'ordine di sempre
@@ -171,7 +159,7 @@ export function avvio(): void {
   headerPiles = byId('pile-testata', HTMLDivElement);
   dockDeck = byId('pila-mazzo', HTMLDivElement);
   dockDiscard = byId('pila-scarti', HTMLButtonElement);
-  dockDiscard.addEventListener('click', () => { if (!ui.isTransitioning && !ui.deckBuilding) openDiscard(); });
+  dockDiscard.addEventListener('click', () => { if (!ui.isTransitioning) openDiscard(); });
 
   // Tocco sul mazzo: compare il pulsante "Pesca carta" (ui/componenti/pesca-undo.ts, che registra il tocco)
   dockDeck.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dockDeck.click(); } });

@@ -3,7 +3,7 @@
 // Isolata dalla partita vera: niente salvataggio (save() non scrive con testRun), la partita salvata e "Riprendi
 // partita" restano com'erano. Uno scenario partito lascia la pagina iniziale con l'aggancio vaiAllaPartitaDaScenario.
 // Durante lo scenario c'è il pannello "Regolazioni" (colori e misure, test-regolazioni.ts), che sparisce con l'uscita.
-// Livello 4 (ui/finestre/). Dipende da: stato/ (partita, catalogo, preferenze), dati/rete.ts, regole/json.ts, ui/ base
+// Livello 4 (ui/finestre/). Dipende da: stato/ (partita, catalogo, preferenze), dati/ (rete, schede-nemesi), regole/ (json, nemesi-ammesse), ui/ base
 // (testi, pagina, dom, ridisegno), ui/componenti (animazioni, dialoghi, ripristino, scarti). Usato da: schermata menu
 // iniziale, navigazione (Esci dal test, Ricomincia lo scenario), main.ts (app.startScenario, app.SCENARI).
 
@@ -14,6 +14,8 @@ import { closeAllModals, showToast, updateInert } from '../componenti/dialoghi.t
 import { closeDiscard } from '../componenti/scarti.ts';
 import { prefetchDeckImages } from '../../dati/rete.ts';
 import { jsonCopy } from '../../regole/json.ts';
+import { battagliaEffettiva } from '../../regole/nemesi-ammesse.ts';
+import { schedaNemesiPerUid } from '../../dati/schede-nemesi.ts';
 import type { Carta } from '../../tipi/dati.ts';
 import type { CartaTurno, Giocatore, MemoriaCoppie, SceltaCoppia, StatisticheMago } from '../../tipi/partita.ts';
 import type { FotografiaLetta, VoceLetta } from '../../tipi/salvataggio.ts';
@@ -35,7 +37,7 @@ import { avviaRegolazioni, terminaRegolazioni } from './test-regolazioni.ts';
 //
 // SCENARI: i dati di ogni scenario, tutti qui. Campi:
 //   id, name, desc            identificatore, nome e riga di descrizione (schermata Test)
-//   players, nemesis          giocatori e nemesi (nome come in nemesis.json)
+//   players, nemesis, nemesisUid giocatori, nome della nemesi (da mostrare) e uid (la nemesi si cerca sempre per uid)
 //   phase                     'players' (turno giocatori) o 'nemesis' (turno nemesi: con la coda vuota si parte pronti a
 //                             pescare, altrimenti dalla prima carta della coda da risolvere)
 //   deck                      mazzo nemesi DALLA CIMA (la prima è la prossima pescata)
@@ -65,6 +67,7 @@ export interface Scenario {
   desc: string;
   players: number;
   nemesis: string;
+  nemesisUid: string;
   phase: 'players' | 'nemesis';
   deck?: CartaScenario[];
   queue?: VoceScenario[];
@@ -92,7 +95,7 @@ export const SCENARI: Scenario[] = [
   {
     id: 'turn-deck', name: T.testScenari.turnDeck.name,
     desc: T.testScenari.turnDeck.desc,
-    players: 2, nemesis: 'Maggoth', phase: 'nemesis', turn: 1, maxTier: 1,
+    players: 2, nemesis: 'Maggoth', nemesisUid: 'The New Age|nemesis:Maggoth', phase: 'nemesis', turn: 1, maxTier: 1,
     deck: ['Hissing Acid', { name: 'Sunder', boxCode: '4' }, 'Thunderous Tempest', 'Drillbeak Wurm', 'Rend', { name: 'Morbid Gyre', boxCode: '4' }],
     turnCards: ['nemesis', 'nemesis', 'nemesis', 'nemesis', 'nemesis', 'nemesis'],
     turnOrder: { left: ['nemesis', 'nemesis', 'nemesis', 'nemesis', 'nemesis'], drawn: ['nemesis'], round: 1 }
@@ -100,14 +103,14 @@ export const SCENARI: Scenario[] = [
   {
     id: 'variable-hp', name: T.testScenari.variableHp.name,
     desc: T.testScenari.variableHp.desc,
-    players: 2, nemesis: 'Carapace Queen', phase: 'nemesis', turn: 1, maxTier: 3,
+    players: 2, nemesis: 'Carapace Queen', nemesisUid: "Aeon's End (Core Box)|nemesis:Carapace Queen", phase: 'nemesis', turn: 1, maxTier: 3,
     deck: ['Maggot Engine', 'Mindguzzler', 'Broodwomb', 'Hatch'],
     turnOrder: { left: ['p1', 'nemesis', 'p2', 'p1', 'p2'], drawn: ['nemesis'], round: 1 }
   },
   {
     id: 'tier', name: T.testScenari.tier.name,
     desc: T.testScenari.tier.desc,
-    players: 2, nemesis: 'Maggoth', phase: 'nemesis', turn: 3, maxTier: 1,
+    players: 2, nemesis: 'Maggoth', nemesisUid: 'The New Age|nemesis:Maggoth', phase: 'nemesis', turn: 3, maxTier: 1,
     queue: ['Drillbeak Wurm'],
     deck: ['Volcanic Zala', 'Crushing Storm', 'Eliminate', 'Gore'],
     turnOrder: { left: ['nemesis', 'p1', 'p2', 'p1', 'p2'], drawn: ['nemesis'], round: 1 }
@@ -115,7 +118,7 @@ export const SCENARI: Scenario[] = [
   {
     id: 'full-queue', name: T.testScenari.fullQueue.name,
     desc: T.testScenari.fullQueue.desc,
-    players: 2, nemesis: 'Arachnos', phase: 'players', turn: 4, maxTier: 3,
+    players: 2, nemesis: 'Arachnos', nemesisUid: 'The New Age|nemesis:Arachnos', phase: 'players', turn: 4, maxTier: 3,
     queue: ['Volcanic Zala', { name: 'Carriode Colony', hp: 3 }, { name: 'Blind Enigma', hp: 2 },
       { name: 'Morbid Gyre', boxCode: '4' }, 'Eye of Nothing', 'Chaos Orb', 'The End', { name: 'Spirit Snare', tokens: 5 },
       { name: 'Woven Sky', tokens: 7 }, 'Bleed Static'],
@@ -125,7 +128,7 @@ export const SCENARI: Scenario[] = [
   {
     id: 'victory', name: T.testScenari.victory.name,
     desc: T.testScenari.victory.desc,
-    players: 2, nemesis: 'Maggoth', phase: 'players', turn: 9, maxTier: 3,
+    players: 2, nemesis: 'Maggoth', nemesisUid: 'The New Age|nemesis:Maggoth', phase: 'players', turn: 9, maxTier: 3,
     queue: [{ name: 'Drillbeak Wurm', hp: 1 }],
     deck: [{ name: 'Morbid Gyre', boxCode: '4' }],
     turnOrder: { left: ['nemesis', 'p2', 'p1', 'nemesis', 'p2'], drawn: ['p1'], round: 3 },
@@ -134,7 +137,7 @@ export const SCENARI: Scenario[] = [
   {
     id: 'pairs', name: T.testScenari.pairs.name,
     desc: T.testScenari.pairs.desc,
-    players: 4, nemesis: 'Maggoth', phase: 'players', turn: 1, maxTier: 1, pairs: true,
+    players: 4, nemesis: 'Maggoth', nemesisUid: 'The New Age|nemesis:Maggoth', phase: 'players', turn: 1, maxTier: 1, pairs: true,
     queue: ['Carriode Colony'],
     deck: ['Drillbeak Wurm', 'Rend', 'Disorient', 'Blind Enigma'],
     // Il 4 ha scelto la 3/4, quindi la prossima 3/4 tocca al 3; nessuno per la 1/2: si sceglie
@@ -144,7 +147,7 @@ export const SCENARI: Scenario[] = [
   {
     id: 'pair-memory', name: T.testScenari.pairMemory.name,
     desc: T.testScenari.pairMemory.desc,
-    players: 4, nemesis: 'Maggoth', phase: 'players', turn: 3, maxTier: 1, pairs: true,
+    players: 4, nemesis: 'Maggoth', nemesisUid: 'The New Age|nemesis:Maggoth', phase: 'players', turn: 3, maxTier: 1, pairs: true,
     queue: ['Carriode Colony'],
     deck: ['Drillbeak Wurm', 'Rend', 'Disorient', 'Blind Enigma'],
     turnOrder: { left: ['p12', 'nemesis', 'p34', 'p12', 'nemesis'], drawn: ['p34'], picks: { 0: { player: 'p3', forced: false } },
@@ -153,7 +156,7 @@ export const SCENARI: Scenario[] = [
   {
     id: 'wild-round', name: T.testScenari.wildRound.name,
     desc: T.testScenari.wildRound.desc,
-    players: 3, nemesis: 'Maggoth', phase: 'players', turn: 4, maxTier: 2,
+    players: 3, nemesis: 'Maggoth', nemesisUid: 'The New Age|nemesis:Maggoth', phase: 'players', turn: 4, maxTier: 2,
     queue: [{ name: 'Volcanic Zala', hp: 6 }],
     deck: ['Gore', 'Eliminate', 'Crushing Storm'],
     turnOrder: { left: [], drawn: ['p1', 'nemesis', 'p2', 'nemesis', 'p3', 'wild'], round: 2, wild: 2 }
@@ -161,7 +164,7 @@ export const SCENARI: Scenario[] = [
   {
     id: 'full-stats', name: T.testScenari.fullStats.name,
     desc: T.testScenari.fullStats.desc,
-    players: 2, nemesis: 'Maggoth', phase: 'players', turn: 8, maxTier: 3,
+    players: 2, nemesis: 'Maggoth', nemesisUid: 'The New Age|nemesis:Maggoth', phase: 'players', turn: 8, maxTier: 3,
     queue: [{ name: 'Jagged One', hp: 9, bornTurn: 5 }, { name: 'Chaos Orb', tokens: 1, bornTurn: 7 }],
     discard: ['Drillbeak Wurm', 'Rend', 'Carriode Colony', 'Disorient', { name: 'Morbid Gyre', boxCode: '4' }, 'Blind Enigma', 'Eye of Nothing',
       'Aether Shock', 'Woven Sky'],
@@ -179,7 +182,7 @@ export const SCENARI: Scenario[] = [
   {
     id: 'empty-deck', name: T.testScenari.emptyDeck.name,
     desc: T.testScenari.emptyDeck.desc,
-    players: 2, nemesis: 'Maggoth', phase: 'players', turn: 11, maxTier: 3,
+    players: 2, nemesis: 'Maggoth', nemesisUid: 'The New Age|nemesis:Maggoth', phase: 'players', turn: 11, maxTier: 3,
     queue: [{ name: 'Volcanic Zala', hp: 4 }],
     deck: [],
     turnOrder: { left: ['nemesis', 'p2', 'p1', 'nemesis'], drawn: ['p1', 'p2'], round: 4 }
@@ -187,7 +190,7 @@ export const SCENARI: Scenario[] = [
   {
     id: 'low-lives', name: T.testScenari.lowLives.name,
     desc: T.testScenari.lowLives.desc,
-    players: 2, nemesis: 'Maggoth', phase: 'players', turn: 6, maxTier: 2,
+    players: 2, nemesis: 'Maggoth', nemesisUid: 'The New Age|nemesis:Maggoth', phase: 'players', turn: 6, maxTier: 2,
     queue: [{ name: 'Volcanic Zala', hp: 6 }],
     deck: ['Gore', 'Eliminate', 'Crushing Storm'],
     turnOrder: { left: ['nemesis', 'p2', 'p1', 'nemesis'], drawn: ['p1', 'p2'], round: 2 },
@@ -270,10 +273,12 @@ export function startScenario(sc: Scenario | null | undefined): string | null {
   closeAllModals();
   closeDiscard();
   closeTestScreen();
-  preferenze.settings = { players: sc.players, nemesis: sc.nemesis, battleMode: true, mergeCollection: true };
+  // Scelte dello scenario: la nemesi per uid, Expedition con la sua battaglia principale, tutta la collezione come Box
+  preferenze.settings = { players: sc.players, nemesis: sc.nemesis, nemesisUid: sc.nemesisUid, mode: 'expedition',
+    battle: battagliaEffettiva(schedaNemesiPerUid(sc.nemesisUid), 'expedition'), boxPartita: [...(preferenze.collection ?? [])],
+    moduli: { nemesisDeck: true, turnOrder: true, lifeCounters: true } };
   impostaUndo([]);
   ui.drafts.clear();
-  ui.deckBuilding = false;
   ui.deckShown = null;
   ui.deckDark = false;
   ui.pairMinimized = null;

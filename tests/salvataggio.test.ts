@@ -6,20 +6,22 @@ import { join } from 'node:path';
 import * as S from '../src/regole/salvataggio.ts';
 import * as T from '../src/regole/mazzo-turni.ts';
 import * as N from '../src/regole/turno-nemesi.ts';
-import { buildDeck } from '../src/regole/mazzo-nemesi.ts';
-import { nemesisStartLife } from '../src/regole/vite.ts';
-import { jsonCopy, parseJson } from '../src/regole/json.ts';
-import { db, nemeses, cardsById, seeded, allProducts, must } from './aiuto.ts';
+import { buildDeckConBox } from '../src/regole/nuova-partita-mazzo.ts';
+import { isRecord, jsonCopy, parseJson } from '../src/regole/json.ts';
+import { db, cards, deckSetup, cardsById, seeded, allProducts, must } from './aiuto.ts';
+import { scelte, schedaPerNome } from './aiuto-partita.ts';
 import type { Impostazioni, Partita } from '../src/tipi/partita.ts';
 import type { FotografiaLetta, SalvataggioValido } from '../src/tipi/salvataggio.ts';
 
-// Salvataggio vero di main v228 (si controlla che si possa riprendere: poi ha il suo tipo)
+// Fotografie vere di main v228 (stato e passi di undo del vecchio file): il formato della fotografia non è cambiato. Le scelte
+// sono quelle del nuovo formato (versione 3): il file intero è di una versione vecchia e l'app lo scarta
+const FILE_V228: unknown = parseJson(readFileSync(join(import.meta.dirname, 'dati', 'salvataggio-main-v228.json'), 'utf8'));
 const MAIN_V228: SalvataggioValido = (() => {
-  const saved = parseJson(readFileSync(join(import.meta.dirname, 'dati', 'salvataggio-main-v228.json'), 'utf8'));
-  if (!S.isResumableSave(saved)) throw new Error('salvataggio di main v228 non valido');
-  return saved;
+  if (!isRecord(FILE_V228) || !isRecord(FILE_V228.state)) throw new Error('salvataggio di main v228 non valido');
+  const state = FILE_V228.state as unknown as FotografiaLetta;
+  const undo = Array.isArray(FILE_V228.undo) ? FILE_V228.undo as unknown as FotografiaLetta[] : undefined;
+  return { version: 3, settings: scelte('Carapace Queen', 4), state, undo };
 })();
-
 // Partita di prova: i campi della partita più le scelte e il prossimo uid (come in stato/partita.ts)
 type PartitaProva = Partita & { settings: Impostazioni; nextUid: number };
 
@@ -32,14 +34,15 @@ function afterRestore(snap: FotografiaLetta): FotografiaLetta {
 }
 // Partita come i campi usati dalle regole (stato/partita.ts)
 function newGame(settings: Impostazioni, random: () => number): PartitaProva {
-  const deck = buildDeck(db, allProducts, settings, random).deck;
+  const nemesi = schedaPerNome(settings.nemesis);
+  const deck = buildDeckConBox({ cards, deckSetup }, nemesi, { players: settings.players, mode: settings.mode, boxPartita: allProducts }, random).deck;
   return { settings, nextUid: 1, turn: 0, deck, discard: [], queue: [], resolving: false, currentIndex: 0, newIndex: -1,
-    maxTierDrawn: 0, graveLife: 30, nemesisLife: nemesisStartLife(nemeses, settings.nemesis), stats: N.emptyStats(deck.length),
+    maxTierDrawn: 0, graveLife: 30, nemesisLife: nemesi.life ?? 0, stats: N.emptyStats(deck.length),
     turnOrder: T.newTurnOrder() };
 }
 // Contesto del ripristino per una partita (gli uid nuovi vengono dal suo contatore)
 function ctxFor(owner: { settings: Impostazioni; nextUid: number }, random: () => number): S.ContestoRipristino {
-  return { cardsById, newUid: () => owner.nextUid++, players: owner.settings.players, nemeses, nemesisName: owner.settings.nemesis,
+  return { cardsById, newUid: () => owner.nextUid++, players: owner.settings.players, nemesisLife: schedaPerNome(owner.settings.nemesis).life ?? 0,
     random, cards: () => T.turnOrderCards(owner.settings.players, true) };
 }
 // Ripristina una fotografia in una partita nuova con le stesse scelte
@@ -81,7 +84,7 @@ describe('fotografia e ripristino', () => {
     const games: [number, string][] = [[2, 'Rageborne'], [3, 'Carapace Queen'], [4, 'Maggoth'], [4, 'Prince of Gluttons']];
     games.forEach(([players, nemesis], k) => {
       const random = seeded(100 + k);
-      const game = newGame({ players, nemesis, battleMode: true, mergeCollection: true }, random);
+      const game = newGame(scelte(nemesis, players), random);
       for (let round = 0; round < 6; round++) {
         play(game, 9, random);
         const snap = S.snapshotGame(game);
@@ -95,7 +98,7 @@ describe('fotografia e ripristino', () => {
 
   it('passo Pesca con carte in coda: il ripristino torna a pescare (currentIndex = lunghezza della coda, vista "draw")', () => {
     const random = seeded(7);
-    const game = newGame({ players: 2, nemesis: 'Rageborne', battleMode: true, mergeCollection: true }, random);
+    const game = newGame(scelte('Rageborne', 2), random);
     let trovato = false;
     for (let i = 0; i < 400 && !trovato; i++) {
       play(game, 1, random);
@@ -117,7 +120,7 @@ describe('fotografia e ripristino', () => {
   });
 
   it('formato: i campi di sempre più le vite, carte come id, coda senza uid; la partita non cambia', () => {
-    const game = newGame({ players: 2, nemesis: 'Maggoth', battleMode: true, mergeCollection: true }, seeded(5));
+    const game = newGame(scelte('Maggoth', 2), seeded(5));
     game.queue.push(N.makeEntry(must(game.deck.pop(), 'carta del mazzo'), game.nextUid++, 0));
     const before = JSON.stringify(game);
     const snap = S.snapshotGame(game);
@@ -133,7 +136,7 @@ describe('fotografia e ripristino', () => {
 
   it('viste dopo il ripristino: carta da risolvere, carta appena pescata, passo Pesca, carta più recente', () => {
     let uid = 1;
-    const ctx: S.ContestoRipristino = { cardsById, newUid: () => uid++, players: 4, nemeses, nemesisName: 'Carapace Queen', random: seeded(1), cards: () => T.turnOrderCards(4, true) };
+    const ctx: S.ContestoRipristino = { cardsById, newUid: () => uid++, players: 4, nemesisLife: schedaPerNome('Carapace Queen').life ?? 0, random: seeded(1), cards: () => T.turnOrderCards(4, true) };
     const r = S.restoreGame(MAIN_V228.state, ctx);
     expect(r.view.viewed).toBe(r.game.queue[1].uid);
     expect(r.view.lastDrawnUid).toBe(r.game.queue[1].uid);
@@ -145,10 +148,10 @@ describe('fotografia e ripristino', () => {
 
 describe('salvataggi vecchi', () => {
   it('main v228: si legge, si riscrive uguale più le vite iniziali (stato e i 3 passi di undo)', () => {
-    expect(MAIN_V228.version).toBe(2);
-    expect(S.checkSave(MAIN_V228, 2)).toBe('ok');
+    expect(S.checkSave(FILE_V228, 3)).toBe('other-version');
+    expect(S.isResumableSave(FILE_V228)).toBe(false);
     const settings = MAIN_V228.settings;
-    const start = nemesisStartLife(nemeses, settings.nemesis);
+    const start = schedaPerNome(settings.nemesis).life ?? 0;
     expect(start).toBeGreaterThan(0);
     const game = restored(MAIN_V228.state, settings, seeded(1)).game;
     expect(game.turn).toBe(5);
@@ -181,7 +184,7 @@ describe('salvataggi vecchi', () => {
     const bad = jsonCopy(MAIN_V228.state);
     bad.deck.push('NON-ESISTE');
     let uid = 1;
-    expect(() => S.restoreGame(bad, { cardsById, newUid: () => uid++, players: 4, nemeses, nemesisName: 'Carapace Queen', random: seeded(1), cards: () => [] }))
+    expect(() => S.restoreGame(bad, { cardsById, newUid: () => uid++, players: 4, nemesisLife: schedaPerNome('Carapace Queen').life ?? 0, random: seeded(1), cards: () => [] }))
       .toThrow(/Carta sconosciuta/);
     expect(uid, 'nessun uid usato').toBe(1);
   });
@@ -190,7 +193,7 @@ describe('salvataggi vecchi', () => {
     let uid = 1;
     const old: FotografiaLetta = { turn: 3, deck: MAIN_V228.state.deck.slice(), discard: MAIN_V228.state.discard.slice(),
       queue: [{ id: 'AE208', tokens: null, hp: 5 }], resolving: false, currentIndex: 0, newIndex: -1 };
-    const ctx: S.ContestoRipristino = { cardsById, newUid: () => uid++, players: 2, nemeses, nemesisName: 'Rageborne', random: seeded(3), cards: () => T.turnOrderCards(2, false) };
+    const ctx: S.ContestoRipristino = { cardsById, newUid: () => uid++, players: 2, nemesisLife: schedaPerNome('Rageborne').life ?? 0, random: seeded(3), cards: () => T.turnOrderCards(2, false) };
     const r = S.restoreGame(old, ctx);
     const tiers = [must(cardsById.get('AE208'), 'AE208'), ...old.discard.map(id => must(cardsById.get(id), id))].map(c => Number(c.tier || 0));
     expect(r.game.maxTierDrawn).toBe(Math.max(0, ...tiers));
@@ -200,7 +203,7 @@ describe('salvataggi vecchi', () => {
     expect(r.game.queue[0].bornTurn).toBe(3);
     expect(r.game.queue[0].isNew).toBe(false);
     expect(r.game.graveLife).toBe(30);
-    expect(r.game.nemesisLife).toBe(nemesisStartLife(nemeses, 'Rageborne'));
+    expect(r.game.nemesisLife).toBe(schedaPerNome('Rageborne').life ?? 0);
     expect(r.game.turnOrder.drawn.length).toBe(1);
     expect(r.game.turnOrder.drawn[0]).not.toBe('nemesis');
     expect(r.view.anchor).toEqual({ uid: r.game.queue[0].uid, align: 'center' });
@@ -214,7 +217,7 @@ describe('salvataggi vecchi', () => {
   it('minion a vita variabile v214-v217 (senza hpMax): la più alta tra vita e vita di inizio turno', () => {
     const variable = must(db.cards.find(c => c.type === 'Minion' && c.hpVariable === true), 'minion a vita variabile');
     let uid = 1;
-    const ctx: S.ContestoRipristino = { cardsById, newUid: () => uid++, players: 2, nemeses, nemesisName: 'Rageborne', random: seeded(3), cards: () => T.turnOrderCards(2, false) };
+    const ctx: S.ContestoRipristino = { cardsById, newUid: () => uid++, players: 2, nemesisLife: schedaPerNome('Rageborne').life ?? 0, random: seeded(3), cards: () => T.turnOrderCards(2, false) };
     const base = { turn: 2, deck: [], discard: [], resolving: false, currentIndex: 0, newIndex: -1 };
     const set = S.restoreGame({ ...base, queue: [{ id: variable.id, tokens: null, hp: 3, turnHp: 6, hpSet: true }] }, ctx).game.queue[0];
     expect([set.hpSet, set.hpMax]).toEqual([true, 6]);
@@ -223,16 +226,17 @@ describe('salvataggi vecchi', () => {
   });
 
   it('controllo e scrittura del salvataggio nel browser', () => {
-    expect(S.checkSave(null, 2)).toBe(null);
-    expect(S.checkSave({ version: 1, settings: {}, state: { queue: [] } }, 2)).toBe('other-version');
-    expect(S.checkSave({ version: 2, settings: {}, state: {} }, 2)).toBe(null);
-    expect(S.checkSave({ version: 2, state: { queue: [] } }, 2)).toBe(null);
+    expect(S.checkSave(null, 3)).toBe(null);
+    expect(S.checkSave({ version: 1, settings: {}, state: { queue: [] } }, 3)).toBe('other-version');
+    expect(S.checkSave({ version: 2, settings: {}, state: { queue: [] } }, 3)).toBe('other-version');
+    expect(S.checkSave({ version: 3, settings: {}, state: {} }, 3)).toBe(null);
+    expect(S.checkSave({ version: 3, state: { queue: [] } }, 3)).toBe(null);
     // Qualsiasi valore senza la versione giusta è di un'altra versione (anche un testo o un elenco)
-    expect(S.checkSave('x', 2)).toBe('other-version');
-    expect(S.checkSave([], 2)).toBe('other-version');
-    const settings: Impostazioni = { players: 2, nemesis: 'Rageborne' };
+    expect(S.checkSave('x', 3)).toBe('other-version');
+    expect(S.checkSave([], 3)).toBe('other-version');
+    const settings: Impostazioni = scelte('Rageborne', 2);
     const state = S.snapshotGame(newGame(settings, seeded(1)));
-    expect(S.buildSave(2, settings, state, [])).toEqual({ version: 2, settings, state, undo: [] });
-    expect(Object.keys(S.buildSave(2, settings, state, []))).toEqual(['version', 'settings', 'state', 'undo']);
+    expect(S.buildSave(3, settings, state, [])).toEqual({ version: 3, settings, state, undo: [] });
+    expect(Object.keys(S.buildSave(3, settings, state, []))).toEqual(['version', 'settings', 'state', 'undo']);
   });
 });
