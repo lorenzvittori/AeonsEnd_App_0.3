@@ -37,7 +37,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      # Storia intera e tag: la versione (v0.3.x) conta i commit dall'ultimo tag vN.N (vite.config.ts)
+      # Storia intera e tag: la versione (v0.4.x) è l'ultimo tag vX.Y.Z, che la skill pubblica spinge insieme a main (vite.config.ts)
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
@@ -65,7 +65,7 @@ jobs:
         run: npm run build
 
       - name: File delle pubblicazioni precedenti (index.html vecchi ancora in cache)
-        run: node tools/pubblicazione-precedente.mjs https://lorenzvittori.github.io/AeonsEnd_App_0.3/ dist
+        run: node tools/pubblicazione-precedente.mjs https://lorenzvittori.github.io/AeonsEnd_CompanionApp/ dist
 
       - run: du -sh dist
 

@@ -8,8 +8,9 @@ import { componiVersione } from './src/regole/versione.ts';
 const sfondi = readdirSync('public/Assets/ui/decor').filter(f => /^battle-bg.*\.webp$/.test(f))
   .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 
-// Versione dell'app (v0.3.x): x è il numero di commit dall'ultimo tag vN.N (la 0.3 è il tag v0.3). Si calcola ad ogni avvio di
-// `npm run dev` e di `npm run build`; niente da aggiornare a mano. Senza git o senza tag, la versione è v0.3.? (src/regole/versione.ts).
+// Versione dell'app (v0.4.x): è l'ultimo tag vX.Y.Z raggiungibile da HEAD (lo crea la skill `pubblica`, uno a ogni pubblicazione);
+// con commit dopo il tag diventa v0.4.x-dev, prima del primo tag v0.4.0-dev. Si calcola ad ogni avvio di `npm run dev` e di
+// `npm run build`; niente da aggiornare a mano. Senza git la versione è v0.4.? (src/regole/versione.ts).
 function git(...argomenti: string[]): string | null {
   try {
     const out = execFileSync('git', argomenti, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
@@ -18,9 +19,10 @@ function git(...argomenti: string[]): string | null {
     return null;
   }
 }
-const tag = git('describe', '--tags', '--match', 'v[0-9]*.[0-9]*', '--abbrev=0');
+const gitLeggibile = git('rev-parse', 'HEAD') !== null;
+const tag = git('describe', '--tags', '--match', 'v[0-9]*.[0-9]*.[0-9]*', '--abbrev=0');
 const conteggio = tag === null ? null : git('rev-list', '--count', `${tag}..HEAD`);
-const versione = componiVersione(tag, conteggio === null ? null : Number(conteggio));
+const versione = componiVersione(gitLeggibile, tag, conteggio === null ? null : Number(conteggio));
 const commit = git('rev-parse', '--short', 'HEAD') ?? '?';
 
 export default defineConfig({
@@ -29,11 +31,11 @@ export default defineConfig({
     __VERSIONE__: JSON.stringify(versione),
     __COMMIT__: JSON.stringify(commit)
   },
-  // Il sito è pubblicato su GitHub Pages in https://lorenzvittori.github.io/AeonsEnd_App_0.3/: Vite aggiunge questo
+  // Il sito è pubblicato su GitHub Pages in https://lorenzvittori.github.io/AeonsEnd_CompanionApp/: Vite aggiunge questo
   // percorso agli indirizzi che iniziano con / (file di public/ in index.html e nel CSS) e ai file costruiti.
-  // In locale l'app è quindi in http://localhost:5173/AeonsEnd_App_0.3/ (dev) e :4173 (preview).
+  // In locale l'app è quindi in http://localhost:5173/AeonsEnd_CompanionApp/ (dev) e :4173 (preview).
   // È l'UNICO posto dove scrivere il nome del repository: tools/confronto/server.mjs legge questa riga.
-  base: '/AeonsEnd_App_0.3/',
+  base: '/AeonsEnd_CompanionApp/',
   build: {
     outDir: 'dist',
     // Codice e CSS in dist/app/ con un hash nel nome; le immagini e i dati di public/ si copiano così come sono.

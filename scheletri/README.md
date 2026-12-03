@@ -5,9 +5,9 @@ dell'app**: nessun link dall'app, niente nel service worker. Somiglia a `src/ui/
 e per ogni misura il valore del file accanto a quello misurato davvero nell'app.
 
 ## Come si apre
-- `npm run dev`: <http://localhost:5173/AeonsEnd_App_0.3/scheletri/>
-- `npm run preview` (dopo `npm run build`): <http://localhost:4173/AeonsEnd_App_0.3/scheletri/>
-- sul sito pubblicato: <https://lorenzvittori.github.io/AeonsEnd_App_0.3/scheletri/>
+- `npm run dev`: <http://localhost:5173/AeonsEnd_CompanionApp/scheletri/>
+- `npm run preview` (dopo `npm run build`): <http://localhost:4173/AeonsEnd_CompanionApp/scheletri/>
+- sul sito pubblicato: <https://lorenzvittori.github.io/AeonsEnd_CompanionApp/scheletri/>
 
 ## Come si legge
 - Un blocco per zona (Carte, 1 testata ... 7 pulsante principale), con il disegno scritto nel commento del file. Per ogni variabile una riga: **nome**,

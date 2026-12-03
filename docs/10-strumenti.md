@@ -13,9 +13,9 @@ come `npm run check` sono "scorciatoie" definite nel file `package.json`, alla v
 
 | Comando | Cosa fa | Quando usarlo |
 |---|---|---|
-| `npm run dev` | avvia l'app in locale su `http://localhost:5173/AeonsEnd_App_0.3/`; ogni modifica ai file si vede da sola | mentre si lavora |
+| `npm run dev` | avvia l'app in locale su `http://localhost:5173/AeonsEnd_CompanionApp/`; ogni modifica ai file si vede da sola | mentre si lavora |
 | `npm run build` | costruisce il sito finito in dist/ ([file 01](01-il-progetto.md)) | prima di un commit, e per provare che la costruzione riesce |
-| `npm run preview` | serve il contenuto di dist/ su `http://localhost:4173/AeonsEnd_App_0.3/`, come sarà pubblicato | per provare il sito costruito, con il service worker vero |
+| `npm run preview` | serve il contenuto di dist/ su `http://localhost:4173/AeonsEnd_CompanionApp/`, come sarà pubblicato | per provare il sito costruito, con il service worker vero |
 | `npm run check` | tutti i controlli statici, vedi sotto | **prima di ogni commit** |
 | `npm test` | i test automatici (Vitest) | **prima di ogni commit** |
 | `npm run confronta -- <tag o commit>` | confronta la versione attuale con un'altra nel browser | a fine fase, dopo modifiche che non devono cambiare l'app |
@@ -157,7 +157,7 @@ Passo per passo:
 5. **Commit.** Gli autori sono `Claude` e `noreply@anthropic.com`, passati con i flag del singolo comando (mai scritti nella configurazione).
    Si aggiungono solo i file toccati, con i percorsi scritti per esteso, mai `git add -A`.
 6. **Verifica.** `git show --stat HEAD` elenca i file del commit: serve a notare un file nuovo dimenticato.
-7. **Push** sul branch `sviluppo`. `main` è il sito pubblicato e si aggiorna solo quando l'utente scrive "pubblica", con `git push origin sviluppo:main` (solo fast-forward); se un controllo del workflow fallisce, il sito non cambia.
+7. **Push** sul branch `sviluppo`. `main` è il sito pubblicato e si aggiorna solo quando l'utente scrive "pubblica", con la skill `pubblica` (solo fast-forward, in un solo push atomico con il tag di versione nuovo `v0.4.N`; il diagramma è nel [file 01](01-il-progetto.md)); se un controllo del workflow fallisce, il sito non cambia.
 8. **Confronto** a fine fase: deve dire "TUTTO IDENTICO", salvo le differenze volute dichiarate.
 9. **Report** in italiano semplice: cosa è cambiato, esito dei controlli e del confronto, cosa **non** è stato verificato (per esempio il telefono vero).
 

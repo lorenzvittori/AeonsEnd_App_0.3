@@ -5,7 +5,7 @@ Confronta la versione attuale (anche non committata) con un tag o un commit e st
 Playwright è una dipendenza di sviluppo (non entra nella build).
 
 ## Cosa fa
-Costruisce `<ref>` in una worktree temporanea `.confronto/<ref>/` (con `node_modules` collegato; la build si riusa se il commit non cambia) e la versione
+Costruisce `<ref>` in una worktree temporanea `.confronto/<ref>/` (con `node_modules` collegato; la build si riusa se il commit e la base non cambiano; anche `<ref>` si costruisce con la base di oggi, così un tag di prima di un cambio di nome del repository si serve sotto lo stesso indirizzo) e la versione
 attuale in `.confronto/attuale/`; le serve su due porte (localStorage separati) e le apre in Chromium senza finestra. Caso (`Math.random` con
 semente, rifissata a ogni passo) e orologio (`Date.now`, timer, `requestAnimationFrame` finti di Playwright, che avanzano solo di quanto si dice) sono
 uguali per le due build; le animazioni vanno alla fine.

@@ -23,9 +23,9 @@ framework, nessun dato personale: tutto resta nel browser (`localStorage`).
 
 | Cosa | Dove |
 |---|---|
-| Repo attivo (si lavora qui) | `C:\Users\lvitt\OneDrive\Documenti\GiuHub Local Repository\AeonsEnd\AeonsEnd_App_0.2` – GitHub `lorenzvittori/AeonsEnd_App_0.3` (non lavorare in `AeonsEnd_App_0.2.5`) |
-| DataBase (fonte di cards_nemesis.json e delle immagini, solo lettura) | `...\GiuHub Local Repository\AeonsEnd\DataBase` (predefinito di `tools/import-db.py`) |
-| Sito | <https://lorenzvittori.github.io/AeonsEnd_App_0.3/> |
+| Repo attivo (si lavora qui) | `C:\Users\lvitt\OneDrive\Documenti\GiuHub Local Repository\AeonsEnd\AeonsEnd_CompanionApp` – GitHub `lorenzvittori/AeonsEnd_CompanionApp` (la cartella si chiamava `AeonsEnd_App_v0.3`: la rinomina l'utente a chat chiuse; non lavorare in `AeonsEnd_App_0.2.5`) |
+| DataBase delle carte (fonte di cards_nemesis.json e delle immagini, solo lettura) | `...\GiuHub Local Repository\AeonsEnd\AeonsEnd_CardDatabase` – GitHub `lorenzvittori/AeonsEnd_CardDatabase` (predefinito di `tools/import-db.py`: funziona solo dopo che la cartella `DataBase` è stata rinominata così; prima si passa il percorso a mano) |
+| Sito | <https://lorenzvittori.github.io/AeonsEnd_CompanionApp/> |
 | Versione vecchia (v1, non toccare se non richiesto) | `...\GiuHub Local Repository\AeonsEnd_APP` – GitHub `lorenzvittori/AeonsEnd_APP` – il sito vecchio ha anche il prototipo in `new_design_0.2/` |
 
 Il proprietario scrive in **italiano**: si risponde in italiano. Si lavora sul branch `sviluppo`; `main` è il sito pubblicato (a ogni push GitHub Actions costruisce il sito con Vite e lo pubblica) e riceve il
@@ -36,7 +36,7 @@ lavoro solo quando l'utente scrive "pubblica" (sezione 3). Il branch `ts` resta 
 - **Accesso ai file:** solo dentro le cartelle dei due repository e nei file che l'utente allega. Non si legge né si
   scrive altrove sul PC; se serve, prima si chiede.
 - **Vite + TypeScript.** L'app si costruisce con Vite:
-  - **`npm run dev`** per provare (http://localhost:5173/AeonsEnd_App_0.3/, si aggiorna da solo a ogni modifica);
+  - **`npm run dev`** per provare (http://localhost:5173/AeonsEnd_CompanionApp/, si aggiorna da solo a ogni modifica);
     `npm run build` + `npm run preview` per provare il sito costruito come sarà pubblicato (porta 4173);
   - **prima di ogni commit `npm run check`, `npm test` e `npm run build`**, tutti senza errori;
   - **niente `version.json`** e niente `?v=N`: Vite dà ai file costruiti un nome con l'hash (vedi sezione 8);
@@ -62,7 +62,7 @@ lavoro solo quando l'utente scrive "pubblica" (sezione 3). Il branch `ts` resta 
     ```
   - Nei commit si aggiungono solo i file toccati, con percorsi espliciti: niente `git add -A` sui file dell'utente.
 - **Dopo "pubblica":** non si fa push su `main` mentre una pubblicazione è ancora in corso; dopo il push si fa **un solo**
-  controllo ritardato (attesa di qualche minuto, poi si legge `https://lorenzvittori.github.io/AeonsEnd_App_0.3/`: l'`index.html`
+  controllo ritardato (attesa di qualche minuto, poi si legge `https://lorenzvittori.github.io/AeonsEnd_CompanionApp/`: l'`index.html`
   deve caricare i file `app/index-<hash>`). L'API `api.github.com` a volte non risponde: basta il sito.
 - **Verifiche:** **niente screenshot** per verificare (costano troppi token). Si verifica con JS e testo: misure con
   `getBoundingClientRect`, classi, stato.
@@ -71,10 +71,16 @@ lavoro solo quando l'utente scrive "pubblica" (sezione 3). Il branch `ts` resta 
   - Le correzioni brevi di una riga di solito si riferiscono all'ultima cosa toccata.
 - **Pacchetti e librerie:** installabili se pesano meno di 1 GB.
 - **Modifiche grandi:** prima di farle si crea un **tag git di ripristino**, così l'utente può tornare indietro.
-- **Versione dell'app (v0.3.x) automatica:** x è il numero di commit dal tag `v0.3` (`git rev-list --count v0.3..HEAD`), calcolato
-  da `vite.config.ts` a ogni `dev` e `build`, e mostrato in alto a destra nel menu iniziale. Non si scrive mai a mano. Per una
-  versione nuova (0.4) si crea il tag `v0.4` sul primo commit della nuova versione. Il sito conta i commit con la storia intera e
-  i tag (`.github/workflows/pages.yml`, `fetch-depth: 0`, `fetch-tags: true`): se il conteggio sul sito non torna, si controlla lì.
+- **Versione dell'app (v0.4.x) automatica:** è l'ultimo tag `vX.Y.Z` (tre numeri) raggiungibile da HEAD, calcolato da `vite.config.ts`
+  a ogni `dev` e `build`, e mostrato in alto a destra nel menu iniziale. Non si scrive mai a mano.
+  - HEAD è il tag (il sito pubblicato): `v0.4.0`. Commit dopo il tag (lavoro su `sviluppo`): `v0.4.0-dev`. Nessun tag `vX.Y.Z`
+    ancora: `v0.4.0-dev`. Senza git: `v0.4.?`.
+  - La x cresce di 1 **a ogni pubblicazione**, non a ogni commit: la skill `pubblica` crea il tag annotato `v0.4.N` su HEAD e lo
+    spinge insieme a `main` in un solo push atomico (`git push --atomic origin sviluppo:main refs/tags/v0.4.N`). La prossima
+    pubblicazione è `v0.4.0`. Il vecchio tag `v0.3` resta ma non conta più. Passare a 0.5 lo decide l'utente (primo tag `v0.5.0`).
+  - Il sito scarica la storia intera e i tag (`.github/workflows/pages.yml`, `fetch-depth: 0`, `fetch-tags: true`).
+- **Chiavi del browser:** restano `aeonsend-app-0.2-...` (salvataggio, lingua, preferenze) anche dopo il cambio di nome del repo:
+  se cambiassero, si perderebbero partite e preferenze. Non si cambiano.
 - **Messaggi di chiusura:** in italiano, chiari. Si dice cosa non è stato verificato (per esempio l'aspetto visivo o il
   telefono vero).
 - **Documentazione:** quando cambia un comportamento visibile, si aggiorna questo file (sezioni 4 e 5). La storia delle
@@ -87,9 +93,9 @@ Da lanciare dalla cartella del repo (PowerShell).
 | Comando | Cosa fa |
 |---|---|
 | `npm install` (o `npm ci`) | la prima volta |
-| `npm run dev` | prova l'app su <http://localhost:5173/AeonsEnd_App_0.3/>, si aggiorna a ogni modifica; la pagina delle misure (scheletro) è su `.../AeonsEnd_App_0.3/scheletri/` (anche con `npm run preview`) |
+| `npm run dev` | prova l'app su <http://localhost:5173/AeonsEnd_CompanionApp/>, si aggiorna a ogni modifica; la pagina delle misure (scheletro) è su `.../AeonsEnd_CompanionApp/scheletri/` (anche con `npm run preview`) |
 | `npm run build` | costruisce il sito in `dist/` (file con l'hash nel nome, codice in `dist/app/`) |
-| `npm run preview` | serve il sito costruito, come sarà pubblicato: <http://localhost:4173/AeonsEnd_App_0.3/> |
+| `npm run preview` | serve il sito costruito, come sarà pubblicato: <http://localhost:4173/AeonsEnd_CompanionApp/> |
 | `npm run check` | `tsc` su `src/` e `tests/`, `tools/check-moduli.mjs` (livelli, cicli, `any`, testi, README...), Stylelint dei colori (`npm run colori`), `tools/check-docs.mjs` (percorsi, link e diagrammi di `docs/`, `npm run docs`) |
 | `npm test` | i test con Vitest (`tests/`) |
 | `npm run confronta -- <tag o commit> [--solo prova,...]` | confronta la versione attuale con un tag o un commit nel browser senza finestra |

@@ -42,7 +42,7 @@ Strumenti per chi sviluppa: non fanno parte dell'app costruita. Si lanciano dall
   Ancients) sono carte uniche di maghi citate nei testi ma non tra le `cards` del mago nel DataBase, quindi non hanno immagine nell'app.
   Anomalie del DataBase (non corrette qui): `boxCode` vuoto per Kusiciele Okazji, Szalony Kotokronikarz e Xae; `complexity` null per molti maghi;
   token senza uid; uid null in mano e mazzo iniziale di molti maghi.
-  `python tools/import-db.py` (DataBase predefinito `..\DataBase`) o `python tools/import-db.py "C:\percorso\DataBase"`; `--no-images` rifà solo i
+  `python tools/import-db.py` (DataBase predefinito `..\AeonsEnd_CardDatabase`) o `python tools/import-db.py "C:\percorso\AeonsEnd_CardDatabase"`; `--no-images` rifà solo i
   JSON delle nemesi; `--solo-supply` rifà solo le supply e `--solo-tesori` solo i tesori; `--force` rifà anche immagini e miniature già presenti
   (senza, un file esistente non si sovrascrive). Due lanci di fila danno lo stesso risultato. I rinomini delle meccaniche (nome nel
   DataBase → nome nell'app) stanno nella tabella `RINOMINI_MECCANICHE` in cima allo script: come si aggiunge una voce è spiegato in
@@ -63,6 +63,7 @@ Strumenti per chi sviluppa: non fanno parte dell'app costruita. Si lanciano dall
   pubblicazione: per questo `pubblicazione-precedente.mjs` conserva i file delle pubblicazioni di prima. Un `index.html` del sito senza build
   (fino alla v268) carica `public/script.js`, che ricarica la pagina una volta. La cartella del codice costruito si chiama `app/` e non `assets/`:
   su Windows sarebbe la stessa di `public/Assets/`.
+- **Versione e tag:** la skill pubblica crea il tag 0.4.N e lo spinge con main in un solo push atomico; il workflow scarica i tag (etch-tags: true) e ite.config.ts mostra il tag esatto (vedi CONTESTO_SVILUPPO.md, sezione 3).
 - `public/sw.js` (service worker) e `manifest.webmanifest` si copiano così come sono. `scheletri/` (fuori da `public/`) è una seconda pagina di Vite, di
   sviluppo: le misure di `partita-misure.css` zona per zona accanto a quelle vere dell'app (`scheletri/README.md`); non è l'app.
 

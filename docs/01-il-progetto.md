@@ -24,13 +24,13 @@ flowchart LR
     C --> E
     E --> G["dist/<br/>il sito pronto"]
     G --> H["GitHub Actions<br/>.github/workflows/pages.yml"]
-    H --> I["Il sito su GitHub Pages<br/>lorenzvittori.github.io/AeonsEnd_App_0.3"]
+    H --> I["Il sito su GitHub Pages<br/>lorenzvittori.github.io/AeonsEnd_CompanionApp"]
 ```
 
 Passo per passo:
 
 1. **DataBase.** È la raccolta personale delle carte (file Excel con una riga per carta e le scansioni). Sta in una cartella a parte,
-   `DataBase`, accanto al repository: l'app la legge soltanto, non la modifica mai.
+   `AeonsEnd_CardDatabase` (repo GitHub con lo stesso nome), accanto al repository: l'app la legge soltanto, non la modifica mai.
 2. **`tools/import-db.py`** è uno script **Python** (un altro linguaggio di programmazione, usato qui solo per questo lavoro). Legge il
    DataBase e fabbrica i file che l'app userà: `cards_nemesis.json` (una voce per carta del mazzo nemesi), `cards_supply.json` e
    `cards_treasure.json` (le carte supply e i tesori, per la futura biblioteca: non si leggono all'avvio), `products.json` (i nomi
@@ -74,15 +74,38 @@ diventano un solo foglio, nell'ordine deciso da `stili/indice.ts` (vedi [file 09
 del contenuto. Così un telefono non può mai usare per sbaglio un codice vecchio: quando il file cambia, cambia il nome, e il browser
 lo scarica di nuovo. Per questo non servono più i numeri di versione a mano che si usavano prima.
 
-La versione mostrata nel menu iniziale (v0.3.x) non è un file da aggiornare: `vite.config.ts` la calcola da git (il tag `v0.3` e il numero di commit dopo quel tag) e la passa all'app alla partenza di `npm run dev` e `npm run build`.
+La versione mostrata nel menu iniziale (v0.4.x) non è un file da aggiornare: `vite.config.ts` la calcola da git e la passa all'app alla partenza di `npm run dev` e `npm run build`. È l'**ultimo tag `vX.Y.Z`** (tre numeri) raggiungibile dal punto in cui ci si trova:
+- sul sito pubblicato HEAD è proprio il tag, quindi si legge `v0.4.2`;
+- in locale, con commit fatti dopo il tag (lavoro su `sviluppo` non ancora pubblicato), si legge `v0.4.2-dev`: il `-dev` dice "non è il sito";
+- finché non esiste nessun tag `vX.Y.Z` (prima della prima pubblicazione) si legge `v0.4.0-dev`;
+- senza git si legge `v0.4.?`.
 
-Un dettaglio: il sito vive sotto l'indirizzo `/AeonsEnd_App_0.3/` e non alla radice del dominio. L'impostazione `base` in
+La x cresce di 1 **a ogni pubblicazione**, non a ogni commit: il tag lo crea la skill `pubblica`. Il vecchio tag `v0.3` resta ma non conta più (ha due numeri). Passare a 0.5 lo decide l'utente (primo tag `v0.5.0`).
+
+Un'altra cosa che **non** va cambiata: le chiavi del browser `aeonsend-app-0.2-...` (salvataggio, lingua, preferenze, biblioteca). Il nome
+del repository è cambiato, ma quelle chiavi no: se cambiassero, chi usa l'app perderebbe la partita salvata e le preferenze.
+Il nome `aeonsend-app-0.2` è solo un'etichetta storica.
+
+Un dettaglio: il sito vive sotto l'indirizzo `/AeonsEnd_CompanionApp/` e non alla radice del dominio. L'impostazione `base` in
 `vite.config.ts` dice a Vite di aggiungere questo pezzo a tutti i percorsi. Per questo in locale l'app è su
-`http://localhost:5173/AeonsEnd_App_0.3/`.
+`http://localhost:5173/AeonsEnd_CompanionApp/`.
 
 ## La pubblicazione, con più attenzione
 
-Il robot (`.github/workflows/pages.yml`) parte **solo con un push su `main`**, il sito pubblicato; il lavoro si fa su `sviluppo`, che non lo fa scattare (come `ts` e `main-v273`). `main` riceve `sviluppo` solo quando l'utente scrive "pubblica": `git push origin sviluppo:main`, solo fast-forward.
+Il robot (`.github/workflows/pages.yml`) parte **solo con un push su `main`**, il sito pubblicato; il lavoro si fa su `sviluppo`, che non lo fa scattare (come `ts` e `main-v273`). `main` riceve `sviluppo` solo quando l'utente scrive "pubblica": solo fast-forward, insieme al tag di versione nuovo, in un solo push
+(`git push --atomic origin sviluppo:main refs/tags/v0.4.N`), così il sito costruito trova già il tag.
+
+```mermaid
+flowchart TD
+    A["L'utente scrive pubblica"] --> B["Controlli verdi<br/>check, test, build"]
+    B --> C["Versione nuova<br/>ultimo v0.4.N + 1, o v0.4.0"]
+    C --> D["Tag annotato su HEAD di sviluppo"]
+    D --> E["Un solo push atomico<br/>sviluppo:main + il tag"]
+    E -->|"se fallisce"| F["Si toglie il tag locale<br/>e ci si ferma"]
+    E --> G["GitHub Actions costruisce<br/>scarica i tag, la versione è il tag esatto"]
+    G --> H["Il sito mostra v0.4.N"]
+```
+
 I suoi passi, in ordine, sono: installare i pacchetti (`npm ci`), `npm run check`, `npm test`, `npm run build`, poi
 `tools/pubblicazione-precedente.mjs` e infine la pubblicazione di dist/. Se un controllo fallisce, il sito non cambia.
 

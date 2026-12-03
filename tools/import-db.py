@@ -33,8 +33,8 @@ sovrascrive mai, salvo con --force. Le carte il cui PNG manca (e che non hanno g
 file JSON: lo script le elenca per scatola nelle segnalazioni. Rilanciato due volte, lo script dà lo stesso risultato.
 
 Uso (dalla cartella del repository, servono openpyxl e Pillow):
-    python tools/import-db.py                      # DataBase predefinito: ..\\DataBase
-    python tools/import-db.py "C:\\percorso\\DataBase"
+    python tools/import-db.py                      # DataBase predefinito: ..\\AeonsEnd_CardDatabase
+    python tools/import-db.py "C:\\percorso\\AeonsEnd_CardDatabase"
     python tools/import-db.py --no-images          # solo i JSON delle nemesi e products.json
     python tools/import-db.py --solo-supply        # solo cards_supply.json e Data/Supply, thumbs/Supply
     python tools/import-db.py --solo-tesori        # solo cards_treasure.json e Data/Treasure, thumbs/Treasure
@@ -771,7 +771,7 @@ def stampa_segnalazioni(issues):
 # ------------------------------------------------------------------------------------------------ programma
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('db', nargs='?', default=str(ROOT.parent / 'DataBase'), help='cartella del DataBase (default ..\\DataBase)')
+    ap.add_argument('db', nargs='?', default=str(ROOT.parent / 'AeonsEnd_CardDatabase'), help='cartella del DataBase (default ..\\AeonsEnd_CardDatabase)')
     ap.add_argument('--force', action='store_true', help='rifa anche immagini e miniature gia presenti')
     ap.add_argument('--no-images', action='store_true', help='solo i JSON delle nemesi e products.json')
     ap.add_argument('--solo-supply', action='store_true', help='rifa solo cards_supply.json e le sue immagini')

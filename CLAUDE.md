@@ -48,4 +48,4 @@ Skill del repo (in `.claude/skills/`): `pubblica` (solo quando l'utente scrive "
 - Report finale in italiano semplice e corto: cosa è cambiato, esito dei controlli, cosa non è stato verificato.
 
 ## Dati delle carte
-Arrivano dal repo `DataBase` tramite `tools/import-db.py`. Il DataBase si legge e **non si modifica** da qui.
+Arrivano dal repo `AeonsEnd_CardDatabase` tramite `tools/import-db.py`. Il DataBase si legge e **non si modifica** da qui.

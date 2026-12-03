@@ -14,10 +14,14 @@ export const CONFRONTO = join(RADICE, '.confronto');
 const git = (...args) => execFileSync('git', args, { cwd: RADICE, encoding: 'utf8' }).trim();
 const nomeSicuro = ref => ref.replace(/[^A-Za-z0-9._-]/g, '_');
 
-// vite build in `cartella` (con node_modules accanto), scrivendo in `uscita`
-function costruisci(cartella, uscita) {
+// La base di Vite di oggi (vite.config.ts): anche <ref> si costruisce con questa, così un tag di prima di un cambio di nome del
+// repository si serve sotto lo stesso indirizzo dell'attuale
+const BASE = /base:\s*'([^']+)'/.exec(readFileSync(join(RADICE, 'vite.config.ts'), 'utf8'))?.[1];
+
+// vite build in `cartella` (con node_modules accanto), scrivendo in `uscita` (con `base`, se data)
+function costruisci(cartella, uscita, base) {
   const vite = join(RADICE, 'node_modules', 'vite', 'bin', 'vite.js');
-  execFileSync(process.execPath, [vite, 'build', '--outDir', uscita, '--emptyOutDir', '--logLevel', 'warn'],
+  execFileSync(process.execPath, [vite, 'build', '--outDir', uscita, '--emptyOutDir', '--logLevel', 'warn', ...(base ? ['--base', base] : [])],
     { cwd: cartella, stdio: ['ignore', 'inherit', 'inherit'] });
 }
 
@@ -27,7 +31,7 @@ export function costruisciRef(ref) {
   const cartella = join(CONFRONTO, nomeSicuro(ref));
   const dist = join(cartella, 'dist');
   const segno = join(cartella, '.build-sha');
-  if (existsSync(join(dist, 'index.html')) && existsSync(segno) && readFileSync(segno, 'utf8') === sha) {
+  if (existsSync(join(dist, 'index.html')) && existsSync(segno) && readFileSync(segno, 'utf8') === sha + '|' + BASE) {
     return { dist, sha, riusata: true };
   }
   mkdirSync(CONFRONTO, { recursive: true });
@@ -40,8 +44,8 @@ export function costruisciRef(ref) {
   }
   const moduli = join(sorgenti, 'node_modules');
   if (!existsSync(moduli)) symlinkSync(join(RADICE, 'node_modules'), moduli, 'junction');
-  costruisci(sorgenti, dist);
-  writeFileSync(segno, sha);
+  costruisci(sorgenti, dist, BASE);
+  writeFileSync(segno, sha + '|' + BASE);
   pulisciRef(ref);
   return { dist, sha, riusata: false };
 }
