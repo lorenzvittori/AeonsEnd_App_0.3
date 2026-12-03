@@ -73,7 +73,7 @@ export function startHomeActions(): HTMLElement {
   if (existing) return existing;
   const box = el('div', 'start-home');
   box.id = 'start-home';
-  const fresh = button(T.newGame, 'primary', () => vaiA('nuova-partita'));
+  const fresh = button(T.newGame, 'primary', () => vaiA('gestione-digitale'));
   fresh.classList.add('ae-button--full', 'start-home-new');
   // Collezione vuota: "Inserisci collezione" apre La mia collezione; "Nuova partita" è oscurato
   const addCollection = button(T.addCollection, 'primary', () => openCollection(addCollection, () => {

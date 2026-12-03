@@ -1,0 +1,43 @@
+/* gestione-digitale.css: Nuova partita, fase 1 "Gestione digitale" (misure di riferimento 375x812, vedi il commento delle variabili).
+   Elementi creati da: gestione-digitale.ts. I pezzi (testata, titolo, interruttore, pulsante) stanno in ui/componenti/flusso.css.
+   Ordine: deve venire dopo menu.css (nasconde il contenuto del menu e della Nuova partita quando la fase 1 è aperta). Si importa da src/stili/indice.ts. */
+
+/* Misure verticali: a 812 px di altezza sono quelle del design; più in basso si stringono in modo uniforme */
+.gestione-digitale {
+  --riga-altezza: clamp(84px, 13.3dvh, 108px);   /* altezza di una riga di modulo (più il separatore da 1 px: passo di 109 px a 812) */
+  --sopra-titolo: clamp(12px, 4.2dvh, 34px);      /* spazio tra l'avanzamento e il titolo */
+  --sopra-moduli: clamp(14px, 4.7dvh, 38px);      /* spazio tra il sottotitolo e il primo modulo */
+  --sopra-nota: clamp(16px, 5.4dvh, 44px);        /* spazio tra l'ultimo modulo e il separatore della nota */
+  position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; background: var(--flusso-fondo);
+}
+.gestione-digitale[hidden] { display: none; }
+.gestione-digitale-contenuto {
+  flex: 1 1 auto; min-height: 0; width: min(100%, 480px); margin: 0 auto; padding-top: var(--sopra-titolo);
+  overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+}
+.gestione-digitale-contenuto::-webkit-scrollbar { display: none; }
+
+/* Moduli: tre righe senza riquadri; icona | testi | interruttore. Colonna dei testi a 56 px dal bordo, come il design (x = 81 su 375) */
+.digital-modules { margin: var(--sopra-moduli) 25px 0; }
+.digital-module { display: grid; grid-template-columns: 56px minmax(0, 1fr) 44px; align-items: center; min-height: var(--riga-altezza); }
+.digital-module-icon {
+  width: 44px; height: 44px; flex: 0 0 44px; margin-left: -6px; display: flex; align-items: center; justify-content: center;
+  color: var(--flusso-oro);
+}
+.digital-module-icon svg { display: block; width: 44px; height: 44px; flex-shrink: 0; overflow: visible; }
+.digital-module-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding-right: 12px; }
+.digital-module-title { font: 400 17px/20px var(--ae-font-display); color: var(--flusso-testo); }
+.digital-module-note { font: 400 12px/16px var(--ae-font-ui); color: var(--flusso-testo-tenue); }
+.digital-module .flusso-interruttore { margin-top: 3px; }
+.digital-separator { height: 1px; margin: 0; border: 0; background: var(--flusso-linea); }
+
+/* Nota: piccolo separatore centrale e due righe */
+.digital-note { margin: var(--sopra-nota) 25px 16px; text-align: center; }
+.digital-note p { margin: 0; font: 400 12px/19px var(--ae-font-ui); color: var(--flusso-testo-tenue); }
+.digital-note-linea { width: 69px; height: 1px; margin: 0 auto 16px; border: 0; background: var(--flusso-linea); }
+
+/* Area in basso: Continua; 16 px ai lati e 18 px sotto (più la zona sicura) */
+.gestione-digitale-basso { flex: 0 0 auto; width: min(100%, 480px); margin: 0 auto; padding: 8px 16px calc(18px + var(--ae-safe-bottom)); }
+
+/* Con la fase 1 aperta il resto della pagina iniziale (menu, Nuova partita di oggi, versione) non si vede */
+.start-screen.is-fase1 .start-box, .start-screen.is-fase1 .menu-sfondo, .start-screen.is-fase1 .start-version { display: none; }

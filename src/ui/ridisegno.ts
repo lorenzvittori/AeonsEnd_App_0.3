@@ -32,7 +32,7 @@ export interface Agganci {
   partitaDaScenario: () => void;
   turnoGiocatoriDaNemesi: (morphUid: number | null, fromNode?: HTMLElement | null) => void;
   turnoNemesi: () => void;
-  vaiA: (schermata: 'menu' | 'nuova-partita') => void;
+  vaiA: (schermata: 'menu' | 'gestione-digitale' | 'nuova-partita') => void;
   riprendiPartita: () => void;
   aggiornaInizio: () => void;
   vita: (kind: 'grave' | 'nemesis') => void;
@@ -142,7 +142,7 @@ export function apriPescaTurno(): void {
 
 // Menu iniziale ↔ Nuova partita ("Nuova partita" del menu, X della pagina Nuova partita): le due schermate stanno nella
 // pagina iniziale e non si accendono a vicenda
-export function vaiA(schermata: 'menu' | 'nuova-partita'): void {
+export function vaiA(schermata: 'menu' | 'gestione-digitale' | 'nuova-partita'): void {
   gestori.vaiA(schermata);
 }
 

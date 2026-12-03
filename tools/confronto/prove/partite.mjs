@@ -10,7 +10,7 @@ import { PARTITE } from '../dati/partite.mjs';
 // Dalla pagina Nuova partita con i clic veri, fino al turno giocatori con il mazzo fatto
 export async function avviaDaInterfaccia(pg, { nemesi, giocatori, onda }) {
   await pg.js('__c.collezioneCompleta()');
-  await pg.clic('.start-home-new');
+  await pg.js("const b=document.querySelector('.start-home-new'); b.click(); const c=document.getElementById('gestione-digitale-continua'); if (c && !c.closest('[hidden]')) c.click();");
   if (onda) {
     await pg.clic('.wave-dropdown-toggle');
     const opzioni = pg.page.locator('.wave-option');

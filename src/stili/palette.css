@@ -227,4 +227,18 @@
   --colore-oro-testo-menu: #B9A17C;     /* Didascalia del pulsante Nemesi sconfitta */
   --colore-rosso-menu: #B65C60;         /* Bordo del pulsante Esci dalla partita */
   --colore-rosso-testo-menu: #E78B8B;   /* Testo del pulsante Esci dalla partita */
+  --colore-interruttore-cursore: #242329; /* Cursore dell'interruttore bloccato della Nuova partita */
+}
+
+/* --- Nuova partita in tre fasi (ui/componenti/flusso.css, ui/schermate/gestione-digitale.css) --- */
+:root {
+  --flusso-fondo: var(--colore-biblioteca-intestazione);  /* sfondo delle schermate del flusso */
+  --flusso-testo: var(--colore-menu-avorio);               /* titoli, pulsante principale */
+  --flusso-testo-tenue: var(--colore-menu-grigio-scuro);   /* sottotitoli, numero della fase, nota */
+  --flusso-oro: var(--colore-oro-menu);                    /* icone dei moduli, segmento di avanzamento attivo, rombo, lucchetto */
+  --flusso-linea: var(--colore-menu-linea);                /* separatori, segmenti di avanzamento inattivi */
+  --flusso-ornamento: var(--colore-oro-bordo-menu);        /* linee dell'ornamento, interruttore acceso e bloccato */
+  --flusso-chiudi: var(--colore-menu-argento);             /* X di chiusura */
+  --flusso-cursore: var(--colore-interruttore-cursore);    /* cursore dell'interruttore */
+  --flusso-pulsante-testo: var(--colore-biblioteca-intestazione); /* testo del pulsante principale */
 }

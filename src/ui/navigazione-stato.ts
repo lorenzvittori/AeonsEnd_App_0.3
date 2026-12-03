@@ -9,11 +9,11 @@ import { partita } from '../stato/partita.ts';
 import { ui } from './pagina.ts';
 
 // Le schermate dell'app
-export type Schermata = 'menu' | 'nuova-partita' | 'crea-mazzo' | 'turno-giocatori' | 'turno-nemesi' | 'mazzo-turni';
+export type Schermata = 'menu' | 'gestione-digitale' | 'nuova-partita' | 'crea-mazzo' | 'turno-giocatori' | 'turno-nemesi' | 'mazzo-turni';
 
 // Pagina iniziale (#start): aperta nel menu iniziale o nella pagina Nuova partita, oppure chiusa (null: si è nella
 // partita)
-export type Inizio = 'menu' | 'nuova-partita' | null;
+export type Inizio = 'menu' | 'gestione-digitale' | 'nuova-partita' | null;
 
 // All'apertura dell'app la pagina iniziale è aperta (index.html la mostra) nel menu iniziale
 let inizio: Inizio = 'menu';
@@ -63,6 +63,6 @@ export function cosaChiudeIndietro(l: Livelli, schermata: Schermata = schermataA
   if (l.pescaCarta) return 'pesca-carta';
   if (l.schermiCollezione > 0) return 'collezione';
   if (l.scarti) return 'scarti';
-  if (schermata === 'nuova-partita') return 'menu';
+  if (schermata === 'nuova-partita' || schermata === 'gestione-digitale') return 'menu';
   return null;
 }

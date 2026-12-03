@@ -46,6 +46,7 @@ import { endTest, restartScenario } from './finestre/test.ts';
 import { openLifeDialog } from './finestre/vita.ts';
 import { closeDeckBuild, openGameSetup, rebuildDeck, showDeckBuild, specificCardsOf } from './schermate/crea-mazzo.ts';
 import { disegnaMenu, showStartError, updateHomeCollection } from './schermate/menu.ts';
+import { disegnaGestioneDigitale } from './schermate/gestione-digitale.ts';
 import { disegnaNuovaPartita, renderStartChoices } from './schermate/nuova-partita.ts';
 import { centredQueueUid, disegnaTurnoGiocatori, onPulsanteTurnoGiocatori, sizeQueue,
   toPlayersTurn } from './schermate/turno-giocatori.ts';
@@ -140,16 +141,19 @@ export function checkVictory(): void {
 // focus: il fuoco va al pulsante principale della schermata
 export function setStartMode(mode: string, focus?: boolean): void {
   const saved = readSave();
-  impostaInizio(mode === 'setup' ? 'nuova-partita' : 'menu');
+  impostaInizio(mode === 'gestione-digitale' ? 'gestione-digitale' : mode === 'setup' ? 'nuova-partita' : 'menu');
   const isHome = paginaIniziale() === 'menu';
+  const isFase1 = paginaIniziale() === 'gestione-digitale';
   // Pagina Nuova partita: le opzioni del mazzo ripartono dalla preferenza del browser
   if (!isHome) Object.assign(preferenze.settings, loadDeckOptions());
   const homeTarget = disegnaMenu(saved, isHome);
   startLayer.classList.toggle('is-setup', !isHome);
+  startLayer.classList.toggle('is-fase1', isFase1);
   startLayer.scrollTop = 0;
   const setupTarget = disegnaNuovaPartita(isHome);
+  const fase1Target = disegnaGestioneDigitale(isFase1);
   if (focus) {
-    const target = isHome ? homeTarget : setupTarget;
+    const target = isHome ? homeTarget : isFase1 ? fase1Target : setupTarget;
     if (target) target.focus({ preventScroll: true });
   }
 }
@@ -353,7 +357,7 @@ export function avvio(): void {
     turnoGiocatoriDaNemesi: toPlayersTurn,
     // le carte grandi del turno nemesi partono da quella al centro del turno giocatori (letta quando serve)
     turnoNemesi: () => enterNemesisTurnView(() => rail.scrollLeft, centredQueueUid),
-    vaiA: schermata => setStartMode(schermata === 'nuova-partita' ? 'setup' : 'home', true),
+    vaiA: schermata => setStartMode(schermata === 'nuova-partita' ? 'setup' : schermata === 'gestione-digitale' ? 'gestione-digitale' : 'home', true),
     riprendiPartita: resumeGame,
     aggiornaInizio,
     vita: openLifeDialog,

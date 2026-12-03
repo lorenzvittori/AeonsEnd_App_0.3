@@ -46,6 +46,8 @@ Si va dal generale al particolare. Chi vuole solo il quadro può fermarsi al ter
     Si legge dopo il file 06, quando si vuole capire come la Preparazione apre la Biblioteca.
 12. [13 · Nuova partita in tre fasi — motore](13-nuova-partita-motore.md): la logica della futura Nuova partita (nemesi ammesse, Box della
     partita, pool, mazzo). Non è ancora collegata all'interfaccia.
+13. [14 · Nuova partita, fase 1: Gestione digitale](14-nuova-partita-fase-1.md): la prima schermata del nuovo flusso (tre moduli, Continua,
+    X) e i pezzi riusabili.
 
 ## La mappa dei documenti
 
@@ -68,6 +70,7 @@ flowchart TD
     L["11 · Glossario"]
     N["12 · La Biblioteca<br/>archivio delle carte"]
     Q["13 · Nuova partita, motore<br/>non ancora collegato"]
+    R["14 · Nuova partita, fase 1<br/>Gestione digitale"]
     A -.-> L
     C -.-> L
     C -.-> Q
@@ -100,5 +103,6 @@ Nel codice i nomi sono in **italiano e in inglese mescolati**: le parti più vec
 - [11 · Glossario](11-glossario.md)
 - [12 · La Biblioteca](12-biblioteca.md)
 - [13 · Nuova partita in tre fasi — motore](13-nuova-partita-motore.md)
+- [14 · Nuova partita, fase 1: Gestione digitale](14-nuova-partita-fase-1.md)
 - [README.md](../README.md) in cima al repository e [CONTESTO_SVILUPPO.md](../CONTESTO_SVILUPPO.md): regole di lavoro e comandi.
 - I README delle cartelle: [src/](../src/README.md), [tools/](../tools/README.md), [tests/](../tests/README.md).

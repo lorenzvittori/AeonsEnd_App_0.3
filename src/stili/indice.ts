@@ -37,3 +37,5 @@ import '../ui/componenti/testata.css';
 import '../ui/schermate/crea-mazzo.css';
 import '../ui/finestre/statistiche.css';
 import '../ui/schermate/mazzo-turni-pesca.css';
+import '../ui/componenti/flusso.css';
+import '../ui/schermate/gestione-digitale.css';

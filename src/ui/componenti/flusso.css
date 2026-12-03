@@ -1,0 +1,48 @@
+/* flusso.css: i pezzi del flusso Nuova partita in tre fasi: testata con avanzamento, titolo di fase con ornamento,
+   interruttore bloccato, pulsante principale in basso.
+   Elementi creati da: flusso-testata.ts, flusso-titolo.ts, flusso-interruttore.ts, flusso-pulsante.ts.
+   Ordine: nessuna dipendenza dagli altri file. Si importa da src/stili/indice.ts. */
+
+/* --- Testata: titolo, numero della fase, X; sotto l'avanzamento --- */
+.flusso-testata { flex: 0 0 auto; width: min(100%, 480px); margin: 0 auto; padding-top: calc(6px + var(--ae-safe-top)); }
+.flusso-testata-riga { display: flex; align-items: center; height: 44px; padding-left: 16px; }
+.flusso-testata-titolo {
+  flex: 1 1 auto; margin: 0; text-transform: uppercase;
+  font: 700 19px/24px var(--ae-font-display); color: var(--flusso-testo);
+}
+.flusso-testata-numero { font: 400 12px/16px var(--ae-font-ui); color: var(--flusso-testo-tenue); font-variant-numeric: tabular-nums; }
+/* Area da 44x44 senza contenitore visibile; la X da 14 px sta al centro */
+.flusso-testata-chiudi {
+  flex: 0 0 44px; width: 44px; height: 44px; margin-right: 8px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: var(--flusso-chiudi);
+}
+.flusso-testata-chiudi svg { display: block; width: 14px; height: 14px; }
+.flusso-avanzamento { display: flex; gap: 5px; margin: 2px 16px 0; }
+.flusso-segmento { flex: 1 1 0; height: 3px; border-radius: 1.5px; background: var(--flusso-linea); }
+.flusso-segmento.is-attivo { background: var(--flusso-oro); }
+
+/* --- Titolo della fase: titolo, ornamento, sottotitolo --- */
+.flusso-titolo { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.flusso-titolo-testo { margin: 0; text-transform: uppercase; font: 400 23px/28px var(--ae-font-display); color: var(--flusso-testo); }
+.flusso-titolo-ornamento { margin-top: 10px; line-height: 0; }
+.flusso-titolo-ornamento svg { display: block; width: 181px; height: 8px; }
+.flusso-ornamento-linea { stroke: var(--flusso-ornamento); }
+.flusso-ornamento-rombo { fill: var(--flusso-oro); }
+.flusso-titolo-sotto { margin: 22px 0 0; font: 400 13px/18px var(--ae-font-ui); color: var(--flusso-testo-tenue); }
+
+/* --- Interruttore: oggi solo acceso e bloccato. Niente opacità globale: i colori attenuati sono già quelli del design --- */
+.flusso-interruttore { display: block; width: 44px; height: 25px; flex: 0 0 44px; line-height: 0; }
+.flusso-interruttore svg { display: block; width: 44px; height: 25px; }
+.flusso-interruttore-fondo { fill: var(--flusso-ornamento); }
+.flusso-interruttore-cursore { fill: var(--flusso-cursore); }
+.flusso-interruttore-lucchetto { stroke: var(--flusso-oro); }
+
+/* --- Pulsante principale: avorio pieno, testo centrato sull'intero pulsante, chevron a destra --- */
+.flusso-pulsante {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 54px;
+  padding: 0 44px; border: 0; border-radius: 8px; cursor: pointer; background: var(--flusso-testo); color: var(--flusso-pulsante-testo);
+  font: 700 16px/20px var(--ae-font-ui);
+}
+.flusso-pulsante-chevron { position: absolute; right: 14px; top: 50%; display: flex; width: 24px; height: 24px; margin-top: -12px; }
+.flusso-pulsante-chevron svg { display: block; width: 24px; height: 24px; }
+.flusso-pulsante:focus-visible, .flusso-testata-chiudi:focus-visible { outline: 2px solid var(--flusso-oro); outline-offset: 2px; }

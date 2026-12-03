@@ -4,6 +4,7 @@ Lo stato dell'app, diviso in tre pezzi con un solo compito ciascuno (lo stato de
 Livello 1: importa da `tipi/` e `regole/`, mai da `ui/`.
 
 ## File
+- `flusso-nuova-partita.ts`: lo stato temporaneo del flusso Nuova partita in tre fasi: `moduliDigitali` (mazzo nemesi, turni, vite: oggi sempre `true`), `MODULI_BLOCCATI`, `azzeraFlusso`. Non è salvato e non tocca la partita.
 - `catalogo.ts`: `catalogo` (sola lettura): `allCards`, `cardsById`, `deckSetup`, `nemeses`, `products`, `nemesisArt`,
   `startOptions`. Lo riempie `caricaCatalogo` all'avvio; la pagina Nuova partita cambia le sue scelte con `impostaSceltePagina`.
 - `preferenze.ts`: `preferenze`: `collection` (codici prodotto), `settings` (`players`, `nemesis`, `battleMode`,

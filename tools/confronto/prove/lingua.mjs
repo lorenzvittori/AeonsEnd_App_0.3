@@ -90,7 +90,7 @@ export default {
           await pg.ora(0);
           await pg.clic(`button:has-text(${JSON.stringify(RIPRENDI[l])})`);
           await pg.assesta(1500);
-          const continua = pg.page.locator(`button:has-text(${JSON.stringify(CONTINUA[l])})`);
+          const continua = pg.page.locator(`button:has-text(${JSON.stringify(CONTINUA[l])}):visible`);
           if (await continua.count() && await continua.first().isVisible()) { await continua.first().click({ force: true }); await pg.assesta(1500); }
         }));
         for (const pg of [it, en]) if (await pg.js('return !app.startLayer.hidden')) throw new Error('ripresa non riuscita in ' + pg.opz.lingua);

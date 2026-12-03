@@ -33,7 +33,7 @@ export const GIRO = [
   { id: 'collezione', passi: [['js', 'app.openCollection()']], foto: 'la-mia-collezione', atteso: ['myCollection', 'collectionHint', 'collectionSave', 'selectAll'] },
   { id: 'schermata Test', passi: [INDIETRO, INDIETRO, ['js', 'app.openTestScreen()']], foto: 'modalita-test-scenari', test: true, atteso: ['testTitle', 'testHint'] },
   { id: 'menu dopo la chiusura', passi: [['js', 'app.closeTestScreen()']] },
-  { id: 'Nuova partita', passi: [['clic', '.start-home-new']], anche: ['orizz', 'ridotto'], foto: 'nuova-partita', atteso: ['newGameTitle', 'startNew', 'deckOptions', 'battleMode', 'mergeCollection'],
+  { id: 'Nuova partita', passi: [['js', "const b=document.querySelector('.start-home-new'); b.click(); const c=document.getElementById('gestione-digitale-continua'); if (c && !c.closest('[hidden]')) c.click();"]], anche: ['orizz', 'ridotto'], foto: 'nuova-partita', atteso: ['newGameTitle', 'startNew', 'deckOptions', 'battleMode', 'mergeCollection'],
     forza: [['#start-btn', ['hover']], ['#start-btn', ['active']], ['#start-btn', ['focus-visible']]] },
   { id: 'Nuova partita: menu delle wave', passi: [['clic', '.wave-dropdown-toggle']], foto: 'nuova-partita-onde', atteso: ['newGameTitle', '.wave-option'] },
   { id: 'Nuova partita: wave IV e Maggoth, 4 giocatori', anche: ['orizz'], foto: 'nuova-partita-maggoth-4-giocatori', atteso: ['newGameTitle', 'startNew', ['testo', '#choices-players .is-selected, #choices-players [aria-pressed="true"]', '4']], passi: [
