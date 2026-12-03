@@ -142,7 +142,8 @@ export function disegnaTestata(onNameClick: () => void): void {
   playersIcon.setAttribute('aria-label', T.players(players));
   const turnText = el('span', '', T.turnN(partita.turnOrder.round));
   turnText.hidden = !(partita.turnOrder.round >= 1);
-  const battleNo = battleOf(preferenze.settings.nemesis);
+  // Partita della nuova Nuova partita: la battaglia effettiva e salvata nelle scelte; altrimenti quella della nemesi
+  const battleNo = preferenze.settings.battle ?? battleOf(preferenze.settings.nemesis);
   const battle = el('span', 'ae-battle-flame', battleNo ? String(battleNo) : '?');
   battle.setAttribute('role', 'img');
   battle.setAttribute('aria-label', battleNo ? T.battle(battleNo) : T.battleMissing);

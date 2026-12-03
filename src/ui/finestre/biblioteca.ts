@@ -17,6 +17,7 @@ import { updateInert } from '../componenti/dialoghi.ts';
 import { app, startLayer } from '../pagina.ts';
 import { catalogo } from '../../stato/catalogo.ts';
 import type { Carta, CartaSupply, CartaTesoro, TipoSupply } from '../../tipi/dati.ts';
+import { boxEntroAmbito } from '../../regole/biblioteca-box.ts';
 import { CATEGORIE_MERCATO, chiaveCarta, etichettaCosto, fasciaCosto, filtra, meccanicheConTipi, meccanicheDi,
   meccanicheDiCategoria, raggruppaPerCosto, setPresenti } from '../../regole/biblioteca.ts';
 import { LIVELLI_TESORO, categorieTesoro, filtraTesori } from '../../regole/tesori.ts';
@@ -58,10 +59,12 @@ const CATEGORIA_SCHEDA: Partial<Record<SchedaNemesi, CategoriaGenerica>> = { bas
 const TIER_TUTTI = 'tutti';
 
 // Apertura dalla preparazione della partita: sezione (Mercato o Tesori) e set preselezionati. Sono temporanei: si
-// applicano a questa apertura soltanto e non toccano le preferenze salvate (categoria del Mercato)
+// applicano a questa apertura soltanto e non toccano le preferenze salvate (categoria del Mercato). mbito (Preparazione):
+// i soli Box che si possono scegliere, cioe i Box della partita; senza mbito si possono scegliere tutti
 export interface PreselezioneBiblioteca {
   scheda: 'mercato' | 'tesori';
   set: readonly string[];
+  ambito?: readonly string[];
 }
 
 // Tutte le espansioni dei dati (supply, Tesori e carte nemesi): il filtro Box mostra sempre questo elenco, uguale in ogni sezione
@@ -73,8 +76,9 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
   // Il filtro Box è globale: dal menu principale è la selezione salvata; dal setup è la scatola della collezione, solo
   // per questa apertura (non si salva, e la selezione salvata resta com'era)
   const dalSetup = preselezione !== undefined;
+  const ambito = preselezione?.ambito ? new Set(preselezione.ambito) : null;
   const boxIniziali = preselezione
-    ? preselezione.set
+    ? (ambito ? boxEntroAmbito(new Set(preselezione.set), ambito) : preselezione.set)
     : leggiBoxGlobali(new Set(espansioniBiblioteca().map(s => s.codice)));
   const stato = {
     scheda: (preselezione?.scheda ?? 'mercato') as Scheda,
@@ -292,10 +296,10 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
       contatoreBox.hidden = n === 0;
     },
     // Sempre tutte le espansioni dei dati, in ogni sezione (il menu le raggruppa per wave)
-    voci: () => espansioniBiblioteca().map(s => ({ valore: s.codice, testo: s.nome })),
+    voci: () => espansioniBiblioteca().filter(s => !ambito || ambito.has(s.codice)).map(s => ({ valore: s.codice, testo: s.nome })),
     scelti: () => stato.set,
     applica: scelti => {
-      stato.set = scelti;
+      stato.set = ambito ? boxEntroAmbito(scelti, ambito) : scelti;
       // Dal setup la scelta è solo per questa apertura: il filtro salvato non cambia
       if (!dalSetup) salvaBoxGlobali([...scelti]);
       disegnaTutto();
@@ -325,7 +329,8 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
   attivi.append(attiviLista, azzeraTutti);
   azzeraTutti.addEventListener('click', () => {
     stato.ricerca = '';
-    stato.set.clear();
+    // Con l'ambito (Preparazione) i Box tornano tutti i Box della partita: non si esce dall'ambito
+    stato.set = ambito ? new Set(ambito) : new Set<string>();
     stato.meccaniche.clear();
     stato.costi.clear();
     stato.soloPreferite = false;

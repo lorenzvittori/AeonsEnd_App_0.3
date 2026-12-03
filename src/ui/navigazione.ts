@@ -14,7 +14,7 @@ import { T } from './testi.ts';
 import { battleOf } from '../dati/dati.ts';
 import { collectionWaveEnabled, saveCollection, waveOfNemesis } from '../dati/collezione.ts';
 import { prefetchDeckImages } from '../dati/rete.ts';
-import { awaitingTurnCard, impostaUndo, isVictory, nuovaPartita, partita } from '../stato/partita.ts';
+import { awaitingTurnCard, impostaUndo, isVictory, partita } from '../stato/partita.ts';
 import { readSave, statoSalvataggio } from '../stato/salvataggio.ts';
 import { catalogo } from '../stato/catalogo.ts';
 import { loadDeckOptions, preferenze } from '../stato/preferenze.ts';
@@ -23,6 +23,10 @@ import { app, CARD_BACK, discardLayer, focusEl, mainEl, pulsantePrincipale, queu
   resumeBtn, startBtn, startError, startLayer, ui, undoBtn, zonaCarteGrandi } from './pagina.ts';
 import { need } from './dom.ts';
 import { registraAgganci } from './ridisegno.ts';
+import { caricaSchedeNemesi, schedeNemesiLette } from '../dati/schede-nemesi.ts';
+import { configurazioneDaImpostazioni } from '../regole/nuova-partita-config.ts';
+import { azzeraFlusso, configurazione, iniziaConfigurazione } from '../stato/flusso-nuova-partita.ts';
+import type { SchedaNemesi } from '../tipi/dati.ts';
 import { variantePartita } from './partita-variante.ts';
 import type { VariantePartita } from './partita-variante.ts';
 import { clearTransition, MORPH_MS } from './componenti/animazioni.ts';
@@ -44,7 +48,7 @@ import { openMissingNemesis } from './finestre/opzioni.ts';
 import { openStats, showDefeat, showVictory } from './finestre/statistiche.ts';
 import { endTest, restartScenario } from './finestre/test.ts';
 import { openLifeDialog } from './finestre/vita.ts';
-import { closeDeckBuild, openGameSetup, rebuildDeck, showDeckBuild, specificCardsOf } from './schermate/crea-mazzo.ts';
+import { closeDeckBuild, disegnaPreparazione, specificCardsOf } from './schermate/crea-mazzo.ts';
 import { disegnaMenu, showStartError, updateHomeCollection } from './schermate/menu.ts';
 import { disegnaConfigurazione } from './schermate/configurazione.ts';
 import { disegnaGestioneDigitale } from './schermate/gestione-digitale.ts';
@@ -54,7 +58,7 @@ import { centredQueueUid, disegnaTurnoGiocatori, onPulsanteTurnoGiocatori, sizeQ
 import { backToActive, disegnaTurnoNemesi, enterNemesisTurnView, mostraDopoAzione,
   onResolveClick } from './schermate/turno-nemesi.ts';
 import { sizeFocus } from './schermate/turno-nemesi-carosello.ts';
-import { createDeckSlider, disegnaCursore } from './schermate/crea-mazzo-cursore.ts';
+import { disegnaCursore } from './schermate/crea-mazzo-cursore.ts';
 import { cosaChiudeIndietro, impostaInizio, paginaIniziale } from './navigazione-stato.ts';
 
 // --- Dove si è ---
@@ -97,7 +101,7 @@ function mostraTurno(v: VariantePartita): void {
 // attuale. L'ordine conta: il nome della nemesi si misura dopo il momento, la scelta 1/2 e 3/4 (barra dei turni) dopo
 // il pulsante principale.
 export function render(): void {
-  disegnaTestata(openGameSetup);
+  disegnaTestata(() => undefined);
   const v = variantePartita(partita, ui);
   mostraTurno(v);
   disegnaPulsantePrincipale(v);
@@ -139,27 +143,30 @@ export function checkVictory(): void {
 //   'home':  menu iniziale. Se c'è una partita salvata, la finestra "Partita in corso" (nemesi, giocatori, Riprendi
 //            partita); sotto, sempre, "Nuova partita" e "Opzioni" (La mia collezione).
 //   'setup': scelte della nuova partita di oggi (giocatori, wave, nemesi) e "Inizia partita"; in alto la X (menu iniziale).
-//   'gestione-digitale' e 'configurazione': le fasi 1 e 2 della nuova Nuova partita in tre fasi.
+//   'gestione-digitale', 'configurazione' e 'preparazione': le fasi 1, 2 e 3 della nuova Nuova partita in tre fasi.
 // focus: il fuoco va al pulsante principale della schermata
 export function setStartMode(mode: string, focus?: boolean): void {
   const saved = readSave();
   impostaInizio(mode === 'gestione-digitale' ? 'gestione-digitale' : mode === 'configurazione' ? 'configurazione'
-    : mode === 'setup' ? 'nuova-partita' : 'menu');
+    : mode === 'preparazione' ? 'preparazione' : mode === 'setup' ? 'nuova-partita' : 'menu');
   const isHome = paginaIniziale() === 'menu';
   const isFase1 = paginaIniziale() === 'gestione-digitale';
   const isFase2 = paginaIniziale() === 'configurazione';
+  const isFase3 = paginaIniziale() === 'preparazione';
   // Pagina Nuova partita: le opzioni del mazzo ripartono dalla preferenza del browser
   if (!isHome) Object.assign(preferenze.settings, loadDeckOptions());
   const homeTarget = disegnaMenu(saved, isHome);
   startLayer.classList.toggle('is-setup', !isHome);
   startLayer.classList.toggle('is-fase1', isFase1);
   startLayer.classList.toggle('is-fase2', isFase2);
+  startLayer.classList.toggle('is-fase3', isFase3);
   startLayer.scrollTop = 0;
   const setupTarget = disegnaNuovaPartita(isHome);
   const fase1Target = disegnaGestioneDigitale(isFase1);
   const fase2Target = disegnaConfigurazione(isFase2);
+  const fase3Target = disegnaPreparazione(isFase3);
   if (focus) {
-    const target = isHome ? homeTarget : isFase1 ? fase1Target : isFase2 ? fase2Target : setupTarget;
+    const target = isHome ? homeTarget : isFase1 ? fase1Target : isFase2 ? fase2Target : isFase3 ? fase3Target : setupTarget;
     if (target) target.focus({ preventScroll: true });
   }
 }
@@ -229,9 +236,31 @@ export function onStartClick(): void {
   startGame();
 }
 
-// Inizia: nuova partita con le scelte fatte (la partita salvata viene sostituita)
+// Inizia (Nuova partita di oggi): non crea la partita; porta alla Preparazione con le scelte fatte (nemesi, giocatori,
+// modalita) e tutta la collezione come Box della partita. La partita nasce solo alla fine dello slider
 export function startGame(): void {
   if (!battleOf(preferenze.settings.nemesis)) return;
+  const schede = schedeNemesiLette();
+  if (schede) { apriPreparazioneDaImpostazioni(schede); return; }
+  caricaSchedeNemesi().then(apriPreparazioneDaImpostazioni)
+    .catch((err: unknown) => console.error('nemeses.json non letto, la Preparazione non si apre:', err));
+}
+
+function apriPreparazioneDaImpostazioni(schede: SchedaNemesi[]): void {
+  const collezione = preferenze.collection ?? new Set<string>();
+  const conf = configurazioneDaImpostazioni(preferenze.settings, collezione, schede, catalogo.allCards);
+  if (conf.nemesiUid === null) return;
+  azzeraFlusso();
+  iniziaConfigurazione({ players: conf.players, mode: conf.mode, collezione, ultimiBox: null });
+  configurazione.nemesiUid = conf.nemesiUid;
+  clearTransition();
+  closeAllModals();
+  setStartMode('preparazione', true);
+}
+
+// La partita preparata e nata (fine dello slider): si azzerano i segni dell'interfaccia, si disegna la schermata di gioco
+// e la pagina iniziale esce; poi la Preparazione si chiude e compare il banner "Partita iniziata"
+function iniziaPartitaPreparata(): void {
   clearTransition();
   closeAllModals();
   ui.viewedUid = null;
@@ -239,19 +268,19 @@ export function startGame(): void {
   ui.lastDrawnUid = null;
   ui.drafts.clear();
   ui.flyingDiscards = 0;
-  statoSalvataggio.gameSaved = false;
-  // Partita da zero (coda vuota, niente undo) con il mazzo nuovo
-  nuovaPartita();
-  // Prima del turno giocatori: i 9 mazzi da cui nasce il mazzo nemesi e il pulsante "Crea mazzo"
-  ui.deckBuilding = true;
-  ui.deckShown = 0;
+  ui.deckBuilding = false;
+  ui.deckShown = null;
   ui.deckDark = true;
-  showDeckBuild();
+  statoSalvataggio.gameSaved = true;
   render();
-  slideToGame(() => pulsantePrincipale.focus());
+  const accendi = (): void => { ui.deckDark = false; app.classList.remove('is-deck-dark'); };
+  slideToGame(() => {
+    closeDeckBuild();
+    showBanner(T.gameStarted, accendi);
+    pulsantePrincipale.focus();
+  });
   prefetchDeckImages();
 }
-
 // Riprendi partita: si ricarica lo stato salvato nel browser, compreso l'undo. Se la nemesi della partita non è più
 // nella collezione, una finestra lo dice; "Continua" rimette nella collezione il suo prodotto (e la scatola base della
 // sua wave) e riprende la partita. Nemesi di una wave non ancora disponibile nella collezione: si riprende e basta
@@ -321,6 +350,7 @@ export function closeTopForBack(): boolean {
   // Pagina "Nuova partita" o fase 1: Indietro torna al menu iniziale; dalla Configurazione alla fase 1
   else if (what === 'menu') setStartMode('home', true);
   else if (what === 'gestione-digitale') setStartMode('gestione-digitale', true);
+  else if (what === 'configurazione') setStartMode('configurazione', true);
   return what !== null;
 }
 
@@ -330,21 +360,6 @@ export function armBackGuard(): void { history.pushState({ aeBackGuard: true }, 
 function backGuardArmed(): boolean {
   const state: unknown = history.state;
   return typeof state === 'object' && state !== null && 'aeBackGuard' in state && !!state.aeBackGuard;
-}
-
-// Torna alla selezione della nemesi (dal menu della preparazione): la preparazione si chiude, la partita non è iniziata,
-// e la pagina Nuova partita riappare con le scelte di prima (nemesi, modalità, battaglia, giocatori)
-function tornaAllaSelezione(): void {
-  clearTransition();
-  closeAllModals();
-  closeDeckBuild();
-  ui.deckBuilding = false;
-  ui.deckShown = null;
-  ui.deckDark = false;
-  app.classList.remove('is-deck-dark');
-  renderStartChoices();
-  mostraInizio(true);
-  setStartMode('setup', true);
 }
 
 // Codice eseguito all'avvio, nell'ordine di sempre
@@ -357,13 +372,14 @@ export function avvio(): void {
     finePartita: esito => { if (esito === 'defeat') showDefeat(); else showVictory(); },
     chiudiCreaMazzo: closeDeckBuild,
     menuLaterale: openSideMenu,
-    ricominciaMazzo: rebuildDeck,
-    tornaAllaSelezione,
+    ricominciaMazzo: () => undefined,
+    tornaAllaSelezione: () => undefined,
     ricominciaScenario: restartScenario,
     partitaDaScenario: closeStart,
     turnoGiocatoriDaNemesi: toPlayersTurn,
     // le carte grandi del turno nemesi partono da quella al centro del turno giocatori (letta quando serve)
     turnoNemesi: () => enterNemesisTurnView(() => rail.scrollLeft, centredQueueUid),
+    iniziaPartitaPreparata,
     vaiA: schermata => setStartMode(schermata === 'nuova-partita' ? 'setup' : schermata, true),
     riprendiPartita: resumeGame,
     aggiornaInizio,
@@ -385,9 +401,6 @@ export function avvio(): void {
     else if (azione === 'risolvi' || azione === 'pesca') onResolveClick();
     else onPulsanteTurnoGiocatori();
   });
-  // Nella riga del pulsante principale, durante "Crea mazzo", il cursore al suo posto
-  need(pulsantePrincipale.parentElement, 'riga del pulsante principale').append(createDeckSlider().box);
-
   // Interruttore "Includi carte base potenziate" tolto: si toglie anche da un index.html vecchio in cache
   {
     const upgradedRow = document.getElementById('upgraded-switch');

@@ -9,11 +9,11 @@ import { partita } from '../stato/partita.ts';
 import { ui } from './pagina.ts';
 
 // Le schermate dell'app
-export type Schermata = 'menu' | 'gestione-digitale' | 'configurazione' | 'nuova-partita' | 'crea-mazzo' | 'turno-giocatori' | 'turno-nemesi' | 'mazzo-turni';
+export type Schermata = 'menu' | 'gestione-digitale' | 'configurazione' | 'preparazione' | 'nuova-partita' | 'crea-mazzo' | 'turno-giocatori' | 'turno-nemesi' | 'mazzo-turni';
 
 // Pagina iniziale (#start): aperta nel menu iniziale, in una fase del flusso Nuova partita (gestione digitale, configurazione)
 // o nella Nuova partita di oggi, oppure chiusa (null: si è nella partita)
-export type Inizio = 'menu' | 'gestione-digitale' | 'configurazione' | 'nuova-partita' | null;
+export type Inizio = 'menu' | 'gestione-digitale' | 'configurazione' | 'preparazione' | 'nuova-partita' | null;
 
 // All'apertura dell'app la pagina iniziale è aperta (index.html la mostra) nel menu iniziale
 let inizio: Inizio = 'menu';
@@ -54,8 +54,8 @@ export interface Livelli {
 }
 
 // Cosa chiude Indietro: il livello più in alto; senza livelli, dalla pagina Nuova partita (o dalla fase 1) si torna al menu
-// iniziale e dalla Configurazione alla fase 1; null = niente da chiudere (il primo Indietro avvisa, il secondo esce dall'app)
-export type ChiusuraIndietro = 'finestra' | 'annulla-sospeso' | 'pesca-carta' | 'collezione' | 'scarti' | 'menu' | 'gestione-digitale' | null;
+// iniziale, dalla Configurazione alla fase 1 e dalla Preparazione alla Configurazione; null = niente da chiudere (il primo Indietro avvisa, il secondo esce dall'app)
+export type ChiusuraIndietro = 'finestra' | 'annulla-sospeso' | 'pesca-carta' | 'collezione' | 'scarti' | 'menu' | 'gestione-digitale' | 'configurazione' | null;
 
 export function cosaChiudeIndietro(l: Livelli, schermata: Schermata = schermataAttuale()): ChiusuraIndietro {
   if (l.finestre > 0) return 'finestra';
@@ -63,6 +63,7 @@ export function cosaChiudeIndietro(l: Livelli, schermata: Schermata = schermataA
   if (l.pescaCarta) return 'pesca-carta';
   if (l.schermiCollezione > 0) return 'collezione';
   if (l.scarti) return 'scarti';
+  if (schermata === 'preparazione') return 'configurazione';
   if (schermata === 'configurazione') return 'gestione-digitale';
   if (schermata === 'nuova-partita' || schermata === 'gestione-digitale') return 'menu';
   return null;

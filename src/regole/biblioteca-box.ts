@@ -47,6 +47,13 @@ export function waveCompleta(g: GruppoWave, scelti: ReadonlySet<string>): boolea
   return codici.length > 0 && codici.every(c => scelti.has(c));
 }
 
+// Biblioteca aperta dalla Preparazione: le scelte non escono mai dall'ambito (i Box della partita) e, se non resta niente (filtro
+// svuotato), valgono di nuovo tutti i Box dell'ambito: un filtro vuoto non apre mai l'intero catalogo
+export function boxEntroAmbito(scelti: ReadonlySet<string>, ambito: ReadonlySet<string>): Set<string> {
+  const dentro = [...scelti].filter(c => ambito.has(c));
+  return new Set(dentro.length ? dentro : ambito);
+}
+
 // Select all / Deselect all: cambia solo i codici della wave, le altre scelte restano
 export function selezionaWave(g: GruppoWave, scelti: ReadonlySet<string>, selezionare: boolean): Set<string> {
   const nuovi = new Set(scelti);

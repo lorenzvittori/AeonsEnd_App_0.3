@@ -31,7 +31,10 @@ import { jsonCopy } from '../regole/json.ts';
 import { catalogo } from './catalogo.ts';
 import { preferenze, turnPairsSaved } from './preferenze.ts';
 import { scriviInizioPartita, scriviPartita } from './salvataggio.ts';
-import type { Carta, DatiRegole, RigaDeckSetup } from '../tipi/dati.ts';
+import { buildDeckConBox } from '../regole/nuova-partita-mazzo.ts';
+import { preparazionePartita } from '../regole/nuova-partita-preparazione.ts';
+import type { Carta, DatiRegole, RigaDeckSetup, SchedaNemesi } from '../tipi/dati.ts';
+import type { CarenzaPool, ModalitaPartita, ModuliDigitali } from '../tipi/nuova-partita.ts';
 import type { BozzaCarta, BozzaTurni, CartaTurno, Giocatore, GruppoStatistiche, MazzoTurni, Partita, PianoMazzo,
   ProvaInCorso, SceltePerMazzo, Statistiche, StatisticheMago, TipoVita, TurnoStoria, VoceInGioco } from '../tipi/partita.ts';
 import type { Fotografia, FotografiaLetta, StatoPartita } from '../tipi/salvataggio.ts';
@@ -63,16 +66,49 @@ export const partita: Readonly<StatoPartita> = stato;
 // Nuova partita con le scelte correnti: da zero, poi vite iniziali, mazzo nuovo (Math.random), statistiche con l'ora
 // di inizio. Finito "Crea mazzo" si aspetta "Pesca carta turno"
 export function nuovaPartita(): void {
+  iniziaPartita(buildDeck(), nemesisStartLife());
+}
+
+// Partita da zero con il mazzo e la vita iniziale della nemesi dati
+function iniziaPartita(deck: Carta[], vitaNemesi: number): void {
   Object.assign(stato, campiDaZero());
   stato.undoStack = [];
-  stato.nemesisLife = nemesisStartLife();
-  stato.deck = buildDeck();
+  stato.nemesisLife = vitaNemesi;
+  stato.deck = deck;
   // Il mazzo dei turni parte pieno e mescolato, con tutte le carte coperte, come dopo un giro. Il giro resta 0 (niente
   // "Turno N" nella testata e "Pesca carta turno" finché non si pesca): solo il mazzo è quello di un giro mescolato
   stato.turnOrder = { ...Turni.shuffleTurnOrder(stato.turnOrder, preferenze.settings.players,
     turnOrderCards(preferenze.settings.players), Math.random), round: 0 };
   stato.stats = Nemesi.emptyStats(stato.deck.length);
   stato.stats.startedAt = Date.now();
+}
+
+// La configurazione del nuovo flusso, come arriva dalla Preparazione
+export interface ConfigurazioneNuovaPartita {
+  players: number;
+  mode: ModalitaPartita;
+  boxPartita: ReadonlySet<string>;
+  moduli: ModuliDigitali;
+}
+
+// Partita del nuovo flusso, alla fine dello slider della Preparazione: controllo finale (le stesse funzioni della Configurazione),
+// poi le scelte della partita (nemesi per uid, modalità, battaglia effettiva, Box della partita come elenco proprio) e il mazzo
+// con i Box della partita. Se il controllo non passa non cambia niente e restituisce le carenze. Il salvataggio non scrive
+// ancora: la prima scrittura è salvaInizioPartita
+export function nuovaPartitaDaConfigurazione(nemesi: SchedaNemesi, conf: ConfigurazioneNuovaPartita): { ok: true } | { ok: false; carenze: CarenzaPool[] } {
+  if (!catalogo.deckSetup) throw new Error('deck-setup.json non è ancora caricato');
+  const db = { cards: catalogo.allCards, deckSetup: catalogo.deckSetup };
+  const scelte = { players: conf.players, mode: conf.mode, boxPartita: conf.boxPartita };
+  const prep = preparazionePartita(db, nemesi, scelte);
+  if (!prep.pronta) return { ok: false, carenze: prep.carenze };
+  const built = buildDeckConBox(db, nemesi, scelte, Math.random);
+  preferenze.settings = {
+    players: conf.players, nemesis: nemesi.name, nemesisUid: nemesi.uid, mode: conf.mode, battle: prep.battaglia,
+    boxPartita: [...conf.boxPartita], moduli: { ...conf.moduli }
+  };
+  deckPlan = built.plan;
+  iniziaPartita(built.deck, nemesi.life ?? 0);
+  return { ok: true };
 }
 
 // Fotografia della partita (solo dati semplici, così si può salvare nel browser; formato in regole/salvataggio.ts)

@@ -49,7 +49,9 @@ Si va dal generale al particolare. Chi vuole solo il quadro può fermarsi al ter
 13. [14 · Nuova partita, fase 1: Gestione digitale](14-nuova-partita-fase-1.md): la prima schermata del nuovo flusso (tre moduli, Continua,
     X) e i pezzi riusabili.
 14. [15 · Nuova partita, fase 2: Configurazione](15-nuova-partita-fase-2.md): giocatori, modalità, Box della partita e nemesi; chi decide
-    cosa si può usare e perché il flusso si ferma lì.
+    cosa si può usare.
+15. [16 · Nuova partita, fase 3: Preparazione](16-nuova-partita-fase-3.md): il riepilogo, la griglia del mazzo, Tesori e Mercato,
+    lo slider che crea la partita e cosa finisce nel salvataggio.
 
 ## La mappa dei documenti
 
@@ -109,5 +111,6 @@ Nel codice i nomi sono in **italiano e in inglese mescolati**: le parti più vec
 - [13 · Nuova partita in tre fasi — motore](13-nuova-partita-motore.md)
 - [14 · Nuova partita, fase 1: Gestione digitale](14-nuova-partita-fase-1.md)
 - [15 · Nuova partita, fase 2: Configurazione](15-nuova-partita-fase-2.md)
+- [16 · Nuova partita, fase 3: Preparazione](16-nuova-partita-fase-3.md)
 - [README.md](../README.md) in cima al repository e [CONTESTO_SVILUPPO.md](../CONTESTO_SVILUPPO.md): regole di lavoro e comandi.
 - I README delle cartelle: [src/](../src/README.md), [tools/](../tools/README.md), [tests/](../tests/README.md).

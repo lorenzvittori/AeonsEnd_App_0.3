@@ -7,7 +7,7 @@ L'interfaccia. I file qui sono il livello 2 (base) e il coordinatore (livello 6)
 | 2 | `ui/` (file qui sotto) | elementi di index.html e stato `ui`, testi, `el`/`query`/`need`, agganci |
 | 3 | `componenti/` | pezzi riusabili o sempre presenti nella partita (testata, barra dei turni, vite, scarti, dialoghi...) |
 | 4 | `finestre/` | ciò che si apre sopra una schermata (Opzioni, statistiche, Modalità test, menu laterale, scheda carta, vita) |
-| 5 | `schermate/` | menu iniziale, Nuova partita, Crea mazzo, turno giocatori, turno nemesi, mazzo dei turni |
+| 5 | `schermate/` | menu iniziale, Nuova partita (fasi 1-3: Gestione digitale, Configurazione, Preparazione = `crea-mazzo*.ts`), turno giocatori, turno nemesi, mazzo dei turni |
 | 6 | `navigazione.ts` | il coordinatore; 7 `avvio.ts`, 8 `main.ts` (in `src/`) |
 
 ## File di questa cartella
@@ -24,11 +24,11 @@ L'interfaccia. I file qui sono il livello 2 (base) e il coordinatore (livello 6)
 - **Componente o finestra:** componente se serve a più schermate o finestre o c'è sempre nella partita; finestra se si apre al volo
   su una sola parte (o dal coordinatore). Niente import tra finestre: se serve, un aggancio.
 - **Il coordinatore** è l'unico che mostra e nasconde i blocchi fissi (`#start`, `#queue`, `#focus`, `data-turno`).
-  `schermataAttuale()` dice dove si è ('menu', 'nuova-partita', 'crea-mazzo', 'turno-giocatori', 'turno-nemesi', 'mazzo-turni';
+  `schermataAttuale()` dice dove si è ('menu', 'gestione-digitale', 'configurazione', 'preparazione', 'nuova-partita', 'crea-mazzo' (non più raggiunta dal flusso), 'turno-giocatori', 'turno-nemesi', 'mazzo-turni';
   il mazzo dei turni lo segna la schermata con `impostaMazzoTurniAperto`). `render()` disegna testata, blocchi, comandi, pezzi
   comuni, poi `disegnaTurnoNemesi()` o `disegnaTurnoGiocatori()`; l'ordine conta (il nome della nemesi si misura dopo le classi).
 - **Agganci** (`ridisegno.ts`, chiamate dirette, registrate da `navigazione.avvio()`): `richiediRidisegno`, `vaiAlMenuIniziale`,
-  `mostraFinePartita(esito)`, `chiudiCreaMazzo`, `apriMenuLaterale(leave)`, `ricominciaMazzo`, `ricominciaScenario`,
+  `mostraFinePartita(esito)`, `chiudiCreaMazzo`, `apriMenuLaterale(leave)`, `ricominciaMazzo` (oggi senza effetto: la Preparazione non è nella partita), `iniziaPartitaPreparata` (fine dello slider: la partita è nata), `ricominciaScenario`,
   `vaiAllaPartitaDaScenario`, `passaAlTurnoGiocatori(uid, nodo)`, `passaAlTurnoNemesi`, `dopoAzioneNemesi(a)` (la scheda della carta chiede allo schermo il passaggio di fine turno nemesi), `vaiA('menu' | 'nuova-partita')`,
   `riprendiPartita`, `aggiornaInizio`, `apriFinestraVita(kind)`. Si usa invece una **funzione passata come argomento** quando chi
   crea il pezzo sa già cosa deve succedere (`creaBarraTurni(apri)`, `disegnaTestata(onNameClick)`, `enterNemesisTurnView`).

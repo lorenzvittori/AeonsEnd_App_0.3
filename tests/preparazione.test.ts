@@ -1,8 +1,9 @@
 // tests/preparazione.test.ts: la barra dei Tesori della preparazione (regole/preparazione.ts): sblocco per battaglia,
-// quantità per numero di giocatori, icone dei giocatori. Tabella della specifica: battaglia 1 tutto bloccato; battaglia X
-// sblocca i livelli minori di X.
+// quantità per numero di giocatori. Tabella della specifica: battaglia 1 tutto bloccato; battaglia X sblocca i livelli minori
+// di X.
 import { describe, it, expect } from 'vitest';
 import { livelliPreparazione } from '../src/regole/preparazione.ts';
+import { must } from './aiuto.ts';
 
 describe('barra dei Tesori della preparazione', () => {
   it('battaglia 1: tutti i livelli bloccati', () => {
@@ -34,8 +35,7 @@ describe('barra dei Tesori della preparazione', () => {
     expect(livelliPreparazione(4, 4).map(x => x.quantita)).toEqual([4, 1, 4, 0]);
   });
 
-  it('icone: Lv2 mostra il gruppo del numero di giocatori, gli altri il singolo', () => {
-    expect(livelliPreparazione(5, 3).map(x => x.icona)).toEqual([1, 3, 1, 1]);
-    expect(livelliPreparazione(5, 1).map(x => x.icona)).toEqual([1, 1, 1, 1]);
+  it('il livello non ha più il campo "icona" (le icone dei giocatori non ci sono più nel riquadro Tesori)', () => {
+    expect(Object.keys(must(livelliPreparazione(2, 2)[0], 'livello')).sort()).toEqual(['livello', 'quantita', 'sbloccato']);
   });
 });

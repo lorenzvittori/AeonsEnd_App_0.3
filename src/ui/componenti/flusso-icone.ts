@@ -56,6 +56,10 @@ export const INTERRUTTORE_BLOCCATO = '<svg xmlns="http://www.w3.org/2000/svg" vi
 export const CHEVRON_DESTRA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
   + 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5 L16 12 L9 19"/></svg>';
 
+// Doppio chevron verso destra (cursore della Preparazione)
+export const DOPPIO_CHEVRON_DESTRA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+  + 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5 L12 12 L5 19 M14 5 L21 12 L14 19"/></svg>';
+
 // Chevron verso sinistra (Indietro): la stessa geometria del destro, riflessa
 export const CHEVRON_SINISTRA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
   + 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5 L8 12 L15 19"/></svg>';

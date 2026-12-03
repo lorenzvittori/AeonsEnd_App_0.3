@@ -6,6 +6,7 @@ Importano direttamente i moduli di `src/` (al caricamento non toccano il DOM). P
 ## File
 - `aiuto.ts`: aiuti comuni: i dati veri di `public/` già controllati e tipizzati, `seeded` (caso ripetibile), `must`.
 - `mazzo-nemesi.test.ts`: ogni nemesi giocabile × 2/3/4 giocatori × Modalità battaglia × Unisci, su tre collezioni.
+- `nuova-partita-preparazione.test.ts`, `nuova-partita-salvataggio.test.ts`: la Preparazione (composizione dei 9 mazzi uguale al mazzo vero, Tesori, Regole aggiuntive, controllo finale, ambito della Biblioteca) e la partita che nasce con il suo salvataggio (Box della partita propri, controllo finale che non passa non crea niente).
 - `nuova-partita-nemesi.test.ts`, `nuova-partita-mazzo.test.ts`, `nuova-partita-config.test.ts`: il motore della futura Nuova partita in tre fasi (29 supportate, 5 compatibili, Box, dado, pool, mazzo identico al vecchio con tutta la collezione, confronto delle battaglie tra `nemesis.json` e `nemeses.json`).
 - `mazzo-turni.test.ts`: carte per 2/3/4 giocatori, wild, carte 1/2 e 3/4, memoria delle coppie, mescola, giro nuovo, salvataggi vecchi.
 - `mazzo-turni-riga.test.ts`: la riga della schermata del mazzo dei turni (spazi, metà tra carte, centratura, `it.on`, zone di rilascio).

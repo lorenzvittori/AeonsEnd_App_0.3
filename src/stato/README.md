@@ -8,7 +8,7 @@ Livello 1: importa da `tipi/` e `regole/`, mai da `ui/`.
 - `catalogo.ts`: `catalogo` (sola lettura): `allCards`, `cardsById`, `deckSetup`, `nemeses`, `products`, `nemesisArt`,
   `startOptions`. Lo riempie `caricaCatalogo` all'avvio; la pagina Nuova partita cambia le sue scelte con `impostaSceltePagina`.
 - `preferenze.ts`: `preferenze`: `collection` (codici prodotto), `settings` (`players`, `nemesis`, `battleMode`,
-  `mergeCollection`), opzioni del mazzo, carte 1/2 e 3/4 (`aeonsend-app-0.2-turn-pairs`) e lingua (`lingua()`, `setLingua()`,
+  `mergeCollection`; dalla Preparazione anche `nemesisUid`, `mode`, `battle`, `boxPartita`, `moduli`, tutti facoltativi), opzioni del mazzo, carte 1/2 e 3/4 (`aeonsend-app-0.2-turn-pairs`) e lingua (`lingua()`, `setLingua()`,
   `linguaDelBrowser`). Salvate nel browser; `settings` anche nel salvataggio.
 - `partita.ts`: `partita` (sola lettura): `queue`, `deck`, `discard`, `turn`, `resolving`, `currentIndex`, `newIndex`,
   `maxTierDrawn`, `graveLife`, `nemesisLife`, `stats`, `turnOrder`, `nextUid`, `undoStack`, `testRun`. **Solo le sue funzioni
@@ -30,7 +30,7 @@ alla nemesi (`nemesisDamage`) e dati a Gravehold (`graveHeal`). Il passo Pesca s
 
 ## Partita da zero e ripristino
 - `campiDaZero()` è l'unico punto che costruisce una partita vuota. `nuovaPartita()` (Nuova partita, Ricomincia, cambio dei
-  giocatori in "Crea mazzo", avvio) = da zero + vite + mazzo nuovo. `applicaRipristino()` (ripresa, undo, scenari) = da zero +
+  giocatori in "Crea mazzo", avvio) = da zero + vite + mazzo nuovo. `nuovaPartitaDaConfigurazione(nemesi, conf)` (partita dalla Preparazione, solo se il controllo finale passa; scrive le scelte nuove) e `iniziaPartita(deck, vita)`. `applicaRipristino()` (ripresa, undo, scenari) = da zero +
   fotografia (prima `preparaRipristino()` legge le carte senza cambiare niente). `esciDalTest()` = scelte di prima + da zero.
 - `nextUid` non riparte mai: le carte della partita di prima ancora nella pagina non si confondono con le nuove.
 

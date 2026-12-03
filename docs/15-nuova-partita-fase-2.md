@@ -3,9 +3,7 @@
 **Cosa trovi qui.** La seconda schermata della Nuova partita in tre fasi: dove sta, cosa si sceglie, chi decide quali nemesi si possono
 usare e quali pezzi la compongono. Lavoro sul branch `nuova-partita`.
 
-> **Il flusso si ferma qui.** La fase 3 (Preparazione nuova) non esiste ancora. **Continua**, quando la configurazione è completa, salva
-> solo gli ultimi Box usati e resta sulla schermata: non crea la partita e non apre nessuna schermata finta. La vecchia Nuova partita
-> (giocatori, wave, nemesi) non si raggiunge più da questo flusso; il codice c'è ancora.
+> **Continua apre la fase 3.** Quando la configurazione è completa, **Continua** salva gli ultimi Box usati e apre la Preparazione ([16](16-nuova-partita-fase-3.md)). Qui non nasce nessuna partita. La vecchia Nuova partita (giocatori, wave, nemesi) non si raggiunge più da questo flusso; il codice c'è ancora.
 
 ## Dal quadro generale
 
@@ -18,7 +16,7 @@ flowchart LR
     F1 -->|"Continua"| F2["Fase 2<br/>Configurazione"]
     F2 -->|"Indietro"| F1
     F2 -->|"X"| MENU
-    F2 -->|"Continua"| STOP["Si ferma qui<br/>salva gli ultimi Box"]
+    F2 -->|"Continua"| F3["Fase 3<br/>Preparazione"]
     F2 -->|"Seleziona Nemesi"| ELE["Elenco a tutto schermo"]
     F2 -->|"dado"| POP["Popup Nemesi casuale"]
     F2 -->|"Box della partita"| BOX["Menu dei Box"]

@@ -1,7 +1,7 @@
 // ui/schermate/configurazione.ts: Nuova partita, fase 2 di 3 "Configurazione": giocatori, modalità (Standard o Spedizione),
 // Box della partita e Nemesi (con la casella delle esterne e l'avviso Carte insufficienti), più Indietro (alla fase 1, senza
-// perdere le scelte) e Continua. Continua si accende solo se il mazzo si può costruire; oggi tiene le scelte nello stato del
-// flusso, ricorda gli ultimi Box e si ferma lì: la fase 3 (Preparazione) non esiste ancora, e non nasce nessuna partita.
+// perdere le scelte) e Continua. Continua si accende solo se il mazzo si può costruire; tiene le scelte nello stato del
+// flusso, ricorda gli ultimi Box e apre la fase 3 (Preparazione); qui non nasce nessuna partita.
 // Sta dentro la pagina iniziale (#start); la mostra setStartMode (ui/navigazione.ts) con disegnaConfigurazione. Ogni cambio di
 // scelte passa da `aggiorna`, che rivaluta tutto con la funzione condivisa (regole/nuova-partita-vista.ts) e ridisegna.
 // Livello 5 (ui/schermate/). Dipende da: dati/schede-nemesi.ts, stato/ (catalogo, flusso, preferenze), ui/ base (dom, pagina,
@@ -69,9 +69,11 @@ function costruisci(): Pezzi {
   const basso = el('div', 'configurazione-basso');
   const indietro = creaPulsanteIndietro(T.configBack, () => vaiA('gestione-digitale'));
   const continua = creaPulsantePrimario(T.continueLabel, () => {
-    // La fase 3 non esiste ancora: le scelte restano nello stato del flusso e si ricordano gli ultimi Box usati
+    // Le scelte restano nello stato del flusso, si ricordano gli ultimi Box usati e si passa alla Preparazione
     const esito = valutaEAllinea();
-    if (esito && esito.valutazione.pronta) saveUltimiBox(configurazione.boxPartita);
+    if (!esito || !esito.valutazione.pronta) return;
+    saveUltimiBox(configurazione.boxPartita);
+    vaiA('preparazione');
   });
   continua.id = 'configurazione-continua';
   basso.append(indietro, continua);

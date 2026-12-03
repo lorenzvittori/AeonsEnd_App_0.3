@@ -23,6 +23,8 @@ import * as statoCatalogo from './stato/catalogo.ts';
 import * as statoPreferenze from './stato/preferenze.ts';
 import * as statoPartita from './stato/partita.ts';
 import * as statoSalvataggio from './stato/salvataggio.ts';
+import * as statoFlusso from './stato/flusso-nuova-partita.ts';
+import * as datiSchedeNemesi from './dati/schede-nemesi.ts';
 import * as regoleCaso from './regole/caso.ts';
 import * as regoleMazzoNemesi from './regole/mazzo-nemesi.ts';
 import * as regoleMazzoTurni from './regole/mazzo-turni.ts';
@@ -77,12 +79,12 @@ type ModuloAvviato = { avvio: () => void };
 // Nell'ordine in cui le avvio() devono partire (lo stato e le regole pure non hanno avvio(): non sono nell'elenco)
 const MODULI: ModuloAvviato[] = [compatibilita, testi, pagina, dati, collezione, componenti, dialoghi,
   turnoGiocatori, scarti, menu, opzioni, turnoNemesi, schedaCarta, barraTurni, testata, statistiche,
-  creaMazzo, pescaUndo, sfondi, navigazione, menuLaterale, rete, test, avvio];
+  pescaUndo, sfondi, navigazione, menuLaterale, rete, test, avvio];
 
 // Moduli senza avvio() le cui funzioni stanno comunque in window.app (stato e ripristino)
-const SENZA_AVVIO: object[] = [statoCatalogo, statoPreferenze, statoPartita, statoSalvataggio, ripristino, dom, ridisegno,
+const SENZA_AVVIO: object[] = [statoCatalogo, statoPreferenze, statoPartita, statoSalvataggio, statoFlusso, datiSchedeNemesi, ripristino, dom, ridisegno,
   animazioni, banner, misure, vite, vita, nuovaPartita, mazzoTurniFinestra, mazzoTurniBozza, mazzoTurniDisegno,
-  mazzoTurniTrascina, nuovaPartitaAnteprima, creaMazzoCursore, turnoNemesiCarosello, partitaVariante, pulsantePrincipale];
+  mazzoTurniTrascina, nuovaPartitaAnteprima, creaMazzo, creaMazzoCursore, turnoNemesiCarosello, partitaVariante, pulsantePrincipale];
 
 // window.app: tutto quello che i moduli esportano (app.render(), app.makeEntry, app.act(), app.SCENARI, app.ui...) più
 // i campi dello stato, leggibili e (solo per il debug) assegnabili per nome: del catalogo (app.allCards, app.nemeses...),

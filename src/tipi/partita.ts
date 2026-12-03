@@ -1,9 +1,10 @@
 // tipi/partita.ts: i tipi della partita in corso: carte in gioco, mazzo dei turni, statistiche, scelte della partita,
 // la partita intera (Partita: i campi di gioco) e la Modalità test in corso (ProvaInCorso). Lo stato completo con uid e
 // undo (StatoPartita) è in tipi/salvataggio.ts, perché l'undo è fatto di fotografie.
-// Livello 0 (tipi/). Dipende da: tipi/dati.ts. Usato da: regole/, stato/, ui/, tipi/salvataggio.ts.
+// Livello 0 (tipi/). Dipende da: tipi/dati.ts, tipi/nuova-partita.ts. Usato da: regole/, stato/, ui/, tipi/salvataggio.ts.
 
 import type { Carta } from './dati.ts';
+import type { ModalitaPartita, ModuliDigitali } from './nuova-partita.ts';
 
 // --- Carte in gioco ---
 
@@ -126,12 +127,20 @@ export interface Statistiche {
 
 // --- Scelte della partita ---
 
-// Le scelte della partita (pagina Nuova partita)
+// Le scelte della partita. La partita del nuovo flusso (Gestione digitale, Configurazione, Preparazione) salva la configurazione
+// nei campi `nemesisUid`, `mode`, `battle`, `boxPartita`, `moduli`; il nome della nemesi (`nemesis`) è una copia per i testi e per
+// i file che si leggono per nome (nemesis.json, nemesis-art.json). La Modalità test usa ancora i campi vecchi (`battleMode`,
+// `mergeCollection`) e il vecchio mazzo
 export interface Impostazioni {
   players: number;               // numero di giocatori (1-4)
   nemesis: string | null;        // nome della nemesi (null: nessuna giocabile)
-  battleMode?: boolean;          // "Modalità battaglia" (mancante = accesa)
-  mergeCollection?: boolean;     // "Unisci le carte della collezione" (mancante = acceso)
+  nemesisUid?: string | null;    // la nemesi per uid (nemeses.json); mancante nella Modalità test
+  mode?: ModalitaPartita;        // Standard o Expedition
+  battle?: number | null;        // battaglia effettiva (1-4 in Expedition, null in Standard)
+  boxPartita?: string[];         // i Box della partita: la selezione propria di questa partita, non cambia con la collezione
+  moduli?: ModuliDigitali;       // i moduli digitali accesi
+  battleMode?: boolean;          // "Modalità battaglia" (mancante = accesa): Modalità test e vecchia Nuova partita
+  mergeCollection?: boolean;     // "Unisci le carte della collezione" (mancante = acceso): Modalità test e vecchia Nuova partita
 }
 
 // Le scelte che contano per il mazzo nemesi

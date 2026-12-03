@@ -1,85 +1,62 @@
-// ui/schermate/crea-mazzo-barre.ts: le due barre della preparazione sotto il mazzo nemesi: Tesori (i quattro livelli, con
-// quante carte se ne prendono, quelli bloccati oscurati; senza modalità battaglia, un messaggio) e Mercato (le carte del
-// Supply). Ogni barra ha il suo titolo sopra il riquadro. Toccando il riquadro di una barra che ha contenuto si apre la
-// Biblioteca nella sezione giusta, con le scatole della collezione preselezionate. File di supporto di crea-mazzo.ts.
-// Livello 5 (ui/schermate/). Dipende da: regole/preparazione.ts, dati/dati.ts (battleOf), stato/ (catalogo, preferenze),
-// ui/ base (testi, dom), ui/finestre/ (biblioteca, biblioteca-icone). Usato da: crea-mazzo.ts.
+// ui/schermate/crea-mazzo-barre.ts: i due riquadri della Preparazione sotto il mazzo nemesi: Tesori (titolo, i quattro livelli
+// Lv1-Lv4 in colonne fisse con le quantità, chevron; quelli inattivi attenuati e senza quantità; solo in Expedition) e Mercato
+// (icona, titolo, sottotitolo, chevron). Tutto il riquadro apre la Biblioteca nella sezione giusta, con i Box della partita come
+// ambito massimo (si può restringere, non allargare); la Biblioteca resta uno strumento di consultazione: niente selezione dei
+// Tesori né del Supply. File di supporto di crea-mazzo.ts.
+// Livello 5 (ui/schermate/). Dipende da: regole/preparazione.ts (tipo), ui/ base (testi, dom), ui/componenti/flusso-icone.ts,
+// ui/finestre/ (biblioteca, biblioteca-icone). Usato da: crea-mazzo.ts.
 
-import { battleOf } from '../../dati/dati.ts';
-import { livelliPreparazione } from '../../regole/preparazione.ts';
-import { catalogo } from '../../stato/catalogo.ts';
-import { preferenze } from '../../stato/preferenze.ts';
+import type { LivelloPreparazione } from '../../regole/preparazione.ts';
+import { CHEVRON_DESTRA } from '../componenti/flusso-icone.ts';
 import { el } from '../dom.ts';
 import { T } from '../testi.ts';
 import { openLibrary } from '../finestre/biblioteca.ts';
 import type { PreselezioneBiblioteca } from '../finestre/biblioteca.ts';
 import { iconaScheda } from '../finestre/biblioteca-icone.ts';
 
-// Le scatole (prodotti) della collezione: il filtro automatico della Biblioteca dalla preparazione
-export function scatoleInCollezione(): string[] {
-  return [...(preferenze.collection ?? [])];
+// Apre la Biblioteca dalla Preparazione: la sezione data; tutti i Box della partita, e solo quelli, come ambito (le scelte sono
+// temporanee: non toccano preferenze della Biblioteca, collezione né Box della partita)
+function apriBiblioteca(trigger: HTMLElement, scheda: PreselezioneBiblioteca['scheda'], boxPartita: ReadonlySet<string>): void {
+  openLibrary(trigger, { scheda, set: [...boxPartita], ambito: [...boxPartita] });
 }
 
-// Apre la Biblioteca dalla preparazione: la sezione data, con le scatole della collezione preselezionate (modificabili)
-function apriBiblioteca(trigger: HTMLElement, scheda: PreselezioneBiblioteca['scheda']): void {
-  openLibrary(trigger, { scheda, set: scatoleInCollezione() });
-}
-
-// Freccia a destra del riquadro (stessa per Tesori e Mercato)
-function freccia(): HTMLElement {
+function chevron(): HTMLElement {
   const span = el('span', 'prep-bar-arrow');
   span.setAttribute('aria-hidden', 'true');
-  span.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" focusable="false">'
-    + '<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  span.innerHTML = CHEVRON_DESTRA;
   return span;
 }
 
-// Sezione: titolo sopra, poi il riquadro con le informazioni sotto (come "Mazzo nemesi")
-function sezione(titolo: string, riquadro: HTMLElement, classe: string): HTMLElement {
-  const sez = el('section', 'prep-section ' + classe);
-  sez.append(el('h3', 'prep-section-title', titolo), riquadro);
-  return sez;
-}
-
-// Tesori: senza modalità battaglia (o con una nemesi senza battaglia) non ci sono tesori: il riquadro dice così e non
-// apre la Biblioteca. Altrimenti i quattro livelli fissi (Lv1-Lv4): etichetta e quantità. I livelli
-// bloccati restano, oscurati e senza quantità. Tutto il riquadro apre la Biblioteca dei Tesori
-export function buildTreasureBar(): HTMLElement {
-  const battaglia = battleOf(preferenze.settings.nemesis);
-  const senzaTesori = preferenze.settings.battleMode === false || battaglia === null;
-  if (senzaTesori) {
-    const box = el('div', 'prep-bar prep-bar-treasures is-static');
-    box.appendChild(el('p', 'prep-bar-empty', T.noTreasures));
-    return sezione(T.libraryTreasures, box, 'prep-section-treasures');
-  }
-  const bar = document.createElement('button');
+// Tesori: i quattro livelli stanno sempre nelle stesse colonne; quelli inattivi restano, attenuati e senza quantità. Senza
+// livelli attivi (battaglia 1) il riquadro c'è lo stesso. In Standard non si costruisce (chi chiama passa null)
+export function creaRiquadroTesori(livelli: readonly LivelloPreparazione[], boxPartita: ReadonlySet<string>): HTMLElement {
+  const bar = el('button', 'prep-bar prep-bar-treasures');
   bar.type = 'button';
-  bar.className = 'prep-bar prep-bar-treasures';
   bar.setAttribute('aria-label', T.libraryTreasures);
-  const livelli = el('span', 'prep-levels');
-  livelliPreparazione(battaglia, preferenze.settings.players).forEach(l => {
+  const colonne = el('span', 'prep-levels');
+  livelli.forEach(l => {
     const colonna = el('span', 'prep-level' + (l.sbloccato ? '' : ' is-locked'));
-    const etichetta = el('span', 'prep-level-label', 'Lv' + l.livello);
-    const quantita = el('span', 'prep-level-qty', '×' + l.quantita);
-    quantita.hidden = !l.sbloccato;
-    colonna.append(etichetta, quantita);
-    livelli.appendChild(colonna);
+    colonna.dataset.livello = String(l.livello);
+    const quantita = el('span', 'prep-level-qty', l.sbloccato ? '×' + l.quantita : '');
+    colonna.append(el('span', 'prep-level-label', 'Lv' + l.livello), quantita);
+    colonne.appendChild(colonna);
   });
-  bar.append(livelli, freccia());
-  bar.addEventListener('click', () => apriBiblioteca(bar, 'tesori'));
-  return sezione(T.libraryTreasures, bar, 'prep-section-treasures');
+  bar.append(el('span', 'prep-bar-title', T.libraryTreasures), colonne, chevron());
+  bar.addEventListener('click', () => apriBiblioteca(bar, 'tesori', boxPartita));
+  return bar;
 }
 
-// Mercato: icona del Mercato (la stessa della Biblioteca), sottotitolo, freccia. Tutto il riquadro apre il Mercato
-export function buildMarketBar(): HTMLElement {
-  const bar = document.createElement('button');
+// Mercato: l'icona delle tre carte a ventaglio (la stessa della Biblioteca), titolo, sottotitolo, chevron
+export function creaRiquadroMercato(boxPartita: ReadonlySet<string>): HTMLElement {
+  const bar = el('button', 'prep-bar prep-bar-market');
   bar.type = 'button';
-  bar.className = 'prep-bar prep-bar-market';
   bar.setAttribute('aria-label', T.libraryMarket);
   const icona = el('span', 'prep-market-icon');
   icona.setAttribute('aria-hidden', 'true');
   icona.appendChild(iconaScheda('mercato'));
-  bar.append(icona, el('span', 'prep-bar-sub', T.marketBarSubtitle), freccia());
-  bar.addEventListener('click', () => apriBiblioteca(bar, 'mercato'));
-  return sezione(T.libraryMarket, bar, 'prep-section-market');
+  const testi = el('span', 'prep-market-testi');
+  testi.append(el('span', 'prep-bar-title', T.libraryMarket), el('span', 'prep-bar-sub', T.marketBarSubtitle));
+  bar.append(icona, testi, chevron());
+  bar.addEventListener('click', () => apriBiblioteca(bar, 'mercato', boxPartita));
+  return bar;
 }

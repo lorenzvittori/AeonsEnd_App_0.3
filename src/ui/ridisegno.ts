@@ -6,6 +6,9 @@
 // Livello 2 (ui/ base). Non dipende da niente. Usato da: ui/componenti/, ui/finestre/, ui/schermate/; registrato da
 // ui/navigazione.ts.
 
+// Le schermate della pagina iniziale a cui si va con vaiA
+export type SchermataInizio = 'menu' | 'gestione-digitale' | 'configurazione' | 'preparazione' | 'nuova-partita';
+
 // Cosa serve a schermo dopo un'azione del turno nemesi già fatta nello stato: se la carta è stata scartata (vola negli
 // scarti), la sua immagine (ghostSource), se era il passo della carta appena pescata, l'uid della carta, il turno e il
 // giro di prima dell'azione
@@ -32,7 +35,8 @@ export interface Agganci {
   partitaDaScenario: () => void;
   turnoGiocatoriDaNemesi: (morphUid: number | null, fromNode?: HTMLElement | null) => void;
   turnoNemesi: () => void;
-  vaiA: (schermata: 'menu' | 'gestione-digitale' | 'configurazione' | 'nuova-partita') => void;
+  vaiA: (schermata: SchermataInizio) => void;
+  iniziaPartitaPreparata: () => void;
   riprendiPartita: () => void;
   aggiornaInizio: () => void;
   vita: (kind: 'grave' | 'nemesis') => void;
@@ -57,6 +61,7 @@ const gestori: Agganci = {
   turnoGiocatoriDaNemesi: mancante('turnoGiocatoriDaNemesi'),
   turnoNemesi: mancante('turnoNemesi'),
   vaiA: mancante('vaiA'),
+  iniziaPartitaPreparata: mancante('iniziaPartitaPreparata'),
   riprendiPartita: mancante('riprendiPartita'),
   aggiornaInizio: mancante('aggiornaInizio'),
   vita: mancante('vita'),
@@ -140,10 +145,15 @@ export function apriPescaTurno(): void {
   gestori.apriPescaTurno();
 }
 
-// Menu iniziale ↔ fasi della Nuova partita (gestione digitale, configurazione) e Nuova partita di oggi: le schermate stanno
-// nella pagina iniziale e non si accendono a vicenda
-export function vaiA(schermata: 'menu' | 'gestione-digitale' | 'configurazione' | 'nuova-partita'): void {
+// Menu iniziale ↔ fasi della Nuova partita (gestione digitale, configurazione, preparazione) e Nuova partita di oggi: le
+// schermate stanno nella pagina iniziale e non si accendono a vicenda
+export function vaiA(schermata: SchermataInizio): void {
   gestori.vaiA(schermata);
+}
+
+// Fine dello slider della Preparazione: la partita è nata, si passa alla schermata di gioco ("Partita iniziata")
+export function iniziaPartitaPreparata(): void {
+  gestori.iniziaPartitaPreparata();
 }
 
 // "Riprendi partita" del menu iniziale: la ripresa porta dalla pagina iniziale alla partita

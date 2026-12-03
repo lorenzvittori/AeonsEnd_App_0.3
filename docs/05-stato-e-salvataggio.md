@@ -171,6 +171,11 @@ classDiagram
         +string nemesis
         +boolean battleMode
         +boolean mergeCollection
+        +string nemesisUid
+        +string mode
+        +number battle
+        +string[] boxPartita
+        +ModuliDigitali moduli
     }
     class Catalogo {
         +Carta[] allCards
@@ -202,7 +207,8 @@ Passo per passo:
 
 1. **`Preferenze`** (`stato/preferenze.ts`): la `collection` sono i prodotti che possiedi (codici come `"4"` o `"4.1"`); `settings`
    sono le scelte della partita (`Impostazioni`: giocatori, nemesi, "Modalità battaglia", "Unisci le carte della collezione"). Le
-   scelte entrano **anche nel salvataggio**, perché per riprendere una partita serve sapere con quali giocatori e quale nemesi era.
+   scelte entrano **anche nel salvataggio**, perché per riprendere una partita serve sapere con quali giocatori e quale nemesi era. Le partite nate dalla Preparazione (fase 3 della Nuova partita) salvano anche 
+emesisUid, mode, attle (la battaglia effettiva), oxPartita (i Box della partita, come lista propria: non segue la collezione) e moduli; sono facoltativi, quindi SAVE_VERSION resta 2 e i salvataggi vecchi si riprendono. Vedi [16](16-nuova-partita-fase-3.md).
 2. Nello stesso file stanno la **lingua** e l'opzione delle carte 1/2 e 3/4: restano nel browser, in chiavi proprie di `localStorage`.
 3. **`Catalogo`** (`stato/catalogo.ts`): tutto ciò che `avvio.ts` ha letto dai JSON. Si scrive una volta all'avvio e poi si legge soltanto.
    Non entra nel salvataggio: non serve, i file ci sono sempre. Per questo una `Fotografia` salva le carte **per id** (`string[]`) e non
