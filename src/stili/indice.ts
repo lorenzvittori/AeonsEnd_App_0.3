@@ -2,8 +2,8 @@
 // ordine fisso. Nel CSS a parità di specificità vince la regola che viene dopo: l'ordine qui sotto è quello della
 // cascata e non dipende dall'ordine in cui i moduli .ts si importano a vicenda.
 // L'ordine:
-// - palette (palette.css: tutti i colori, per prima), token (design-tokens.css), componenti di base (components.css), struttura della pagina (base.css) e regole comuni
-//   (comuni.css): prima di tutto, le schermate li ritoccano;
+// - palette (palette.css: tutti i colori, per prima), token (design-tokens.css), componenti di base (components.css), struttura della pagina (base.css):
+//   prima di tutto, le schermate li ritoccano;
 // - le misure e la mappa delle 7 zone della schermata "partita" (partita-misure.css, partita.css): subito dopo la
 //   struttura della pagina, prima dei pezzi che stanno nelle zone;
 // - poi i pezzi dell'interfaccia: dove due file ritoccano lo stesso elemento a pari specificità, quello che deve vincere
@@ -15,7 +15,6 @@ import './palette.css';
 import './design-tokens.css';
 import './components.css';
 import './base.css';
-import './comuni.css';
 import '../ui/schermate/partita-misure.css';
 import '../ui/schermate/partita.css';
 import '../ui/componenti/dialoghi.css';

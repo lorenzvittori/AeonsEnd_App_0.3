@@ -169,8 +169,6 @@ classDiagram
     class Impostazioni {
         +number players
         +string nemesis
-        +boolean battleMode
-        +boolean mergeCollection
         +string nemesisUid
         +string mode
         +number battle
@@ -206,9 +204,8 @@ classDiagram
 Passo per passo:
 
 1. **`Preferenze`** (`stato/preferenze.ts`): la `collection` sono i prodotti che possiedi (codici come `"4"` o `"4.1"`); `settings`
-   sono le scelte della partita (`Impostazioni`: giocatori, nemesi, "Modalità battaglia", "Unisci le carte della collezione"). Le
-   scelte entrano **anche nel salvataggio**, perché per riprendere una partita serve sapere con quali giocatori e quale nemesi era. Le partite nate dalla Preparazione (fase 3 della Nuova partita) salvano anche 
-emesisUid, mode, attle (la battaglia effettiva), oxPartita (i Box della partita, come lista propria: non segue la collezione) e moduli; sono facoltativi, quindi SAVE_VERSION resta 2 e i salvataggi vecchi si riprendono. Vedi [16](16-nuova-partita-fase-3.md).
+   sono le scelte della partita (`Impostazioni`: giocatori, nemesi, modalità Standard o Expedition, battaglia, Box della partita, moduli digitali). Sono **tutte obbligatorie**: la partita nasce solo da una Nuova partita completa. La nemesi si trova **sempre per uid** (`nemesisUid`, con `nemesiDellaPartita()` in `stato/partita.ts`); `nemesis` è solo il nome da mostrare. I Box della partita (`boxPartita`) sono una lista propria: non seguono la collezione. Le
+   scelte entrano **anche nel salvataggio**, perché per riprendere una partita serve sapere con quali giocatori e quale nemesi era. Vedi [16](16-nuova-partita-fase-3.md).
 2. Nello stesso file stanno la **lingua** e l'opzione delle carte 1/2 e 3/4: restano nel browser, in chiavi proprie di `localStorage`.
 3. **`Catalogo`** (`stato/catalogo.ts`): tutto ciò che `avvio.ts` ha letto dai JSON. Si scrive una volta all'avvio e poi si legge soltanto.
    Non entra nel salvataggio: non serve, i file ci sono sempre. Per questo una `Fotografia` salva le carte **per id** (`string[]`) e non
@@ -274,16 +271,16 @@ flowchart TD
 Passo per passo:
 
 1. **Quando salva.** `scriviPartita()` non scrive nei tre casi in cui sarebbe sbagliato: durante la **Modalità test** (`testRun`), con
-   `noSave` vero (la pagina di misura `scheletri/`), e **durante la Preparazione** ("Crea mazzo"), finché la partita non è stata salvata
-   (`gameSaved`): resta l'eventuale partita di prima. La prima scrittura è a "Partita iniziata": `finishDeckBuild()` chiama
+   `noSave` vero (la pagina di misura `scheletri/`), e **durante la Preparazione** (fase 3 della Nuova partita), finché la partita non è nata e salvata
+   (`gameSaved`): resta l'eventuale partita di prima. La prima scrittura è a fine slider ("Partita iniziata"): `ui/schermate/crea-mazzo-cursore.ts` chiama
    `salvaInizioPartita()` (`stato/partita.ts`), che segna `gameSaved` e scrive la partita nuova, al turno 0, al posto di quella di prima
    (non nella Modalità test né con `noSave`). Da lì ogni azione salva. Se il browser rifiuta (memoria piena, navigazione privata) l'app avvisa solo in console e continua.
 2. **Cosa scrive.** `buildSave()` mette insieme `{ version, settings, state, undo }`: `state` è `snapshot()`, `undo` è tutto `undoStack`.
 3. **Riprendi.** Dal menu `resumeGame()` legge il salvataggio con `readSave()`. `checkSave()` guarda la versione: se è diversa da
-   `SAVE_VERSION` (oggi 2) il salvataggio viene **cancellato** senza errori. Se la nemesi della partita non è più nella collezione, una
+   `SAVE_VERSION` (oggi **3**) il salvataggio viene **cancellato** senza errori. La 3 è la prima con le scelte complete (`nemesisUid`, `mode`, `battle`, `boxPartita`, `moduli` obbligatori): i salvataggi delle versioni 1 e 2 non si leggono più e non c'è nessun ripiego sul nome della nemesi o sui campi vecchi. `isResumableSave()` controlla anche che le scelte siano complete (`isImpostazioni`). Se la nemesi della partita (trovata per uid) non è più nella collezione, una
    finestra lo dice e "Continua" rimette nella collezione il suo prodotto.
 4. **La ripresa.** `resumeSavedGame()` rimette le scelte e chiama `restore()` (`ui/componenti/ripristino.ts`), che ferma le animazioni,
-   chiude finestre e "Crea mazzo", e passa da `preparaRipristino()` in `stato/partita.ts`: prima **legge tutte le carte** (se ne manca
+   chiude finestre e Preparazione, e passa da `preparaRipristino()` in `stato/partita.ts`: prima **legge tutte le carte** (se ne manca
    una, errore e la partita in corso resta com'è), poi `applicaRipristino()` la sostituisce. Infine `impostaUndo()` rimette la
    cronologia, `gameSaved` diventa vero e si ridisegna.
 5. Lo stesso `restore()` serve all'**Undo** e agli **scenari** della Modalità test: un solo modo di "rimettere una fotografia".
@@ -303,10 +300,10 @@ di inizio diversa e riparte da zero.
 ### Quando una partita ricomincia da zero
 
 `campiDaZero()` in `stato/partita.ts` è l'**unico** punto che costruisce una partita vuota: coda e scarti vuoti, vita di Gravehold a 30,
-statistiche azzerate, mazzo dei turni da cominciare. Lo usano `nuovaPartita()` (Nuova partita, Ricomincia, cambio dei giocatori nella
-Preparazione, avvio), `applicaRipristino()` (ripresa, Undo, scenari) ed `esciDalTest()`.
+statistiche azzerate, mazzo dei turni da cominciare. Lo usano `iniziaPartita()` (la partita nasce da `nuovaPartitaDaConfigurazione()`, alla fine dello slider della Preparazione),
+`applicaRipristino()` (ripresa, Undo, scenari) ed `esciDalTest()`.
 
-Una cosa in più la fa `nuovaPartita()`: dopo aver costruito il mazzo nemesi **mescola subito anche il mazzo dei turni** (`shuffleTurnOrder`),
+Una cosa in più la fa `iniziaPartita()`: dopo aver costruito il mazzo nemesi **mescola subito anche il mazzo dei turni** (`shuffleTurnOrder`),
 così all'inizio è già pieno, con tutte le carte coperte, come dopo un giro. Il **giro resta 0**: nella testata non compare "Turno N" e il
 pulsante dice "Pesca carta turno" finché non si pesca la prima carta.
 
@@ -337,8 +334,7 @@ vecchio in cui il passo Pesca non c'è) `currentIndex` si limita all'ultima cart
 
 Il campo `version` serve a una decisione diversa: un salvataggio di **un'altra versione** del formato (per esempio quelli con gli id
 delle carte di prima del DataBase) non si prova nemmeno a leggere: si cancella. Si cambia `SAVE_VERSION` solo se i vecchi non si
-possono più leggere. Una prova con un salvataggio vero di una versione vecchia sta in `tests/dati/salvataggio-main-v228.json`
-(usato da `tests/salvataggio.test.ts`).
+possono più leggere (l'ultima volta è successo con la 3: scelte della partita complete e obbligatorie). Un salvataggio vero di una versione vecchia sta in `tests/dati/salvataggio-main-v228.json`: oggi serve solo a provare che il file intero si scarta (versione 2) e che la sua *fotografia* si legge ancora (`tests/salvataggio.test.ts`: il formato della fotografia non è cambiato).
 
 **Un campo nuovo della partita** va in quattro posti: la fotografia, il ripristino, il salvataggio e l'Undo (che sono lo stesso
 meccanismo). Si comincia dal tipo, e il compilatore dice cos'altro seguire. Il campo nuovo è **facoltativo** nei formati letti.

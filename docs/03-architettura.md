@@ -40,7 +40,7 @@ flowchart TD
     L8["Livello 8 · main.ts<br/>accende l'app e crea window.app"] --> L7
     L7["Livello 7 · avvio.ts<br/>legge i dati e mostra il menu"] --> L6
     L6["Livello 6 · ui/navigazione.ts<br/>il coordinatore: sa dove si è e disegna"] --> L5
-    L5["Livello 5 · ui/schermate/<br/>menu, Nuova partita, Crea mazzo, turni, mazzo dei turni"] --> L4
+    L5["Livello 5 · ui/schermate/<br/>menu, Nuova partita (3 fasi), turni, mazzo dei turni"] --> L4
     L4["Livello 4 · ui/finestre/<br/>ciò che si apre sopra: Opzioni, menu laterale, scheda carta"] --> L3
     L3["Livello 3 · ui/componenti/<br/>testata, barra dei turni, vite, carte, scarti"] --> L2
     L2["Livello 2 · ui/ base<br/>pagina.ts, testi, dom.ts, ridisegno.ts, partita-variante.ts"] --> L1
@@ -103,7 +103,7 @@ Un'alternativa usata quando chi crea un pezzo sa già cosa deve succedere: **pas
 | `src/ui/` (file sciolti) | 2 | elementi della pagina, testi, agganci, `variantePartita()` |
 | `src/ui/componenti/` | 3 | testata, barra dei turni, vite, carte, scarti, dialoghi, sfondi |
 | `src/ui/finestre/` | 4 | menu laterale, Opzioni, scheda carta, vita, statistiche, Modalità test |
-| `src/ui/schermate/` | 5 | menu, Nuova partita, Crea mazzo, turno giocatori, turno nemesi, mazzo dei turni |
+| `src/ui/schermate/` | 5 | menu, Nuova partita (3 fasi), turno giocatori, turno nemesi, mazzo dei turni |
 | `src/ui/navigazione.ts` | 6 | il coordinatore |
 | `src/avvio.ts`, `src/main.ts` | 7, 8 | l'accensione |
 | `public/` | fuori da `src/` | file usati così come sono: JSON, immagini, `sw.js` |

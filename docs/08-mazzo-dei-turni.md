@@ -20,7 +20,7 @@ le carte rimaste nel mazzo. Le carte che si conoscono (rivelate) hanno un colore
 ## La schermata del mazzo dei turni
 
 Toccando la barra (zona 2) si apre un foglio che scende da sotto la barra (320 ms): è la schermata `mazzo-turni` (vedi
-[file 06](06-schermata-partita.md)). Non si apre in certi momenti: durante un'animazione, in "Crea mazzo", durante la mescolata di un
+[file 06](06-schermata-partita.md)). Non si apre in certi momenti: durante un'animazione, durante la mescolata di un
 giro nuovo, o se c'è un'altra finestra aperta (`turnDeckBlocked()` in `ui/schermate/mazzo-turni.ts`).
 
 Il foglio ha un'unica riga con **gli scarti** a sinistra, un segmento verticale e **il mazzo** a destra (la cima a sinistra, come la

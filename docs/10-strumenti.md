@@ -118,7 +118,7 @@ Passo per passo:
 ## `npm run screenshot`: le immagini dell'interfaccia
 
 Costruisce la versione attuale e la percorre con lo stesso browser senza finestra del confronto (stesso caso e stesso orologio fissi), usando le stesse situazioni di
-`tools/confronto/dati/schermate.mjs`: per ogni stato (menu, Nuova partita, Crea mazzo, i due turni, Vittoria, Modalità test...) aspetta che animazioni e immagini
+`tools/confronto/dati/schermate.mjs`: per ogni stato (menu, le tre fasi della Nuova partita, i due turni, Vittoria, Modalità test...) aspetta che animazioni e immagini
 delle carte siano finite e fa lo screenshot a 360×720 (telefono, schermo a tocco, 720×1440 pixel; un frame 360×720 in Figma). Nelle foto della partita nasconde il
 pulsante Regolazioni e la scritta TEST. Controlla che lo stato sia quello giusto (per esempio il testo del pulsante principale) e che nessuna immagine sia vuota o nera.
 Le immagini sono in screenshot/360x720/ (l'inglese in screenshot/360x720-en/) con un indice (una pagina html) per vederle tutte insieme; la cartella non va su GitHub.

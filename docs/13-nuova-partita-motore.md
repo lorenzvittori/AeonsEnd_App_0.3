@@ -3,9 +3,9 @@
 **Cosa trovi qui.** La parte "che pensa" della futura Nuova partita in tre fasi: quali nemesi si possono scegliere, da dove arrivano le
 carte del mazzo, cosa succede se non bastano. Sono solo funzioni di calcolo, con i loro test.
 
-> **Il motore è collegato solo alla fase 2** ([15](15-nuova-partita-fase-2.md): nemesi ammesse, dado, riga del mazzo, carenze, tramite
-> `regole/nuova-partita-vista.ts`). La costruzione del mazzo, il salvataggio dei Box e la partita sono ancora quelli di prima
-> (`buildDeck`, wave, "Unisci", "Modalità battaglia"): arriveranno con la fase 3.
+> **Il motore è collegato alle fasi 2 e 3** ([15](15-nuova-partita-fase-2.md): nemesi ammesse, dado, riga del mazzo, carenze, tramite
+> `regole/nuova-partita-vista.ts`; [16](16-nuova-partita-fase-3.md): il mazzo vero con `buildDeckConBox`, il salvataggio dei Box e la partita).
+> Il vecchio mazzo (`buildDeck`, wave, "Unisci", "Modalità battaglia") non esiste più.
 > Nel raggruppamento Expedition ogni gruppo di battaglia ha anche i sottogruppi per prodotto (`prodotti`).
 
 ## Le tre fasi e cosa serve a ognuna
@@ -21,7 +21,7 @@ Parole nuove:
 - **Collezione**: i prodotti che possiedi ("4" scatola base, "4.1" mini espansione). Non cambia.
 - **Box della partita**: i prodotti scelti per **questa** partita, un sottoinsieme della collezione. Una mini espansione può esserci
   **anche senza la sua scatola base** (nella collezione invece la mini espansione vuole la base).
-- **Standard**: come oggi con "Modalità battaglia" spenta (riga della battaglia 1, nessuna Upgraded, niente Tesori).
+- **Standard**: riga della battaglia 1, nessuna Upgraded, niente Tesori.
   **Expedition**: la riga della battaglia della nemesi.
 - **Battaglia principale** (1-4) e **compatibile con la Battaglia 5**: li dice `nemeses.json` nel campo `battles`
   (`[2, 5]` = principale 2, compatibile con la 5). **La Battaglia 5 non si gioca in questa versione**: nessuna funzione la restituisce
@@ -59,7 +59,7 @@ Passo per passo:
 4. Il **pool** delle carte Basic e Upgraded contiene **solo** carte dei prodotti dei Box: niente wave della nemesi, niente "Unisci",
    nessun allargamento automatico. Le carte **Specific** vengono sempre dalla nemesi, anche se è esterna.
 5. La **riga di `deck-setup.json`** dice quante carte servono per Tier; la **validazione** elenca le carenze, il **mazzo** si compone
-   con lo stesso algoritmo di oggi.
+   con l'algoritmo del vecchio `buildDeck` (Tier 3, 2, 1, mescolato a parte).
 
 ## Come sono fatte le regole
 
@@ -113,7 +113,6 @@ flowchart TD
     end
     subgraph CF["regole/nuova-partita-config.ts"]
         PART["boxDiPartenza"]
-        CFG["configurazioneDaImpostazioni"]
     end
     SUP --> BP
     BE --> BP
@@ -129,8 +128,6 @@ flowchart TD
     BUILD --> RIGA
     BUILD --> POOL
     BUILD --> BE
-    CFG --> SUP
-    CFG --> BE
     OBC -.->|"l'ordine si passa a"| RAG
 ```
 
@@ -142,15 +139,14 @@ Passo per passo:
 3. `battagliaEffettiva` è l'unico posto dove si decide quale battaglia vale: sempre la principale (1-4) in Expedition, nessuna in Standard.
 4. `buildDeckConBox` prende la riga da `rigaDeckSetupPartita` e il pool da `poolGeneriche`; `carenzePool` usa lo stesso pool per dire
    cosa manca.
-5. `configurazioneDaImpostazioni` traduce le scelte di oggi nella configurazione nuova, così i test possono confrontare vecchio e
-   nuovo sulle stesse scelte; `boxDiPartenza` calcola i Box con cui parte la configurazione.
+5. `boxDiPartenza` calcola i Box con cui parte la configurazione.
 
 ## Cosa è provato
 
 I test (`tests/nuova-partita-nemesi.test.ts`, `tests/nuova-partita-mazzo.test.ts`, `tests/nuova-partita-config.test.ts`) usano i dati
-veri. Tra l'altro: con Box = tutta la collezione, "Unisci" acceso e lo stesso caso, il mazzo nuovo è **identico** al vecchio
-`buildDeck`; le battaglie di `nemesis.json` (usato oggi dall'app) e di `nemeses.json` (usato dal motore) coincidono per tutte le
-nemesi supportate.
+veri. Tra l'altro: con tutta la collezione, per ogni nemesi, 1-4 giocatori e le due modalità, il mazzo segue il piano ed è lo stesso a parità di
+caso (prima della pulizia era anche **identico** al vecchio `buildDeck`, ora rimosso); le battaglie di `nemesis.json` e di `nemeses.json`
+coincidono per tutte le nemesi supportate.
 
 ## Per approfondire
 

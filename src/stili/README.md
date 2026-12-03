@@ -11,7 +11,6 @@ elementi (`ui/componenti/`, `ui/finestre/`, `ui/schermate/`).
 - `design-tokens.css`: spazi, raggi, durate, font (Cinzel per i titoli, Inter per l'interfaccia, da Google Fonts; senza rete fallback di sistema).
 - `components.css`: componenti di base (pulsanti, badge, carta, finestre, scarti, toast, interruttore).
 - `base.css`: pagina, shell (`#app`), sfondo unico, colonna centrale su tablet e desktop (da 768px), avviso del telefono in orizzontale.
-- `comuni.css`: regole comuni a più schermate (menu a tendina `.ae-select`).
 
 ## Tablet e desktop (da 768px di larghezza, `base.css`)
 La partita è la stessa del telefono in una colonna al centro (`--ae-col`, calcolata da `sizeColumn`: carta + 2 × 54px, mai meno di 440px); lo sfondo

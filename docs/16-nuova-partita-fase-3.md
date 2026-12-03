@@ -106,14 +106,13 @@ classDiagram
     Impostazioni *-- ModuliDigitali : moduli
 ```
 
-- `nemesisUid`: la nemesi per identificativo (il nome resta per i testi);
+- `nemesisUid`: la nemesi per identificativo (il nome resta solo per i testi; la nemesi si trova **solo per uid**, con `nemesiDellaPartita()`);
 - `mode`: `standard` o `expedition`;
 - `battle`: la battaglia effettiva (quella che vale per la partita);
 - `boxPartita`: i Box della partita **come lista propria**: se dopo cambi la collezione, la partita salvata non cambia;
 - `moduli`: i tre moduli della Gestione digitale.
 
-La versione del formato (`SAVE_VERSION`) è rimasta 2: i campi nuovi sono facoltativi, quindi un salvataggio vecchio si riprende lo stesso
-(la battaglia in testata si ricava dalla nemesi, come prima).
+La versione del formato (`SAVE_VERSION`) è **3**: questi campi sono tutti obbligatori e i salvataggi delle versioni 1 e 2 si scartano, senza nessun ripiego sul nome della nemesi.
 
 ## La Biblioteca aperta da qui
 
@@ -124,5 +123,4 @@ della partita. Aperta dal menu iniziale, la Biblioteca resta com'è.
 ## Cosa non c'è più in questa schermata
 
 Tolti dalla Preparazione: la finestra "nemesi e giocatori" (i dati stanno nel riepilogo), il riquadro "niente tesori" in Standard (il
-riquadro Tesori non compare) e le icone dei giocatori nei Tesori. Il codice della vecchia Nuova partita (`ui/schermate/nuova-partita.ts`
-e `buildDeck`) resta nel repository ma il flusso non lo usa più.
+riquadro Tesori non compare) e le icone dei giocatori nei Tesori. Il codice della vecchia Nuova partita (le due schermate di prima, `buildDeck` e il vecchio mazzo) è stato **tolto** dal repository.

@@ -16,7 +16,7 @@ chiama nel codice e dove si trova. Serve a tradurre tra quello che si dice al ta
 | Parola del gioco | Nell'app (IT / EN) | Nome nel codice | Dove sta |
 |---|---|---|---|
 | coda (le carte nemesi in gioco) | Coda in gioco / Cards in play | `queue` (campo della partita); un elemento è una `VoceInGioco` | `tipi/partita.ts`, `stato/partita.ts` |
-| mazzo nemesi | Mazzo nemesi / Nemesis deck | `deck` (si pesca dalla fine) | `stato/partita.ts`, `regole/mazzo-nemesi.ts` (`buildDeck()`) |
+| mazzo nemesi | Mazzo nemesi / Nemesis deck | `deck` (si pesca dalla fine) | `stato/partita.ts`, `regole/nuova-partita-mazzo.ts` (`buildDeckConBox()`) |
 | scarti nemesi | Scarti · n / Discards · n | `discard` | `stato/partita.ts`, `ui/componenti/scarti.ts` |
 | turno dei giocatori | Turno dei giocatori / Players' turn | `resolving` falso; momento `giocatori`; `data-turno="giocatori"`; schermata `turno-giocatori` | `ui/partita-variante.ts`, `ui/schermate/turno-giocatori.ts` |
 | turno nemesi | Nemesi / Nemesis | `resolving` vero; momento `nemesi`; `nemesisTurn()`; schermata `turno-nemesi` | `regole/turno-nemesi.ts`, `ui/schermate/turno-nemesi.ts` |
@@ -72,20 +72,18 @@ chiama nel codice e dove si trova. Serve a tradurre tra quello che si dice al ta
 
 | Parola del gioco | Nell'app (IT / EN) | Nome nel codice | Dove sta |
 |---|---|---|---|
-| nuova partita | Inizia partita / Start game | `startGame()`, `nuovaPartita()` | `ui/navigazione.ts`, `stato/partita.ts` |
-| Preparazione (nel codice ancora "Crea mazzo") | Preparazione / Preparation (titolo della schermata) | `ui.deckBuilding`; momento `crea-mazzo`; `showDeckBuild()` | `ui/schermate/crea-mazzo.ts` |
-| Torna alla selezione della nemesi | Torna alla selezione della nemesi / Back to nemesis selection | voce del menu laterale (solo in preparazione); aggancio `tornaAllaSelezione()` | `ui/finestre/menu-laterale.ts`, `ui/navigazione.ts` |
+| nuova partita | Nuova partita / New game | `nuovaPartitaDaConfigurazione()` (la partita nasce a fine slider) | `stato/partita.ts`, `ui/schermate/crea-mazzo-cursore.ts` |
+| nemesi della partita | Nemesi / Nemesis | `settings.nemesisUid` (si trova **solo per uid**: `nemesiDellaPartita()`); `settings.nemesis` è solo il nome da mostrare | `stato/partita.ts`, `dati/schede-nemesi.ts` |
+| Preparazione (nel codice ancora "Crea mazzo") | Preparazione / Preparation (fase 3 della Nuova partita) | `startMode = 'preparazione'`; `disegnaPreparazione()` | `ui/schermate/crea-mazzo.ts` |
 | menu iniziale | Menu iniziale / Main menu (titolo Game Companion) | schermata `menu`; `openStart()`, `setStartMode('home')` | `ui/navigazione.ts`, `ui/schermate/menu.ts` |
 | eliminare la partita salvata | cestino, "Eliminare la partita?" / trash can | `cancellaPartitaSalvata()` | `stato/salvataggio.ts`, `ui/schermate/menu.ts` |
 | menu laterale | Menu | `openSideMenu()` | `ui/finestre/menu-laterale.ts` |
 | tempo di gioco | orologio del menu laterale | `tempoPartita()`, chiave `ae-tempo-partita` | `ui/finestre/menu-laterale-tempo.ts` |
 | collezione | La mia collezione / My collection | `preferenze.collection` (codici prodotto, per esempio `4.1`) | `dati/collezione.ts`, `stato/preferenze.ts` |
-| Modalità battaglia | Modalità battaglia / Battle mode | `settings.battleMode` | `stato/preferenze.ts` |
-| Unisci le carte della collezione | Unisci le carte della collezione / Merge collection cards | `settings.mergeCollection` | `stato/preferenze.ts` |
 | Modalità test | Modalità test | `testRun`, `SCENARI`, `startScenario()` | `ui/finestre/test.ts` |
 | Regolazioni | Regolazioni | il pannello Regolazioni, `REGOLAZIONI_KEY` | `ui/finestre/test-regolazioni.ts` |
 | le sette zone della partita | - | `data-zona`: `testata`, `turno`, `carte-piccole`, `vite`, `carte-grandi`, `interattivi`, `principale` | `index.html`, `ui/schermate/partita.css` |
-| momento della partita | - | `data-turno`: `giocatori`, `nemesi`, `pesca`, `crea-mazzo`; `variantePartita()` | `ui/partita-variante.ts` |
+| momento della partita | - | `data-turno`: `giocatori`, `nemesi`, `pesca`; `variantePartita()` | `ui/partita-variante.ts` |
 | il pulsante in basso | (il testo cambia) | `#pulsante-principale`, `data-azione` | `ui/componenti/pulsante-principale.ts` |
 | fascia delle carte piccole | Coda in gioco / Cards in play | `#rail`, `.ae-compact-rail` | `ui/schermate/turno-giocatori.ts` |
 | carosello (carte grandi del turno nemesi) | Coda della nemesi / Nemesis queue | `#focus`, `renderFocus()` | `ui/schermate/turno-nemesi-carosello.ts` |

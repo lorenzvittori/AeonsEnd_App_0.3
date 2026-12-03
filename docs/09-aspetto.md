@@ -114,7 +114,7 @@ a parità di forza vince la regola scritta dopo, quindi qui l'ordine non è casu
 ```mermaid
 flowchart TD
     A["1 · palette.css<br/>tutti i colori, per primo"] --> B["2 · design-tokens.css<br/>spazi, raggi, durate, font"]
-    B --> C["3 · components.css, base.css, comuni.css<br/>pulsanti, pagina, colonna, regole comuni"]
+    B --> C["3 · components.css, base.css<br/>pulsanti, pagina, colonna"]
     C --> D["4 · partita-misure.css e partita.css<br/>le misure e la mappa delle 7 zone"]
     D --> E["5 · i pezzi, in un ordine fisso<br/>dialoghi, scarti, barra turni, vite, mazzo dei turni..."]
     E --> F["6 · turno-nemesi, componenti, turno-giocatori, testata<br/>crea-mazzo (la Preparazione), statistiche, per ultimi"]
