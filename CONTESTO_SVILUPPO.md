@@ -23,8 +23,8 @@ framework, nessun dato personale: tutto resta nel browser (`localStorage`).
 
 | Cosa | Dove |
 |---|---|
-| Repo attivo (si lavora qui) | `C:\Users\lvitt\OneDrive\Documenti\GiuHub Local Repository\AeonsEnd\AeonsEnd_CompanionApp` – GitHub `lorenzvittori/AeonsEnd_CompanionApp` (la cartella si chiamava `AeonsEnd_App_v0.3`: la rinomina l'utente a chat chiuse; non lavorare in `AeonsEnd_App_0.2.5`) |
-| DataBase delle carte (fonte di cards_nemesis.json e delle immagini, solo lettura) | `...\GiuHub Local Repository\AeonsEnd\AeonsEnd_CardDatabase` – GitHub `lorenzvittori/AeonsEnd_CardDatabase` (predefinito di `tools/import-db.py`: funziona solo dopo che la cartella `DataBase` è stata rinominata così; prima si passa il percorso a mano) |
+| Repo attivo (si lavora qui) | `C:\Users\lvitt\OneDrive\Documenti\GiuHub Local Repository\AeonsEnd\AeonsEnd_App_v0.3` – GitHub `lorenzvittori/AeonsEnd_CompanionApp` (la cartella tiene il suo nome, diverso da quello del repo; non lavorare in `AeonsEnd_App_0.2.5`) |
+| DataBase delle carte (fonte di cards_nemesis.json e delle immagini, solo lettura) | `...\GiuHub Local Repository\AeonsEnd\DataBase` – GitHub `lorenzvittori/AeonsEnd_CardDatabase` (la cartella tiene il suo nome; è il predefinito di `tools/import-db.py`) |
 | Sito | <https://lorenzvittori.github.io/AeonsEnd_CompanionApp/> |
 | Versione vecchia (v1, non toccare se non richiesto) | `...\GiuHub Local Repository\AeonsEnd_APP` – GitHub `lorenzvittori/AeonsEnd_APP` – il sito vecchio ha anche il prototipo in `new_design_0.2/` |
 

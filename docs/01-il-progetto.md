@@ -30,7 +30,7 @@ flowchart LR
 Passo per passo:
 
 1. **DataBase.** È la raccolta personale delle carte (file Excel con una riga per carta e le scansioni). Sta in una cartella a parte,
-   `AeonsEnd_CardDatabase` (repo GitHub con lo stesso nome), accanto al repository: l'app la legge soltanto, non la modifica mai.
+   `DataBase` (il suo repo GitHub si chiama `AeonsEnd_CardDatabase`), accanto al repository: l'app la legge soltanto, non la modifica mai.
 2. **`tools/import-db.py`** è uno script **Python** (un altro linguaggio di programmazione, usato qui solo per questo lavoro). Legge il
    DataBase e fabbrica i file che l'app userà: `cards_nemesis.json` (una voce per carta del mazzo nemesi), `cards_supply.json` e
    `cards_treasure.json` (le carte supply e i tesori, per la futura biblioteca: non si leggono all'avvio), `products.json` (i nomi

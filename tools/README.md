@@ -42,7 +42,7 @@ Strumenti per chi sviluppa: non fanno parte dell'app costruita. Si lanciano dall
   Ancients) sono carte uniche di maghi citate nei testi ma non tra le `cards` del mago nel DataBase, quindi non hanno immagine nell'app.
   Anomalie del DataBase (non corrette qui): `boxCode` vuoto per Kusiciele Okazji, Szalony Kotokronikarz e Xae; `complexity` null per molti maghi;
   token senza uid; uid null in mano e mazzo iniziale di molti maghi.
-  `python tools/import-db.py` (DataBase predefinito `..\AeonsEnd_CardDatabase`) o `python tools/import-db.py "C:\percorso\AeonsEnd_CardDatabase"`; `--no-images` rifà solo i
+  `python tools/import-db.py` (DataBase predefinito `..\DataBase`) o `python tools/import-db.py "C:\percorso\DataBase"`; `--no-images` rifà solo i
   JSON delle nemesi; `--solo-supply` rifà solo le supply e `--solo-tesori` solo i tesori; `--force` rifà anche immagini e miniature già presenti
   (senza, un file esistente non si sovrascrive). Due lanci di fila danno lo stesso risultato. I rinomini delle meccaniche (nome nel
   DataBase → nome nell'app) stanno nella tabella `RINOMINI_MECCANICHE` in cima allo script: come si aggiunge una voce è spiegato in
