@@ -5,6 +5,7 @@ Caricamento dei dati e uso della rete. Livello 1: importa da `tipi/`, `regole/` 
 ## File
 - `dati.ts`: lettura dei JSON di `public/` (senza cache del browser, il contenuto è `unknown`), caso del browser
   (`shuffle`), battaglia della nemesi.
+- `schede-nemesi.ts`: `caricaSchedeNemesi()` legge `nemeses.json` (solo quando serve, alla Configurazione della Nuova partita), lo controlla e lo tiene in memoria; `schedeNemesiLette()` lo dà se già letto.
 - `controllo.ts` (controlla anche, nei test, `nemeses.json` e `mages.json` della Biblioteca): controllo dei JSON all'avvio (chiamato da `avvio.ts`): campi obbligatori, tipi, valori ammessi. Una carta o
   una nemesi sbagliata si scarta con `console.error("Dati non validi: ...")` (id e campo); un file con la forma sbagliata, o un
   `deck-setup.json` sbagliato, ferma l'avvio. I messaggi sono in italiano, solo per la console.

@@ -34,6 +34,21 @@ export function saveDeckOptions(): void {
   } catch (err) { console.warn(err); }
 }
 
+// Ultimi Box della partita usati (Configurazione della Nuova partita): preferenza del browser, non fa parte del salvataggio
+// della partita. null = mai salvati o illeggibili
+export const GAME_BOXES_KEY = 'aeonsend-app-0.2-game-boxes';
+
+export function loadUltimiBox(): string[] | null {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem(GAME_BOXES_KEY) || 'null');
+    return Array.isArray(raw) ? raw.filter((c): c is string => typeof c === 'string') : null;
+  } catch (err) { return null; }
+}
+
+export function saveUltimiBox(codici: Iterable<string>): void {
+  try { localStorage.setItem(GAME_BOXES_KEY, JSON.stringify([...codici])); } catch (err) { console.warn(err); }
+}
+
 // Lingua dell'interfaccia: preferenza del browser. Senza scelta salvata vale la lingua del browser (it* = italiano, tutto
 // il resto = inglese): lo stesso per chi ha un salvataggio di partita vecchio, che la lingua non la contiene. Cambiarla
 // salva e ricarica l'app (ui/finestre/opzioni.ts): i testi si scelgono una volta sola, all'avvio (ui/testi.ts).

@@ -99,7 +99,7 @@ function perNome(a: NemesiAmmessa, b: NemesiAmmessa): number {
 }
 
 // Ordine e gruppi dell'elenco. Standard: per Box, poi nome; gruppi per Box. Expedition: per battaglia principale (1-4), poi
-// Box, poi nome; gruppi per battaglia. Nessun gruppo vuoto; ogni nemesi compare una sola volta (anche se compatibile con la
+// Box, poi nome; gruppi per battaglia, ognuno diviso per prodotto (`prodotti`). Nessun gruppo vuoto; ogni nemesi compare una sola volta (anche se compatibile con la
 // Battaglia 5). Le esterne stanno al loro posto naturale
 export function raggruppaNemesi(ammesse: readonly NemesiAmmessa[], mode: ModalitaPartita,
   ordineBox: readonly CodiceProdotto[]): GruppoNemesi[] {
@@ -119,9 +119,14 @@ export function raggruppaNemesi(ammesse: readonly NemesiAmmessa[], mode: Modalit
   const ordinate = ammesse.slice().sort((a, b) => battaglia(a) - battaglia(b) || posto(a) - posto(b) || perNome(a, b));
   ordinate.forEach(a => {
     const b = battaglia(a);
+    const box = a.nemesi.boxCode ?? '';
     const ultimo = gruppi[gruppi.length - 1];
-    if (ultimo && ultimo.tipo === 'battaglia' && ultimo.battaglia === b) ultimo.voci.push(a);
-    else gruppi.push({ tipo: 'battaglia', battaglia: b, voci: [a] });
+    if (ultimo && ultimo.tipo === 'battaglia' && ultimo.battaglia === b) {
+      ultimo.voci.push(a);
+      const sotto = ultimo.prodotti[ultimo.prodotti.length - 1];
+      if (sotto.box === box) sotto.voci.push(a);
+      else ultimo.prodotti.push({ box, voci: [a] });
+    } else gruppi.push({ tipo: 'battaglia', battaglia: b, voci: [a], prodotti: [{ box, voci: [a] }] });
   });
   return gruppi;
 }

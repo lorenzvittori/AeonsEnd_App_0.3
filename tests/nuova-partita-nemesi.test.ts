@@ -144,6 +144,18 @@ describe('ordine e gruppi', () => {
     expect(dove.length).toBe(1);
     expect(dove[0].tipo === 'battaglia' && dove[0].battaglia).toBe(4);
   });
+  it('Expedition: ogni gruppo di battaglia ha i sottogruppi per prodotto, nell\'ordine del catalogo, e dentro le stesse nemesi', () => {
+    const gruppi = N.raggruppaNemesi(N.nemesiAmmesse(schede, cards, allProducts, false), 'expedition', ordine);
+    gruppi.forEach(g => {
+      if (g.tipo !== 'battaglia') throw new Error('atteso un gruppo di battaglia');
+      expect(g.prodotti.length).toBeGreaterThan(0);
+      expect(g.prodotti.flatMap(p => p.voci)).toEqual(g.voci);
+      const posti = g.prodotti.map(p => ordine.indexOf(p.box));
+      expect(posti).toEqual([...posti].sort((a, b) => a - b));
+      expect(new Set(posti).size).toBe(posti.length);
+      g.prodotti.forEach(p => p.voci.forEach(v => expect(v.nemesi.boxCode).toBe(p.box)));
+    });
+  });
   it('le esterne stanno al loro posto naturale', () => {
     const gruppi = N.raggruppaNemesi(N.nemesiAmmesse(schede, cards, box('4'), true), 'standard', ordine);
     const codici = gruppi.map(g => (g.tipo === 'box' ? g.box : '?'));

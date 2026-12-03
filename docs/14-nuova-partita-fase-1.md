@@ -3,21 +3,22 @@
 **Cosa trovi qui.** La prima schermata della futura Nuova partita in tre fasi: dove sta, come ci si arriva, quali pezzi la compongono e cosa
 resta ancora com'era. Lavoro sul branch `nuova-partita`.
 
-> **Il flusso non è finito.** Le fasi 2 (Configurazione) e 3 (Preparazione nuova) non esistono ancora. Dopo la fase 1 si apre la
-> Nuova partita **di oggi** (giocatori, wave, nemesi), che resta com'è. Il motore ([13](13-nuova-partita-motore.md)) non è ancora collegato.
+> **Il flusso non è finito.** La fase 3 (Preparazione nuova) non esiste ancora. Dopo la fase 1 si apre la fase 2, la
+> Configurazione ([15](15-nuova-partita-fase-2.md)), che si ferma con Continua. Il motore ([13](13-nuova-partita-motore.md)) è collegato
+> solo alla fase 2.
 
 ## Dal quadro generale
 
-"Nuova partita" nel menu iniziale apre la fase 1. Continua porta alla Nuova partita di oggi; la X (e il tasto Indietro) tornano al menu
+"Nuova partita" nel menu iniziale apre la fase 1. Continua porta alla fase 2; la X (e il tasto Indietro) tornano al menu
 senza creare né cambiare nessuna partita.
 
 ```mermaid
 flowchart LR
     MENU["Menu iniziale"] -->|"Nuova partita"| F1["Fase 1<br/>Gestione digitale"]
-    F1 -->|"Continua"| OGGI["Nuova partita di oggi<br/>giocatori, wave, nemesi"]
+    F1 -->|"Continua"| F2["Fase 2<br/>Configurazione"]
     F1 -->|"X o Indietro"| MENU
-    OGGI -->|"X"| MENU
-    OGGI -->|"Inizia partita"| PREP["Preparazione<br/>(com'è oggi)"]
+    F2 -->|"Indietro"| F1
+    F2 -->|"X"| MENU
     F1 -.->|"moduli digitali"| ST["Stato temporaneo del flusso<br/>stato/flusso-nuova-partita.ts"]
 ```
 
@@ -27,7 +28,7 @@ modificabili, non salvati. Il formato del salvataggio non cambia.
 ## Al dettaglio: i pezzi
 
 La schermata `ui/schermate/gestione-digitale.ts` sta dentro la pagina iniziale (`#start`) e la mostra `setStartMode('gestione-digitale')`
-(`Inizio = 'gestione-digitale'`, classe `is-fase1` che nasconde menu e Nuova partita di oggi). I pezzi riusabili stanno in
+(`Inizio = 'gestione-digitale'`, classe `is-fase1` che nasconde menu e Nuova partita di oggi, che non si raggiunge più da qui). I pezzi riusabili stanno in
 `ui/componenti/flusso-*.ts` e sono gli stessi che useranno le fasi 2 e 3.
 
 ```mermaid

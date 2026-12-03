@@ -31,10 +31,17 @@ export interface NemesiAmmessa {
   esterna: boolean;
 }
 
-// Un gruppo dell'elenco: per Box (Standard) o per battaglia principale (Expedition, 1-4)
+// Le nemesi di un prodotto dentro una battaglia (secondo livello dell'elenco Expedition)
+export interface SottogruppoProdotto {
+  box: CodiceProdotto;
+  voci: NemesiAmmessa[];
+}
+
+// Un gruppo dell'elenco: per Box (Standard) o per battaglia principale (Expedition, 1-4; `voci` è l'elenco piatto, `prodotti`
+// lo stesso diviso per prodotto nell'ordine del catalogo)
 export type GruppoNemesi =
   | { tipo: 'box'; box: CodiceProdotto; voci: NemesiAmmessa[] }
-  | { tipo: 'battaglia'; battaglia: number; voci: NemesiAmmessa[] };
+  | { tipo: 'battaglia'; battaglia: number; voci: NemesiAmmessa[]; prodotti: SottogruppoProdotto[] };
 
 // Ambito del dado: tutte le ammesse, una battaglia 1-4, o la Battaglia 5 (mai estraibile)
 export type AmbitoDado = 'tutte' | 1 | 2 | 3 | 4 | 5;

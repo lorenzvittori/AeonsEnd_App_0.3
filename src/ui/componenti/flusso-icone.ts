@@ -1,8 +1,10 @@
 // ui/componenti/flusso-icone.ts: le icone SVG del flusso Nuova partita, come approvate dal designer (scala e spessore già
 // dentro i disegni: non si cambiano e non si usa vector-effect): le tre dei moduli digitali (44x44, 38 px visibili, linee
-// 1,65 px), l'ornamento sotto il titolo, il chevron del pulsante principale e la X. Solo `currentColor`: il colore lo dà il CSS.
+// 1,65 px), l'ornamento sotto il titolo, i chevron, la X e quelle della Configurazione (scatola, artigli, dadi, lucchetto
+// aperto, avviso, spunta). Solo `currentColor` e classi: il colore lo dà il CSS.
 // Livello 3 (ui/componenti/). Non dipende da niente. Usato da: ui/componenti/flusso-testata.ts, flusso-titolo.ts,
-// flusso-interruttore.ts, flusso-pulsante.ts, ui/schermate/gestione-digitale.ts.
+// flusso-interruttore.ts, flusso-pulsante.ts, flusso-casella.ts, flusso-nemesi.ts, ui/schermate/gestione-digitale.ts,
+// ui/schermate/configurazione*.ts.
 
 const SVG_44 = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="currentColor" '
   + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
@@ -53,6 +55,46 @@ export const INTERRUTTORE_BLOCCATO = '<svg xmlns="http://www.w3.org/2000/svg" vi
 
 export const CHEVRON_DESTRA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
   + 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5 L16 12 L9 19"/></svg>';
+
+// Chevron verso sinistra (Indietro): la stessa geometria del destro, riflessa
+export const CHEVRON_SINISTRA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+  + 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5 L8 12 L15 19"/></svg>';
+
+// --- Configurazione (fase 2): icone approvate, geometrie senza modifiche, colore da `currentColor` ---
+
+// Scatola (la stessa della Biblioteca)
+export const ICONA_BOX = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
+  + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+  + '<path d="M2.5 8 L12 3.5 L21.5 8 L12 12.5 Z M2.5 8 V16.5 L12 21 L21.5 16.5 V8 M12 12.5 V21 M7 5.85 L16.5 10.35"/></svg>';
+
+// Tre artigli (la stessa della Biblioteca)
+export const ICONA_NEMESI = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 56 56" fill="none" stroke="currentColor" stroke-width="2.7" '
+  + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+  + '<path d="M5 32 Q9 13 19 3 Q13 20 14 29 L7 43 Z M19 32 Q23 13 33 3 Q27 20 28 29 L21 43 Z M33 32 Q37 13 47 3 Q41 20 42 29 L35 43 Z"/></svg>';
+
+// Due dadi sovrapposti e ruotati. Il riempimento del dado davanti (classe flusso-dadi-fronte, variabile --icon-surface del CSS)
+// serve solo a nascondere le linee del dado dietro
+export const ICONA_DADI = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" fill="none" stroke="currentColor" '
+  + 'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+  + '<g transform="rotate(-13 23 23)"><rect x="7" y="7" width="32" height="32" rx="5"/>'
+  + '<g fill="currentColor" stroke="none"><circle cx="15" cy="15" r="2"/><circle cx="23" cy="23" r="2"/><circle cx="31" cy="31" r="2"/></g></g>'
+  + '<g transform="rotate(12 41 41)"><rect class="flusso-dadi-fronte" x="25" y="25" width="32" height="32" rx="5"/>'
+  + '<g fill="currentColor" stroke="none"><circle cx="33" cy="33" r="2"/><circle cx="49" cy="33" r="2"/><circle cx="41" cy="41" r="2"/>'
+  + '<circle cx="33" cy="49" r="2"/><circle cx="49" cy="49" r="2"/></g></g></svg>';
+
+// Lucchetto aperto (nemesi esterna compatibile)
+export const ICONA_LUCCHETTO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.4" '
+  + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+  + '<rect x="2" y="9" width="11" height="10" rx="2"/><path d="M5 9 V6 A4 4 0 0 1 13 6"/></svg>';
+
+// Triangolo di avviso (Carte insufficienti)
+export const ICONA_AVVISO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
+  + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+  + '<path d="M12 3 L22 21 H2 Z M12 9 V14"/><circle cx="12" cy="17" r="0.7" fill="currentColor" stroke="none"/></svg>';
+
+// Spunta della casella (il colore della linea è quello del testo della casella: scuro su oro)
+export const ICONA_SPUNTA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6" '
+  + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7 L6 10 L12 3"/></svg>';
 
 // X di chiusura: 14x14 px, spessore 1,7, estremità arrotondate
 export const ICONA_X = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" '

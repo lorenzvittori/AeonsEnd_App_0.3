@@ -46,6 +46,7 @@ import { endTest, restartScenario } from './finestre/test.ts';
 import { openLifeDialog } from './finestre/vita.ts';
 import { closeDeckBuild, openGameSetup, rebuildDeck, showDeckBuild, specificCardsOf } from './schermate/crea-mazzo.ts';
 import { disegnaMenu, showStartError, updateHomeCollection } from './schermate/menu.ts';
+import { disegnaConfigurazione } from './schermate/configurazione.ts';
 import { disegnaGestioneDigitale } from './schermate/gestione-digitale.ts';
 import { disegnaNuovaPartita, renderStartChoices } from './schermate/nuova-partita.ts';
 import { centredQueueUid, disegnaTurnoGiocatori, onPulsanteTurnoGiocatori, sizeQueue,
@@ -137,23 +138,28 @@ export function checkVictory(): void {
 // Menu iniziale ('home') o Nuova partita ('setup') nella pagina iniziale:
 //   'home':  menu iniziale. Se c'è una partita salvata, la finestra "Partita in corso" (nemesi, giocatori, Riprendi
 //            partita); sotto, sempre, "Nuova partita" e "Opzioni" (La mia collezione).
-//   'setup': scelte della nuova partita (giocatori, wave, nemesi) e "Inizia partita"; in alto la X (menu iniziale).
+//   'setup': scelte della nuova partita di oggi (giocatori, wave, nemesi) e "Inizia partita"; in alto la X (menu iniziale).
+//   'gestione-digitale' e 'configurazione': le fasi 1 e 2 della nuova Nuova partita in tre fasi.
 // focus: il fuoco va al pulsante principale della schermata
 export function setStartMode(mode: string, focus?: boolean): void {
   const saved = readSave();
-  impostaInizio(mode === 'gestione-digitale' ? 'gestione-digitale' : mode === 'setup' ? 'nuova-partita' : 'menu');
+  impostaInizio(mode === 'gestione-digitale' ? 'gestione-digitale' : mode === 'configurazione' ? 'configurazione'
+    : mode === 'setup' ? 'nuova-partita' : 'menu');
   const isHome = paginaIniziale() === 'menu';
   const isFase1 = paginaIniziale() === 'gestione-digitale';
+  const isFase2 = paginaIniziale() === 'configurazione';
   // Pagina Nuova partita: le opzioni del mazzo ripartono dalla preferenza del browser
   if (!isHome) Object.assign(preferenze.settings, loadDeckOptions());
   const homeTarget = disegnaMenu(saved, isHome);
   startLayer.classList.toggle('is-setup', !isHome);
   startLayer.classList.toggle('is-fase1', isFase1);
+  startLayer.classList.toggle('is-fase2', isFase2);
   startLayer.scrollTop = 0;
   const setupTarget = disegnaNuovaPartita(isHome);
   const fase1Target = disegnaGestioneDigitale(isFase1);
+  const fase2Target = disegnaConfigurazione(isFase2);
   if (focus) {
-    const target = isHome ? homeTarget : isFase1 ? fase1Target : setupTarget;
+    const target = isHome ? homeTarget : isFase1 ? fase1Target : isFase2 ? fase2Target : setupTarget;
     if (target) target.focus({ preventScroll: true });
   }
 }
@@ -312,8 +318,9 @@ export function closeTopForBack(): boolean {
     if (close instanceof HTMLElement) close.click();
     else throw new TypeError('pulsante di chiusura della collezione mancante');
   } else if (what === 'scarti') closeDiscard();
-  // Pagina "Nuova partita": Indietro torna al menu iniziale
+  // Pagina "Nuova partita" o fase 1: Indietro torna al menu iniziale; dalla Configurazione alla fase 1
   else if (what === 'menu') setStartMode('home', true);
+  else if (what === 'gestione-digitale') setStartMode('gestione-digitale', true);
   return what !== null;
 }
 
@@ -357,7 +364,7 @@ export function avvio(): void {
     turnoGiocatoriDaNemesi: toPlayersTurn,
     // le carte grandi del turno nemesi partono da quella al centro del turno giocatori (letta quando serve)
     turnoNemesi: () => enterNemesisTurnView(() => rail.scrollLeft, centredQueueUid),
-    vaiA: schermata => setStartMode(schermata === 'nuova-partita' ? 'setup' : schermata === 'gestione-digitale' ? 'gestione-digitale' : 'home', true),
+    vaiA: schermata => setStartMode(schermata === 'nuova-partita' ? 'setup' : schermata, true),
     riprendiPartita: resumeGame,
     aggiornaInizio,
     vita: openLifeDialog,

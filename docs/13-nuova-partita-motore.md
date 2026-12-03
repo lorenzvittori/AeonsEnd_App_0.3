@@ -3,9 +3,10 @@
 **Cosa trovi qui.** La parte "che pensa" della futura Nuova partita in tre fasi: quali nemesi si possono scegliere, da dove arrivano le
 carte del mazzo, cosa succede se non bastano. Sono solo funzioni di calcolo, con i loro test.
 
-> **Il motore non è ancora collegato all'interfaccia.** Nessuna schermata, nessun testo e nessun colore sono cambiati: la Nuova
-> partita di oggi (wave, "Unisci", "Modalità battaglia", `buildDeck`, salvataggio) funziona come prima e usa il codice di prima. Le
-> funzioni nuove stanno accanto alle vecchie e le chiamano solo i test. Le schermate arriveranno dopo, quando il designer le avrà disegnate.
+> **Il motore è collegato solo alla fase 2** ([15](15-nuova-partita-fase-2.md): nemesi ammesse, dado, riga del mazzo, carenze, tramite
+> `regole/nuova-partita-vista.ts`). La costruzione del mazzo, il salvataggio dei Box e la partita sono ancora quelli di prima
+> (`buildDeck`, wave, "Unisci", "Modalità battaglia"): arriveranno con la fase 3.
+> Nel raggruppamento Expedition ogni gruppo di battaglia ha anche i sottogruppi per prodotto (`prodotti`).
 
 ## Le tre fasi e cosa serve a ognuna
 

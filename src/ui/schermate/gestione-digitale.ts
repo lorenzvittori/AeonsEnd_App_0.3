@@ -1,6 +1,6 @@
 // ui/schermate/gestione-digitale.ts: Nuova partita, fase 1 di 3 "Gestione digitale": tre moduli (mazzo nemesi, ordine dei turni,
-// contatori vita), oggi sempre accesi e bloccati, e Continua, che tiene i moduli nello stato del flusso e apre la Nuova
-// partita di oggi (la fase 2 non esiste ancora). La X torna al menu iniziale senza creare né cambiare partite.
+// contatori vita), oggi sempre accesi e bloccati, e Continua, che tiene i moduli nello stato del flusso e apre la fase 2
+// (Configurazione). La X torna al menu iniziale senza creare né cambiare partite.
 // Sta dentro la pagina iniziale (#start); la mostra setStartMode (ui/navigazione.ts) con disegnaGestioneDigitale.
 // Livello 5 (ui/schermate/). Dipende da: stato/flusso-nuova-partita.ts, ui/ base (dom, pagina, testi, ridisegno),
 // ui/componenti/flusso-*.ts. Usato da: ui/navigazione.ts.
@@ -60,7 +60,7 @@ export function gestioneDigitale(): HTMLElement {
   nota.append(el('hr', 'digital-note-linea'), el('p', '', T.digitalNoteNow), el('p', '', T.digitalNoteFuture));
   contenuto.append(creaTitoloFase(T.digitalTitle, T.digitalAsk), elenco, nota);
   const basso = el('div', 'gestione-digitale-basso');
-  const continua = creaPulsantePrimario(T.continueLabel, () => vaiA('nuova-partita'));
+  const continua = creaPulsantePrimario(T.continueLabel, () => vaiA('configurazione'));
   continua.id = 'gestione-digitale-continua';
   basso.appendChild(continua);
   radice.append(testata.radice, contenuto, basso);

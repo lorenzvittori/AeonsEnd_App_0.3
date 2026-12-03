@@ -48,6 +48,8 @@ Si va dal generale al particolare. Chi vuole solo il quadro può fermarsi al ter
     partita, pool, mazzo). Non è ancora collegata all'interfaccia.
 13. [14 · Nuova partita, fase 1: Gestione digitale](14-nuova-partita-fase-1.md): la prima schermata del nuovo flusso (tre moduli, Continua,
     X) e i pezzi riusabili.
+14. [15 · Nuova partita, fase 2: Configurazione](15-nuova-partita-fase-2.md): giocatori, modalità, Box della partita e nemesi; chi decide
+    cosa si può usare e perché il flusso si ferma lì.
 
 ## La mappa dei documenti
 
@@ -71,6 +73,8 @@ flowchart TD
     N["12 · La Biblioteca<br/>archivio delle carte"]
     Q["13 · Nuova partita, motore<br/>non ancora collegato"]
     R["14 · Nuova partita, fase 1<br/>Gestione digitale"]
+    S["15 · Nuova partita, fase 2<br/>Configurazione"]
+    R -.-> S
     A -.-> L
     C -.-> L
     C -.-> Q
@@ -104,5 +108,6 @@ Nel codice i nomi sono in **italiano e in inglese mescolati**: le parti più vec
 - [12 · La Biblioteca](12-biblioteca.md)
 - [13 · Nuova partita in tre fasi — motore](13-nuova-partita-motore.md)
 - [14 · Nuova partita, fase 1: Gestione digitale](14-nuova-partita-fase-1.md)
+- [15 · Nuova partita, fase 2: Configurazione](15-nuova-partita-fase-2.md)
 - [README.md](../README.md) in cima al repository e [CONTESTO_SVILUPPO.md](../CONTESTO_SVILUPPO.md): regole di lavoro e comandi.
 - I README delle cartelle: [src/](../src/README.md), [tools/](../tools/README.md), [tests/](../tests/README.md).

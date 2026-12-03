@@ -228,6 +228,10 @@
   --colore-rosso-menu: #B65C60;         /* Bordo del pulsante Esci dalla partita */
   --colore-rosso-testo-menu: #E78B8B;   /* Testo del pulsante Esci dalla partita */
   --colore-interruttore-cursore: #242329; /* Cursore dell'interruttore bloccato della Nuova partita */
+  --colore-nemesi-elenco: #22252D;      /* Fondo del box nemesi nell'elenco Seleziona Nemesi */
+  --colore-testo-disabilitato: #686D79; /* Testo e chevron di pulsanti e caselle disabilitati del flusso Nuova partita */
+  --colore-pulsante-disabilitato: #292C34; /* Sfondo del pulsante Continua disabilitato */
+  --colore-avviso-bordo: #A96560;       /* Bordo dell'avviso Carte insufficienti */
 }
 
 /* --- Nuova partita in tre fasi (ui/componenti/flusso.css, ui/schermate/gestione-digitale.css) --- */
@@ -241,4 +245,17 @@
   --flusso-chiudi: var(--colore-menu-argento);             /* X di chiusura */
   --flusso-cursore: var(--colore-interruttore-cursore);    /* cursore dell'interruttore */
   --flusso-pulsante-testo: var(--colore-biblioteca-intestazione); /* testo del pulsante principale */
+  /* Configurazione (fase 2) */
+  --flusso-superficie: var(--colore-menu-pannello);        /* riquadri, popup, casella vuota, superficie dei dadi */
+  --flusso-superficie-nemesi: var(--colore-nemesi-elenco); /* box nemesi nell'elenco */
+  --flusso-testo-medio: var(--colore-menu-argento);        /* numeri non scelti, testo della casella, Indietro */
+  --flusso-bordo: var(--colore-menu-bordo);                /* bordo del box nemesi, del popup e del ritratto */
+  --flusso-oro-attenuato: var(--colore-oro-bordo-menu);    /* bordo del riquadro scelto, del contatore e del tag */
+  --flusso-bordo-indietro: var(--colore-biblioteca-ramo);  /* bordo del pulsante Indietro */
+  --flusso-casella-bordo: var(--colore-biblioteca-casella-bordo); /* bordo della casella non spuntata */
+  --flusso-disabilitato-testo: var(--colore-testo-disabilitato);
+  --flusso-disabilitato-fondo: var(--colore-pulsante-disabilitato);
+  --flusso-avviso-bordo: var(--colore-avviso-bordo);
+  --flusso-avviso-fondo: var(--colore-rosso-menu);         /* sfondo dell'avviso (5,5% di opacità) */
+  --flusso-avviso-testo: var(--colore-rosso-testo-menu);   /* titolo e quantità dell'avviso */
 }

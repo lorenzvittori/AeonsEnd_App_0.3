@@ -46,3 +46,97 @@
 .flusso-pulsante-chevron { position: absolute; right: 14px; top: 50%; display: flex; width: 24px; height: 24px; margin-top: -12px; }
 .flusso-pulsante-chevron svg { display: block; width: 24px; height: 24px; }
 .flusso-pulsante:focus-visible, .flusso-testata-chiudi:focus-visible { outline: 2px solid var(--flusso-oro); outline-offset: 2px; }
+/* Disabilitato: stesse misure, colori propri (niente opacità), nessun tocco */
+.flusso-pulsante:disabled { background: var(--flusso-disabilitato-fondo); color: var(--flusso-disabilitato-testo); cursor: default; }
+
+/* --- Indietro: solo bordo, chevron a sinistra --- */
+.flusso-indietro {
+  flex: 0 0 106px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 4px; height: 54px;
+  padding: 0 10px 0 6px; background: none; border: 1px solid var(--flusso-bordo-indietro); border-radius: 8px; cursor: pointer;
+  color: var(--flusso-testo-medio); font: 400 14px/18px var(--ae-font-ui);
+}
+.flusso-indietro-chevron { display: flex; width: 24px; height: 24px; flex: none; }
+.flusso-indietro-chevron svg { display: block; width: 24px; height: 24px; }
+.flusso-indietro:focus-visible { outline: 2px solid var(--flusso-oro); outline-offset: 2px; }
+
+/* --- Intestazione di sezione: testo maiuscolo e linea che occupa lo spazio restante --- */
+.flusso-sezione-titolo {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 12px; text-transform: uppercase;
+  font: 700 11px/16px var(--ae-font-ui); letter-spacing: 1.8px; color: var(--flusso-testo-tenue);
+}
+.flusso-sezione-titolo::after { content: ''; flex: 1 1 0; min-width: 0; height: 1px; background: var(--flusso-linea); }
+
+/* --- Giocatori: icona (immagine di Assets/ui/icons usata come maschera), numero, sottolineatura sul selezionato --- */
+.flusso-giocatori { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.flusso-giocatori-voce {
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; min-height: 78px; padding: 0 0 10px; background: none; border: 0; cursor: pointer; color: var(--flusso-testo-tenue);
+}
+/* Altezza uguale per tutte le figure (22,56 px = 48 unità del disegno x 0,47); la larghezza segue il disegno: 48, 63, 78, 93 unità */
+.flusso-giocatori-icona {
+  display: block; height: 22.56px; background-color: currentColor;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+.flusso-giocatori-icona[data-n='1'] { width: 22.56px; -webkit-mask-image: url('/Assets/ui/icons/players-1.svg'); mask-image: url('/Assets/ui/icons/players-1.svg'); }
+.flusso-giocatori-icona[data-n='2'] { width: 29.61px; -webkit-mask-image: url('/Assets/ui/icons/players-2.svg'); mask-image: url('/Assets/ui/icons/players-2.svg'); }
+.flusso-giocatori-icona[data-n='3'] { width: 36.66px; -webkit-mask-image: url('/Assets/ui/icons/players-3.svg'); mask-image: url('/Assets/ui/icons/players-3.svg'); }
+.flusso-giocatori-icona[data-n='4'] { width: 43.71px; -webkit-mask-image: url('/Assets/ui/icons/players-4.svg'); mask-image: url('/Assets/ui/icons/players-4.svg'); }
+.flusso-giocatori-numero { font: 400 18px/22px var(--ae-font-ui); color: var(--flusso-testo-medio); }
+.flusso-giocatori-voce.is-scelto { color: var(--flusso-oro); }
+.flusso-giocatori-voce.is-scelto .flusso-giocatori-numero { font-weight: 600; color: var(--flusso-oro); }
+.flusso-giocatori-voce.is-scelto::after, .flusso-modalita-voce.is-scelto::after {
+  content: ''; position: absolute; bottom: 8px; left: 50%; width: 34px; height: 2.5px; margin-left: -17px; border-radius: 1.25px;
+  background: var(--flusso-oro);
+}
+
+/* --- Modalità: due voci della stessa larghezza, linea verticale in mezzo, solo testo --- */
+.flusso-modalita { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); align-items: center; }
+.flusso-modalita-voce {
+  position: relative; box-sizing: border-box; min-height: 56px; padding: 0 0 8px; background: none; border: 0; cursor: pointer;
+  font: 400 16px/20px var(--ae-font-ui); color: var(--flusso-testo-tenue);
+}
+.flusso-modalita-voce.is-scelto { font-weight: 600; color: var(--flusso-oro); }
+.flusso-modalita-voce.is-scelto::after { width: 76px; margin-left: -38px; bottom: 10px; }
+.flusso-modalita-linea { width: 1px; height: 30px; background: var(--flusso-linea); }
+.flusso-giocatori-voce:focus-visible, .flusso-modalita-voce:focus-visible { outline: 2px solid var(--flusso-oro); outline-offset: -2px; }
+
+/* --- Casella: 15 x 15, oro da spuntata; l'intera riga è il pulsante --- */
+.flusso-casella {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer;
+  text-align: left; color: var(--flusso-testo-medio); font: 400 12px/16px var(--ae-font-ui);
+}
+.flusso-casella-quadro {
+  position: relative; flex: none; box-sizing: border-box; width: 15px; height: 15px; border-radius: 3px;
+  border: 1px solid var(--flusso-casella-bordo); background: var(--flusso-superficie); color: transparent;
+}
+.flusso-casella-quadro svg { position: absolute; inset: -1px; display: block; width: 15px; height: 15px; }
+.flusso-casella.is-spuntata .flusso-casella-quadro { border-color: var(--flusso-oro); background: var(--flusso-oro); color: var(--flusso-fondo); }
+.flusso-casella:disabled { cursor: default; color: var(--flusso-disabilitato-testo); }
+.flusso-casella:disabled .flusso-casella-quadro { border-color: var(--flusso-linea); }
+.flusso-casella:focus-visible { outline: 2px solid var(--flusso-oro); outline-offset: 2px; }
+
+/* --- Pezzi della Nemesi: ritratto con sfumatura, lucchetto aperto, tag Battaglia 5, box dell'elenco --- */
+.flusso-ritratto {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 114px; pointer-events: none; background: center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--maschera) 50%); mask-image: linear-gradient(to right, transparent 0%, var(--maschera) 50%);
+}
+.flusso-ritratto[hidden] { display: none; }
+.flusso-lucchetto { display: inline-flex; flex: none; width: 12px; height: 16.5px; color: var(--flusso-oro); }
+.flusso-lucchetto svg { display: block; width: 100%; height: 100%; }
+.flusso-tag-battaglia5 {
+  display: inline-flex; align-items: center; align-self: flex-start; box-sizing: border-box; height: 18px; padding: 0 8px; border-radius: 4px;
+  background: color-mix(in srgb, var(--flusso-oro) 8%, transparent); border: 1px solid var(--flusso-oro-attenuato);
+  color: var(--flusso-oro); font: 400 10px/12px var(--ae-font-ui); white-space: nowrap;
+}
+.flusso-dadi-fronte { fill: var(--icon-surface, var(--flusso-superficie)); }
+.flusso-box-nemesi {
+  position: relative; box-sizing: border-box; display: flex; align-items: center; width: 100%; height: 76px; padding: 0 0 0 15px; overflow: hidden;
+  background: var(--flusso-superficie-nemesi); border: 1px solid var(--flusso-bordo); border-radius: 11px; cursor: pointer;
+  text-align: left; color: var(--flusso-testo);
+}
+.flusso-box-nemesi[data-selezionata='true'] { border-color: var(--flusso-oro); }
+.flusso-box-nemesi .flusso-ritratto { width: min(161px, 47%); }
+.flusso-box-nemesi-testi { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; max-width: calc(100% - 100px); }
+.flusso-box-nemesi-riga { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.flusso-box-nemesi-nome { min-width: 0; font: 700 15px/20px var(--ae-font-ui); color: var(--flusso-testo); }
+.flusso-box-nemesi:focus-visible { outline: 2px solid var(--flusso-oro); outline-offset: 2px; }
