@@ -11,8 +11,9 @@ Skill del repo (in `.claude/skills/`): `pubblica` (solo quando l'utente scrive "
 
 ## Branch
 - Si lavora e si fa push **SOLO su `sviluppo`**.
-- **MAI push su `main`.** `main` è il sito pubblicato. Si aggiorna solo quando l'utente scrive "pubblica":
-  `git push origin sviluppo:main`, solo fast-forward, mai `--force`. È già successo che si pubblicasse senza permesso.
+- **MAI push su `main`.** `main` è il sito pubblicato. Si aggiorna solo quando l'utente scrive "pubblica", con la skill
+  `pubblica`: tag `v0.4.N` e `git push --atomic origin sviluppo:main refs/tags/v0.4.N`, solo fast-forward, mai `--force`.
+  È già successo che si pubblicasse senza permesso.
 
 ## Prima di ogni commit
 `npm run check`, `npm test` e `npm run build`: tutti e tre verdi.

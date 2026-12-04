@@ -63,7 +63,8 @@ Strumenti per chi sviluppa: non fanno parte dell'app costruita. Si lanciano dall
   pubblicazione: per questo `pubblicazione-precedente.mjs` conserva i file delle pubblicazioni di prima. Un `index.html` del sito senza build
   (fino alla v268) carica `public/script.js`, che ricarica la pagina una volta. La cartella del codice costruito si chiama `app/` e non `assets/`:
   su Windows sarebbe la stessa di `public/Assets/`.
-- **Versione e tag:** la skill pubblica crea il tag 0.4.N e lo spinge con main in un solo push atomico; il workflow scarica i tag (etch-tags: true) e ite.config.ts mostra il tag esatto (vedi CONTESTO_SVILUPPO.md, sezione 3).
+- **Versione e tag:** la skill `pubblica` crea il tag `v0.4.N` e lo spinge con `main` in un solo push atomico; il workflow scarica i tag
+  (`fetch-tags: true`) e `vite.config.ts` mostra il tag esatto (vedi `CONTESTO_SVILUPPO.md`, sezione 3).
 - `public/sw.js` (service worker) e `manifest.webmanifest` si copiano così come sono. `scheletri/` (fuori da `public/`) è una seconda pagina di Vite, di
   sviluppo: le misure di `partita-misure.css` zona per zona accanto a quelle vere dell'app (`scheletri/README.md`); non è l'app.
 

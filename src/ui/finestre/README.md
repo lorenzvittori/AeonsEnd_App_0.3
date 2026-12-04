@@ -37,7 +37,7 @@ Ogni finestra con stile ha il suo `.css` accanto.
 ## Cosa fanno
 - **Menu:** turno nemesi e carte nel mazzo; *Annulla ultima azione* (chiude il menu e lascia un pulsante sospeso, ripetibile: il
   primo toglie le modifiche non salvate); gli scarti si aprono dal blocco del mazzo Nemesi (nessuna voce a parte); *Statistiche in corso* (apre le Statistiche, aggancio `apriStatistiche`); *Nemesi uccisa* (apre la Vittoria); Sfondo, Dorso, Sfondo Gravehold (pulsanti con
-  anteprima); *Ricomincia la partita*; *Esci dalla partita* (rosso, conferma "Uscire dalla partita?" con `openExitConfirm`; i pulsanti
+  anteprima); *Esci dalla partita* (rosso, conferma "Uscire dalla partita?" con `openExitConfirm`; i pulsanti
   da tenere premuto usano `holdToConfirm`, `HOLD_EXIT_MS`). Nella Modalità test: "Ricomincia lo scenario", "Esci dal test".
 - **Opzioni:** La mia collezione (riepilogo wave · prodotti; un interruttore per wave con le sue mini espansioni, Seleziona/Deseleziona
   tutto, vale solo con "Salva collezione"; per ora wave 1 e 4), Dorso, Sfondo, *Carte turno 1/2 e 3/4* (interruttore, attivo, vale dal

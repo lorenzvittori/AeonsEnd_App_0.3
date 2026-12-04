@@ -35,7 +35,7 @@ alla nemesi (`nemesisDamage`) e dati a Gravehold (`graveHeal`). Il passo Pesca s
 
 ## Salvataggio e browser
 - Chiavi `localStorage` (diverse da quelle della v1, il dominio github.io è condiviso): `aeonsend-app-0.2-save`, `-collection`,
-  `-background`, `-card-back`, `-deck-options`, `-gravehold-bg` (`city` | `tower`), `-turn-pairs`, `-language`, `-regolazioni`.
+  `-background`, `-card-back`, `-gravehold-bg` (`city` | `tower`), `-turn-pairs`, `-language`, `-regolazioni`.
 - La partita si salva da sola, con la cronologia dell'undo, **da "Partita iniziata"** (fine dello slider della Preparazione: `salvaInizioPartita()`
   la scrive al turno 0 e segna `gameSaved`); nella Preparazione `save()` non scrive niente e resta la partita salvata prima. Il formato ha `version` (`SAVE_VERSION`): un salvataggio
   di un'altra versione (oggi la 3) si cancella senza errori. Con un test in corso (`testRun`) `save()` non scrive niente.

@@ -4,9 +4,8 @@ Le schermate dell'app, ognuna con il suo `disegna...()`. Livello 5: importa da l
 aggancio di `ui/ridisegno.ts`) salvo i file di supporto della stessa schermata (`<nome>-*.ts`). Il CSS sta accanto al `.ts`.
 
 ## File
-- `gestione-digitale.ts` + `.css`: Nuova partita, **fase 1 di 3 "Gestione digitale"**. Tre righe (mazzo nemesi, ordine dei turni, contatori vita) con interruttori accesi e bloccati (`moduliDigitali`), nota e Continua. Sta in `#start`; `setStartMode('gestione-digitale')` la mostra (`Inizio = 'gestione-digitale'`, classe `is-fase1`). "Nuova partita" del menu apre questa; **Continua apre la Nuova partita di oggi** (la fase 2 non c'è ancora); la X e Indietro tornano al menu senza creare né cambiare partite. Misure verticali in variabili (`--riga-altezza` ecc.): a 812 px sono quelle del design, più in basso si stringono e il contenuto scorre.
+- `gestione-digitale.ts` + `.css`: Nuova partita, **fase 1 di 3 "Gestione digitale"**. Tre righe (mazzo nemesi, ordine dei turni, contatori vita) con interruttori accesi e bloccati (`moduliDigitali`), nota e Continua. Sta in `#start`; `setStartMode('gestione-digitale')` la mostra (`Inizio = 'gestione-digitale'`, classe `is-fase1`). "Nuova partita" del menu apre questa; **Continua apre la fase 2 (Configurazione)**; la X e Indietro tornano al menu senza creare né cambiare partite. Misure verticali in variabili (`--riga-altezza` ecc.): a 812 px sono quelle del design, più in basso si stringono e il contenuto scorre.
 - `menu.ts` + `.css`: menu iniziale (Riprendi partita, Nuova partita, Opzioni, Test); scrive la versione in alto a destra (`#versione-app`, da `__VERSIONE__`; hash del commit nel suggerimento). `gestione-digitale.ts`, `configurazione*.ts` e `crea-mazzo*.ts`: le tre fasi della Nuova partita (sotto).
-  Nuova partita e la carta della nemesi scelta (`buildNemesisFlip`, zoom a due dita, `resetNemesisZoom`).
 - `partita.css`: la mappa delle 7 zone. `partita-misure.css`: tutte le misure delle zone come variabili. `turno-giocatori.ts` + `.css`,
   `turno-nemesi.ts` + `turno-nemesi-carosello.ts` + `.css`: i due turni. `crea-mazzo.ts` + `crea-mazzo-riepilogo.ts` + `crea-mazzo-cursore.ts` + `crea-mazzo-barre.ts` + `.css`: la Preparazione (fase 3 della Nuova partita, pagina di `#start`): riepilogo della nemesi, Regole aggiuntive, mazzo nemesi a griglia 3x3, riquadri Tesori e Mercato (aprono la Biblioteca con ambito = Box della partita), Indietro e cursore. La partita nasce solo a fine cursore.
 - `mazzo-turni-pesca.ts` + `.css`: la pesca del turno dentro questa schermata (modalità pesca di `openDrawTurn`): la prima carta del mazzo si stacca, si ingrandisce al centro, si gira e, con le carte 1/2 e 3/4, mostra i token dei due giocatori; poi va in fondo agli scarti. Nessuna finestra in più, nessun tocco per pescare.
@@ -26,10 +25,11 @@ aggancio di `ui/ridisegno.ts`) salvo i file di supporto della stessa schermata (
 - `data-turno` = `giocatori` | `nemesi` | `pesca`, deciso da `variantePartita` (`ui/partita-variante.ts`):
   testo e azione (`data-azione`) del pulsante (`pesca-carta-turno`, `fine-turno`, `salva-modifiche`, `risolvi`, `pesca`, `torna`,
   `cursore`), contenuto della zona 5 (`coda`, `carosello`, `carta-coperta`), sfondo (nemesi e Pesca mostrano il lato destro).
-- **Crea mazzo** è un momento della stessa schermata (sfondo nero `is-deck-dark` fino al banner "Partita iniziata"): i 9 mazzi (Tier 1-3
-  × Base / Potenziate / Specifiche, queste a ventaglio e ingrandibili); tocco sul nome della nemesi = finestra con nome e giocatori
-  (il mazzo si rifà). Il cursore (`buildDeckSlider`) pulsa finché non si tocca; `setDeckProgress` muove le carte seguendo il dito (prima il
-  Tier 3); lasciando prima di `DECK_SLIDE_DONE` tutto torna indietro; da tastiera si completa subito. Poi banner e sfondo del turno.
+- **Preparazione** (nel codice "Crea mazzo", fase 3 della Nuova partita; sfondo nero `is-deck-dark` fino al banner "Partita iniziata"):
+  riepilogo, Regole aggiuntive, griglia 3 × 3 del mazzo (Tier 1-3 × Base / Potenziate / Specifiche), Tesori e Mercato; i numeri vengono da
+  `preparazionePartita`. Il cursore (`buildDeckSlider`) pulsa finché non si tocca; `setDeckProgress` muove le carte seguendo il dito (prima il
+  Tier 3); lasciando prima di `DECK_SLIDE_DONE` tutto torna indietro; da tastiera si completa subito. **La partita nasce solo a fine cursore**
+  (`nuovaPartitaDaConfigurazione`); poi banner e sfondo del turno. Dettagli: `docs/16-nuova-partita-fase-3.md`.
 - **Turno giocatori:** fascia piccola con tutte le carte in gioco, carte grandi in orizzontale (tocco al centro = scheda, di lato = porta
   al centro); i comandi sotto la carta al centro li mostra `markQueueRail` (classe `is-centred`; durante uno scorrimento avviato dall'app l'evidenziazione resta sulla
   carta scelta, col dito segue lo scorrimento). *Fine turno* (`endPlayerTurn`) chiude il turno (il turno dopo è in attesa), lo sfondo va al
@@ -46,10 +46,10 @@ aggancio di `ui/ridisegno.ts`) salvo i file di supporto della stessa schermata (
   `passaAlTurnoGiocatori`. Dopo ogni azione che può chiudere il turno nemesi (pulsante principale, minion a 0 dalla scheda) lo schermo fa lo
   stesso passaggio: `mostraDopoAzione` (`turno-nemesi.ts`), chiesta dalla scheda con l'aggancio `dopoAzioneNemesi`; l'azione dello stato
   (`afterNemesisTurn`) chiude il turno e a fine passaggio si apre la pesca del turno (schermata del mazzo dei turni).
-- **Menu e Nuova partita:** menu con partita in corso (Riprendi), collezione vuota = "Inserisci collezione" e Nuova partita oscurata. Nuova
-  partita: giocatori 2-4; opzioni del mazzo (*Modalità battaglia*, *Unisci le carte della collezione*, preferenze del browser
-  `aeonsend-app-0.2-deck-options`, copiate in `settings`); wave multiple a cifre romane; nemesi con dado, freccia che apre la carta (il retro
-  solo con lo swipe); non giocabili in box piccoli ("Non in collezione" o "!"); "Inizia partita" sempre visibile.
+- **Menu e Nuova partita:** menu con partita in corso (Riprendi), collezione vuota = "Inserisci collezione" e Nuova partita oscurata.
+  Nuova partita = tre fasi: Gestione digitale (`gestione-digitale.ts`), Configurazione (`configurazione*.ts`: giocatori, modalità, Box
+  della partita, nemesi con elenco, dado e avviso "Carte insufficienti") e Preparazione (`crea-mazzo*.ts`). Dettagli: `docs/14`, `docs/15`,
+  `docs/16`.
 
 ## Il mazzo dei turni (si apre toccando la barra dei turni; `turnDeckBlocked()` lo impedisce in certi momenti)
 - Strumento libero, nessun vincolo per carta. Copia solo da guardare di testata e barra (`viewOnlyCopy`), un **foglio** che scende da sotto

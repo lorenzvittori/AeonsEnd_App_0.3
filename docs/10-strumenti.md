@@ -142,7 +142,7 @@ flowchart TD
     C --> D["4 · npm run check, npm test, npm run build<br/>tutti verdi"]
     D --> E["5 · Commit<br/>autori Claude, file con percorsi espliciti"]
     E --> F["6 · git show --stat HEAD<br/>ci sono tutti i file?"]
-    F --> G["7 · Push su ts<br/>main non si tocca"]
+    F --> G["7 · Push su sviluppo<br/>main non si tocca"]
     G --> C
     G --> H["8 · npm run confronta -- tag<br/>a fine fase"]
     H --> I["9 · Report finale<br/>cosa è cambiato, esiti, cosa non è verificato"]

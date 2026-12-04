@@ -44,8 +44,8 @@ Si va dal generale al particolare. Chi vuole solo il quadro può fermarsi al ter
 10. [11 · Glossario](11-glossario.md): una parola del gioco, la sua parola nell'app e il suo nome nel codice. Si consulta quando serve.
 11. [12 · La Biblioteca](12-biblioteca.md): l'archivio delle carte (Nemesi, Mercato, Tesori, Preferiti), da dove si apre, i filtri e cosa ricorda l'app.
     Si legge dopo il file 06, quando si vuole capire come la Preparazione apre la Biblioteca.
-12. [13 · Nuova partita in tre fasi — motore](13-nuova-partita-motore.md): la logica della futura Nuova partita (nemesi ammesse, Box della
-    partita, pool, mazzo). Non è ancora collegata all'interfaccia.
+12. [13 · Nuova partita in tre fasi — motore](13-nuova-partita-motore.md): la logica della Nuova partita (nemesi ammesse, Box della
+    partita, pool, mazzo), usata dalle tre fasi qui sotto.
 13. [14 · Nuova partita, fase 1: Gestione digitale](14-nuova-partita-fase-1.md): la prima schermata del nuovo flusso (tre moduli, Continua,
     X) e i pezzi riusabili.
 14. [15 · Nuova partita, fase 2: Configurazione](15-nuova-partita-fase-2.md): giocatori, modalità, Box della partita e nemesi; chi decide
@@ -73,10 +73,13 @@ flowchart TD
     J --> K["10 · Gli strumenti"]
     L["11 · Glossario"]
     N["12 · La Biblioteca<br/>archivio delle carte"]
-    Q["13 · Nuova partita, motore<br/>non ancora collegato"]
+    Q["13 · Nuova partita, motore<br/>la logica delle tre fasi"]
     R["14 · Nuova partita, fase 1<br/>Gestione digitale"]
     S["15 · Nuova partita, fase 2<br/>Configurazione"]
+    T["16 · Nuova partita, fase 3<br/>Preparazione"]
     R -.-> S
+    S -.-> T
+    Q -.-> R
     A -.-> L
     C -.-> L
     C -.-> Q
@@ -93,8 +96,10 @@ Passo per passo:
 4. I file 06, 07 e 08 (`G`, `H`, `I`) sono il dettaglio delle schermate: la partita con le sue sette zone, il turno nemesi, il
    mazzo dei turni.
 5. I file 09 e 10 (`J`, `K`) riguardano il "contorno": aspetto, testi, e gli strumenti per lavorare.
-6. La Biblioteca (`N`) è un approfondimento che si apre dal file 06 (la Preparazione la richiama) quando si vuole capire l'archivio delle carte.
-7. Il glossario (`L`) si apre quando una parola non è chiara, e dagli strumenti si arriva ai `README.md` delle cartelle e a
+6. La Nuova partita ha un file per il motore (`Q`, la logica) e uno per ciascuna delle tre fasi (`R`, `S`, `T`), da leggere in
+   quest'ordine.
+7. La Biblioteca (`N`) è un approfondimento che si apre dal file 06 (la Preparazione la richiama) quando si vuole capire l'archivio delle carte.
+8. Il glossario (`L`) si apre quando una parola non è chiara, e dagli strumenti si arriva ai `README.md` delle cartelle e a
    `CONTESTO_SVILUPPO.md` per il dettaglio tecnico.
 
 ## Un'avvertenza sui nomi

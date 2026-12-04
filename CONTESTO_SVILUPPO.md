@@ -51,8 +51,8 @@ lavoro solo quando l'utente scrive "pubblica" (sezione 3). Il branch `ts` resta 
     perché, al presente.
 - **Branch di lavoro e pubblicazione.** Gli operatori lavorano e fanno push **solo sul branch `sviluppo`**. `main` è il sito
   pubblicato (a ogni push su `main` GitHub Actions costruisce e pubblica) e riceve il lavoro **solo quando l'utente scrive
-  "pubblica"**, con `git push origin sviluppo:main`, **solo fast-forward** (se GitHub rifiuta ci si ferma e si chiede; mai
-  `--force`). Prima di "pubblica": `check`, `test` e `build` verdi. Il branch `ts` resta com'è, per riferimento; `main-v273` è la
+  "pubblica"**, con la skill `pubblica`: tag `v0.4.N` e `git push --atomic origin sviluppo:main refs/tags/v0.4.N`, **solo
+  fast-forward** (se GitHub rifiuta ci si ferma e si chiede; mai `--force`). Prima di "pubblica": `check`, `test` e `build` verdi. Il branch `ts` resta com'è, per riferimento; `main-v273` è la
   versione senza build (sezione 4b).
 - **Commit e push:** dopo ogni richiesta si fa commit e push su `sviluppo`.
   - Gli autori dei commit sono `Claude` e `noreply@anthropic.com`, passati con i flag del singolo comando. Non vanno mai
@@ -63,7 +63,7 @@ lavoro solo quando l'utente scrive "pubblica" (sezione 3). Il branch `ts` resta 
   - Nei commit si aggiungono solo i file toccati, con percorsi espliciti: niente `git add -A` sui file dell'utente.
 - **Dopo "pubblica":** non si fa push su `main` mentre una pubblicazione è ancora in corso; dopo il push si fa **un solo**
   controllo ritardato (attesa di qualche minuto, poi si legge `https://lorenzvittori.github.io/AeonsEnd_CompanionApp/`: l'`index.html`
-  deve caricare i file `app/index-<hash>`). L'API `api.github.com` a volte non risponde: basta il sito.
+  deve caricare il file `app/main-<hash>.js`, che contiene la versione `v0.4.N` appena pubblicata). L'API `api.github.com` a volte non risponde: basta il sito.
 - **Verifiche:** **niente screenshot** per verificare (costano troppi token). Si verifica con JS e testo: misure con
   `getBoundingClientRect`, classi, stato.
 - **Fare solo ciò che è chiesto.** Se una richiesta è ambigua si chiede: l'utente non ama le interpretazioni
@@ -76,8 +76,9 @@ lavoro solo quando l'utente scrive "pubblica" (sezione 3). Il branch `ts` resta 
   - HEAD è il tag (il sito pubblicato): `v0.4.0`. Commit dopo il tag (lavoro su `sviluppo`): `v0.4.0-dev`. Nessun tag `vX.Y.Z`
     ancora: `v0.4.0-dev`. Senza git: `v0.4.?`.
   - La x cresce di 1 **a ogni pubblicazione**, non a ogni commit: la skill `pubblica` crea il tag annotato `v0.4.N` su HEAD e lo
-    spinge insieme a `main` in un solo push atomico (`git push --atomic origin sviluppo:main refs/tags/v0.4.N`). La prossima
-    pubblicazione è `v0.4.0`. Il vecchio tag `v0.3` resta ma non conta più. Passare a 0.5 lo decide l'utente (primo tag `v0.5.0`).
+    spinge insieme a `main` in un solo push atomico (`git push --atomic origin sviluppo:main refs/tags/v0.4.N`). La prima
+    pubblicazione, `v0.4.0`, è del 04/12/2026; l'ultima si vede con `git tag -l "v0.4.*" --sort=-v:refname`. Il vecchio tag
+    `v0.3` resta ma non conta più. Passare a 0.5 lo decide l'utente (primo tag `v0.5.0`).
   - Il sito scarica la storia intera e i tag (`.github/workflows/pages.yml`, `fetch-depth: 0`, `fetch-tags: true`).
 - **Chiavi del browser:** restano `aeonsend-app-0.2-...` (salvataggio, lingua, preferenze) anche dopo il cambio di nome del repo:
   se cambiassero, si perderebbero partite e preferenze. Non si cambiano.
@@ -167,7 +168,7 @@ Ogni cartella di codice ha un `README.md`: a cosa serve, il livello, cosa può i
 | [`src/ui/`](src/ui/README.md) | base dell'interfaccia, coordinatore, agganci, testi e lingue; come si aggiunge una schermata, una finestra, un testo |
 | [`src/ui/componenti/`](src/ui/componenti/README.md) | testata, barra dei turni, vite, carte, scarti, dialoghi, sfondi (livello 3) |
 | [`src/ui/finestre/`](src/ui/finestre/README.md) | menu laterale (con tempo di gioco e barra del mazzo), Opzioni, Biblioteca (`biblioteca*.ts`, [docs/12](docs/12-biblioteca.md)), scheda carta, vita, statistiche, Modalità test e Regolazioni (livello 4) |
-| [`src/ui/schermate/`](src/ui/schermate/README.md) | menu, Nuova partita, Preparazione (`crea-mazzo*.ts`), turni, mazzo dei turni; la schermata "partita" a 7 zone (livello 5) |
+| [`src/ui/schermate/`](src/ui/schermate/README.md) | menu, Nuova partita in tre fasi (Gestione digitale, Configurazione, Preparazione: `gestione-digitale.ts`, `configurazione*.ts`, `crea-mazzo*.ts`), turni, mazzo dei turni; la schermata "partita" a 7 zone (livello 5) |
 | [`src/stili/`](src/stili/README.md) | palette dei colori, token, ordine di tutti i CSS |
 | [`tests/`](tests/README.md) | i test (Vitest) |
 | [`tools/`](tools/README.md) | controllo dei moduli, ponte DataBase → app, icone, pubblicazione |
