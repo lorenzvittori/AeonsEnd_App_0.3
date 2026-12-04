@@ -2,6 +2,7 @@
 [x] Aggiungere ordine turno
 [x] Implementare biblioteca carte (Nemesi, Mercato, Tesori, Preferiti; box 1, 2, 4, 5 e mini espansioni)
 [] Assistente per la creazione del mercato
+[] Mazzo nemesi: le carte pescate devono poter essere sia scartate sia bandite (banish), es. Bladius Attacks di Legacy. Serve un'implementazione
 
 # Stato al 01/12 (dai commit del 28-30/11)
 Fatto:
